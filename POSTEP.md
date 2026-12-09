@@ -43,8 +43,36 @@ Próbny odczyt (Lidl + Żabka, 10 pierwszych stron): 57 ofert, 30 dopasowanych d
   na tymczasowym repo: sam znacznik czasu = brak commita, commit tylko z `offers.json`, inna gałąź = stop)
   — razem 17 w pytest, 6 w node.
 
+## 2026-12-10 — pierwszy pełny odczyt, poprawki, rozpoznanie innych sieci
+
+- Pełny odczyt (9.12 wieczorem): 211 stron w ok. 20 min (flash-lite 214 wywołań, 2 błędy; gpt-6-luna 2),
+  904 oferty. Zadanie z Harmonogramu uruchomione ręcznie 10.12 o 00:12 przeszło całą drogę: wszystko z cache
+  w 25 s, commit „Oferty z gazetek 2026-12-10: Biedronka 443, Lidl 162, Żabka 90” wysłany, LastTaskResult 0.
+- Dopasowanie składników: słowa kluczowe po przyimku („z”, „w”, „na”, „do”, „o”) to nadzienie lub smak, nie
+  produkt („Uszka z kapustą”, „Filety śledziowe z cebulą”), chyba że tuż przed przyimkiem jest kawałek mięsa
+  lub ryby („Filet z łososia”, „Kostka z fileta mintaja”) — `head_end()` w `textnorm.py`. Dodatkowe wykluczenia
+  dla mięsa mielonego (twaróg sernikowy mielony, pieprz mielony) i twarogu (pączki, serki).
+- Oszczędność z promocji (`regularUnit()` w `engine.js`) liczona od ceny regularnej tego produktu z gazetki,
+  a dopiero bez niej od ceny orientacyjnej składnika: pierogi 1 kg za 6,49 zł (normalnie 8,99) wychodziły
+  „−11,17 zł dzięki promocjom” na danie za 4,54 zł, bo cena orientacyjna to 400 g za 8,99.
+- Testy: 18 w pytest, 7 w node (doszły przypadki dopasowania i test oszczędności).
+- Rozpoznanie innych sieci (strona główna, robots.txt, strona z gazetkami, po kilka zapytań):
+
+  | Sieć | Jak publikuje gazetki | Ocena |
+  |---|---|---|
+  | Netto | platforma Tjek: `squid-api.tjek.com/v2/catalogs/<id>` (daty, liczba stron) i `/pages` (obrazy); robots bez ograniczeń | łatwe, jak Żabka |
+  | Aldi | gazetki w iPaper (`files.cdn.ipaper.io` zabrania robotom), ale `aldi.pl/oferty.html` ma oferty z cenami w HTML | łatwe, bez modelu |
+  | Dino | `marketdino.pl/gazetki/lista/standard/_payload.json`: daty, PDF i obrazy stron; robots bez ograniczeń dla gazetek | łatwe |
+  | Intermarché | `intermarche.pl/gazetka/<id>` → PDF na `mobile.intermarche.pl`; robots bez ograniczeń | średnie (daty z okładki) |
+  | POLOmarket | FlippingBook na `gazetki.polomarket.pl` (strony `./2/`, `./3/`…); brak robots.txt | średnie |
+  | Delikatesy Centrum | `delikatesy.pl/gazetki`, obrazy stron na `static.delikatesy.pl` | średnie |
+  | Carrefour | Cloudflare „Just a moment…” (403) na każdej stronie | tylko ręcznie (PDF) |
+  | Kaufland | API Schwarz: „non-regionalized endpoint has been disabled” — tylko dla regionu | zostaje link/PDF |
+  | Lewiatan | regionalne gazetki u pośredników (mojagazetka, gazetkowo) | pominąć |
+
 ## Do zrobienia / pomysły
 
+- Dodać Netto, Aldi i Dino (propozycja z 10.12, czeka na decyzję).
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: schab/karkówka (częste promocje mięsa wieprzowego w Lidlu), karp, owoce.
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).
