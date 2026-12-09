@@ -95,6 +95,26 @@ def test_matcher():
         "Szynka wieprzowa bez kości": None,
         "Szynka klasyczna Pikok": "szynka",
         "Tortilla pszenna 6 szt.": "tortilla",
+        # nadzienie, smak i przeznaczenie po przyimku to nie produkt (pomyłki z gazetek z 10.12.2026)
+        "Uszka z kapustą i grzybami": None,
+        "Wiejskie filety śledziowe z cebulą": None,
+        "Śledź filety z żurawiną i limonką": None,
+        "Kurczak sweet chili z papryką": None,
+        "Mięso na gulasz z szynki wieprzowej": None,
+        "Sos do spaghetti": None,
+        "Chipsy o smaku papryki": None,
+        # ...chyba że przed przyimkiem jest kawałek mięsa lub ryby
+        "Kostka z fileta mintaja": "ryba_biala",
+        "Dzwonko z łososia": "losos",
+        "Filet z łososia z koperkiem": "losos",
+        "Fileciki z piersi kurczaka": "filet_drobiowy",
+        # "mielony" i "twarogowe" w nazwach innych produktów
+        "Twaróg sernikowy mielony Piątnica": None,
+        "Pieprz czarny mielony": None,
+        "Mięso mielone wieprzowe Kraina Mięs": "mieso_mielone",
+        "Mini pączki twarogowe z nadzieniem": None,
+        "Kozi serek twarogowy Delikatesy": None,
+        "Twaróg półtłusty Piątnica": "twarog",
     }
     for name, want in cases.items():
         assert M.match(name)[0] == want, (name, M.match(name))

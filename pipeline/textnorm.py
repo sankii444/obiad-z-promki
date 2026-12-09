@@ -39,6 +39,29 @@ READY_MEALS = [
 ]
 
 
+# Po tych przyimkach w nazwie zwykle stoi nadzienie, smak albo przeznaczenie, a nie sam produkt:
+# "Uszka z kapustą", "Filety śledziowe z cebulą", "Sos do spaghetti", "Chipsy o smaku papryki".
+PREPOSITIONS = {"z", "ze", "w", "we", "na", "do", "o"}
+# Wyjątek: tuż przed przyimkiem jest kawałek mięsa lub ryby ("Filet z łososia", "Kostka z fileta mintaja") -
+# wtedy produktem są jedno-dwa słowa po przyimku.
+CUT_WORD = re.compile(r"(filet|filec|piers|udk|udziec|udzc|podudz|cwiart|poledwic|kostk|dzwon|kawal|porcj|medalion|stek|plat)")
+
+
+def head_end(text: str) -> int:
+    """Pozycja w znormalizowanej nazwie, od której zaczyna się dodatek lub nadzienie (len(text), gdy go nie ma)."""
+    words = [(m.start(), m.group()) for m in re.finditer(r"\S+", text)]
+    end = len(text)
+    for i, (pos, word) in enumerate(words):
+        if i == 0 or word not in PREPOSITIONS:
+            continue
+        if CUT_WORD.match(words[i - 1][1]):
+            if i + 3 < len(words):
+                end = min(end, words[i + 3][0])
+        else:
+            return min(end, pos)
+    return end
+
+
 class IngredientMatcher:
     """Przypisuje produktowi z gazetki id składnika z app/data/ingredients.json."""
 
@@ -55,13 +78,15 @@ class IngredientMatcher:
 
         Wygrywa słowo kluczowe najbliżej początku nazwy (w polskich nazwach produkt jest na początku:
         "Pierogi ... z ziemniakami" to pierogi), a przy remisie dłuższe ("kapusta kiszona" > "kapusta").
+        Słowa z nadzienia lub smaku (head_end) się nie liczą: "Uszka z kapustą" to nie kapusta.
         """
         text = norm(name)
         if any(rx.search(text) for rx in self.stop):
             return None, 0
+        end = head_end(text)
         best, best_key = None, None
         for it, kws, nots in self.items:
-            hits = [(m.start(), -ln) for rx, ln in kws for m in [rx.search(text)] if m]
+            hits = [(m.start(), -ln) for rx, ln in kws for m in [rx.search(text)] if m and m.start() < end]
             if not hits or any(n.search(text) for n in nots):
                 continue
             key = min(hits)
