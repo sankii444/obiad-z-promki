@@ -85,6 +85,26 @@ def test_resting_model_comes_back_after_cooldown(tmp_path, monkeypatch):
     assert v._chat(MSG) == "a"
 
 
+def test_rest_grows_each_time(tmp_path, monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr(L.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(L.requests, "post",
+                        lambda url, json, headers, timeout: Resp(503) if json["model"] == "a" else ok("b"))
+    v = make(tmp_path, ["a", "b"])
+    v._chat(MSG)
+    v._chat(MSG)  # "a" zawodzi dwa razy -> pierwszy odpoczynek
+    assert v._resting["a"] == L.FIRST_COOLDOWN_S
+    clock[0] = L.FIRST_COOLDOWN_S + 1
+    v._chat(MSG)
+    v._chat(MSG)  # po powrocie znowu dwa razy -> odpoczynek dwa razy dłuższy
+    assert v._resting["a"] == clock[0] + 2 * L.FIRST_COOLDOWN_S
+    for _ in range(10):
+        clock[0] = v._resting["a"] + 1
+        v._chat(MSG)
+        v._chat(MSG)
+    assert v._resting["a"] - clock[0] == L.MODEL_COOLDOWN_S  # nie dłużej niż limit
+
+
 def test_single_model_setting_still_works(tmp_path):
     v = L.VisionLLM({"base_url": "http://x/v1", "model": "auto"}, tmp_path)
     assert v.models == ["auto"]

@@ -27,7 +27,7 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    Wynik każdej strony trafia do `cache/llm/`, więc strona jest czytana tylko raz. Modele z listy
    `config.json` → `llm.models` są próbowane po kolei: darmowe limity potrafią się skończyć w trakcie odczytu
    (np. ok. 20 zapytań dziennie do gemini-3.8-flash), więc model, który dwa razy z rzędu zawiedzie, odpoczywa
-   15 minut, a strony czyta następny.
+   (1, 2, 4, 8 i najwyżej 15 minut — limit na minutę mija szybko, dzienny nie), a strony czyta następny.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
    10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 61 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).

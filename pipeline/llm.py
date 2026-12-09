@@ -2,8 +2,9 @@
 
 Wyniki są cache'owane po skrócie obrazu, więc każdą stronę model czyta tylko raz.
 Modele z listy config.json llm.models są próbowane po kolei: darmowe limity (np. dzienny limit Gemini)
-potrafią się skończyć w trakcie odczytu, więc model, który kilka razy z rzędu zawiedzie, odpoczywa
-MODEL_COOLDOWN_S sekund, a zapytania idą do następnego.
+potrafią się skończyć w trakcie odczytu, więc model, który kilka razy z rzędu zawiedzie, odpoczywa,
+a zapytania idą do następnego. Odpoczynek rośnie: 1, 2, 4, 8 minut... do MODEL_COOLDOWN_S - chwilowy limit
+na minutę mija szybko, wyczerpany limit dzienny nie.
 """
 from __future__ import annotations
 
@@ -21,7 +22,8 @@ import requests
 
 PROMPT_VERSION = "v3"
 MAX_FAILS = 2            # tyle porażek z rzędu i model odpoczywa
-MODEL_COOLDOWN_S = 900   # jak długo
+FIRST_COOLDOWN_S = 60    # pierwszy odpoczynek; każdy następny dwa razy dłuższy
+MODEL_COOLDOWN_S = 900   # najdłuższy odpoczynek
 ROUNDS = 3               # tyle przejść przez listę modeli na jedno zapytanie
 
 EXTRACT_PROMPT = """Jesteś precyzyjnym ekstraktorem danych z polskich gazetek promocyjnych sklepów spożywczych.
@@ -79,6 +81,7 @@ class VisionLLM:
         self.failed = collections.Counter()  # nieudane wywołania na model
         self.offline = False  # True = tylko wyniki z pamięci (--cache-only), bez wywołań modelu
         self._streak = collections.Counter()  # porażki z rzędu
+        self._rests = collections.Counter()   # ile razy model już odpoczywał
         self._resting = {}  # model -> czas, do którego odpoczywa
         self._lock = threading.Lock()
 
@@ -98,7 +101,9 @@ class VisionLLM:
             self.failed[model] += 1
             self._streak[model] += 1
             if self._streak[model] >= MAX_FAILS:
-                self._resting[model] = time.monotonic() + MODEL_COOLDOWN_S
+                rest = min(MODEL_COOLDOWN_S, FIRST_COOLDOWN_S * 2 ** self._rests[model])
+                self._rests[model] += 1
+                self._resting[model] = time.monotonic() + rest
                 self._streak[model] = 0
 
     def _chat(self, content: list, max_tokens: int = 16000) -> str:
