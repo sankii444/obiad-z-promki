@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Obiad z Promki</title>
+  <meta name="description" content="Tanie obiady i kolacje do 60 minut z dzisiejszych promocji w Biedronce, Lidlu, Żabce i innych sklepach.">
+  <meta name="theme-color" content="#E8552B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Obiad z Promki">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Obiad z Promki</h1>
+        <p class="sub" id="subtitle">tanio · do 60 minut · z gazetek</p>
+      </div>
+    </div>
+    <button id="filtersBtn" class="icon-btn" aria-expanded="false" aria-controls="filters" title="Filtry">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      <span class="sr">Filtry</span>
+      <span class="dot" id="filtersDot" hidden></span>
+    </button>
+  </header>
+
+  <nav class="dates" id="dates" aria-label="Wybierz dzień"></nav>
+
+  <section id="filters" class="filters" hidden>
+    <div class="f-row">
+      <span class="f-label">Sklepy w pobliżu</span>
+      <div class="chips" id="storeChips"></div>
+    </div>
+    <div class="f-row">
+      <span class="f-label">Posiłek</span>
+      <div class="seg" id="mealSeg">
+        <button data-v="">Wszystko</button><button data-v="obiad">Obiad</button><button data-v="kolacja">Kolacja</button>
+      </div>
+    </div>
+    <div class="f-row">
+      <span class="f-label">Maks. czas</span>
+      <div class="seg" id="timeSeg">
+        <button data-v="20">20 min</button><button data-v="30">30</button><button data-v="45">45</button><button data-v="60">60</button>
+      </div>
+    </div>
+    <div class="f-row">
+      <span class="f-label">Dieta</span>
+      <div class="seg" id="dietSeg">
+        <button data-v="">Wszystko</button><button data-v="mieso">Mięsne</button><button data-v="wege">Wege</button><button data-v="ryba">Ryby</button>
+      </div>
+    </div>
+    <div class="f-row two">
+      <div>
+        <span class="f-label">Porcje</span>
+        <div class="stepper" id="servingsStep">
+          <button data-d="-1" aria-label="Mniej porcji">−</button><output id="servingsOut">2</output><button data-d="1" aria-label="Więcej porcji">+</button>
+        </div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="appsToggle" checked>
+        <span class="track"><span class="thumb"></span></span>
+        <span>Mam aplikacje sklepów<br><small>Moja Biedronka, Lidl Plus, Żappka</small></span>
+      </label>
+    </div>
+  </section>
+
+  <main>
+    <section id="view-ideas" class="view" aria-live="polite">
+      <div id="hero"></div>
+      <div class="list-head">
+        <h2>Więcej pomysłów</h2>
+        <span class="muted" id="countInfo"></span>
+      </div>
+      <div id="list" class="cards"></div>
+    </section>
+
+    <section id="view-deals" class="view" hidden>
+      <div class="deals-tools">
+        <input type="search" id="dealSearch" placeholder="Szukaj: ser, kurczak…" autocomplete="off">
+        <label class="mini-check"><input type="checkbox" id="allFood"> wszystkie spożywcze</label>
+      </div>
+      <div id="deals"></div>
+    </section>
+
+    <section id="view-info" class="view" hidden>
+      <div id="info"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sekcje">
+    <button data-tab="ideas" class="on"><span aria-hidden="true">🍳</span>Pomysły</button>
+    <button data-tab="deals"><span aria-hidden="true">🏷️</span>Promocje</button>
+    <button data-tab="info"><span aria-hidden="true">ℹ️</span>Info</button>
+  </nav>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-inner" id="sheetBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

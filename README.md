@@ -1,0 +1,105 @@
+# Obiad z Promki
+
+Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Żabka, Kaufland,
+Stokrotka, Auchan) i podpowiada **tani obiad albo kolację do 60 minut** z bazy 56 przepisów. Pokazuje koszt porcji,
+ile oszczędzasz dzięki promocjom, gdzie kupić składniki, warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”)
+i listę zakupów do skopiowania.
+
+Telefon: strona działa jak aplikacja (PWA) — iPhone: Safari → Udostępnij → **Do ekranu początkowego**;
+Android: Chrome → ⋮ → **Zainstaluj aplikację**. Po pierwszym otwarciu działa też bez internetu.
+
+## Jak to działa
+
+```
+gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ──► aplikacja (HTML/JS w przeglądarce)
+   strony WWW         model AI czyta strony     oferty z ceną za kg/szt.     dopasowanie do przepisów,
+   PDF z inbox/       (OmniRoute, cache)        i datami ważności            ranking, lista zakupów
+```
+
+1. **Pobranie gazetek** (`pipeline/sources/`): oficjalne strony z gazetkami, 1 zapytanie/s, z poszanowaniem
+   robots.txt i bez obchodzenia zabezpieczeń przed robotami.
+2. **Wybór stron**: gazetki z tekstem (Lidl, Żabka) filtrowane po słowach kluczowych składników; gazetki-obrazki
+   (Biedronka) — model ogląda miniatury po 8 i wskazuje strony z jedzeniem.
+3. **Odczyt ofert**: model z obsługą obrazów (przez lokalny OmniRoute, model `auto`) zwraca JSON: nazwa, marka,
+   opakowanie, cena, cena regularna, mechanika („1+1 gratis”, „-30% przy zakupie 2”), wymagana aplikacja, dni.
+   Wynik każdej strony trafia do `cache/llm/`, więc strona jest czytana tylko raz.
+4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
+   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 61 składników z `app/data/ingredients.json`
+   (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
+5. **Aplikacja** (`app/engine.js`): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
+   („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
+   koszt porcji, czas + odrobina losowości) i pokazuje „Pomysł na dziś”.
+
+### Źródła
+
+| Sklep | Tryb | Skąd |
+|---|---|---|
+| Lidl | automatycznie | API gazetek Lidl (te same dane co lidl.pl/gazetki), tekst + obrazy stron |
+| Biedronka | automatycznie | biedronka.pl/gazetki → obrazy stron (bez tekstu, czyta model) |
+| Żabka | automatycznie | gazetka.zabka.pl (Publitas), tekst + obrazy stron |
+| Kaufland | półautomatycznie | strona chroniona przed robotami → wklej link `leaflets.kaufland.com/...` do `config.json` (`stores.kaufland.links`) albo wrzuć PDF do `inbox/kaufland/` |
+| Stokrotka | ręcznie | pliki gazetek wyłączone dla robotów w robots.txt → pobierz PDF ze stokrotka.pl do `inbox/stokrotka/` |
+| Auchan | ręcznie | gazetki tylko przez prywatne API → PDF/zdjęcia stron do `inbox/auchan/` |
+
+Plik w `inbox/<sklep>/` może mieć daty w nazwie, np. `stokrotka 10.12-16.12.pdf`; inaczej daty biorą się
+z tekstu PDF albo z okładki.
+
+## Uruchomienie
+
+Wymagania: Python 3.12, działający OmniRoute (`http://127.0.0.1:20128`) albo inny serwer zgodny z OpenAI API
+obsługujący obrazy — adres, model i nazwa zmiennej z kluczem są w `config.json` → `llm`.
+
+W folderze projektu:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+Odczyt gazetek (zapisuje `app/data/offers.json`):
+
+```powershell
+.venv\Scripts\python -m pipeline.run                         # wszystkie sklepy
+.venv\Scripts\python -m pipeline.run --only lidl,zabka       # wybrane sklepy (reszta zostaje z poprzedniego pliku)
+.venv\Scripts\python -m pipeline.run --list                  # tylko lista aktualnych gazetek
+.venv\Scripts\python -m pipeline.run --max-pages 10          # szybki test: pierwsze strony gazetek
+.venv\Scripts\python -m pipeline.run --cache-only            # przebudowa z już odczytanych stron, bez modelu
+```
+
+Pierwszy pełny odczyt trwa długo (każda strona ok. 40–70 s, 3 naraz); kolejne dni czytają tylko nowe gazetki.
+Po zmianie słów kluczowych w `ingredients.json` wystarczy `--cache-only`.
+
+Podgląd aplikacji na komputerze:
+
+```powershell
+.venv\Scripts\python -m http.server 8765 --directory app
+```
+
+i otwórz http://127.0.0.1:8765. Na telefonie w tej samej sieci Wi-Fi działa podgląd po adresie IP komputera,
+ale instalacja jako aplikacja i tryb offline wymagają HTTPS (np. GitHub Pages).
+
+## Testy
+
+```powershell
+.venv\Scripts\python -m pytest -q tests
+& "C:\Program Files\nodejs\node.exe" --test tests/engine.test.mjs
+```
+
+## Dane
+
+- `app/data/ingredients.json` — 61 składników: kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
+  w dyskoncie (`pack`), waga sztuki (`piece`), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna końcówka)
+  i wykluczenia `not`.
+- `app/data/recipes.json` — 56 przepisów (maks. 60 min, 2 porcje bazowo): składniki z ilościami w jednostce
+  bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka. Szkice przygotował model
+  (`tools/draft_recipes.py`), sprawdza je `tools/check_recipes.py` (czasy, ilości, dieta, znane składniki).
+- `app/data/offers.json` — wynik pipeline'u: status sklepów i gazetek + oferty (`price`, `regular_price`,
+  `unit_price` za jednostkę składnika, `pack_qty`, `min_qty`, `requires`, `valid_from`/`valid_to`/`days`,
+  `promo`, link do strony gazetki).
+
+## Ograniczenia
+
+- Ceny odczytuje model AI — może się pomylić. Każda promocja ma link do strony gazetki.
+- Ceny regularne składników to szacunek (dyskonty, grudzień 2026); koszt dania liczony za zużytą ilość, a osobno
+  pokazujemy, ile zapłacisz przy kasie za całe opakowania.
+- Gazetki mogą różnić się regionalnie. Aplikacja nie jest powiązana z żadną siecią handlową.

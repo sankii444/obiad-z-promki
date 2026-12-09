@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+cache/
+cache_run_*.log
+tools/draft_log.txt
+# pliki gazetek wrzucane ręcznie (mogą być duże i są tylko do odczytu)
+inbox/*/*
+!inbox/*/.gitkeep
+# szkice przepisów z modelu (wynik jest w app/data/recipes.json)
+tools/drafts/

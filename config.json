@@ -1,0 +1,21 @@
+{
+  "llm": {
+    "base_url": "http://127.0.0.1:20128/v1",
+    "api_key_env": "OBIAD_LLM_KEY",
+    "model": "auto",
+    "concurrency": 3,
+    "timeout_s": 300,
+    "reasoning_effort": "low"
+  },
+  "user_agent": "ObiadZPromki/0.1 (studencki projekt; pobiera gazetki raz dziennie)",
+  "min_request_interval_s": 1.0,
+  "max_pages_per_leaflet": 120,
+  "stores": {
+    "biedronka": {"enabled": true},
+    "lidl": {"enabled": true},
+    "zabka": {"enabled": true},
+    "kaufland": {"enabled": true, "links": []},
+    "stokrotka": {"enabled": true},
+    "auchan": {"enabled": true}
+  }
+}

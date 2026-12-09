@@ -1,0 +1,121 @@
+import datetime as dt
+import json
+import pathlib
+
+from pipeline.offers import (effective_price, explicit_days, mechanic, parse_package, parse_range, parse_unit_price,
+                             resolve_dates, unit_price)
+from pipeline.textnorm import IngredientMatcher
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+ITEMS = json.loads((ROOT / "app/data/ingredients.json").read_text(encoding="utf-8"))["items"]
+M = IngredientMatcher(ITEMS)
+ING = {i["id"]: i for i in ITEMS}
+D = dt.date
+
+
+def test_package():
+    assert parse_package("500 g") == (500, "g")
+    assert parse_package("1,5 l") == (1500, "ml")
+    assert parse_package("4 x 100 g") == (400, "g")
+    assert parse_package("10 szt.") == (10, "szt")
+    assert parse_package("kg") == (1000, "g")
+    assert parse_package("1 kg") == (1000, "g")
+    assert parse_package(None) is None
+
+
+def test_unit_price_text():
+    assert abs(parse_unit_price("44,40 zł/kg")[0] - 0.0444) < 1e-9
+    assert parse_unit_price("100 g = 5,50")[1] == "g"
+
+
+def test_mechanic():
+    assert mechanic("1+1 gratis")["factor"] == 0.5
+    assert abs(mechanic("2+1 gratis")["factor"] - 2 / 3) < 1e-9 and mechanic("2+1 gratis")["min_qty"] == 3
+    assert mechanic("drugi za 1 zł")["second_for"] == 1.0
+    assert mechanic("druga sztuka -50%")["factor"] == 0.75
+    assert abs(mechanic("-30%")["factor"] - 0.7) < 1e-9
+    assert mechanic("taniej o 5 zł")["minus"] == 5.0
+    assert mechanic("przy zakupie 2 szt.")["min_qty"] == 2
+
+
+def test_effective_price():
+    assert effective_price({"price": 9.99, "regular_price": 19.99, "mechanic": "1+1 gratis"})[0] == 9.99
+    p, reg, est = effective_price({"price": None, "regular_price": 79.99, "mechanic": "1+1 gratis"})
+    assert abs(p - 40.0) < 0.01 and est
+    p, _, est = effective_price({"price": 19.99, "regular_price": 19.99, "mechanic": "1+1 gratis"})
+    assert abs(p - 10.0) < 0.01 and est
+
+
+def test_dates():
+    lf = (D(2026, 12, 10), D(2026, 12, 16))
+    assert resolve_dates("czwartek 10.12", *lf) == (D(2026, 12, 10), D(2026, 12, 10))
+    assert resolve_dates("od 11.12 do 13.12", *lf) == (D(2026, 12, 11), D(2026, 12, 13))
+    assert resolve_dates("11-13.12", *lf) == (D(2026, 12, 11), D(2026, 12, 13))
+    assert resolve_dates("10.12-13.12", *lf) == (D(2026, 12, 10), D(2026, 12, 13))
+    assert resolve_dates("Od czwartku", D(2026, 12, 7), D(2026, 12, 13)) == (D(2026, 12, 10), D(2026, 12, 13))
+    assert resolve_dates("weekend", *lf) == (D(2026, 12, 12), D(2026, 12, 13))
+    assert resolve_dates(None, *lf) == lf
+    assert parse_range("od 30.12 do 03.01.2027", D(2026, 12, 29)) == (D(2026, 12, 30), D(2027, 1, 3))
+
+
+def test_matcher():
+    cases = {
+        "Rzeźnik Polski Kurczak – Filety Piersi XXL": "filet_drobiowy",
+        "Filet z piersi kurczaka": "filet_drobiowy",
+        "Szynka z kurcząt Drobimex": "szynka",
+        "Pomidory krojone w puszce": "pomidory_puszka",
+        "Pomidory malinowe": "pomidory",
+        "Mleko kokosowe": "mleko_kokosowe",
+        "Mleko UHT 3,2%": "mleko",
+        "Pierogi ze szpinakiem": "pierogi",
+        "Makaron spaghetti Lubella": "makaron",
+        "Wafle ryżowe": None,
+        "Ryż basmati": "ryz",
+        "Kiełbasa krakowska sucha Olewnik": None,
+        "Kiełbasa śląska": "kielbasa",
+        "Jogurt naturalny Primo Zott": "jogurt_naturalny",
+        "Ser żółty Hochland gouda": "ser_zolty",
+        "Ser topiony bloczek Hochland": None,
+        "Masło Ekstra Pilos 83%": "maslo",
+        "Papryka czerwona": "papryka",
+        "Papryka słodka mielona": None,
+        "Karma mokra dla kota, filety rybne": None,
+        "Czosnek polski": "czosnek",
+        "Bułka grahamka XXL": "bulki",
+        # nazwa zaczyna się od produktu: wygrywa słowo najbliżej początku
+        "Pierogi po ruskich z ziemniakami i cebulą": "pierogi",
+        "Groszek z marchewką mrożony": "warzywa_mrozone",
+        "Ser edam w plastrach, XXL Pilos": "ser_zolty",
+        "Indyk – filet, XXL Rzeźnik": "filet_drobiowy",
+        # gotowe dania i surowe mięso to nie składniki z listy
+        "Pierogi po zbóju z ziemniakami, bryndzą": None,
+        "Zupa po zbóju z ziemniakami i boczkiem": None,
+        "Kanapka z szynką i serem": None,
+        "Szynka wieprzowa, XXL Rzeźnik": None,
+        "Szynka wieprzowa bez kości": None,
+        "Szynka klasyczna Pikok": "szynka",
+        "Tortilla pszenna 6 szt.": "tortilla",
+    }
+    for name, want in cases.items():
+        assert M.match(name)[0] == want, (name, M.match(name))
+
+
+def test_unit_price():
+    assert unit_price({"price_per": "kg"}, 12.99, ING["filet_drobiowy"]) == 12.99 / 1000
+    assert unit_price({"package": "500 g", "price_per": "opak"}, 3.99, ING["makaron"]) == 3.99 / 500
+    assert unit_price({"package": "10 szt.", "price_per": "opak"}, 9.99, ING["jajka"]) == 0.999
+    assert unit_price({"price_per": "szt"}, 2.99, ING["papryka"]) == 2.99 / 200
+
+
+def test_unit_price_piece_items():
+    bulki = {"unit": "szt", "pack": {"qty": 1, "price": 0.69}}
+    # bułka sprzedawana na sztuki, w gazetce podana waga sztuki
+    assert unit_price({"package": "80 g", "price_per": "szt"}, 0.99, bulki) == 0.99
+
+
+def test_explicit_days():
+    ref = dt.date(2026, 12, 2)
+    assert explicit_days("TYLKO W ŚRODĘ 02.12, 09.12", ref) == [dt.date(2026, 12, 2), dt.date(2026, 12, 9)]
+    assert explicit_days("od 02.12 do 15.12", ref) is None
+    assert explicit_days("10.12-13.12", ref) is None
+    assert explicit_days("czwartek 10.12", ref) is None

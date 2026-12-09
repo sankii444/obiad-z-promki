@@ -1,0 +1,4 @@
+requests>=2.32
+Pillow>=11
+PyMuPDF>=1.24
+pytest>=8

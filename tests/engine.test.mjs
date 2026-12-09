@@ -1,0 +1,90 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn } from "../app/engine.js";
+
+const ingList = JSON.parse(readFileSync(new URL("../app/data/ingredients.json", import.meta.url))).items;
+const recipes = JSON.parse(readFileSync(new URL("../app/data/recipes.json", import.meta.url))).recipes;
+const ING = Object.fromEntries(ingList.map((i) => [i.id, i]));
+
+const offer = (o) => ({
+  id: o.id || Math.random().toString(36).slice(2), store: "lidl", name: "x", price: 1, regular_price: null,
+  factor: null, min_qty: 1, requires: null, valid_from: "2026-12-10", valid_to: "2026-12-13", unit_price: null, ...o,
+});
+
+test("offersForDate filtruje po dacie, sklepie i aplikacji", () => {
+  const offers = [
+    offer({ ingredient: "makaron", unit_price: 0.006 }),
+    offer({ ingredient: "makaron", unit_price: 0.005, valid_from: "2026-12-14", valid_to: "2026-12-20" }),
+    offer({ ingredient: "makaron", unit_price: 0.004, store: "biedronka", requires: "karta/aplikacja Moja Biedronka" }),
+    offer({ ingredient: null, unit_price: 0.004 }),
+  ];
+  assert.equal(offersForDate(offers, "2026-12-11").length, 2);
+  assert.equal(offersForDate(offers, "2026-12-11", { stores: ["lidl"] }).length, 1);
+  assert.equal(offersForDate(offers, "2026-12-11", { withApps: false }).length, 1);
+});
+
+test("priceRecipe liczy promocje i oszczędność", () => {
+  const r = recipes.find((x) => x.id === "spaghetti-bolognese");
+  const offers = [
+    offer({ ingredient: "mieso_mielone", unit_price: 0.015 }), // 15 zł/kg zamiast ~26
+    offer({ ingredient: "makaron", unit_price: 0.006, store: "biedronka" }),
+  ];
+  const idx = indexOffers(offersForDate(offers, "2026-12-11"), ING);
+  const lidl = priceRecipe(r, ING, idx, { store: "lidl" });
+  const mix = priceRecipe(r, ING, idx, { store: "mix" });
+  assert.equal(lidl.promoCount, 1);
+  assert.equal(mix.promoCount, 2);
+  assert.ok(mix.total < lidl.total);
+  assert.ok(lidl.saved > 3, `saved ${lidl.saved}`);
+  const four = priceRecipe(r, ING, idx, { store: "lidl", servings: 4 });
+  assert.ok(Math.abs(four.total - 2 * lidl.total) < 1e-9);
+});
+
+test("oferta droższa niż cena bazowa jest ignorowana", () => {
+  const idx = indexOffers([offer({ ingredient: "makaron", unit_price: 0.05 })], ING);
+  assert.equal(idx.size, 0);
+});
+
+test("suggest zwraca posortowane pomysły z filtrami", () => {
+  const offers = [offer({ ingredient: "filet_drobiowy", unit_price: 0.012 }), offer({ ingredient: "ryz", unit_price: 0.004 })];
+  const res = suggest(recipes, ingList, offers, {
+    date: "2026-12-11", stores: ["lidl", "biedronka"], meal: "obiad", maxTime: 45, diet: null, servings: 2, withApps: true, onlyPromo: true,
+  });
+  assert.ok(res.items.length > 0);
+  for (const it of res.items) {
+    assert.ok(it.recipe.time <= 45);
+    assert.ok(it.recipe.meal.includes("obiad"));
+    assert.ok(it.promoCount > 0);
+  }
+  for (let i = 1; i < res.items.length; i++) assert.ok(res.items[i - 1].score >= res.items[i].score);
+  const wege = suggest(recipes, ingList, offers, { date: "2026-12-11", stores: ["lidl"], diet: "wege", servings: 2, withApps: true });
+  assert.ok(wege.items.every((x) => x.recipe.diet === "wege"));
+});
+
+test("shoppingList i formatowanie", () => {
+  const r = recipes.find((x) => x.id === "spaghetti-bolognese");
+  const plan = priceRecipe(r, ING, new Map(), {});
+  const list = shoppingList(plan);
+  const mak = list.find((x) => x.line.item.id === "makaron");
+  assert.equal(mak.packs, 1);
+  assert.equal(mak.pay, ING.makaron.pack.price); // przy kasie całe opakowanie
+  assert.ok(checkoutCost(plan) >= plan.total - 1e-9);
+  // promocja "przy zakupie 3 szt." wymusza 3 sztuki przy kasie
+  const promo = { offer: { store: "lidl", price: 1.99, price_per: "opak", pack_qty: 200, min_qty: 3 }, unit: 0.00995 };
+  const p2 = priceRecipe(r, ING, new Map([["makaron", new Map([["lidl", promo]])]]), { store: "lidl" });
+  const m2 = shoppingList(p2).find((x) => x.line.item.id === "makaron");
+  assert.equal(m2.packs, 3);
+  assert.ok(Math.abs(m2.pay - 5.97) < 1e-9);
+  assert.equal(fmtPLN(12.5).replace(/\s/g, " "), "12,50 zł");
+  assert.equal(fmtQty(1500, "g"), "1,5 kg");
+  assert.equal(fmtQty(2, "szt"), "2 szt.");
+});
+
+test("validOn obsługuje wyliczone dni (tylko w środy)", () => {
+  const o = { valid_from: "2026-12-02", valid_to: "2026-12-09", days: ["2026-12-02", "2026-12-09"] };
+  assert.equal(validOn(o, "2026-12-02"), true);
+  assert.equal(validOn(o, "2026-12-05"), false);
+  assert.equal(validOn(o, "2026-12-09"), true);
+  assert.equal(validOn({ valid_from: "2026-12-07", valid_to: "2026-12-09" }, "2026-12-08"), true);
+});
