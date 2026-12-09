@@ -22,12 +22,26 @@ Zrobione:
 
 Próbny odczyt (Lidl + Żabka, 10 pierwszych stron): 57 ofert, 30 dopasowanych do składników.
 
+## 2026-12-09 (wieczór) — publikacja i codzienna aktualizacja
+
+- Publiczne repozytorium https://github.com/sankii444/obiad-z-promki (commity jako
+  sankii444@users.noreply.github.com), strona https://sankii444.github.io/obiad-z-promki/ — GitHub Actions
+  (`pages.yml`) publikuje folder `app/` po każdej zmianie w `app/` na `main`. Service worker działa pod
+  podścieżką `/obiad-z-promki/` (wszystkie ścieżki względne).
+- Limit Gemini: `auto` wysyłał zapytania z obrazami do gemini-3.8-flash, którego darmowy limit to ok. 20
+  zapytań dziennie (429 po 19 udanych). Potem OmniRoute trzymał każde zapytanie 30 s w kolejce i oddawał 502
+  „queue budget”, a stary klient ponawiał to samo do ~30 min na paczkę. Teraz `llm.models` =
+  gemini-3.1-flash-lite → codex/gpt-6-luna → auto; model po 2 porażkach z rzędu odpoczywa 15 min.
+  Porównanie na tych samych stronach Lidla: flash-lite i gpt-6-luna odczytały je identycznie jak 3.8-flash
+  (bez podpowiedzi tekstowej), w 10–15 s zamiast 40–100 s; na stronach Biedronki selekcja miniatur
+  i odczyt też zgodne (flash-lite wybrał dodatkowo stronę z olejem).
+- `tools/daily_update.py` + `tools/install_daily_task.ps1`: zadanie „Obiad z Promki - oferty” codziennie o 9:30
+  (po odnowieniu limitów Gemini o 9:00), pythonw bez okna, log w `logs/`. Uruchamia OmniRoute przez explorer.exe,
+  jeśli nie działa i nikt go właśnie nie startuje. Commituje tylko `offers.json` i tylko przy zmianie ofert.
+- Testy: doszedł `tests/test_llm.py` (przełączanie i odpoczynek modeli) — razem 13 w pytest, 6 w node.
+
 ## Do zrobienia / pomysły
 
-- Codzienne uruchamianie pipeline'u (Harmonogram zadań Windows, np. 6:30) — wymaga włączonego komputera
-  i OmniRoute.
-- Publikacja dla studentów: `app/` na GitHub Pages (HTTPS → instalacja na iPhonie i offline) + codzienny push
-  `offers.json`. Nie zrobione — czeka na decyzję użytkownika.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: schab/karkówka (częste promocje mięsa wieprzowego w Lidlu), karp, owoce.
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).

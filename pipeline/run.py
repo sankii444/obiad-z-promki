@@ -166,6 +166,8 @@ def main(argv=None):
                 log(f"  odczytano {done}/{len(tasks)} stron (wywołań modelu: {llm.calls})")
     if skipped:
         log(f"  pominięto {skipped} stron bez zapisanego odczytu (--cache-only)")
+    if llm.calls or any(llm.failed.values()):
+        log(f"  modele: {llm.usage()}")
 
     # ------------------------------------------------------------ 3. daty z okładek i oferty
     offers, seen = [], set()
@@ -215,6 +217,11 @@ def main(argv=None):
 
     offers.sort(key=lambda o: (o["store"], o["ingredient"] or "~", o["name"]))
     matched = sum(1 for o in offers if o["ingredient"])
+    if not offers and prev_path.exists():
+        still_valid = [o for o in prev.get("offers", []) if o["valid_to"] >= today.isoformat()]
+        if still_valid:  # np. brak sieci albo wszystkie modele niedostępne: nie kasuj działających danych
+            log(f"Brak nowych ofert, a poprzedni plik ma {len(still_valid)} wciąż ważnych - zostawiam go bez zmian.")
+            return 3
     out = {"generated_at": dt.datetime.now().isoformat(timespec="minutes"), "today": today.isoformat(),
            "stores": status, "offers": offers}
     prev_path.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")

@@ -1,10 +1,14 @@
 """Odczyt ofert ze stron gazetek modelem wizyjnym (endpoint zgodny z OpenAI, domyślnie lokalny OmniRoute).
 
 Wyniki są cache'owane po skrócie obrazu, więc każdą stronę model czyta tylko raz.
+Modele z listy config.json llm.models są próbowane po kolei: darmowe limity (np. dzienny limit Gemini)
+potrafią się skończyć w trakcie odczytu, więc model, który kilka razy z rzędu zawiedzie, odpoczywa
+MODEL_COOLDOWN_S sekund, a zapytania idą do następnego.
 """
 from __future__ import annotations
 
 import base64
+import collections
 import hashlib
 import json
 import os
@@ -16,6 +20,9 @@ import time
 import requests
 
 PROMPT_VERSION = "v3"
+MAX_FAILS = 2            # tyle porażek z rzędu i model odpoczywa
+MODEL_COOLDOWN_S = 900   # jak długo
+ROUNDS = 3               # tyle przejść przez listę modeli na jedno zapytanie
 
 EXTRACT_PROMPT = """Jesteś precyzyjnym ekstraktorem danych z polskich gazetek promocyjnych sklepów spożywczych.
 Na obrazie jest jedna strona gazetki sieci {store}. Wypisz WSZYSTKIE oferty produktów widoczne na stronie.
@@ -60,41 +67,78 @@ class LLMError(RuntimeError):
 class VisionLLM:
     def __init__(self, cfg: dict, cache_dir: pathlib.Path):
         self.url = cfg["base_url"].rstrip("/") + "/chat/completions"
-        self.model = cfg.get("model", "auto")
-        self.timeout = cfg.get("timeout_s", 300)
+        self.models = list(cfg.get("models") or [cfg.get("model", "auto")])
+        self.timeout = cfg.get("timeout_s", 180)
         self.reasoning = cfg.get("reasoning_effort")
         key = os.environ.get(cfg.get("api_key_env", ""), "") if cfg.get("api_key_env") else ""
         self.headers = {"Authorization": f"Bearer {key}"} if key else {}
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.calls = 0
+        self.used = collections.Counter()   # udane wywołania na model
+        self.failed = collections.Counter()  # nieudane wywołania na model
         self.offline = False  # True = tylko wyniki z pamięci (--cache-only), bez wywołań modelu
+        self._streak = collections.Counter()  # porażki z rzędu
+        self._resting = {}  # model -> czas, do którego odpoczywa
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------------ wywołanie modelu
+    def _available(self) -> list[str]:
+        now = time.monotonic()
+        with self._lock:
+            return [m for m in self.models if self._resting.get(m, 0) <= now]
+
+    def _note(self, model: str, ok: bool) -> None:
+        with self._lock:
+            if ok:
+                self.calls += 1
+                self.used[model] += 1
+                self._streak[model] = 0
+                return
+            self.failed[model] += 1
+            self._streak[model] += 1
+            if self._streak[model] >= MAX_FAILS:
+                self._resting[model] = time.monotonic() + MODEL_COOLDOWN_S
+                self._streak[model] = 0
+
     def _chat(self, content: list, max_tokens: int = 16000) -> str:
-        body = {"model": self.model, "messages": [{"role": "user", "content": content}],
-                "max_tokens": max_tokens, "temperature": 0}
-        if self.reasoning:
-            body["reasoning_effort"] = self.reasoning
         if self.offline:
             raise LLMError("tryb tylko z pamięci: strona jeszcze nieodczytana")
         last = None
-        for attempt in range(5):
-            try:
-                r = requests.post(self.url, json=body, headers=self.headers, timeout=self.timeout)
-                if r.status_code in (408, 429, 500, 502, 503, 504):
-                    raise LLMError(f"HTTP {r.status_code}: {r.text[:200]}")
-                j = r.json()
-                if "choices" not in j:
-                    raise LLMError(str(j)[:300])
-                with self._lock:
-                    self.calls += 1
-                return j["choices"][0]["message"]["content"] or ""
-            except (requests.RequestException, ValueError, LLMError) as e:
-                last = e
-                time.sleep(min(120, 15 * 2 ** attempt))
-        raise LLMError(f"model nie odpowiedział: {last}")
+        for rnd in range(ROUNDS):
+            models = self._available()
+            if not models:
+                break  # wszystkie modele odpoczywają: lepiej szybko oddać błąd niż wisieć godzinami
+            for model in models:
+                body = {"model": model, "messages": [{"role": "user", "content": content}],
+                        "max_tokens": max_tokens, "temperature": 0}
+                if self.reasoning:
+                    body["reasoning_effort"] = self.reasoning
+                try:
+                    r = requests.post(self.url, json=body, headers=self.headers, timeout=self.timeout)
+                    if r.status_code != 200:
+                        raise LLMError(f"{model}: HTTP {r.status_code}: {r.text[:200]}")
+                    j = r.json()
+                    if "choices" not in j:
+                        raise LLMError(f"{model}: {str(j)[:300]}")
+                    text = j["choices"][0]["message"]["content"] or ""
+                except (requests.RequestException, ValueError, LLMError, KeyError, IndexError, TypeError) as e:
+                    last = e
+                    self._note(model, False)
+                    continue
+                self._note(model, True)
+                return text
+            if rnd + 1 < ROUNDS:
+                time.sleep(10 * 2 ** rnd)
+        raise LLMError(f"żaden model nie odpowiedział: {last}")
+
+    def usage(self) -> str:
+        """Krótkie podsumowanie do logu, np. 'gemini/gemini-3.1-flash-lite 41, codex/gpt-6-luna 3 (2 błędy)'."""
+        parts = []
+        for m in self.models:
+            if self.used[m] or self.failed[m]:
+                parts.append(f"{m} {self.used[m]}" + (f" ({self.failed[m]} błędów)" if self.failed[m] else ""))
+        return ", ".join(parts) or "brak wywołań"
 
     @staticmethod
     def _img_part(jpeg: bytes) -> dict:

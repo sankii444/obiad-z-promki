@@ -5,6 +5,8 @@ Stokrotka, Auchan) i podpowiada **tani obiad albo kolację do 60 minut** z bazy 
 ile oszczędzasz dzięki promocjom, gdzie kupić składniki, warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”)
 i listę zakupów do skopiowania.
 
+**Aplikacja: https://sankii444.github.io/obiad-z-promki/**
+
 Telefon: strona działa jak aplikacja (PWA) — iPhone: Safari → Udostępnij → **Do ekranu początkowego**;
 Android: Chrome → ⋮ → **Zainstaluj aplikację**. Po pierwszym otwarciu działa też bez internetu.
 
@@ -20,9 +22,12 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    robots.txt i bez obchodzenia zabezpieczeń przed robotami.
 2. **Wybór stron**: gazetki z tekstem (Lidl, Żabka) filtrowane po słowach kluczowych składników; gazetki-obrazki
    (Biedronka) — model ogląda miniatury po 8 i wskazuje strony z jedzeniem.
-3. **Odczyt ofert**: model z obsługą obrazów (przez lokalny OmniRoute, model `auto`) zwraca JSON: nazwa, marka,
+3. **Odczyt ofert**: model z obsługą obrazów (przez lokalny OmniRoute) zwraca JSON: nazwa, marka,
    opakowanie, cena, cena regularna, mechanika („1+1 gratis”, „-30% przy zakupie 2”), wymagana aplikacja, dni.
-   Wynik każdej strony trafia do `cache/llm/`, więc strona jest czytana tylko raz.
+   Wynik każdej strony trafia do `cache/llm/`, więc strona jest czytana tylko raz. Modele z listy
+   `config.json` → `llm.models` są próbowane po kolei: darmowe limity potrafią się skończyć w trakcie odczytu
+   (np. ok. 20 zapytań dziennie do gemini-3.8-flash), więc model, który dwa razy z rzędu zawiedzie, odpoczywa
+   15 minut, a strony czyta następny.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
    10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 61 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
@@ -47,7 +52,7 @@ z tekstu PDF albo z okładki.
 ## Uruchomienie
 
 Wymagania: Python 3.12, działający OmniRoute (`http://127.0.0.1:20128`) albo inny serwer zgodny z OpenAI API
-obsługujący obrazy — adres, model i nazwa zmiennej z kluczem są w `config.json` → `llm`.
+obsługujący obrazy — adres, lista modeli i nazwa zmiennej z kluczem są w `config.json` → `llm`.
 
 W folderze projektu:
 
@@ -66,8 +71,24 @@ Odczyt gazetek (zapisuje `app/data/offers.json`):
 .venv\Scripts\python -m pipeline.run --cache-only            # przebudowa z już odczytanych stron, bez modelu
 ```
 
-Pierwszy pełny odczyt trwa długo (każda strona ok. 40–70 s, 3 naraz); kolejne dni czytają tylko nowe gazetki.
-Po zmianie słów kluczowych w `ingredients.json` wystarczy `--cache-only`.
+Pierwszy pełny odczyt trwa najdłużej (strona ok. 10–20 s, 3 naraz, do tego pobieranie obrazów stron);
+kolejne dni czytają tylko nowe gazetki. Po zmianie słów kluczowych w `ingredients.json` wystarczy `--cache-only`.
+Gdy nie uda się nic odczytać, a poprzedni plik ma wciąż ważne oferty, plik zostaje bez zmian (kod wyjścia 3).
+
+### Codzienna aktualizacja i strona
+
+Strona to folder `app/` publikowany przez GitHub Actions (`.github/workflows/pages.yml`) po każdej zmianie
+w `app/` na gałęzi `main`. Oferty odświeża ten komputer:
+
+```powershell
+.venv\Scripts\python tools\daily_update.py             # OmniRoute (uruchamia, jeśli trzeba) -> odczyt -> commit + push ofert
+.venv\Scripts\python tools\daily_update.py --no-push   # to samo bez wysyłki na GitHuba
+.\tools\install_daily_task.ps1                         # zadanie w Harmonogramie zadań: codziennie 9:30 (inna: -At '07:00')
+```
+
+Skrypt commituje tylko `app/data/offers.json` i tylko wtedy, gdy zmieniły się oferty (nie sam znacznik czasu).
+Zadanie działa, gdy jesteś zalogowany na komputerze; jeśli komputer był wyłączony o 9:30, rusza po włączeniu.
+Log: `logs/daily-RRRR-MM-DD.log`. Wyłączenie: `Unregister-ScheduledTask -TaskName 'Obiad z Promki - oferty'`.
 
 Podgląd aplikacji na komputerze:
 
@@ -82,7 +103,7 @@ ale instalacja jako aplikacja i tryb offline wymagają HTTPS (np. GitHub Pages).
 
 ```powershell
 .venv\Scripts\python -m pytest -q tests
-& "C:\Program Files\nodejs\node.exe" --test tests/engine.test.mjs
+node --test tests/engine.test.mjs
 ```
 
 ## Dane

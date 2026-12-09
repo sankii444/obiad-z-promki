@@ -9,3 +9,5 @@ inbox/*/*
 !inbox/*/.gitkeep
 # szkice przepisów z modelu (wynik jest w app/data/recipes.json)
 tools/drafts/
+# logi codziennej aktualizacji (tools/daily_update.py)
+logs/
