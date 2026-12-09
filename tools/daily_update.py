@@ -40,11 +40,15 @@ START_CMD = pathlib.Path(os.environ.get("OBIAD_OMNIROUTE_START")
 GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 
 _log = None
+_echo = False  # przy ręcznym uruchomieniu w konsoli komunikaty idą też na ekran
 
 
 def log(msg: str) -> None:
-    _log.write(f"{dt.datetime.now():%H:%M:%S} {msg}\n")
+    line = f"{dt.datetime.now():%H:%M:%S} {msg}"
+    _log.write(line + "\n")
     _log.flush()
+    if _echo:
+        print(line, flush=True)
 
 
 # ------------------------------------------------------------------ model
@@ -179,15 +183,19 @@ def publish(push: bool) -> int:
 
 # ------------------------------------------------------------------ main
 def main(argv=None) -> int:
-    global _log
+    global _log, _echo
     ap = argparse.ArgumentParser(description="Codzienna aktualizacja ofert (odczyt gazetek + publikacja)")
     ap.add_argument("--no-push", action="store_true", help="zrób commit, ale nie wysyłaj na GitHuba")
     args = ap.parse_args(argv)
 
     LOG_DIR.mkdir(exist_ok=True)
-    _log = open(LOG_DIR / f"daily-{dt.date.today():%Y-%m-%d}.log", "a", encoding="utf-8")
+    log_path = LOG_DIR / f"daily-{dt.date.today():%Y-%m-%d}.log"
+    _log = open(log_path, "a", encoding="utf-8")
     if sys.stdout is None or pathlib.Path(sys.executable).name.lower() == "pythonw.exe":
         sys.stdout = sys.stderr = _log  # pythonw nie ma konsoli: nieprzewidziane wyjątki też do logu
+    else:
+        _echo = True
+        print(f"Szczegóły odczytu gazetek: {log_path}", flush=True)
     for old in sorted(LOG_DIR.glob("daily-*.log"))[:-KEEP_LOGS]:
         old.unlink(missing_ok=True)
 
