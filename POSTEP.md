@@ -38,7 +38,9 @@ Próbny odczyt (Lidl + Żabka, 10 pierwszych stron): 57 ofert, 30 dopasowanych d
 - `tools/daily_update.py` + `tools/install_daily_task.ps1`: zadanie „Obiad z Promki - oferty” codziennie o 9:30
   (po odnowieniu limitów Gemini o 9:00), pythonw bez okna, log w `logs/`. Uruchamia OmniRoute przez explorer.exe,
   jeśli nie działa i nikt go właśnie nie startuje. Commituje tylko `offers.json` i tylko przy zmianie ofert.
-- Testy: doszedł `tests/test_llm.py` (przełączanie i odpoczynek modeli) — razem 13 w pytest, 6 w node.
+- Testy: doszły `tests/test_llm.py` (przełączanie i odpoczynek modeli) i `tests/test_daily_update.py` (publikacja
+  na tymczasowym repo: sam znacznik czasu = brak commita, commit tylko z `offers.json`, inna gałąź = stop)
+  — razem 17 w pytest, 6 w node.
 
 ## Do zrobienia / pomysły
 
