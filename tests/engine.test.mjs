@@ -41,6 +41,22 @@ test("priceRecipe liczy promocje i oszczędność", () => {
   assert.ok(Math.abs(four.total - 2 * lidl.total) < 1e-9);
 });
 
+test("oszczędność liczona od ceny regularnej z gazetki, nie od ceny orientacyjnej", () => {
+  const r = { id: "t", servings: 2, ingredients: [{ id: "pierogi", qty: 500 }] };
+  // pierogi 1 kg: 6,49 zł zamiast 8,99 zł (cena orientacyjna to 400 g za 8,99, ok. 22,5 zł/kg)
+  const known = indexOffers([offer({ ingredient: "pierogi", price: 6.49, regular_price: 8.99, unit_price: 0.00649 })], ING);
+  const p = priceRecipe(r, ING, known);
+  assert.ok(Math.abs(p.total - 3.245) < 1e-9);
+  assert.ok(Math.abs(p.saved - 1.25) < 1e-9, `saved ${p.saved}`);
+  // bez ceny regularnej: jak dotąd, względem ceny orientacyjnej
+  const unknown = indexOffers([offer({ ingredient: "pierogi", price: 6.49, unit_price: 0.00649 })], ING);
+  assert.ok(priceRecipe(r, ING, unknown).saved > 7);
+  // "-50%" bez ceny: połowa ceny orientacyjnej
+  const half = indexOffers([offer({ ingredient: "pierogi", price: null, factor: 0.5 })], ING);
+  const h = priceRecipe(r, ING, half);
+  assert.ok(Math.abs(h.saved - h.total) < 1e-9);
+});
+
 test("oferta droższa niż cena bazowa jest ignorowana", () => {
   const idx = indexOffers([offer({ ingredient: "makaron", unit_price: 0.05 })], ING);
   assert.equal(idx.size, 0);

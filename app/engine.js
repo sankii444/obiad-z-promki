@@ -62,6 +62,21 @@ export function offerUnitPrice(o, ing) {
 }
 
 /**
+ * Cena jednostkowa "bez promocji" do liczenia oszczędności. Gdy gazetka podaje cenę regularną tego produktu,
+ * liczymy od niej (pierogi 1 kg za 6,49 zamiast 8,99 to 2,50 zł/kg taniej), a nie od ceny orientacyjnej
+ * składnika - ta bywa dla innego opakowania (pierogi 400 g za 8,99) i zawyżałaby oszczędność.
+ * Nigdy więcej niż cena orientacyjna.
+ */
+export function regularUnit(deal, base) {
+  const o = deal.offer;
+  const unit = Math.min(deal.unit, base);
+  if (o.unit_price != null && o.price > 0 && o.regular_price != null) {
+    return Math.min(base, Math.max(unit, unit * (o.regular_price / o.price)));
+  }
+  return base;
+}
+
+/**
  * Wycena przepisu. store = id sklepu (zakupy w jednym sklepie) albo "mix" (najtaniej z wybranych).
  * Zwraca linie składników, koszt całkowity, za porcję i oszczędność względem cen regularnych.
  */
@@ -86,11 +101,12 @@ export function priceRecipe(recipe, ingredients, idx, { store = "mix", servings 
     }
     const unit = deal ? Math.min(deal.unit, base) : base;
     const cost = qty * unit;
-    const line = { item, ing, qty, cost, baseCost: qty * base, deal, optional: !!item.optional };
+    const regular = deal ? regularUnit(deal, base) : base;
+    const line = { item, ing, qty, cost, baseCost: qty * regular, deal, optional: !!item.optional };
     lines.push(line);
     if (item.optional) continue;
     total += cost;
-    baseTotal += qty * base;
+    baseTotal += qty * regular;
     if (deal) {
       promoCount++;
       usedStores.add(deal.offer.store);
