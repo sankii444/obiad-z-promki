@@ -16,16 +16,31 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Wgranie i publikacja w osobnych zadaniach, a publikacja ma drugie podejście po minucie: tuż po wgraniu
+# GitHub czasem jeszcze nie widzi artefaktu („No artifacts named github-pages”, opóźnienie bywa do ~1 min),
+# https://github.com/actions/deploy-pages/issues/451. Ponowne uruchomienie całego przebiegu nie pomaga
+# (drugi artefakt o tej samej nazwie), a powtórzenie samej publikacji w tym samym przebiegu - tak.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/upload-pages-artifact@v5
         with:
           path: app
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
