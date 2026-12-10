@@ -1,6 +1,6 @@
 // Service worker: zawsze najpierw sieć (świeże promocje i poprawki aplikacji),
 // a kopia z pamięci tylko bez internetu albo gdy sieć nie odpowie w 4 sekundy.
-const VERSION = "ozp-v2";
+const VERSION = "ozp-v3";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "engine.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
