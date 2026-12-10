@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn } from "../app/engine.js";
+import { offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn, notEnded } from "../app/engine.js";
 
 const ingList = JSON.parse(readFileSync(new URL("../app/data/ingredients.json", import.meta.url))).items;
 const recipes = JSON.parse(readFileSync(new URL("../app/data/recipes.json", import.meta.url))).recipes;
@@ -103,4 +103,12 @@ test("validOn obsługuje wyliczone dni (tylko w środy)", () => {
   assert.equal(validOn(o, "2026-12-05"), false);
   assert.equal(validOn(o, "2026-12-09"), true);
   assert.equal(validOn({ valid_from: "2026-12-07", valid_to: "2026-12-09" }, "2026-12-08"), true);
+});
+
+test("notEnded chowa gazetki, które skończyły się przed danym dniem", () => {
+  const today = "2026-12-10";
+  assert.equal(notEnded({ valid_from: "2026-12-08", valid_to: "2026-12-09" }, today), false); // „Festiwal wędlin” 8–9.12
+  assert.equal(notEnded({ valid_from: "2026-12-07", valid_to: "2026-12-10" }, today), true); // kończy się dziś
+  assert.equal(notEnded({ valid_from: "2026-12-12", valid_to: "2026-12-13" }, today), true); // dopiero się zacznie
+  assert.equal(notEnded({ valid_from: "2026-12-08", valid_to: null }, today), true); // bez daty końca
 });

@@ -24,6 +24,11 @@ export function validOn(o, date) {
   return o.valid_from <= date && o.valid_to >= date && (!o.days || o.days.includes(date));
 }
 
+/** Czy gazetka (albo oferta) jeszcze trwa lub dopiero się zacznie w dniu YYYY-MM-DD; bez daty końca = trwa. */
+export function notEnded(x, date) {
+  return !x.valid_to || x.valid_to >= date;
+}
+
 /** Oferty ważne w danym dniu (YYYY-MM-DD) w wybranych sklepach, przydatne do liczenia. */
 export function offersForDate(offers, date, { stores = null, withApps = true } = {}) {
   return offers.filter(

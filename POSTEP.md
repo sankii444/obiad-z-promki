@@ -103,6 +103,16 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
 - Testy: 31 w pytest (13 nowych w `tests/test_direct_sources.py`, dane o kształcie prawdziwych odpowiedzi),
   7 w node. `offers.json` przebudowany z cache (`--cache-only`) z nowymi wykluczeniami.
 
+## 2026-12-10 (przed południem) — pierwszy przebieg z nowymi sieciami, Info bez zakończonych gazetek
+
+- Zadanie o 9:30 przeszło (LastTaskResult 0): 174 strony, 2 wywołania modelu (brakujące strony Żabki),
+  commit 4fb4075 wysłany. W Aldi doszły 2 sekcje („Od czwartku do niedzieli”, „Od soboty do niedzieli”),
+  razem 94 oferty; dopasowania z nowych sekcji przejrzane — w porządku.
+- Info: gazetki, które już się skończyły, są ukryte (`notEnded()` w `engine.js`), bo sklepy wciąż je wystawiają
+  (Biedronka „Festiwal wędlin” 8–9.12 widoczny 10.12). Licznik przy sklepie liczy tylko oferty, które się nie
+  skończyły; sklep z samymi zakończonymi gazetkami ma „brak aktualnych gazetek”. Odmiana: „443 oferty”,
+  „551 ofert”. Testy w node: 8.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.

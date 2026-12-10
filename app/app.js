@@ -1,5 +1,6 @@
 import {
   STORES, suggest, priceRecipe, offersForDate, indexOffers, shoppingList, checkoutCost, fmtPLN, fmtQty, isoDate, requiresApp, validOn,
+  notEnded,
 } from "./engine.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -10,6 +11,8 @@ const WD = ["ndz", "pon", "wt", "śr", "czw", "pt", "sob"];
 const ddmm = (iso) => `${+iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 const DIET = { mieso: "mięsne", wege: "wege", ryba: "ryba" };
 const porcje = (n) => `${n} ${n === 1 ? "porcja" : n < 5 ? "porcje" : "porcji"}`;
+/** "1 oferta", "443 oferty", "551 ofert". */
+const oferty = (n) => `${n} ${n === 1 ? "oferta" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "oferty" : "ofert"}`;
 /** "tylko 9.12" / "tylko 2.12, 9.12" / "7.12–13.12" albo w wersji krótkiej "do 13.12". */
 const validText = (o, short = false) =>
   o.days?.length ? `tylko ${o.days.map(ddmm).join(", ")}`
@@ -354,15 +357,18 @@ function renderInfo() {
   const f = state.data.file;
   const st = f.stores || {};
   const when = f.generated_at ? new Date(f.generated_at).toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" }) : "jeszcze nie pobrano";
+  const today = isoDate(new Date());
   const rows = Object.keys(STORES).map((id) => {
     const s = st[id];
-    const n = state.data.offers.filter((o) => o.store === id).length;
+    // Gazetki, które już się skończyły (sklep wciąż je wystawia, np. „Festiwal wędlin” 8–9.12), chowamy.
+    const current = (s?.leaflets || []).filter((l) => notEnded(l, today));
+    const n = state.data.offers.filter((o) => o.store === id && notEnded(o, today)).length;
     let badge = `<span class="badge manual">brak danych</span>`;
     if (s?.error) badge = `<span class="badge err">błąd pobierania</span>`;
-    else if (s?.leaflets?.length) badge = `<span class="badge">${n} ofert</span>`;
+    else if (current.length) badge = `<span class="badge">${oferty(n)}</span>`;
     else if (s?.mode === "manual") badge = `<span class="badge manual">ręcznie</span>`;
-    else if (s) badge = `<span class="badge manual">brak gazetek</span>`;
-    const lfs = (s?.leaflets || []).map((l) => `<small>📰 ${l.url ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>` : esc(l.title)} · ${ddmm(l.valid_from)}–${ddmm(l.valid_to)}</small>`).join("");
+    else if (s) badge = `<span class="badge manual">${s.leaflets?.length ? "brak aktualnych gazetek" : "brak gazetek"}</span>`;
+    const lfs = current.map((l) => `<small>📰 ${l.url ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>` : esc(l.title)} · ${ddmm(l.valid_from)}–${ddmm(l.valid_to)}</small>`).join("");
     return `<div class="src"><div class="st">${storeDot(id)}${badge}</div>${lfs}${s?.note ? `<small>${esc(s.note)}</small>` : ""}${s?.error ? `<small>${esc(s.error)}</small>` : ""}${s?.stale ? `<small>Pokazujemy wcześniej pobrane oferty.</small>` : ""}</div>`;
   }).join("");
   $("#info").innerHTML = `
