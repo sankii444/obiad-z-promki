@@ -112,6 +112,14 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   (Biedronka „Festiwal wędlin” 8–9.12 widoczny 10.12). Licznik przy sklepie liczy tylko oferty, które się nie
   skończyły; sklep z samymi zakończonymi gazetkami ma „brak aktualnych gazetek”. Odmiana: „443 oferty”,
   „551 ofert”. Testy w node: 8.
+- Publikacja tej zmiany dwa razy nie przeszła (przebiegi 8 i 9): „No artifacts named github-pages”, choć
+  artefakt powstał. Znany błąd akcji deploy-pages (https://github.com/actions/deploy-pages/issues/451): tuż
+  po wgraniu artefaktu w tym samym zadaniu GitHub czasem go jeszcze nie widzi (opóźnienie bywa do ~1 min,
+  potrafi się powtarzać). Ponowne uruchomienie przebiegu nie pomaga (drugi artefakt o tej samej nazwie).
+  `pages.yml`: zadanie `build` wgrywa `app/`, osobne zadanie `deploy` publikuje, a gdy artefaktu nie widać,
+  próbuje ponownie po 60 s. Przebieg 10 przeszedł (29 s, bez drugiego podejścia). Przy okazji `sw.js`:
+  wersja `ozp-v3`. Gdyby publikacja kiedyś nie przeszła: nowy push zmieniający `app/` (albo codzienna
+  aktualizacja ofert) publikuje wszystko od nowa.
 
 ## Do zrobienia / pomysły
 
