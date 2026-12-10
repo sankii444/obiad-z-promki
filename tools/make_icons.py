@@ -1,104 +1,137 @@
-"""Ikony aplikacji: app/icons/icon.svg + PNG 192/512 + maskable 512 (Pillow).
+"""Ikony aplikacji: znak „%” z dwóch talerzy i żółtego widelca (wybrany 2026-12-10).
+
+Z jednej geometrii (układ 512 x 512) powstają:
+  app/icons/icon.svg              strona, favicon, ikona w nagłówku
+  icon-192.png, icon-512.png      zaokrąglone rogi, przezroczyste tło
+  icon-maskable-512.png           pełne tło, rysunek zmniejszony do koła bezpieczeństwa (Android)
+  apple-touch-icon.png (180)      pełne tło bez przezroczystości (iOS sam zaokrągla rogi)
 
 Uruchom:  .venv\\Scripts\\python.exe tools\\make_icons.py
 """
+import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 
 OUT = Path(__file__).resolve().parents[1] / "app" / "icons"
-BG, WHITE, BADGE, INK = "#E8552B", "#FFFFFF", "#FFC93C", "#5A2410"
-
-# geometria w układzie 512 x 512 (ta sama dla SVG i PNG)
-BOWL = (88, 262, 424, 150)            # x1, y (krawędź), x2, ry półelipsy
-FOOT = (196, 398, 316, 426, 14)       # stopka miski
-STEAM_X, STEAM_Y0, STEAM_Y1, STEAM_W = (196, 256, 316), 214, 136, 22
-BADGE_C, BADGE_R = (404, 112), 62
-PCT_LINE = ((428, 84), (380, 140))
-PCT_RINGS = (((382, 92), 13), ((426, 132), 13))
-PCT_W = 12
-
-
-def steam_ctrl(x0):
-    return [(x0, STEAM_Y0), (x0 - 26, 188), (x0 + 26, 162), (x0, STEAM_Y1)]
+BG, PLATE, WELL, FORK = "#E8552B", "#FFFFFF", "#FBD3C2", "#FFC93C"
+CORNER = 112                         # promień rogów
+PLATES = ((166, 166), (346, 346))    # talerze = kółka znaku %
+PLATE_R, WELL_R = 76, 44
+FORK_ANGLE = 45                      # widelec = kreska znaku %: obrót zgodnie ze wskazówkami zegara wokół środka
+TINES = [(219 + i * 29, 62, 16, 96) for i in range(3)]  # zęby: x, y, szerokość, wysokość (zaokrąglone na całej szerokości)
+FORK_PATHS = (
+    "M219 140H293V156C293 192 272 204 266 220V240H246V220C240 204 219 192 219 156Z",  # nasada zębów
+    "M246 236H266L276 416Q277 448 256 448Q235 448 236 416Z",                          # trzonek
+)
+# Rysunek sięga ok. 198 px od środka, a koło bezpieczeństwa maskable ma 40% boku (205 px):
+# zmniejszamy, żeby w okrągłej masce nie dotykał krawędzi.
+MASKABLE_SCALE = 0.8
 
 
 def svg():
-    x1, y, x2, ry = BOWL
-    rx = (x2 - x1) / 2
-    steam = "".join(
-        f'<path d="M{p[0][0]} {p[0][1]} C{p[1][0]} {p[1][1]} {p[2][0]} {p[2][1]} {p[3][0]} {p[3][1]}"/>'
-        for p in map(steam_ctrl, STEAM_X)
+    plates = "".join(
+        f'<circle cx="{x}" cy="{y}" r="{PLATE_R}" fill="{PLATE}"/><circle cx="{x}" cy="{y}" r="{WELL_R}" fill="{WELL}"/>'
+        for x, y in PLATES
     )
-    (lx1, ly1), (lx2, ly2) = PCT_LINE
-    rings = "".join(f'<circle cx="{c[0]}" cy="{c[1]}" r="{r}"/>' for c, r in PCT_RINGS)
-    fx1, fy1, fx2, fy2, frx = FOOT
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="{BG}"/>
-<g fill="none" stroke="{WHITE}" stroke-width="{STEAM_W}" stroke-linecap="round">{steam}</g>
-<path d="M{x1} {y}H{x2}A{rx} {ry} 0 0 1 {x1} {y}Z" fill="{WHITE}"/>
-<rect x="{fx1}" y="{fy1}" width="{fx2 - fx1}" height="{fy2 - fy1}" rx="{frx}" fill="{WHITE}"/>
-<circle cx="{BADGE_C[0]}" cy="{BADGE_C[1]}" r="{BADGE_R}" fill="{BADGE}"/>
-<g fill="none" stroke="{INK}" stroke-width="{PCT_W}" stroke-linecap="round"><path d="M{lx1} {ly1}L{lx2} {ly2}"/>{rings}</g>
-</svg>
-"""
+    tines = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{w // 2}"/>' for x, y, w, h in TINES)
+    paths = "".join(f'<path d="{d}"/>' for d in FORK_PATHS)
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">\n'
+        f'<rect width="512" height="512" rx="{CORNER}" fill="{BG}"/>\n'
+        f"{plates}\n"
+        f'<g transform="rotate({FORK_ANGLE} 256 256)" fill="{FORK}">{tines}{paths}</g>\n'
+        "</svg>\n"
+    )
 
 
-def bezier(p, n=80):
-    pts = []
-    for i in range(n + 1):
-        t = i / n
-        a, b, c, d = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3
-        pts.append((a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0],
-                    a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]))
-    return pts
+def flatten(d, steps=32):
+    """Ścieżka SVG z bezwzględnymi poleceniami M L H V C Q Z -> lista wielokątów (krzywe na odcinki)."""
+    toks = re.findall(r"[MLHVCQZ]|-?\d+(?:\.\d+)?", d)
+    polys, pts, i, cmd, x, y = [], [], 0, None, 0.0, 0.0
+
+    def nums(n):
+        nonlocal i
+        vals = [float(t) for t in toks[i:i + n]]
+        i += n
+        return vals
+
+    while i < len(toks):
+        if toks[i].isalpha():
+            cmd = toks[i]
+            i += 1
+            if cmd == "Z":
+                polys.append(pts)
+                pts = []
+                continue
+        if cmd == "M":
+            x, y = nums(2)
+            pts = [(x, y)]
+            cmd = "L"  # kolejne pary liczb po M to odcinki
+        elif cmd == "L":
+            x, y = nums(2)
+            pts.append((x, y))
+        elif cmd == "H":
+            (x,) = nums(1)
+            pts.append((x, y))
+        elif cmd == "V":
+            (y,) = nums(1)
+            pts.append((x, y))
+        elif cmd == "C":
+            x1, y1, x2, y2, x3, y3 = nums(6)
+            for s in range(1, steps + 1):
+                t = s / steps
+                a, b, c, e = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3
+                pts.append((a * x + b * x1 + c * x2 + e * x3, a * y + b * y1 + c * y2 + e * y3))
+            x, y = x3, y3
+        elif cmd == "Q":
+            x1, y1, x2, y2 = nums(4)
+            for s in range(1, steps + 1):
+                t = s / steps
+                a, b, c = (1 - t) ** 2, 2 * (1 - t) * t, t * t
+                pts.append((a * x + b * x1 + c * x2, a * y + b * y1 + c * y2))
+            x, y = x2, y2
+        else:
+            raise ValueError(f"nieobsługiwane polecenie ścieżki: {cmd}")
+    if pts:
+        polys.append(pts)
+    return polys
 
 
 def png(size, maskable=False, square=False):
-    ss = 4
+    ss = 4  # rysujemy 4x większe i zmniejszamy: gładkie krawędzie
     S = size * ss
-    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    dr = ImageDraw.Draw(img)
     k = S / 512
-    scale = 0.74 if maskable else 1.0
+    scale = MASKABLE_SCALE if maskable else 1.0
 
-    def P(x, y):  # punkt z układu 512 -> piksele (z ewentualnym zmniejszeniem do strefy maskable)
+    def P(x, y):  # punkt z układu 512 -> piksele, z ewentualnym zmniejszeniem wokół środka
         return ((256 + (x - 256) * scale) * k, (256 + (y - 256) * scale) * k)
 
     def L(v):
         return v * scale * k
 
+    # przezroczyste piksele w kolorze tła/widelca, żeby przy skalowaniu i obrocie nie powstały ciemne obwódki
+    img = Image.new("RGBA", (S, S), ImageColor.getrgb(BG) + (0,))
+    dr = ImageDraw.Draw(img)
     if maskable or square:
         dr.rectangle((0, 0, S, S), fill=BG)
     else:
-        dr.rounded_rectangle((0, 0, S - 1, S - 1), radius=112 * k, fill=BG)
+        dr.rounded_rectangle((0, 0, S - 1, S - 1), radius=CORNER * k, fill=BG)
+    for c in PLATES:
+        cx, cy = P(*c)
+        for r, color in ((PLATE_R, PLATE), (WELL_R, WELL)):
+            dr.ellipse((cx - L(r), cy - L(r), cx + L(r), cy + L(r)), fill=color)
 
-    def stroke(points, width, color):
-        r = width / 2
-        for (x0, y0), (x1, y1) in zip(points, points[1:]):
-            dr.line((x0, y0, x1, y1), fill=color, width=int(width))
-        for x, y in points:
-            dr.ellipse((x - r, y - r, x + r, y + r), fill=color)
-
-    for x0 in STEAM_X:
-        stroke([P(*q) for q in bezier(steam_ctrl(x0))], L(STEAM_W), WHITE)
-
-    x1, y, x2, ry = BOWL
-    a, b = P(x1, y - ry), P(x2, y + ry)
-    dr.pieslice((a[0], a[1], b[0], b[1]), 0, 180, fill=WHITE)
-    fx1, fy1, fx2, fy2, frx = FOOT
-    a, b = P(fx1, fy1), P(fx2, fy2)
-    dr.rounded_rectangle((a[0], a[1], b[0], b[1]), radius=L(frx), fill=WHITE)
-
-    cx, cy = P(*BADGE_C)
-    r = L(BADGE_R)
-    dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=BADGE)
-    stroke([P(*PCT_LINE[0]), P(*PCT_LINE[1])], L(PCT_W), INK)
-    for c, rr in PCT_RINGS:
-        x, y0 = P(*c)
-        R = L(rr) + L(PCT_W) / 2
-        dr.ellipse((x - R, y0 - R, x + R, y0 + R), outline=INK, width=int(L(PCT_W)))
-
+    # widelec: rysowany pionowo na osobnej warstwie i obracany wokół środka (PIL obraca przeciwnie do wskazówek)
+    layer = Image.new("RGBA", (S, S), ImageColor.getrgb(FORK) + (0,))
+    ld = ImageDraw.Draw(layer)
+    for x, y, w, h in TINES:
+        a, b = P(x, y), P(x + w, y + h)
+        ld.rounded_rectangle((a[0], a[1], b[0], b[1]), radius=L(w / 2), fill=FORK)
+    for d in FORK_PATHS:
+        for poly in flatten(d):
+            ld.polygon([P(*p) for p in poly], fill=FORK)
+    img.alpha_composite(layer.rotate(-FORK_ANGLE, resample=Image.BICUBIC, center=(S / 2, S / 2)))
     return img.resize((size, size), Image.LANCZOS)
 
 

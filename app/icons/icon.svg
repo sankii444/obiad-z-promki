@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <rect width="512" height="512" rx="112" fill="#E8552B"/>
-<g fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"><path d="M196 214 C170 188 222 162 196 136"/><path d="M256 214 C230 188 282 162 256 136"/><path d="M316 214 C290 188 342 162 316 136"/></g>
-<path d="M88 262H424A168.0 150 0 0 1 88 262Z" fill="#FFFFFF"/>
-<rect x="196" y="398" width="120" height="28" rx="14" fill="#FFFFFF"/>
-<circle cx="404" cy="112" r="62" fill="#FFC93C"/>
-<g fill="none" stroke="#5A2410" stroke-width="12" stroke-linecap="round"><path d="M428 84L380 140"/><circle cx="382" cy="92" r="13"/><circle cx="426" cy="132" r="13"/></g>
+<circle cx="166" cy="166" r="76" fill="#FFFFFF"/><circle cx="166" cy="166" r="44" fill="#FBD3C2"/><circle cx="346" cy="346" r="76" fill="#FFFFFF"/><circle cx="346" cy="346" r="44" fill="#FBD3C2"/>
+<g transform="rotate(45 256 256)" fill="#FFC93C"><rect x="219" y="62" width="16" height="96" rx="8"/><rect x="248" y="62" width="16" height="96" rx="8"/><rect x="277" y="62" width="16" height="96" rx="8"/><path d="M219 140H293V156C293 192 272 204 266 220V240H246V220C240 204 219 192 219 156Z"/><path d="M246 236H266L276 416Q277 448 256 448Q235 448 236 416Z"/></g>
 </svg>
