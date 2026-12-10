@@ -121,6 +121,22 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   wersja `ozp-v3`. Gdyby publikacja kiedyś nie przeszła: nowy push zmieniający `app/` (albo codzienna
   aktualizacja ofert) publikuje wszystko od nowa.
 
+## 2026-12-10 (po południu) — ikona i nazwa
+
+- Nazwa zostaje „Obiad z Promki” (wybór użytkownika spośród: Promobiad, Tani Talerz, Micha z Promki).
+  Żadna z tych nazw nie była zajęta przez aplikację; „Gazetkowo” jest zajęte (aplikacja z gazetkami).
+  Najbliższa konkurencja: Moja Gazetka (gazetki + dział przepisów, ale bez układania obiadów z promocji).
+- Nowa ikona (wariant „B2” z czterech szkiców): znak „%” z dwóch talerzy (białe, środek #FBD3C2) i żółtego
+  widelca (#FFC93C) jako kreski, na pomarańczowym tle #E8552B. Odrzucone: garnek z %, ten sam znak
+  z białym widelcem, miska z naklejką promocyjną; metka ze sztućcami i talerz-zegar źle wyglądały w małym rozmiarze.
+- `tools/make_icons.py`: jedna geometria dla SVG i PNG (ścieżki SVG zamieniane na wielokąty, widelec rysowany
+  pionowo i obracany o 45° na osobnej warstwie, rysunek 4x większy i zmniejszany). Maskable: rysunek
+  zmniejszony do 0,8 (sięga 165 z 205 px koła bezpieczeństwa). `tests/test_icons.py`: rozmiary,
+  strefa maskable, zgodność `icon.svg` z geometrią w skrypcie. Pytest: 35.
+- `sw.js`: wersja `ozp-v4`. Na iPhonie ikona na ekranie głównym zapisuje się przy „Dodaj do ekranu
+  początkowego”, więc po zmianie ikony trzeba usunąć aplikację z ekranu i dodać ją ponownie; Android
+  i komputer podmieniają ikonę same po aktualizacji manifestu.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
