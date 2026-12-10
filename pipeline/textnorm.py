@@ -39,6 +39,27 @@ READY_MEALS = [
 ]
 
 
+# Produkty, które nie są jedzeniem - dla źródeł z gotowymi ofertami (Netto), gdzie nie ocenia tego model.
+NON_FOOD = [
+    "mydl*", "szampon*", "odzywk* do wlosow", "zel* pod prysznic", "dezodorant*", "antyperspirant*", "pasta do zebow",
+    "szczoteczk*", "plyn* do", "proszek do", "kapsulk* do prania", "tabletk* do zmywar*", "papier toaletowy",
+    "recznik*", "chusteczk*", "pieluch*", "podpask*", "wkladk*", "worki na smieci", "folia", "odswiezacz*",
+    "swiec*", "swieczk*", "znicz*", "bateri*", "zarowk*", "karma", "zwirek", "dla ps*", "dla kot*", "zabawk*",
+    "skarpet*", "rajstop*", "kosmetyczk*", "balsam do", "perfum*", "woda toaletowa", "lakier*",
+    "farba do", "zmywak*", "gabk*", "sciereczk*", "kubek", "talerz*", "garnek", "serwetk*", "kokard*",
+    "plyn* uniwersal*", "plyn* myjac*", "odplamiacz*", "wybielacz*", "nawilzacz*", "ozdob* choinkow*", "bombk* choinkow*",
+    "pomadk*", "blyszczyk*", "krem* do rak", "krem* do twarzy", "do wlosow", "pielegnac*", "kosmety*", "do golenia",
+    "maszynk*", "poinsecj*", "storczyk*", "lampk*", "nivea", "old spice", "dove", "head shoulders", "gillette",
+    "palmolive", "colgate", "foxy", "bobini", "skrzypovita", "ziaja", "garnier", "rexona", "fanabe", "sentio", "bi es",
+    "barber*",
+]
+
+
+def looks_non_food(name: str | None) -> bool:
+    text = norm(name)
+    return any(rx.search(text) for rx in _NON_FOOD)
+
+
 # Po tych przyimkach w nazwie zwykle stoi nadzienie, smak albo przeznaczenie, a nie sam produkt:
 # "Uszka z kapustą", "Filety śledziowe z cebulą", "Sos do spaghetti", "Chipsy o smaku papryki".
 PREPOSITIONS = {"z", "ze", "w", "we", "na", "do", "o"}
@@ -60,6 +81,9 @@ def head_end(text: str) -> int:
         else:
             return min(end, pos)
     return end
+
+
+_NON_FOOD = [rx for rx in map(compile_kw, NON_FOOD) if rx]
 
 
 class IngredientMatcher:

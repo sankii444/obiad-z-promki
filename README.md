@@ -1,7 +1,7 @@
 # Obiad z Promki
 
-Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Żabka, Kaufland,
-Stokrotka, Auchan) i podpowiada **tani obiad albo kolację do 60 minut** z bazy 56 przepisów. Pokazuje koszt porcji,
+Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Aldi, Netto, Dino,
+Żabka, Kaufland, Stokrotka, Auchan) i podpowiada **tani obiad albo kolację do 60 minut** z bazy 56 przepisów. Pokazuje koszt porcji,
 ile oszczędzasz dzięki promocjom, gdzie kupić składniki, warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”)
 i listę zakupów do skopiowania.
 
@@ -42,6 +42,9 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
 | Lidl | automatycznie | API gazetek Lidl (te same dane co lidl.pl/gazetki), tekst + obrazy stron |
 | Biedronka | automatycznie | biedronka.pl/gazetki → obrazy stron (bez tekstu, czyta model) |
 | Żabka | automatycznie | gazetka.zabka.pl (Publitas), tekst + obrazy stron |
+| Netto | automatycznie, bez modelu | API Tjek (te same dane co netto.pl/gazetka-netto): gotowe oferty z ceną, ceną sprzed obniżki, gramaturą i warunkami; katalogi NonFood, wina, alkohole i zabawki pomijamy |
+| Aldi | automatycznie, bez modelu | kafelki produktów z aldi.pl/oferty.html (cena, cena regularna, gramatura, „przy zakupie 2 szt.”, „co druga sztuka”); daty z nagłówków zakładek; zdjęć nie pobieramy |
+| Dino | automatycznie, bez modelu | marketdino.pl/gazetki: oznaczone produkty na stronach gazetki (nazwa z gramaturą i cena promocyjna); bez ceny sprzed obniżki, więc oszczędność liczymy od ceny orientacyjnej; strony bez oznaczeń pomijamy |
 | Kaufland | półautomatycznie | strona chroniona przed robotami → wklej link `leaflets.kaufland.com/...` do `config.json` (`stores.kaufland.links`) albo wrzuć PDF do `inbox/kaufland/` |
 | Stokrotka | ręcznie | pliki gazetek wyłączone dla robotów w robots.txt → pobierz PDF ze stokrotka.pl do `inbox/stokrotka/` |
 | Auchan | ręcznie | gazetki tylko przez prywatne API → PDF/zdjęcia stron do `inbox/auchan/` |

@@ -22,6 +22,7 @@ class Page:
     jpeg: bytes | None = None             # albo gotowy obraz (np. wyrenderowany PDF)
     text: str | None = None               # tekst strony, jeśli źródło go udostępnia
     view_url: str | None = None           # link do tej strony dla człowieka
+    offers: list | None = None            # gotowe oferty ze źródła (format jak z odczytu modelem)
 
 
 @dataclass
@@ -35,6 +36,7 @@ class Leaflet:
     pages: list[Page] = field(default_factory=list)
     has_text: bool = False                # czy strony mają tekst (wtedy filtrujemy strony po tekście)
     dates_confirmed: bool = True          # False = daty zgadnięte, warto potwierdzić z okładki
+    direct: bool = False                  # oferty podane wprost przez sklep (Page.offers) - bez odczytu modelem
 
 
 class Net:

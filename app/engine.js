@@ -4,6 +4,9 @@
 export const STORES = {
   biedronka: { name: "Biedronka", color: "#E2231A" },
   lidl: { name: "Lidl", color: "#0050AA" },
+  aldi: { name: "Aldi", color: "#1E3A8A" },
+  netto: { name: "Netto", color: "#FFD950" },
+  dino: { name: "Dino", color: "#7AB51D" },
   kaufland: { name: "Kaufland", color: "#A61E22" },
   stokrotka: { name: "Stokrotka", color: "#E8A100" },
   auchan: { name: "Auchan", color: "#7A3E9D" },

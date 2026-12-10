@@ -14,7 +14,7 @@ import re
 from ..net import Leaflet, Page, to_jpeg
 from ..offers import parse_range
 
-KNOWN = {"biedronka", "lidl", "kaufland", "stokrotka", "auchan", "zabka"}
+KNOWN = {"biedronka", "lidl", "aldi", "netto", "dino", "kaufland", "stokrotka", "auchan", "zabka"}
 IMG = {".jpg", ".jpeg", ".png", ".webp"}
 
 

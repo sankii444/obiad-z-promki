@@ -70,9 +70,42 @@ Próbny odczyt (Lidl + Żabka, 10 pierwszych stron): 57 ofert, 30 dopasowanych d
   | Kaufland | API Schwarz: „non-regionalized endpoint has been disabled” — tylko dla regionu | zostaje link/PDF |
   | Lewiatan | regionalne gazetki u pośredników (mojagazetka, gazetkowo) | pominąć |
 
+## 2026-12-10 (rano) — Netto, Aldi i Dino
+
+Decyzja użytkownika: dodać wszystkie trzy. Każda z tych sieci podaje ceny wprost, więc **nie ma odczytu modelem**
+(`Leaflet.direct` + `Page.offers` w `net.py`; `run.py` pomija wtedy wybór stron i model). Pierwszy odczyt:
+Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy niespożywcze); całość < 5 s.
+
+- **Netto** (`sources/tjek.py`): API Tjek, dealer `acc54D` (`config.json`). Katalogi bez „NonFood”, win,
+  alkoholi i zabawek; „Katalog Xmass” zostaje, bo to głównie jedzenie (makaron, cukier, przyprawy). Z oferty:
+  cena, `pre_price` (cena przed obniżką), gramatura (`quantity`), minimalna liczba sztuk (`pieces.min`),
+  cena za kg/l z opisu, daty `run_from`/`run_till` w czasie polskim (`pl_time()`, bez tzdata). „2+2 gratis”,
+  „druga sztuka -50%”: podana cena to cena sztuki poza zestawem → liczymy cenę efektywną, a podaną traktujemy
+  jak regularną. Jedzenie od chemii/kosmetyków odróżnia lista `NON_FOOD` w `textnorm.py` (API nie ma kategorii;
+  świąteczne zestawy Nivea/Old Spice itp.).
+- **Aldi** (`sources/aldi.py`): kafelki z `aldi.pl/oferty.html` (pola po `data-testid`). „-50% PRZY ZAKUPIE
+  2 SZT.” = kwota to już cena za sztukę przy zakupie 2; „-50% CO DRUGA SZT.” = kwota to cena drugiej sztuki,
+  więc cena za sztukę to średnia z regularną. Cena regularna z przekreślenia albo z „CENA REGULARNA: …”.
+  Daty z nagłówków zakładek („Poniedziałek-Niedziela 7-13.12”, „Od środy 9.12” → do niedzieli). Jedzenie
+  po kategorii zdjęcia (`/dam/products/01..11_`), zdjęć nie pobieramy. Link oferty = strona produktu.
+- **Dino** (`sources/dino.py`): dane Nuxt ze strony listy gazetek (`__NUXT_DATA__`, zapas: `_payload.json`),
+  `hydrate()` rozwija format devalue. Przy produktach na stronach („hotspoty”) jest nazwa z gramaturą i cena —
+  sprawdzone z obrazem strony 1 (twaróg 8,49, jaja 17,99, dorsz 26,99, ziemniaki 3,99: zgodne). Ceny sprzed
+  obniżki brak → oszczędność od ceny orientacyjnej; produkty bez dopasowanego składnika mają `promo: false`
+  (nie widać ich na liście „wszystkie”). Bez gramatury w nazwie (wędliny, mięso, „Jabłko kg”) = cena za kg.
+  „1kg/800g” = masa netto 800 g. Gazetki alkoholowe pomijamy. Link oferty = obraz strony gazetki.
+- Aplikacja: kolory Aldi #1E3A8A, Netto #FFD950 (z API Tjek), Dino #7AB51D; kto zapisał filtry wcześniej,
+  dostaje nowe sieci zaznaczone (`known` w ustawieniach, `FIRST_STORES` w `app.js`). Opis w Info poprawiony.
+- Przegląd dopasowań z nowych sieci → wykluczenia: łosoś/ryba „w galarecie”, ryba panierowana, kwas chlebowy,
+  radler cytrynowy, pasztet „pomidor”, „Pomidory La Campagna” (puszka), mak mielony, jaja przepiórcze
+  (wygrywały danie dnia: 18 szt. za 8,99 zł wyglądało na tanie jajka), bagietka czosnkowa; bagietka ma wagę
+  250 g (ciabatta 80 g to nie cała bagietka). Gramy i mililitry liczą się zamiennie (śmietana 200 g).
+- Testy: 31 w pytest (13 nowych w `tests/test_direct_sources.py`, dane o kształcie prawdziwych odpowiedzi),
+  7 w node. `offers.json` przebudowany z cache (`--cache-only`) z nowymi wykluczeniami.
+
 ## Do zrobienia / pomysły
 
-- Dodać Netto, Aldi i Dino (propozycja z 10.12, czeka na decyzję).
+- Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: schab/karkówka (częste promocje mięsa wieprzowego w Lidlu), karp, owoce.
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).

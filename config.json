@@ -13,6 +13,9 @@
   "stores": {
     "biedronka": {"enabled": true},
     "lidl": {"enabled": true},
+    "aldi": {"enabled": true},
+    "netto": {"enabled": true, "dealer_id": "acc54D"},
+    "dino": {"enabled": true},
     "zabka": {"enabled": true},
     "kaufland": {"enabled": true, "links": []},
     "stokrotka": {"enabled": true},

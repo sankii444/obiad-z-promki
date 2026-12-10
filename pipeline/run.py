@@ -21,14 +21,15 @@ import traceback
 from .llm import LLMError, VisionLLM
 from .net import Net, thumb
 from .offers import build_offer, parse_range
-from .sources import biedronka, inbox, schwarz, zabka
+from .sources import aldi, biedronka, dino, inbox, schwarz, tjek, zabka
 from .textnorm import IngredientMatcher, norm
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "app" / "data"
-STORE_NAMES = {"biedronka": "Biedronka", "lidl": "Lidl", "kaufland": "Kaufland", "stokrotka": "Stokrotka",
-               "auchan": "Auchan", "zabka": "Żabka"}
-AUTO = {"lidl": schwarz.lidl, "biedronka": biedronka.leaflets, "zabka": zabka.leaflets, "kaufland": schwarz.kaufland}
+STORE_NAMES = {"biedronka": "Biedronka", "lidl": "Lidl", "aldi": "Aldi", "netto": "Netto", "dino": "Dino",
+               "kaufland": "Kaufland", "stokrotka": "Stokrotka", "auchan": "Auchan", "zabka": "Żabka"}
+AUTO = {"lidl": schwarz.lidl, "biedronka": biedronka.leaflets, "zabka": zabka.leaflets, "kaufland": schwarz.kaufland,
+        "aldi": aldi.leaflets, "netto": tjek.netto, "dino": dino.leaflets}
 MANUAL_NOTE = {
     "kaufland": "Strona Kauflandu blokuje roboty. Wklej link do gazetki (leaflets.kaufland.com) w config.json albo wrzuć PDF do inbox/kaufland.",
     "stokrotka": "Pliki gazetek Stokrotki są wyłączone dla robotów (robots.txt). Pobierz PDF ze stokrotka.pl i wrzuć do inbox/stokrotka.",
@@ -129,8 +130,13 @@ def main(argv=None):
         return 0
 
     # ------------------------------------------------------------ 2. wybór stron i odczyt
-    tasks = []
+    tasks, results = [], {}
     for lf in leaflets:
+        if lf.direct:  # Netto, Aldi: sklep podaje oferty wprost, model niepotrzebny
+            for p in lf.pages:
+                results[(lf.id, p.number)] = {"offers": p.offers or []}
+            log(f"{lf.title}: {sum(len(p.offers or []) for p in lf.pages)} ofert wprost ze strony sklepu")
+            continue
         try:
             keep = select_pages(lf, matcher, llm, net, max_pages)
         except Exception as e:  # noqa: BLE001
@@ -138,8 +144,6 @@ def main(argv=None):
             continue
         log(f"{lf.title}: do odczytu {len(keep)} z {len(lf.pages)} stron")
         tasks += [(lf, p) for p in keep]
-
-    results = {}
 
     def work(item):
         lf, p = item

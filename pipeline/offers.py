@@ -151,7 +151,7 @@ def unit_price(raw: dict, price: float, ing: dict) -> float | None:
     pkg = parse_package(raw.get("package"))
     if pkg:
         q, u = pkg
-        if u == unit:
+        if u == unit or {u, unit} == {"g", "ml"}:  # śmietana 200 g, jogurt 400 ml: gęstość ~1
             return price / q
         if u == "g" and unit == "szt":
             # "Bułka grahamka 80 g – 0,99 zł/szt": bez wagi sztuki w bazie opakowanie = 1 sztuka
@@ -310,7 +310,7 @@ def build_offer(raw: dict, *, store: str, leaflet, page, matcher, ingredients: d
         ing = ingredients[ing_id]
         if pkg and norm(raw.get("price_per") or "") not in ("kg", "l"):
             q, u = pkg
-            if u == ing["unit"]:
+            if u == ing["unit"] or {u, ing["unit"]} == {"g", "ml"}:
                 pack_qty = q
             elif u == "g" and ing["unit"] == "szt":
                 pack_qty = round(q / ing["piece"], 2) if ing.get("piece") else 1

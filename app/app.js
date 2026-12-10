@@ -17,16 +17,25 @@ const validText = (o, short = false) =>
       : short ? `do ${ddmm(o.valid_to)}` : `${ddmm(o.valid_from)}–${ddmm(o.valid_to)}`;
 
 const PREF_KEY = "ozp-prefs-v1";
+// Sklepy z pierwszej wersji aplikacji: kto zapisał filtry wcześniej, dostaje później dodane sieci od razu zaznaczone.
+const FIRST_STORES = ["biedronka", "lidl", "kaufland", "stokrotka", "auchan", "zabka"];
 const DEFAULTS = { stores: Object.keys(STORES), meal: "", maxTime: 60, diet: "", servings: 2, withApps: true };
-const state = { ...DEFAULTS, ...loadPrefs(), date: isoDate(new Date()), pick: 0, showAll: false, tab: "ideas", data: null, result: null };
+const state = { ...DEFAULTS, ...withNewStores(loadPrefs()), date: isoDate(new Date()), pick: 0, showAll: false, tab: "ideas", data: null, result: null };
 const sheet = { recipe: null, store: "mix", servings: 2, done: new Set() };
 
 function loadPrefs() {
   try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch { return {}; }
 }
+function withNewStores(p) {
+  if (!Array.isArray(p.stores)) return p;
+  const known = Array.isArray(p.known) ? p.known : FIRST_STORES;
+  const added = Object.keys(STORES).filter((s) => !known.includes(s) && !p.stores.includes(s));
+  return { ...p, stores: [...p.stores, ...added] };
+}
 function savePrefs() {
   const { stores, meal, maxTime, diet, servings, withApps } = state;
-  try { localStorage.setItem(PREF_KEY, JSON.stringify({ stores, meal, maxTime, diet, servings, withApps })); } catch { /* tryb prywatny */ }
+  const known = Object.keys(STORES);
+  try { localStorage.setItem(PREF_KEY, JSON.stringify({ stores, meal, maxTime, diet, servings, withApps, known })); } catch { /* tryb prywatny */ }
 }
 function toast(msg) {
   const t = $("#toast");
@@ -362,7 +371,7 @@ function renderInfo() {
       <p>Wybierz w filtrach sklepy, które masz blisko — wtedy dostaniesz plan zakupów w jednym sklepie.</p></div>
     <div class="info-card"><h3>Źródła promocji</h3><p class="muted" style="font-size:13px">Ostatnia aktualizacja: ${esc(when)}</p>${rows}</div>
     <div class="info-card"><h3>Dobrze wiedzieć</h3><ul>
-      <li>Ceny odczytuje automatycznie model AI z obrazów gazetek — może się pomylić. Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
+      <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach. Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
       <li>Część promocji wymaga aplikacji sklepu lub zakupu kilku sztuk — oznaczamy to przy cenie. Możesz je wyłączyć w filtrach.</li>
       <li>Ceny regularne składników są orientacyjne (dyskonty, grudzień 2026). Przyprawy, olej, mąkę i sól traktujemy jak zapas z szafki.</li>
       <li>Ceny mogą się różnić w zależności od regionu i sklepu. Aplikacja nie jest powiązana z żadną siecią handlową.</li></ul></div>
