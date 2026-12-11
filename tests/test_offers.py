@@ -44,6 +44,11 @@ def test_effective_price():
     assert abs(p - 40.0) < 0.01 and est
     p, _, est = effective_price({"price": 19.99, "regular_price": 19.99, "mechanic": "1+1 gratis"})
     assert abs(p - 10.0) < 0.01 and est
+    # „drugi za 5 zł/kg”: model wpisał w cenę kwotę za drugą sztukę -> średnia z dwóch
+    p, reg, est = effective_price({"price": 5.0, "regular_price": 13.49, "mechanic": "drugi za 5 zł/kg"})
+    assert abs(p - 9.25) < 0.01 and reg == 13.49 and est
+    # cena za sztukę przy „drugi za 1 zł” podana już jako średnia zostaje bez zmian
+    assert effective_price({"price": 5.5, "regular_price": 9.99, "mechanic": "drugi za 1 zł"})[0] == 5.5
 
 
 def test_dates():
@@ -73,6 +78,16 @@ def test_matcher():
         "Ryż basmati": "ryz",
         "Kiełbasa krakowska sucha Olewnik": None,
         "Kiełbasa śląska": "kielbasa",
+        "Schab wieprzowy bez kości Sztuka Mięsa": "wieprzowina",
+        "Karkówka, 5 plastrów": "wieprzowina",
+        "Mięso na gulasz z szynki wieprzowej Kraina Mięs": "wieprzowina",
+        "Wołowina – mięso na gulasz": None,
+        "Schab Ciemno Wędzony Kraina Wędlin": None,
+        "Krakus Schab/Szynka krucha od szwagra wieprzowa": "szynka",  # wędlina w plastrach, nie surowe mięso
+        "Schab lub szynka na soli morskiej Madej Wróbel": "szynka",
+        "Mięso wieprzowe mielone": "mieso_mielone",
+        "Makrela wędzona na gorąco": "makrela",
+        "Sałatka pikantna z makrelą Dega": None,
         "Jogurt naturalny Primo Zott": "jogurt_naturalny",
         "Ser żółty Hochland gouda": "ser_zolty",
         "Ser topiony bloczek Hochland": None,
@@ -100,7 +115,7 @@ def test_matcher():
         "Wiejskie filety śledziowe z cebulą": None,
         "Śledź filety z żurawiną i limonką": None,
         "Kurczak sweet chili z papryką": None,
-        "Mięso na gulasz z szynki wieprzowej": None,
+        "Mięso na gulasz z szynki wieprzowej": "wieprzowina",  # od 2026-12-11 jest składnik wieprzowina (nie szynka)
         "Sos do spaghetti": None,
         "Chipsy o smaku papryki": None,
         # ...chyba że przed przyimkiem jest kawałek mięsa lub ryby

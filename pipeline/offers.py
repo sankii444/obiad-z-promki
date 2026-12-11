@@ -125,6 +125,8 @@ def effective_price(raw: dict) -> tuple[float | None, float | None, bool]:
     estimated = False
     if price and reg and mech["factor"] and abs(price - reg) / reg < 0.02:
         price, estimated = round(reg * mech["factor"], 2), True  # model podał cenę regularną zamiast efektywnej
+    if price and reg and mech["second_for"] is not None and abs(price - mech["second_for"]) < 0.01 < reg - price:
+        price, estimated = (reg + mech["second_for"]) / 2, True  # „drugi za 5 zł”: model wpisał cenę drugiej sztuki
     if price is None and reg:
         if mech["factor"]:
             price = reg * mech["factor"]

@@ -200,11 +200,44 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   Info), szeroki ekran (dwie kolumny, zdjęcie 2:1), konsola bez błędów; commit 7e5a35c, strona na żywo
   w czystym Chrome: zdjęcia się wczytują, SW aktywny z pamięcią `ozp-v6`.
 
+## 2026-12-11 (wieczór) — 40 nowych przepisów (razem 96) i dwa nowe składniki
+
+- Prośba: „to tylko 56 przepisów?”. Doszło 40 dań: więcej szybkich (do 20 min: 5 → 14), więcej ryb
+  (4 → 11), dania z 7 nieużywanych dotąd składników (parówki, kalafior, kapusta kiszona, por, groszek,
+  majonez, ciasto francuskie) i z wieprzowiny. Teraz każdy z 63 składników jest w co najmniej jednym przepisie.
+  Razem: 44 mięsne, 41 wege, 11 rybnych; 80 na obiad, 48 na kolację.
+- Nowe składniki: `wieprzowina` (schab, karkówka, łopatka, mięso na gulasz, polędwiczka; bez wędzonych,
+  pieczonych, „na soli”, mielonego i wołowiny) i `makrela` (wędzona; bez sałatek, past i konserw).
+  Testy dopasowania w `tests/test_offers.py`.
+- Szkice: `tools/draft_recipes.py` (OmniRoute `auto`, odpowiadał gpt-6-luna; partie 09–14), sprawdzone
+  przez `tools/check_recipes.py` bez uwag. `--merge` teraz tylko dopisuje nowe przepisy na końcu i nie rusza
+  istniejących (4 przepisy z pierwszej partii mają ręczne poprawki, których nie ma w szkicach).
+- Przejrzane ręcznie wszystkie 40: „Kluski śląskie” z gotowych kopytek → „Kopytka z sosem pieczarkowym”;
+  w schabowych, kotletach jajecznych i szpinaku z jajkiem smażenie „w tym samym garnku” zamienione na patelnię.
+- Poprawka w `pipeline/offers.py`: przy „drugi za 5 zł/kg” model wpisywał w cenę kwotę za drugą sztukę
+  (łopatka w Biedronce wychodziła 5 zł/kg zamiast średnio 9,25 zł/kg przy zakupie dwóch). Teraz liczy
+  średnią z dwóch sztuk i oznacza cenę jako szacowaną; test w `tests/test_offers.py`.
+- Uwaga na `--cache-only`: pomija strony bez zapisanego odczytu, a pamięć jest po skrócie obrazu. Gdy sklep
+  podmieni obrazki stron albo dojdzie nowa gazetka, przebudowa gubi oferty (tu np. dorsz i mintaj z Lidla).
+  Przed publikacją porównać z poprzednim plikiem; w razie strat zrobić zwykły przebieg z modelem.
+- offers.json z ręcznego, zwykłego przebiegu o 18:57 (19 wywołań gemini-3.1-flash-lite: nowa gazetka
+  „Biek” Biedronki od 11.12, strony Lidla podmienione w ciągu dnia, strony wybrane przez nowe słowa):
+  2017 ofert, 454 dopasowane (rano 1982 / 432), w tym 14 wieprzowiny (od 9,25 zł/kg) i 1 makreli.
+  Wędlina „Schab/Szynka krucha” w plasterkach liczy się jako szynka, nie surowa wieprzowina.
+- Zdjęcia: 40 nowych opisów w `zdjecia_dan.json`, wygenerowane tak samo jak poprzednie (18 s na zdjęcie,
+  ok. 13 minut). Przejrzane wszystkie; poprawione dwa: bigos (wyszedł gulasz z całymi parówkami, prawie bez
+  kapusty) i kopytka (wyszły jak pierogi; opis jako gnocchi + `"seed"`). Zdjęcie ma 96/96 dań: 192 pliki
+  WebP, razem 3,6 MB (duże średnio 34 KB, największe 55 KB). `sw.js` bez zmiany wersji: nowe zdjęcia mają
+  nowe adresy, a przepisy i `photos.json` idą „najpierw sieć”.
+- Sprawdzone: pytest 39, testy silnika 8/8, `check_recipes.py` 0 uwag; zrzuty (karta dnia, filtr
+  „do 20 min” = 14 dań, wszystkie z miniaturą, przepisy kotletów jajecznych i hot dogów w obu trybach).
+  Nowe dania w rankingu: dziś 3 w pierwszej dwunastce, jutro 6.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
-- Składniki do rozważenia: schab/karkówka (częste promocje mięsa wieprzowego w Lidlu), karp, owoce.
+- Składniki do rozważenia: karp (sezonowo), indyk, śledź, owoce (schab i karkówka są od 2026-12-11).
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).
 
 ## Znane drobiazgi

@@ -73,8 +73,14 @@ def check(recipes):
 
 
 def merge():
-    out = []
-    seen = set()
+    """Dopisuje na końcu recipes.json przepisy ze szkiców, których tam jeszcze nie ma (po id).
+
+    Przepisy, które już są w recipes.json, zostają bez zmian: część ma ręczne poprawki
+    (np. 4 przepisy z pierwszej partii), których nie ma w szkicach.
+    """
+    out = json.loads(REC.read_text(encoding="utf-8"))["recipes"] if REC.exists() else []
+    seen = {r["id"] for r in out}
+    added = 0
     for f in sorted((ROOT / "tools" / "drafts").glob("batch_*.json")):
         for r in json.loads(f.read_text(encoding="utf-8"))["recipes"]:
             r["id"] = slug(r.get("id") or r["name"])
@@ -84,8 +90,9 @@ def merge():
             for x in r["ingredients"]:
                 x.setdefault("optional", False)
             out.append(r)
+            added += 1
     REC.write_text(json.dumps({"version": 1, "recipes": out}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"scalono {len(out)} przepisów -> {REC}")
+    print(f"dopisano {added} nowych przepisów, razem {len(out)} -> {REC}")
 
 
 def main():

@@ -1,7 +1,8 @@
 """Szkicuje przepisy przez lokalny OmniRoute (model `auto`) na podstawie listy dań.
 
 Użycie:  .venv\\Scripts\\python tools\\draft_recipes.py [plik_z_daniami.txt]
-Wynik:   tools/drafts/batch_XX.json  (potem: python tools/merge_recipes.py)
+Wynik:   tools/drafts/batch_XX.json  (potem: python tools/check_recipes.py --merge)
+Partie po 7 dań; gotowa partia (plik już jest) jest pomijana, więc nowe dania dopisuj na końcu listy.
 
 Szkice zawsze trzeba sprawdzić (tools/check_recipes.py) — model potrafi się pomylić.
 """
@@ -75,6 +76,46 @@ Kotlety z ciecierzycy z sosem jogurtowym | obiad | wege
 Frittata ziemniaczana z cebulą | kolacja, obiad | wege
 Ryż z kurczakiem i mrożonymi warzywami z jednej patelni | obiad
 Zapiekanka ziemniaczana z boczkiem i serem | obiad
+Hot dogi z parówkami, ogórkiem kiszonym i cebulką | kolacja | szybkie
+Makaron z parówkami w sosie pomidorowym | obiad, kolacja | szybkie
+Parówki w cieście francuskim z ketchupem | kolacja
+Pasta jajeczna z majonezem na pieczywie z pomidorem | kolacja | wege | szybkie
+Pasta z wędzonej makreli z jajkiem na kanapki | kolacja | szybkie
+Makaron z wędzoną makrelą, pomidorami i czosnkiem | obiad, kolacja | szybkie
+Szybki makaron z serem z jednego garnka | obiad, kolacja | wege | szybkie
+Makaron z brokułem, czosnkiem i serem | obiad, kolacja | wege | szybkie
+Grzanki z jajkiem sadzonym, serem i pomidorem | kolacja | wege | szybkie
+Tortilla z jajecznicą, papryką i serem | kolacja | wege | szybkie
+Sałatka z tuńczykiem, ryżem i kukurydzą | kolacja, obiad | szybkie
+Sałatka makaronowa z szynką, groszkiem i kukurydzą | kolacja
+Zupa krem z kalafiora z grzankami | obiad, kolacja | wege
+Kalafior zapiekany z serem i bułką tartą | obiad, kolacja | wege
+Curry z kalafiora i ciecierzycy z ryżem | obiad | wege
+Kapuśniak z kiszonej kapusty z kiełbasą | obiad
+Bigos z kiełbasą i pieczarkami na szybko | obiad
+Kotlety schabowe z ziemniakami i surówką z kiszonej kapusty | obiad
+Zupa krem z pora i ziemniaków | obiad, kolacja | wege
+Makaron z porem i boczkiem w sosie śmietanowym | obiad
+Tarta z porem i boczkiem na cieście francuskim | obiad, kolacja
+Sałatka jarzynowa z pieczywem | kolacja | wege
+Zupa krem z zielonego groszku z grzankami | obiad | wege
+Zapiekanka z ciasta francuskiego ze szpinakiem i fetą | kolacja, obiad | wege
+Gulasz wieprzowy z papryką i kaszą gryczaną | obiad
+Karkówka z patelni z cebulą i ziemniakami | obiad
+Schab w sosie pieczarkowym z ryżem | obiad
+Wieprzowina z warzywami i ryżem z woka | obiad
+Ryba pieczona z ziemniakami i warzywami z jednej blachy | obiad
+Ryba w sosie pomidorowym z ryżem | obiad
+Tortille z rybą w panierce i surówką z kapusty | kolacja, obiad
+Makaron z łososiem i szpinakiem w sosie śmietanowym | obiad
+Kurczak w panierce z frytkami z piekarnika i surówką | obiad
+Miska burrito z kurczakiem, ryżem i fasolą | obiad
+Udka w sosie sojowo-miodowym z ryżem i brokułem | obiad
+Szpinak z jajkiem sadzonym i ziemniakami | obiad | wege
+Kopytka z sosem pieczarkowym | obiad | wege
+Kotlety jajeczne z ziemniakami i mizerią | obiad | wege
+Zupa gulaszowa z mięsem mielonym | obiad
+Pieczarki faszerowane serem z pieczywem | kolacja | wege
 """
 
 SCHEMA_HINT = """{
@@ -112,7 +153,7 @@ def ingredient_table():
 def make_prompt(dishes):
     lines = "\n".join(f"{i+1}. {d}" for i, d in enumerate(dishes))
     return f"""Piszesz przepisy do darmowej aplikacji dla studentów: tanie, smaczne obiady i kolacje z promocji w dyskontach.
-Napisz po jednym przepisie dla każdego dania z listy (format linii: nazwa | posiłek | ewentualnie wege):
+Napisz po jednym przepisie dla każdego dania z listy (format linii: nazwa | posiłek | ewentualnie wege | ewentualnie „szybkie” = łącznie najwyżej 20 minut):
 {lines}
 
 Wymagania:

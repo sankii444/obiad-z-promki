@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "note": "Ceny bazowe (pack) to orientacyjne ceny regularne w dyskontach w grudniu 2026. Aplikacja używa ich, gdy składnik nie jest akurat w promocji. Słowa kluczowe (kw) dopasowuje się do znormalizowanej nazwy z gazetki: małe litery, bez polskich znaków; * na końcu słowa = dowolna końcówka. not = wykluczenia.",
   "categories": {
     "mieso": {"name": "Mięso i wędliny", "emoji": "🍗"},
@@ -32,6 +32,9 @@
     {"id": "parowki", "name": "Parówki", "cat": "mieso", "unit": "g", "pack": {"qty": 400, "price": 9.99},
      "kw": ["parowk*", "serdelk*", "frankfurter*"],
      "not": ["karma", "dla psa", "w ciescie"]},
+    {"id": "wieprzowina", "name": "Wieprzowina bez kości (schab, karkówka, łopatka)", "cat": "mieso", "unit": "g", "pack": {"qty": 1000, "price": 21.99},
+     "kw": ["schab*", "karkowk*", "karczek*", "lopatk* wieprzow*", "mieso na gulasz", "mieso wieprzowe", "gulasz wieprzow*", "poledwiczk* wieprzow*"],
+     "not": ["wedz*", "pieczon*", "gotowan*", "na soli", "wolow*", "wolowin*", "szynka", "kruch*", "plasterk*", "sliwk*", "mielon*", "pasztet*", "kabanos*", "kielbas*", "konserw*", "galare*", "chips*", "smak", "smaku", "karma", "dla psa"]},
     {"id": "szynka", "name": "Szynka (wędlina w plastrach)", "cat": "mieso", "unit": "g", "pack": {"qty": 150, "price": 6.99},
      "kw": ["szynka", "szynki", "szynk* konserwow*", "szynk* gotowan*", "szynk* wedzon*", "poledwica sopocka", "poledwica"],
      "not": ["mielon*", "surowa", "rzeznik", "bez kosci", "z koscia", "do pieczenia", "dojrzewajac*", "parmen*", "serrano", "prosciutto", "z indyka pieczona plastry premium", "karma"]},
@@ -41,6 +44,9 @@
     {"id": "losos", "name": "Łosoś (filet)", "cat": "ryby", "unit": "g", "pack": {"qty": 250, "price": 17.99},
      "kw": ["losos*", "filet* z lososia", "filet* lososia"],
      "not": ["wedz*", "pasta", "w sosie", "salatk*", "sushi", "karma", "dla kota", "plastr*", "galare*"]},
+    {"id": "makrela", "name": "Makrela wędzona", "cat": "ryby", "unit": "g", "pack": {"qty": 1000, "price": 39.99},
+     "kw": ["makrel* wedzon*", "wedzon* makrel*"],
+     "not": ["salatk*", "pasta", "w sosie", "w oleju", "konserw*", "karma", "dla kota"]},
     {"id": "tunczyk", "name": "Tuńczyk w puszce", "cat": "puszki", "unit": "g", "pack": {"qty": 170, "price": 7.49},
      "kw": ["tunczyk*"],
      "not": ["pasta", "salatk*", "karma", "dla kota", "steki"]},

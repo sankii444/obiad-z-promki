@@ -1,7 +1,7 @@
 # Obiad z Promki
 
 Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Aldi, Netto, Dino,
-Żabka, Kaufland, Stokrotka, Auchan) i podpowiada **tani obiad albo kolację do 60 minut** z bazy 56 przepisów. Pokazuje koszt porcji,
+Żabka, Kaufland, Stokrotka, Auchan) i podpowiada **tani obiad albo kolację do 60 minut** z bazy 96 przepisów. Pokazuje koszt porcji,
 ile oszczędzasz dzięki promocjom, gdzie kupić składniki, warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”)
 i listę zakupów do skopiowania.
 
@@ -29,7 +29,7 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    (np. ok. 20 zapytań dziennie do gemini-3.8-flash), więc model, który dwa razy z rzędu zawiedzie, odpoczywa
    (1, 2, 4, 8 i najwyżej 15 minut — limit na minutę mija szybko, dzienny nie), a strony czyta następny.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
-   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 61 składników z `app/data/ingredients.json`
+   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 63 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
 5. **Aplikacja** (`app/engine.js`): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
@@ -111,10 +111,10 @@ node --test tests/engine.test.mjs
 
 ## Dane
 
-- `app/data/ingredients.json` — 61 składników: kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
+- `app/data/ingredients.json` — 63 składniki: kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
   w dyskoncie (`pack`), waga sztuki (`piece`), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna końcówka)
   i wykluczenia `not`.
-- `app/data/recipes.json` — 56 przepisów (maks. 60 min, 2 porcje bazowo): składniki z ilościami w jednostce
+- `app/data/recipes.json` — 96 przepisów (maks. 60 min, 2 porcje bazowo): składniki z ilościami w jednostce
   bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka. Szkice przygotował model
   (`tools/draft_recipes.py`), sprawdza je `tools/check_recipes.py` (czasy, ilości, dieta, znane składniki).
 - `app/data/offers.json` — wynik pipeline'u: status sklepów i gazetek + oferty (`price`, `regular_price`,

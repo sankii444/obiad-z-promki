@@ -3402,6 +3402,2436 @@
     "Odczekaj 5 minut przed podaniem."
    ],
    "tip": "Wstępne podgotowanie ziemniaków skraca pieczenie; jeśli nie masz piekarnika, zrób warstwy na patelni pod przykryciem."
+  },
+  {
+   "id": "hot-dogi-z-parowkami-ogorkiem-i-cebulka",
+   "name": "Hot dogi z parówkami, ogórkiem kiszonym i cebulką",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🌭",
+   "tags": [
+    "parówki",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "parowki",
+     "qty": 200,
+     "amount": "4 parówki (200 g)",
+     "optional": false
+    },
+    {
+     "id": "bulki",
+     "qty": 2,
+     "amount": "2 bułki",
+     "optional": false
+    },
+    {
+     "id": "ogorki_kiszone",
+     "qty": 100,
+     "amount": "2 małe ogórki kiszone (100 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "ketchup",
+    "musztarda"
+   ],
+   "steps": [
+    "Zagotuj wodę w garnku i włóż parówki; podgrzewaj 5 minut, nie doprowadzając do mocnego wrzenia.",
+    "W tym czasie pokrój ogórki w plasterki, a cebulę w cienkie piórka.",
+    "Przekrój bułki i podgrzej je na suchej patelni przez 2–3 minuty.",
+    "Włóż parówki do bułek, dodaj ogórki i cebulę. Podawaj z ketchupem i musztardą."
+   ],
+   "tip": "Bułki możesz podgrzać na patelni po zdjęciu parówek z ognia."
+  },
+  {
+   "id": "makaron-z-parowkami-w-sosie-pomidorowym",
+   "name": "Makaron z parówkami w sosie pomidorowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍝",
+   "tags": [
+    "makaron",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g suchego makaronu",
+     "optional": false
+    },
+    {
+     "id": "parowki",
+     "qty": 200,
+     "amount": "4 parówki (200 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 puszka pomidorów (400 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 mały ząbek czosnku (5 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano"
+   ],
+   "steps": [
+    "Nastaw osoloną wodę i ugotuj makaron zgodnie z czasem na opakowaniu, zwykle 8–10 minut.",
+    "W czasie gotowania pokrój parówki w plasterki, cebulę w kostkę, a czosnek drobno.",
+    "Na patelni rozgrzej odrobinę oleju i smaż cebulę oraz parówki przez 4 minuty.",
+    "Dodaj czosnek i pomidory z puszki. Dopraw pieprzem i oregano, gotuj sos 5 minut.",
+    "Odcedź makaron i wymieszaj go z sosem."
+   ],
+   "tip": "Jeśli zostanie sos, przechowuj go osobno i połącz z makaronem dopiero przed odgrzaniem."
+  },
+  {
+   "id": "parowki-w-ciescie-francuskim-z-ketchupem",
+   "name": "Parówki w cieście francuskim z ketchupem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥐",
+   "tags": [
+    "parówki",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "parowki",
+     "qty": 200,
+     "amount": "4 parówki (200 g)",
+     "optional": false
+    },
+    {
+     "id": "ciasto_francuskie",
+     "qty": 275,
+     "amount": "1 opakowanie ciasta francuskiego (275 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "ketchup"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do temperatury podanej na opakowaniu ciasta, zwykle 200°C.",
+    "Rozwiń ciasto i pokrój je na 4 paski.",
+    "Owiń każdą parówkę paskiem ciasta i ułóż złączeniem do dołu na blasze.",
+    "Piecz 20–25 minut, aż ciasto będzie wyrośnięte i złociste.",
+    "Podawaj z ketchupem."
+   ],
+   "tip": "Jeśli nie masz papieru do pieczenia, użyj blachy lekko posmarowanej olejem."
+  },
+  {
+   "id": "pasta-jajeczna-z-majonezem-na-pieczywie-z-pomidorem",
+   "name": "Pasta jajeczna z majonezem na pieczywie z pomidorem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥚",
+   "tags": [
+    "kanapki",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 30,
+     "amount": "2 łyżki majonezu (30 ml)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 160,
+     "amount": "4 kromki chleba (160 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "musztarda"
+   ],
+   "steps": [
+    "Włóż jajka do garnka z wodą, zagotuj i gotuj 9 minut na twardo.",
+    "Odlej gorącą wodę, zalej jajka zimną i ostudź przez 2–3 minuty.",
+    "Obierz jajka, rozgnieć widelcem i wymieszaj z majonezem oraz odrobiną musztardy.",
+    "Dopraw pastę solą i pieprzem.",
+    "Pokrój pomidora, posmaruj chleb pastą i podawaj z pomidorem."
+   ],
+   "tip": "Pastę możesz przechować w zamkniętym pojemniku w lodówce do następnego dnia."
+  },
+  {
+   "id": "pasta-z-wedzonej-makreli-z-jajkiem",
+   "name": "Pasta z wędzonej makreli z jajkiem na kanapki",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "ryba",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🐟",
+   "tags": [
+    "kanapki",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "makrela",
+     "qty": 150,
+     "amount": "150 g wędzonej makreli",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 jajka",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 20,
+     "amount": "1⅓ łyżki majonezu (20 ml)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 160,
+     "amount": "4 kromki chleba (160 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "musztarda"
+   ],
+   "steps": [
+    "Włóż jajka do garnka z wodą, zagotuj i gotuj 9 minut na twardo.",
+    "Ostudź jajka w zimnej wodzie, obierz i rozgnieć widelcem.",
+    "Usuń z makreli skórę i dokładnie wyjmij ości, a mięso rozdrobnij.",
+    "Wymieszaj makrelę z jajkami, majonezem i odrobiną musztardy; dopraw pieprzem.",
+    "Podawaj pastę na kromkach chleba."
+   ],
+   "tip": "Przed rozdrobnieniem sprawdź makrelę palcami, żeby łatwiej znaleźć drobne ości."
+  },
+  {
+   "id": "makaron-z-wedzona-makrela-pomidorami-i-czosnkiem",
+   "name": "Makaron z wędzoną makrelą, pomidorami i czosnkiem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "ryba",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍝",
+   "tags": [
+    "makaron",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g suchego makaronu",
+     "optional": false
+    },
+    {
+     "id": "makrela",
+     "qty": 150,
+     "amount": "150 g wędzonej makreli",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 300,
+     "amount": "2 pomidory (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (10 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "sól",
+    "pieprz",
+    "oregano"
+   ],
+   "steps": [
+    "Nastaw osoloną wodę i ugotuj makaron zgodnie z czasem na opakowaniu, zwykle 8–10 minut.",
+    "W międzyczasie pokrój pomidory, posiekaj czosnek i oczyść makrelę ze skóry oraz ości.",
+    "Na patelni rozgrzej oliwę i smaż czosnek przez 30 sekund.",
+    "Dodaj pomidory i oregano; smaż 4–5 minut, aż zmiękną.",
+    "Dodaj makrelę i podgrzewaj 2 minuty. Wymieszaj z odcedzonym makaronem i dopraw pieprzem."
+   ],
+   "tip": "Odłóż kilka łyżek wody z gotowania makaronu i dodaj do sosu, jeśli będzie zbyt suchy."
+  },
+  {
+   "id": "szybki-makaron-z-serem-z-jednego-garnka",
+   "name": "Szybki makaron z serem z jednego garnka",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🧀",
+   "tags": [
+    "makaron",
+    "jednogarnkowe",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g suchego makaronu",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 400,
+     "amount": "400 ml mleka",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 120,
+     "amount": "120 g startego sera żółtego",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "woda",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Wsyp makaron do garnka i wlej mleko oraz 200 ml wody; dodaj szczyptę soli.",
+    "Doprowadź do lekkiego wrzenia, często mieszając.",
+    "Gotuj na małym ogniu 10–12 minut, mieszając regularnie, aż makaron zmięknie. W razie potrzeby dolej trochę wody.",
+    "Zdejmij garnek z ognia i wmieszaj starty ser.",
+    "Dopraw pieprzem i podawaj od razu."
+   ],
+   "tip": "Mieszaj często, szczególnie pod koniec gotowania, żeby mleko i makaron nie przywarły do dna."
+  },
+  {
+   "id": "makaron-z-brokulem-czosnkiem-i-serem",
+   "name": "Makaron z brokułem, czosnkiem i serem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍝",
+   "tags": [
+    "makaron",
+    "szybkie",
+    "wege"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g",
+     "optional": false
+    },
+    {
+     "id": "brokul",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 80,
+     "amount": "80 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Zagotuj w garnku osoloną wodę i gotuj makaron zgodnie z instrukcją, zwykle 8–10 minut.",
+    "Podziel brokuł na małe różyczki; dorzuć do makaronu na ostatnie 5 minut gotowania.",
+    "Odlej wodę, zostawiając kilka łyżek w garnku.",
+    "Dodaj olej i posiekany czosnek; podgrzewaj minutę, mieszając.",
+    "Wsyp starty ser i pieprz, wymieszaj z makaronem i brokułem, aż ser się rozpuści."
+   ],
+   "tip": "Mrożony brokuł sprawdzi się tak samo dobrze i nie wymaga krojenia."
+  },
+  {
+   "id": "grzanki-z-jajkiem-serem-i-pomidorem",
+   "name": "Grzanki z jajkiem sadzonym, serem i pomidorem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍳",
+   "tags": [
+    "jajka",
+    "szybkie",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 160,
+     "amount": "4 kromki (ok. 160 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 sztuki",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 60,
+     "amount": "60 g",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Pokrój pomidora w plastry i zetrzyj ser; zajmie to około 3 minut.",
+    "Na suchej patelni podpiecz chleb po 2 minuty z każdej strony, a następnie zdejmij.",
+    "Wlej na patelnię odrobinę oleju i usmaż jajka sadzone przez 3–4 minuty.",
+    "Ułóż na grzankach ser i pomidora, dopraw pieprzem.",
+    "Podaj z jajkiem sadzonym na każdej grzance."
+   ],
+   "tip": "Chleb z poprzedniego dnia dobrze się opieka i nie trzeba go wyrzucać."
+  },
+  {
+   "id": "tortilla-z-jajecznica-papryka-i-serem",
+   "name": "Tortilla z jajecznicą, papryką i serem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🌯",
+   "tags": [
+    "tortilla",
+    "szybkie",
+    "jajka"
+   ],
+   "ingredients": [
+    {
+     "id": "tortilla",
+     "qty": 2,
+     "amount": "2 sztuki",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 sztuki",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 150,
+     "amount": "¾ papryki (ok. 150 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 60,
+     "amount": "60 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Pokrój paprykę w drobną kostkę, a ser zetrzyj; przygotowanie zajmie około 3 minut.",
+    "Rozgrzej na patelni odrobinę oleju i smaż paprykę przez 4 minuty.",
+    "Roztrzep jajka z solą i pieprzem, wlej na patelnię i mieszaj przez 2–3 minuty.",
+    "Wsyp ser i wymieszaj, aż zacznie się topić.",
+    "Nałóż farsz na tortille, zwiń i podgrzej każdą na suchej patelni po minucie z każdej strony."
+   ],
+   "tip": "Resztę papryki możesz pokroić i zamrozić do kolejnego obiadu."
+  },
+  {
+   "id": "salatka-z-tunczykiem-ryzem-i-kukurydza",
+   "name": "Sałatka z tuńczykiem, ryżem i kukurydzą",
+   "meal": [
+    "kolacja",
+    "obiad"
+   ],
+   "diet": "ryba",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥗",
+   "tags": [
+    "ryż",
+    "tuńczyk",
+    "na-zimno"
+   ],
+   "ingredients": [
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g suchego ryżu",
+     "optional": false
+    },
+    {
+     "id": "tunczyk",
+     "qty": 120,
+     "amount": "1 puszka po odsączeniu (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 150,
+     "amount": "150 g po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 30,
+     "amount": "2 łyżki (30 ml)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Ugotuj ryż w osolonej wodzie zgodnie z instrukcją na opakowaniu, zwykle 15–18 minut.",
+    "Odcedź kukurydzę i tuńczyka; tuńczyka rozdrobnij widelcem.",
+    "Odcedź ryż i odstaw na 5 minut, żeby przestygł.",
+    "Wymieszaj ryż z tuńczykiem, kukurydzą i majonezem.",
+    "Dopraw pieprzem i w razie potrzeby solą; podawaj od razu lub schłodź."
+   ],
+   "tip": "Ugotuj ryż wcześniej, a sałatkę złożysz w kilka minut."
+  },
+  {
+   "id": "salatka-makaronowa-z-szynka-groszkiem-i-kukurydza",
+   "name": "Sałatka makaronowa z szynką, groszkiem i kukurydzą",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥣",
+   "tags": [
+    "makaron",
+    "na-zimno",
+    "meal-prep"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 180,
+     "amount": "180 g",
+     "optional": false
+    },
+    {
+     "id": "szynka",
+     "qty": 120,
+     "amount": "120 g",
+     "optional": false
+    },
+    {
+     "id": "groszek",
+     "qty": 100,
+     "amount": "100 g po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 100,
+     "amount": "100 g po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 30,
+     "amount": "2 łyżki (30 ml)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Ugotuj makaron w osolonej wodzie według instrukcji na opakowaniu, zwykle 8–10 minut.",
+    "Odcedź makaron i przepłucz zimną wodą, żeby szybciej ostygł.",
+    "Pokrój szynkę w kostkę; odsącz groszek i kukurydzę.",
+    "Wymieszaj makaron z szynką, groszkiem, kukurydzą i majonezem.",
+    "Dopraw pieprzem i podawaj od razu albo schłodź przez chwilę."
+   ],
+   "tip": "Sałatkę możesz przygotować dzień wcześniej i zabrać w pojemniku na uczelnię."
+  },
+  {
+   "id": "zupa-krem-z-kalafiora-z-grzankami",
+   "name": "Zupa krem z kalafiora z grzankami",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍲",
+   "tags": [
+    "zupa",
+    "kalafior",
+    "wege"
+   ],
+   "ingredients": [
+    {
+     "id": "kalafior",
+     "qty": 500,
+     "amount": "500 g różyczek",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 150,
+     "amount": "1 ziemniak (ok. 150 g)",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 100,
+     "amount": "100 ml",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 100,
+     "amount": "2 kromki (ok. 100 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "kostka rosołowa",
+    "woda",
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Podziel kalafior na różyczki i pokrój ziemniaka w kostkę; zajmie to około 5 minut.",
+    "Włóż warzywa do garnka, zalej wodą tak, by je przykryła, dodaj kostkę rosołową i gotuj 20 minut.",
+    "W międzyczasie pokrój chleb w kostkę i podsmaż na odrobinie oleju na patelni przez 5 minut.",
+    "Gdy warzywa zmiękną, odlej część wywaru do kubka i rozgnieć je dokładnie widelcem w garnku.",
+    "Wlej mleko, dopraw pieprzem i solą, a w razie potrzeby dolej wywaru; podgrzewaj 2 minuty.",
+    "Podawaj z grzankami."
+   ],
+   "tip": "Bez blendera zupa będzie mniej gładka; rozgnieć warzywa dokładnie widelcem i dolej wywaru do pożądanej konsystencji."
+  },
+  {
+   "id": "kalafior-zapiekany-z-serem-i-bulka-tarta",
+   "name": "Kalafior zapiekany z serem i bułką tartą",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 45,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🧀",
+   "tags": [
+    "kalafior",
+    "piekarnik",
+    "wege"
+   ],
+   "ingredients": [
+    {
+     "id": "kalafior",
+     "qty": 600,
+     "amount": "600 g różyczek",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 20,
+     "amount": "20 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "bułka tarta"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C; podziel kalafior na różyczki, co zajmie około 5 minut.",
+    "Gotuj kalafior w osolonej wodzie przez 8–10 minut, aż lekko zmięknie, ale się nie rozpada.",
+    "Odcedź kalafior i przełóż do naczynia żaroodpornego.",
+    "Posyp startym serem i bułką tartą, a na wierzchu rozłóż kawałki masła.",
+    "Zapiekaj 20 minut, aż ser się roztopi, a wierzch zarumieni."
+   ],
+   "tip": "Mrożone różyczki skracają przygotowanie — wrzuć je do wrzątku bez wcześniejszego rozmrażania."
+  },
+  {
+   "id": "curry-kalafior-ciecierzyca-ryz",
+   "name": "Curry z kalafiora i ciecierzycy z ryżem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 45,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍛",
+   "tags": [
+    "curry",
+    "wege",
+    "jednogarnkowe"
+   ],
+   "ingredients": [
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g suchego ryżu",
+     "optional": false
+    },
+    {
+     "id": "kalafior",
+     "qty": 400,
+     "amount": "400 g kalafiora",
+     "optional": false
+    },
+    {
+     "id": "ciecierzyca",
+     "qty": 240,
+     "amount": "240 g odsączonej ciecierzycy",
+     "optional": false
+    },
+    {
+     "id": "mleko_kokosowe",
+     "qty": 200,
+     "amount": "200 ml mleczka kokosowego",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "curry",
+    "kurkuma",
+    "woda"
+   ],
+   "steps": [
+    "Ugotuj ryż w osolonej wodzie według instrukcji na opakowaniu, zwykle 12–15 minut; odcedź.",
+    "W tym samym garnku rozgrzej olej i smaż pokrojoną cebulę 3 minuty.",
+    "Dodaj różyczki kalafiora, curry i kurkumę; smaż 2 minuty.",
+    "Wlej mleczko kokosowe i 100 ml wody, przykryj i duś 15–18 minut, aż kalafior zmięknie.",
+    "Dodaj odsączoną ciecierzycę i gotuj 5 minut; dopraw solą i pieprzem.",
+    "Podawaj curry z ryżem."
+   ],
+   "tip": "Ugotuj od razu całą puszkę ciecierzycy, a nadmiar zamroź."
+  },
+  {
+   "id": "kapusniak-kiszona-kapusta-kielbasa",
+   "name": "Kapuśniak z kiszonej kapusty z kiełbasą",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 55,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥣",
+   "tags": [
+    "zupa",
+    "jednogarnkowe",
+    "tanie"
+   ],
+   "ingredients": [
+    {
+     "id": "kapusta_kiszona",
+     "qty": 300,
+     "amount": "300 g kiszonej kapusty",
+     "optional": false
+    },
+    {
+     "id": "kielbasa",
+     "qty": 180,
+     "amount": "180 g kiełbasy",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 300,
+     "amount": "300 g ziemniaków",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 90,
+     "amount": "1 marchew (ok. 90 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "majeranek",
+    "kostka rosołowa",
+    "woda",
+    "liść laurowy"
+   ],
+   "steps": [
+    "Pokrój kiełbasę i cebulę, a ziemniaki oraz marchew obierz i pokrój w kostkę.",
+    "W garnku rozgrzej odrobinę oleju i smaż kiełbasę z cebulą 5 minut.",
+    "Dodaj ziemniaki, marchew, kostkę rosołową i 900 ml wody; gotuj 15 minut.",
+    "Dodaj posiekaną kapustę kiszoną i majeranek.",
+    "Gotuj pod przykryciem 25 minut, aż warzywa będą miękkie; dopraw pieprzem i w razie potrzeby solą."
+   ],
+   "tip": "Jeśli kapusta jest bardzo kwaśna, przepłucz ją krótko wodą przed dodaniem."
+  },
+  {
+   "id": "szybki-bigos-kielbasa-pieczarki",
+   "name": "Bigos z kiełbasą i pieczarkami na szybko",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 45,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍲",
+   "tags": [
+    "jednogarnkowe",
+    "tanie",
+    "meal-prep"
+   ],
+   "ingredients": [
+    {
+     "id": "kapusta_kiszona",
+     "qty": 300,
+     "amount": "300 g kiszonej kapusty",
+     "optional": false
+    },
+    {
+     "id": "kapusta",
+     "qty": 300,
+     "amount": "300 g białej kapusty",
+     "optional": false
+    },
+    {
+     "id": "kielbasa",
+     "qty": 180,
+     "amount": "180 g kiełbasy",
+     "optional": false
+    },
+    {
+     "id": "pieczarki",
+     "qty": 150,
+     "amount": "150 g pieczarek",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "koncentrat",
+     "qty": 20,
+     "amount": "20 g koncentratu pomidorowego",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "majeranek",
+    "papryka mielona",
+    "woda"
+   ],
+   "steps": [
+    "Poszatkuj obie kapusty, pokrój kiełbasę i cebulę, a pieczarki pokrój w plasterki.",
+    "W garnku rozgrzej olej i smaż kiełbasę z cebulą 5 minut.",
+    "Dodaj pieczarki i smaż kolejne 5 minut.",
+    "Dodaj obie kapusty, koncentrat, majeranek, paprykę i 150 ml wody; wymieszaj.",
+    "Przykryj i duś 25–30 minut, mieszając co kilka minut; dopraw solą i pieprzem."
+   ],
+   "tip": "Bigos dobrze znosi odgrzewanie — przygotuj podwójną porcję, jeśli masz więcej kapusty."
+  },
+  {
+   "id": "schabowe-ziemniaki-surowka",
+   "name": "Kotlety schabowe z ziemniakami i surówką z kiszonej kapusty",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 60,
+   "servings": 2,
+   "level": "średnie",
+   "emoji": "🥩",
+   "tags": [
+    "schabowy",
+    "ziemniaki",
+    "klasyk"
+   ],
+   "ingredients": [
+    {
+     "id": "wieprzowina",
+     "qty": 300,
+     "amount": "2 plastry schabu (łącznie 300 g)",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 450,
+     "amount": "450 g ziemniaków",
+     "optional": false
+    },
+    {
+     "id": "kapusta_kiszona",
+     "qty": 200,
+     "amount": "200 g kiszonej kapusty",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 90,
+     "amount": "1 marchew (ok. 90 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 1,
+     "amount": "1 jajko",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "olej",
+    "mąka",
+    "bułka tarta",
+    "cukier"
+   ],
+   "steps": [
+    "Obierz ziemniaki, pokrój na mniejsze kawałki i gotuj w osolonej wodzie 18–20 minut; odcedź i odstaw.",
+    "W tym czasie zetrzyj marchew, posiekaj kapustę i wymieszaj je z odrobiną cukru oraz pieprzu.",
+    "Rozbij schabowe na cienko, oprósz solą i pieprzem.",
+    "Obtocz kotlety kolejno w mące, roztrzepanym jajku i bułce tartej.",
+    "Na patelni rozgrzej olej i smaż kotlety po 4–5 minut z każdej strony, aż będą rumiane i usmażone w środku.",
+    "Podawaj kotlety z ziemniakami i surówką."
+   ],
+   "tip": "Pokrój ziemniaki drobniej, by ugotowały się szybciej; kotlety smaż na średnim ogniu, żeby panierka się nie przypaliła."
+  },
+  {
+   "id": "krem-z-pora-i-ziemniakow",
+   "name": "Zupa krem z pora i ziemniaków",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥔",
+   "tags": [
+    "zupa",
+    "wege",
+    "jednogarnkowe"
+   ],
+   "ingredients": [
+    {
+     "id": "por",
+     "qty": 250,
+     "amount": "1 por (ok. 250 g)",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 350,
+     "amount": "350 g ziemniaków",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 80,
+     "amount": "80 ml śmietany",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "kostka rosołowa",
+    "woda"
+   ],
+   "steps": [
+    "Pokrój por i cebulę w plasterki, a obrane ziemniaki w kostkę.",
+    "W garnku rozgrzej olej i smaż por z cebulą 5 minut.",
+    "Dodaj ziemniaki, kostkę rosołową i 750 ml wody.",
+    "Gotuj pod przykryciem 20 minut, aż ziemniaki będą miękkie.",
+    "Zdejmij garnek z ognia, dodaj śmietanę i zblenduj na krem; dopraw solą i pieprzem."
+   ],
+   "tip": "Nie masz blendera? Rozgnieć ziemniaki tłuczkiem i zostaw zupę w rustykalnej wersji."
+  },
+  {
+   "id": "makaron-por-boczek-smietana",
+   "name": "Makaron z porem i boczkiem w sosie śmietanowym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍝",
+   "tags": [
+    "makaron",
+    "szybkie",
+    "tanie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g suchego makaronu",
+     "optional": false
+    },
+    {
+     "id": "por",
+     "qty": 200,
+     "amount": "ok. ¾ pora (200 g)",
+     "optional": false
+    },
+    {
+     "id": "boczek",
+     "qty": 120,
+     "amount": "120 g boczku wędzonego",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 150,
+     "amount": "150 ml śmietany",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Ugotuj makaron w osolonej wodzie według instrukcji na opakowaniu; zachowaj 100 ml wody z gotowania i odcedź.",
+    "W tym samym garnku wytop pokrojony boczek przez 5 minut.",
+    "Dodaj pokrojony por i smaż 5 minut, aż zmięknie.",
+    "Wlej śmietanę i 50 ml wody z makaronu; podgrzewaj 2–3 minuty, nie doprowadzając do mocnego wrzenia.",
+    "Dodaj makaron, wymieszaj i dopraw pieprzem; w razie potrzeby dolej trochę wody z gotowania."
+   ],
+   "tip": "Zostaw część wody po makaronie — skrobia zagęści sos bez dodatkowych składników."
+  },
+  {
+   "id": "tarta-por-boczek-ciasto-francuskie",
+   "name": "Tarta z porem i boczkiem na cieście francuskim",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 45,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥧",
+   "tags": [
+    "piekarnik",
+    "tarta",
+    "kolacja"
+   ],
+   "ingredients": [
+    {
+     "id": "ciasto_francuskie",
+     "qty": 275,
+     "amount": "275 g ciasta francuskiego",
+     "optional": false
+    },
+    {
+     "id": "por",
+     "qty": 200,
+     "amount": "ok. ¾ pora (200 g)",
+     "optional": false
+    },
+    {
+     "id": "boczek",
+     "qty": 100,
+     "amount": "100 g boczku wędzonego",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 jajka",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 100,
+     "amount": "100 ml śmietany",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 60,
+     "amount": "60 g sera żółtego",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "pieprz",
+    "sól"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C. Wyłóż ciastem formę lub blachę, zawiń brzegi i nakłuj spód widelcem.",
+    "Pokrój boczek i por; smaż je na patelni 7 minut, aż por zmięknie.",
+    "Roztrzep jajka ze śmietaną i pieprzem; dodaj starty ser.",
+    "Rozłóż boczek z porem na cieście i zalej masą jajeczną.",
+    "Piecz 25–30 minut, aż ciasto i wierzch się zarumienią."
+   ],
+   "tip": "Jeśli nie masz formy, ułóż ciasto na blasze i zawiń brzegi do środka, tworząc rustykalną tartę."
+  },
+  {
+   "id": "salatka-jarzynowa-z-pieczywem",
+   "name": "Sałatka jarzynowa z pieczywem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥗",
+   "tags": [
+    "sałatka",
+    "bezmięsne"
+   ],
+   "ingredients": [
+    {
+     "id": "ziemniaki",
+     "qty": 300,
+     "amount": "2 średnie ziemniaki (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 180,
+     "amount": "2 marchewki (ok. 180 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 jajka",
+     "optional": false
+    },
+    {
+     "id": "groszek",
+     "qty": 120,
+     "amount": "120 g groszku",
+     "optional": false
+    },
+    {
+     "id": "ogorki_kiszone",
+     "qty": 120,
+     "amount": "2 małe ogórki kiszone (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 60,
+     "amount": "4 łyżki majonezu (60 ml)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "4 kromki chleba (ok. 200 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Umyj ziemniaki i marchew; gotuj w garnku 20–25 minut, aż będą miękkie.",
+    "W drugim garnku ugotuj jajka na twardo przez 9 minut; ostudź.",
+    "Odcedź groszek. Pokrój ogórki, obrane warzywa i jajka w kostkę.",
+    "Wymieszaj składniki z majonezem, dopraw solą i pieprzem.",
+    "Podaj z chlebem."
+   ],
+   "tip": "Ugotuj warzywa dzień wcześniej, a sałatkę złożysz w kilka minut."
+  },
+  {
+   "id": "krem-z-zielonego-groszku-z-grzankami",
+   "name": "Zupa krem z zielonego groszku z grzankami",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍵",
+   "tags": [
+    "zupa",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "groszek",
+     "qty": 400,
+     "amount": "400 g groszku",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 150,
+     "amount": "1 średni ziemniak (ok. 150 g)",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 100,
+     "amount": "100 ml mleka",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 120,
+     "amount": "3 kromki chleba (ok. 120 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "kostka rosołowa",
+    "woda"
+   ],
+   "steps": [
+    "Pokrój cebulę i ziemniaka w kostkę.",
+    "W garnku rozgrzej olej i smaż cebulę 3 minuty.",
+    "Dodaj ziemniaka, groszek, 500 ml wody i kostkę rosołową; gotuj 15 minut.",
+    "Zblenduj zupę, wmieszaj mleko i dopraw solą oraz pieprzem.",
+    "Pokrój chleb w kostkę i podsmaż na suchej patelni 3–4 minuty; podaj z zupą."
+   ],
+   "tip": "Mrożony groszek zwykle jest tańszy i nie wymaga rozmrażania."
+  },
+  {
+   "id": "zapiekanka-francuska-ze-szpinakiem-i-feta",
+   "name": "Zapiekanka z ciasta francuskiego ze szpinakiem i fetą",
+   "meal": [
+    "kolacja",
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥧",
+   "tags": [
+    "piekarnik",
+    "wege"
+   ],
+   "ingredients": [
+    {
+     "id": "ciasto_francuskie",
+     "qty": 275,
+     "amount": "1 opakowanie ciasta francuskiego (275 g)",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 250,
+     "amount": "250 g szpinaku",
+     "optional": false
+    },
+    {
+     "id": "feta",
+     "qty": 100,
+     "amount": "100 g fety",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 1,
+     "amount": "1 jajko",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 mały ząbek czosnku (ok. 5 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "pieprz"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C.",
+    "Posiekaj czosnek i podsmaż na odrobinie oleju przez minutę.",
+    "Dodaj szpinak i smaż 5–7 minut, aż odparuje nadmiar wody; zdejmij z ognia.",
+    "Pokrusz fetę, wymieszaj ze szpinakiem i pieprzem.",
+    "Rozłóż ciasto na blaszce, nałóż farsz na środek i zawiń brzegi.",
+    "Posmaruj brzegi roztrzepanym jajkiem i piecz 20–25 minut, aż ciasto się zarumieni."
+   ],
+   "tip": "Mrożony szpinak jest zwykle tańszy; przed nałożeniem dobrze odparuj z niego wodę."
+  },
+  {
+   "id": "gulasz-wieprzowy-z-papryka-i-kasza-gryczana",
+   "name": "Gulasz wieprzowy z papryką i kaszą gryczaną",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 60,
+   "servings": 2,
+   "level": "średnie",
+   "emoji": "🍲",
+   "tags": [
+    "gulasz",
+    "kasza"
+   ],
+   "ingredients": [
+    {
+     "id": "wieprzowina",
+     "qty": 300,
+     "amount": "300 g wieprzowiny bez kości",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 200,
+     "amount": "1 papryka (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "koncentrat",
+     "qty": 30,
+     "amount": "2 łyżki koncentratu pomidorowego (30 g)",
+     "optional": false
+    },
+    {
+     "id": "kasza",
+     "qty": 150,
+     "amount": "150 g kaszy gryczanej",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "mąka",
+    "woda"
+   ],
+   "steps": [
+    "Pokrój mięso w kostkę, cebulę w piórka, a paprykę w paski.",
+    "W garnku rozgrzej olej i obsmaż mięso 5 minut.",
+    "Dodaj cebulę, paprykę, koncentrat, łyżeczkę papryki mielonej i 300 ml wody.",
+    "Przykryj i duś 35–40 minut, mieszając od czasu do czasu; w razie potrzeby dolej wody.",
+    "Ugotuj kaszę w osolonej wodzie zgodnie z instrukcją na opakowaniu.",
+    "Dopraw gulasz solą i pieprzem; jeśli sos jest rzadki, zagęść łyżeczką mąki rozmieszaną w zimnej wodzie."
+   ],
+   "tip": "Pokrój mięso w małą kostkę, żeby szybciej zmiękło."
+  },
+  {
+   "id": "karkowka-z-patelni-z-cebula-i-ziemniakami",
+   "name": "Karkówka z patelni z cebulą i ziemniakami",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 50,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍖",
+   "tags": [
+    "patelnia",
+    "ziemniaki"
+   ],
+   "ingredients": [
+    {
+     "id": "wieprzowina",
+     "qty": 300,
+     "amount": "300 g karkówki bez kości",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 450,
+     "amount": "3 średnie ziemniaki (ok. 450 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "majeranek",
+    "woda"
+   ],
+   "steps": [
+    "Pokrój ziemniaki w cienkie plasterki, karkówkę w cienkie paski, a cebulę w piórka.",
+    "Na dużej patelni rozgrzej olej i smaż ziemniaki pod przykryciem 15 minut, mieszając co kilka minut.",
+    "Przesuń ziemniaki na bok patelni, dodaj karkówkę i smaż 5 minut.",
+    "Dodaj cebulę, sól, pieprz i majeranek; dolej 3 łyżki wody.",
+    "Przykryj i duś 15–20 minut, aż mięso będzie gotowe, a ziemniaki miękkie."
+   ],
+   "tip": "Cienkie paski karkówki i plasterki ziemniaków skracają czas smażenia."
+  },
+  {
+   "id": "schab-w-sosie-pieczarkowym-z-ryzem",
+   "name": "Schab w sosie pieczarkowym z ryżem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 45,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍄",
+   "tags": [
+    "ryż",
+    "sos"
+   ],
+   "ingredients": [
+    {
+     "id": "wieprzowina",
+     "qty": 300,
+     "amount": "300 g schabu bez kości",
+     "optional": false
+    },
+    {
+     "id": "pieczarki",
+     "qty": 200,
+     "amount": "200 g pieczarek",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 100,
+     "amount": "100 ml śmietany",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "mąka",
+    "woda"
+   ],
+   "steps": [
+    "Ugotuj ryż w osolonej wodzie według instrukcji na opakowaniu.",
+    "Pokrój schab w cienkie paski, pieczarki w plasterki, a cebulę w kostkę.",
+    "Na patelni rozgrzej olej i smaż schab 5–6 minut; dopraw solą i pieprzem, po czym zdejmij na talerz.",
+    "Na tej samej patelni smaż cebulę i pieczarki 7 minut.",
+    "Włóż mięso z powrotem, wlej śmietanę i 100 ml wody; duś 8–10 minut.",
+    "W razie potrzeby zagęść sos łyżeczką mąki rozmieszaną w zimnej wodzie. Podaj z ryżem."
+   ],
+   "tip": "Pokrój schab w cienkie paski, aby nie trzeba było długo go dusić."
+  },
+  {
+   "id": "wieprzowina-z-warzywami-i-ryzem-z-woka",
+   "name": "Wieprzowina z warzywami i ryżem z woka",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥢",
+   "tags": [
+    "wok",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "wieprzowina",
+     "qty": 250,
+     "amount": "250 g wieprzowiny bez kości",
+     "optional": false
+    },
+    {
+     "id": "warzywa_mrozone",
+     "qty": 300,
+     "amount": "300 g mieszanki warzyw mrożonych",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "sos_sojowy",
+     "qty": 30,
+     "amount": "2 łyżki sosu sojowego (30 ml)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "pieprz"
+   ],
+   "steps": [
+    "Ugotuj ryż w osolonej wodzie według instrukcji na opakowaniu.",
+    "Pokrój wieprzowinę w cienkie paski.",
+    "Rozgrzej olej na dużej patelni i smaż mięso 6–8 minut, aż będzie gotowe.",
+    "Dodaj mrożone warzywa i smaż 8–10 minut, mieszając.",
+    "Wlej sos sojowy, dopraw pieprzem i wymieszaj z ryżem albo podaj ryż obok."
+   ],
+   "tip": "Mrożona mieszanka warzyw oszczędza czas krojenia i ogranicza marnowanie jedzenia."
+  },
+  {
+   "id": "ryba-z-ziemniakami-i-warzywami-z-blachy",
+   "name": "Ryba pieczona z ziemniakami i warzywami z jednej blachy",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "ryba",
+   "time": 55,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🐟",
+   "tags": [
+    "ryba",
+    "piekarnik",
+    "jedna blacha"
+   ],
+   "ingredients": [
+    {
+     "id": "ryba_biala",
+     "qty": 300,
+     "amount": "300 g filetu z białej ryby",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 450,
+     "amount": "3 ziemniaki (ok. 450 g)",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 180,
+     "amount": "2 marchewki (ok. 180 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "brokul",
+     "qty": 200,
+     "amount": "200 g brokułu",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 220°C. Ziemniaki pokrój w małą kostkę, marchew w plasterki, a cebulę w piórka.",
+    "Warzywa wymieszaj na blasze z olejem, solą i papryką. Piecz 25 minut.",
+    "Podziel brokuł na różyczki, ułóż na blasze razem z rybą i dopraw pieprzem oraz solą.",
+    "Piecz całość jeszcze 15–18 minut, aż ziemniaki będą miękkie, a ryba upieczona."
+   ],
+   "tip": "Mrożony brokuł możesz położyć na blasze bez rozmrażania."
+  },
+  {
+   "id": "ryba-w-sosie-pomidorowym-z-ryzem",
+   "name": "Ryba w sosie pomidorowym z ryżem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "ryba",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍅",
+   "tags": [
+    "ryba",
+    "ryż",
+    "sos pomidorowy"
+   ],
+   "ingredients": [
+    {
+     "id": "ryba_biala",
+     "qty": 300,
+     "amount": "300 g filetu z białej ryby",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "400 g pomidorów z puszki",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 mały ząbek czosnku (ok. 5 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano"
+   ],
+   "steps": [
+    "Opłucz ryż i ugotuj w osolonej wodzie według instrukcji na opakowaniu, zwykle 12–15 minut. Odcedź.",
+    "W tym samym garnku rozgrzej olej. Posiekaną cebulę smaż 4 minuty, dodaj czosnek i smaż jeszcze minutę.",
+    "Wlej pomidory, dopraw solą, pieprzem i oregano. Gotuj sos 5 minut.",
+    "Włóż rybę pokrojoną na kawałki, przykryj i duś 8–10 minut, aż ryba będzie gotowa.",
+    "Podawaj rybę i sos z ryżem."
+   ],
+   "tip": "Użyj mrożonej ryby po rozmrożeniu i osuszeniu — często kosztuje mniej niż świeża."
+  },
+  {
+   "id": "tortille-z-ryba-w-panierce-i-surowka",
+   "name": "Tortille z rybą w panierce i surówką z kapusty",
+   "meal": [
+    "kolacja",
+    "obiad"
+   ],
+   "diet": "ryba",
+   "time": 35,
+   "servings": 2,
+   "level": "średnie",
+   "emoji": "🌯",
+   "tags": [
+    "ryba",
+    "tortilla",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "ryba_biala",
+     "qty": 300,
+     "amount": "300 g filetu z białej ryby",
+     "optional": false
+    },
+    {
+     "id": "tortilla",
+     "qty": 4,
+     "amount": "4 tortille",
+     "optional": false
+    },
+    {
+     "id": "kapusta",
+     "qty": 200,
+     "amount": "200 g kapusty",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 90,
+     "amount": "1 marchewka (ok. 90 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 1,
+     "amount": "1 jajko",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 100,
+     "amount": "100 g jogurtu naturalnego",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "olej",
+    "mąka",
+    "bułka tarta",
+    "ocet",
+    "musztarda"
+   ],
+   "steps": [
+    "Kapustę drobno poszatkuj, marchew zetrzyj. Wymieszaj z jogurtem, łyżeczką octu, odrobiną musztardy, solą i pieprzem.",
+    "Rybę pokrój w paski. Obtocz kolejno w mące, roztrzepanym jajku i bułce tartej.",
+    "Na patelni rozgrzej cienką warstwę oleju. Smaż rybę po 3–4 minuty z każdej strony.",
+    "Tortille podgrzej na suchej patelni po około 30 sekund z każdej strony.",
+    "Nałóż surówkę i rybę na tortille, zwiń i podawaj."
+   ],
+   "tip": "Resztę kapusty przechowuj w lodówce i wykorzystaj do kolejnej surówki."
+  },
+  {
+   "id": "makaron-z-lososiem-i-szpinakiem",
+   "name": "Makaron z łososiem i szpinakiem w sosie śmietanowym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "ryba",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍝",
+   "tags": [
+    "makaron",
+    "łosoś",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "losos",
+     "qty": 250,
+     "amount": "250 g filetu z łososia",
+     "optional": false
+    },
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g makaronu",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 150,
+     "amount": "150 g szpinaku",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 150,
+     "amount": "150 ml śmietanki",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 mały ząbek czosnku (ok. 5 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "olej"
+   ],
+   "steps": [
+    "Ugotuj makaron w osolonej wodzie według instrukcji na opakowaniu. Odcedź, zachowując pół szklanki wody z gotowania.",
+    "W tym samym garnku rozgrzej odrobinę oleju. Dodaj pokrojonego łososia i smaż 4–5 minut.",
+    "Dodaj posiekany czosnek i szpinak. Mieszaj, aż szpinak zwiędnie, około 2–3 minuty.",
+    "Wlej śmietankę, dopraw pieprzem i solą. Gotuj delikatnie 3 minuty.",
+    "Dodaj makaron i wymieszaj. Jeśli sos jest zbyt gęsty, dolej trochę zachowanej wody."
+   ],
+   "tip": "Mrożony szpinak sprawdzi się równie dobrze; dodaj go prosto z zamrażarki i chwilę dłużej podgrzewaj."
+  },
+  {
+   "id": "kurczak-w-panierce-z-frytkami-i-surowka",
+   "name": "Kurczak w panierce z frytkami z piekarnika i surówką",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 55,
+   "servings": 2,
+   "level": "średnie",
+   "emoji": "🍗",
+   "tags": [
+    "kurczak",
+    "piekarnik",
+    "surówka"
+   ],
+   "ingredients": [
+    {
+     "id": "filet_drobiowy",
+     "qty": 300,
+     "amount": "300 g filetu z kurczaka",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 500,
+     "amount": "ok. 3–4 ziemniaki (500 g)",
+     "optional": false
+    },
+    {
+     "id": "kapusta",
+     "qty": 200,
+     "amount": "200 g kapusty",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 90,
+     "amount": "1 marchewka (ok. 90 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 1,
+     "amount": "1 jajko",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "mąka",
+    "bułka tarta",
+    "ocet",
+    "cukier"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 220°C. Ziemniaki pokrój w frytki, wymieszaj z olejem, solą i papryką, rozłóż na blasze.",
+    "Piecz frytki 35–40 minut, obracając w połowie czasu.",
+    "Kapustę poszatkuj, marchew zetrzyj. Wymieszaj z łyżeczką octu, szczyptą cukru, solą i pieprzem.",
+    "Kurczaka pokrój na dwa cieńsze kotlety. Obtocz w mące, roztrzepanym jajku i bułce tartej.",
+    "Na patelni rozgrzej olej i smaż kotlety po 4–5 minut z każdej strony, aż będą gotowe w środku.",
+    "Podawaj kotlety z frytkami i surówką."
+   ],
+   "tip": "Pokrój ziemniaki równo i niezbyt grubo — upieką się szybciej i bardziej równomiernie."
+  },
+  {
+   "id": "miska-burrito-z-kurczakiem-ryzem-i-fasola",
+   "name": "Miska burrito z kurczakiem, ryżem i fasolą",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🥣",
+   "tags": [
+    "kurczak",
+    "ryż",
+    "fasola"
+   ],
+   "ingredients": [
+    {
+     "id": "filet_drobiowy",
+     "qty": 300,
+     "amount": "300 g filetu z kurczaka",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "fasola",
+     "qty": 240,
+     "amount": "240 g odsączonej fasoli z puszki",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 150,
+     "amount": "150 g odsączonej kukurydzy",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 200,
+     "amount": "1 papryka (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "kumin",
+    "chili"
+   ],
+   "steps": [
+    "Ugotuj ryż w osolonej wodzie według instrukcji na opakowaniu. Odcedź.",
+    "W garnku lub głębokiej patelni rozgrzej olej. Dodaj pokrojonego kurczaka, paprykę mieloną, sól i pieprz.",
+    "Smaż kurczaka 7–9 minut, mieszając, aż będzie gotowy.",
+    "Dodaj pokrojoną paprykę, fasolę i kukurydzę. Dopraw chili i podgrzewaj 5 minut.",
+    "Nałóż ryż do misek, dodaj kurczaka z warzywami i pokrojonego pomidora."
+   ],
+   "tip": "Odsączoną fasolę i kukurydzę możesz przechowywać w zamkniętym pojemniku w lodówce przez 1–2 dni."
+  },
+  {
+   "id": "udka-w-sosie-sojowo-miodowym-z-ryzem-i-brokulem",
+   "name": "Udka w sosie sojowo-miodowym z ryżem i brokułem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 55,
+   "servings": 2,
+   "level": "średnie",
+   "emoji": "🍗",
+   "tags": [
+    "kurczak",
+    "ryż",
+    "brokuł"
+   ],
+   "ingredients": [
+    {
+     "id": "udka_kurczaka",
+     "qty": 500,
+     "amount": "500 g udek lub podudzi z kurczaka",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "brokul",
+     "qty": 300,
+     "amount": "300 g brokułu",
+     "optional": false
+    },
+    {
+     "id": "sos_sojowy",
+     "qty": 40,
+     "amount": "40 ml sosu sojowego",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 mały ząbek czosnku (ok. 5 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "miód",
+    "olej",
+    "pieprz",
+    "woda"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C. Wymieszaj sos sojowy z miodem, posiekanym czosnkiem i 2 łyżkami wody.",
+    "Ułóż udka w naczyniu do pieczenia, polej sosem i piecz 40–45 minut, obracając raz w połowie.",
+    "Gdy udka pieką się około 25 minut, ugotuj ryż według instrukcji na opakowaniu.",
+    "Brokuł podziel na różyczki i ugotuj w osolonej wodzie przez 5–7 minut. Odcedź.",
+    "Podawaj udka z ryżem i brokułem, polewając ryż sosem z pieczenia."
+   ],
+   "tip": "Dla krótszego pieczenia wybierz podudzia zamiast dużych udek i sprawdź, czy mięso jest dopieczone przy kości."
+  },
+  {
+   "id": "szpinak-z-jajkiem-sadzonym-i-ziemniakami",
+   "name": "Szpinak z jajkiem sadzonym i ziemniakami",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍳",
+   "tags": [
+    "ziemniaki",
+    "szpinak"
+   ],
+   "ingredients": [
+    {
+     "id": "ziemniaki",
+     "qty": 600,
+     "amount": "4 ziemniaki (ok. 600 g)",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 sztuki",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 50,
+     "amount": "50 ml",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 10,
+     "amount": "10 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "olej"
+   ],
+   "steps": [
+    "Obierz ziemniaki, pokrój na kawałki i gotuj w osolonej wodzie 20–25 minut.",
+    "Odlej ziemniaki. W tym samym garnku rozpuść masło i dodaj szpinak; duś 5–7 minut.",
+    "Wlej mleko, dopraw pieprzem i solą, wymieszaj i przełóż szpinak na talerze.",
+    "Na patelni na odrobinie oleju usmaż jajka sadzone 3–4 minuty.",
+    "Podawaj jajka i szpinak z ugotowanymi ziemniakami."
+   ],
+   "tip": "Mrożony szpinak jest zwykle tańszy i nie wymaga mycia."
+  },
+  {
+   "id": "kopytka-z-sosem-pieczarkowym",
+   "name": "Kopytka z sosem pieczarkowym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍄",
+   "tags": [
+    "pieczarki",
+    "szybki-obiad"
+   ],
+   "ingredients": [
+    {
+     "id": "kopytka_gnocchi",
+     "qty": 500,
+     "amount": "500 g gotowych kopytek lub gnocchi",
+     "optional": false
+    },
+    {
+     "id": "pieczarki",
+     "qty": 250,
+     "amount": "250 g",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 150,
+     "amount": "150 ml",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "mąka",
+    "woda"
+   ],
+   "steps": [
+    "Pokrój cebulę i pieczarki. Podsmaż cebulę na oleju w garnku 3 minuty.",
+    "Dodaj pieczarki i smaż 7–8 minut, aż zmiękną.",
+    "Wsyp 1 łyżeczkę mąki, wymieszaj, dolej 100 ml wody i śmietanę. Dopraw solą i pieprzem; gotuj 3 minuty.",
+    "Przełóż sos do miski. W tym samym garnku ugotuj kopytka według instrukcji na opakowaniu, zwykle 3–5 minut.",
+    "Odcedź kopytka i podawaj z sosem."
+   ],
+   "tip": "Gotowe kopytka lub gnocchi pozwalają zrobić ten obiad bez lepienia klusek."
+  },
+  {
+   "id": "kotlety-jajeczne-z-ziemniakami-i-mizeria",
+   "name": "Kotlety jajeczne z ziemniakami i mizerią",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 50,
+   "servings": 2,
+   "level": "średnie",
+   "emoji": "🥔",
+   "tags": [
+    "jajka",
+    "ziemniaki",
+    "mizeria"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 7,
+     "amount": "7 sztuk",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 600,
+     "amount": "4 ziemniaki (ok. 600 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 250,
+     "amount": "1 ogórek (ok. 250 g)",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "olej",
+    "bułka tarta",
+    "ocet",
+    "koperek suszony"
+   ],
+   "steps": [
+    "Ugotuj 6 jajek na twardo przez 9–10 minut. W tym samym garnku ugotuj obrane, pokrojone ziemniaki w osolonej wodzie 18–20 minut.",
+    "Obierz jajka, rozgnieć widelcem i wymieszaj z 1 surowym jajkiem, 3 łyżkami bułki tartej, solą i pieprzem.",
+    "Uformuj 4 kotlety i obtocz je w bułce tartej.",
+    "Pokrój ogórka, wymieszaj z jogurtem, solą, pieprzem, odrobiną octu i koperkiem.",
+    "Odcedź ziemniaki. Na patelni rozgrzej olej i smaż kotlety po 3–4 minuty z każdej strony.",
+    "Podawaj kotlety z ziemniakami i mizerią."
+   ],
+   "tip": "Jeśli masa jest zbyt luźna, dosyp bułki tartej po 1 łyżce."
+  },
+  {
+   "id": "zupa-gulaszowa-z-miesem-mielonym",
+   "name": "Zupa gulaszowa z mięsem mielonym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 50,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🍲",
+   "tags": [
+    "zupa",
+    "mięso-mielone",
+    "jednogarnkowe"
+   ],
+   "ingredients": [
+    {
+     "id": "mieso_mielone",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 300,
+     "amount": "2 ziemniaki (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 90,
+     "amount": "1 marchew (ok. 90 g)",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 200,
+     "amount": "1 papryka (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "400 g",
+     "optional": false
+    },
+    {
+     "id": "koncentrat",
+     "qty": 30,
+     "amount": "30 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "majeranek",
+    "woda",
+    "kostka rosołowa",
+    "chili"
+   ],
+   "steps": [
+    "Pokrój cebulę, marchew, paprykę i ziemniaki w kostkę.",
+    "Rozgrzej olej w garnku, dodaj mięso i smaż 6–8 minut, rozdrabniając je łyżką.",
+    "Dodaj cebulę i marchew; smaż 3 minuty. Wsyp paprykę mieloną i majeranek.",
+    "Dodaj paprykę, ziemniaki, pomidory z puszki, koncentrat, kostkę rosołową i 500 ml wody.",
+    "Gotuj pod przykryciem 25–30 minut, aż warzywa zmiękną. Dopraw solą, pieprzem i chili."
+   ],
+   "tip": "Zupa dobrze znosi odgrzewanie; następnego dnia możesz dolać trochę wody, jeśli zgęstnieje."
+  },
+  {
+   "id": "pieczarki-faszerowane-serem-z-pieczywem",
+   "name": "Pieczarki faszerowane serem z pieczywem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "emoji": "🧀",
+   "tags": [
+    "pieczarki",
+    "piekarnik",
+    "kolacja"
+   ],
+   "ingredients": [
+    {
+     "id": "pieczarki",
+     "qty": 400,
+     "amount": "400 g dużych pieczarek",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 120,
+     "amount": "120 g",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "200 g pieczywa",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C. Oczyść pieczarki i wykręć nóżki.",
+    "Posiekaj nóżki i cebulę. Podsmaż je na oleju na patelni 5–6 minut; dopraw solą, pieprzem i oregano.",
+    "Napełnij kapelusze farszem i posyp startym serem.",
+    "Ułóż pieczarki w naczyniu do pieczenia i piecz 18–20 minut.",
+    "Podawaj na gorąco z pieczywem."
+   ],
+   "tip": "Jeśli nie masz piekarnika, duś nadziane pieczarki pod przykryciem na patelni 15–18 minut."
   }
  ]
 }
