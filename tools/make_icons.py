@@ -1,4 +1,4 @@
-"""Ikony aplikacji: znak „%” z dwóch talerzy i żółtego widelca (wybrany 2026-12-10).
+"""Ikony aplikacji: znak „%” z dwóch talerzy i żółtego widelca (wybrany 2026-12-10, kolory „Bazylia” od 2026-12-11).
 
 Z jednej geometrii (układ 512 x 512) powstają:
   app/icons/icon.svg              strona, favicon, ikona w nagłówku
@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image, ImageColor, ImageDraw
 
 OUT = Path(__file__).resolve().parents[1] / "app" / "icons"
-BG, PLATE, WELL, FORK = "#E8552B", "#FFFFFF", "#FBD3C2", "#FFC93C"
+BG, PLATE, WELL, FORK = "#1E5A44", "#FFFFFF", "#CFE3D7", "#F5C542"
 CORNER = 112                         # promień rogów
 PLATES = ((166, 166), (346, 346))    # talerze = kółka znaku %
 PLATE_R, WELL_R = 76, 44

@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Obiad z Promki</title>
   <meta name="description" content="Tanie obiady i kolacje do 60 minut z dzisiejszych promocji w Biedronce, Lidlu, Żabce i innych sklepach.">
-  <meta name="theme-color" content="#E8552B">
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1411" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -96,9 +97,9 @@
   </main>
 
   <nav class="tabbar" aria-label="Sekcje">
-    <button data-tab="ideas" class="on"><span aria-hidden="true">🍳</span>Pomysły</button>
-    <button data-tab="deals"><span aria-hidden="true">🏷️</span>Promocje</button>
-    <button data-tab="info"><span aria-hidden="true">ℹ️</span>Info</button>
+    <button data-tab="ideas" title="Pomysły" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17A8.5 7.5 0 0 1 3.5 11z"/><path d="M9.5 20.5h5M9 7.5c0-1.3 1.2-1.7 1.2-3M13.6 7.5c0-1.3 1.2-1.7 1.2-3"/></svg><span>Pomysły</span></button>
+    <button data-tab="deals" title="Promocje"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l7.9 7.9a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg><span>Promocje</span></button>
+    <button data-tab="info" title="Info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg><span>Info</span></button>
   </nav>
 
   <dialog id="sheet" aria-labelledby="sheetTitle">

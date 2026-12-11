@@ -19,6 +19,24 @@ const validText = (o, short = false) =>
     : o.valid_from === o.valid_to ? `tylko ${ddmm(o.valid_from)}`
       : short ? `do ${ddmm(o.valid_to)}` : `${ddmm(o.valid_from)}–${ddmm(o.valid_to)}`;
 
+// Ikony interfejsu: obrys w kolorze tekstu. Emoji zostają tylko przy jedzeniu (dania, kategorie produktów).
+const ICONS = {
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  people: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.7-3 2.9-4.5 5.5-4.5s4.8 1.5 5.5 4.5M15.5 5.8a3 3 0 0 1 0 5.4M17 14.7c1.8.5 3 1.9 3.5 4.3"/>',
+  tag: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l7.9 7.9a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.3"/>',
+  shuffle: '<path d="M16 4h4v4M4 20 20 4M20 16v4h-4M14.5 14.5 20 20M4 4l5 5"/>',
+  list: '<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>',
+  share: '<path d="M12 3.5v11M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+  close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  basket: '<path d="M4 10h16l-1.5 8.3a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M8.5 10 12 4.5l3.5 5.5"/>',
+  leaflet: '<path d="M5 4.5h11v14a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2z"/><path d="M16 8.5h3v10a2 2 0 0 1-2 2M8.5 9h4M8.5 12.5h4M8.5 16h2.5"/>',
+  key: '<circle cx="8" cy="15" r="3.8"/><path d="M10.8 12.2 19.5 3.5M16.5 6.5 19 9M14 9l2 2"/>',
+  bulb: '<path d="M9.5 17.5h5M10.5 20.5h3M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.6.5.9 1.1.9 1.9v.1h5v-.1c0-.8.3-1.4.9-1.9A5.8 5.8 0 0 0 12 3.5z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  level: '<path d="M5.5 19.5v-5M12 19.5v-9M18.5 19.5v-14"/>',
+};
+const icon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
 const PREF_KEY = "ozp-prefs-v1";
 // Sklepy z pierwszej wersji aplikacji: kto zapisał filtry wcześniej, dostaje później dodane sieci od razu zaznaczone.
 const FIRST_STORES = ["biedronka", "lidl", "kaufland", "stokrotka", "auchan", "zabka"];
@@ -114,7 +132,7 @@ function heroHTML(it) {
       <div class="emoji" aria-hidden="true">${esc(r.emoji || "🍽️")}</div>
       <div>
         <h2>${esc(r.name)}</h2>
-        <div class="meta"><span>⏱ ${r.time} min</span><span>🍽 ${porcje(it.servings)}</span><span>${esc(DIET[r.diet] || "")}</span></div>
+        <div class="meta"><span>${icon("clock")}${r.time} min</span><span>${icon("people")}${porcje(it.servings)}</span><span>${esc(DIET[r.diet] || "")}</span></div>
       </div>
     </div>
     <div class="price-line">
@@ -125,7 +143,7 @@ function heroHTML(it) {
     ${it.promoCount ? `<div class="promo-chips">${promoChips(it)}</div>` : ""}
     <div class="actions">
       <button class="btn primary" data-open="${esc(r.id)}">Pokaż przepis</button>
-      <button class="btn ghost" id="another" title="Inny pomysł">🎲 Inny</button>
+      <button class="btn ghost" id="another" title="Inny pomysł">${icon("shuffle")}Inny</button>
     </div>
   </article>`;
 }
@@ -136,7 +154,7 @@ function cardHTML(it) {
     <div class="emoji" aria-hidden="true">${esc(r.emoji || "🍽️")}</div>
     <div style="min-width:0">
       <h3>${esc(r.name)}</h3>
-      <div class="meta"><span>⏱ ${r.time} min</span><span>${esc(DIET[r.diet] || "")}</span>${it.promoCount ? `<span>🏷️ ${it.promoCount} w promocji</span>` : ""}</div>
+      <div class="meta"><span>${icon("clock")}${r.time} min</span><span>${esc(DIET[r.diet] || "")}</span>${it.promoCount ? `<span>${icon("tag")}${it.promoCount} w promocji</span>` : ""}</div>
       <div class="bottom"><span class="cost">${fmtPLN(it.perServing)} <small>/ porcja</small></span>
         ${it.saved > 0.05 ? `<span class="pill save">−${fmtPLN(it.saved)}</span>` : ""}${storePills(it)}</div>
     </div>
@@ -157,7 +175,7 @@ function renderIdeas() {
   const promoDay = items.some((x) => x.promoCount > 0);
   let html = heroHTML(hero);
   if (!promoDay) {
-    html += `<div class="info-card"><p>🔎 Na ${state.date === isoDate(new Date()) ? "dziś" : ddmm(state.date)} nie mamy jeszcze promocji z wybranych sklepów — pokazujemy koszt przy cenach regularnych. Sprawdź inny dzień albo zakładkę <b>Info</b>.</p></div>`;
+    html += `<div class="info-card"><p>${icon("search")} Na${state.date === isoDate(new Date()) ? "dziś" : ddmm(state.date)} nie mamy jeszcze promocji z wybranych sklepów — pokazujemy koszt przy cenach regularnych. Sprawdź inny dzień albo zakładkę <b>Info</b>.</p></div>`;
   }
   $("#hero").innerHTML = html;
   const shown = state.showAll ? rest : rest.slice(0, 12);
@@ -197,12 +215,14 @@ function offerConditions(o) {
   const c = [];
   // "-33%" czy "-15 zł" to już widać w cenie i znaczku rabatu; pokazujemy tylko warunki typu "1+1", "przy zakupie 2"
   const plain = /^[\s−–-]*\d+(?:[.,]\d+)?\s*(?:%|zł)\s*$/i.test(o.mechanic || "");
-  if (o.mechanic && o.price != null && !plain) c.push(esc(o.mechanic));
-  if (o.min_qty > 1) c.push(`przy zakupie ${o.min_qty} szt.`);
-  if (requiresApp(o)) c.push(`🔑 ${esc(o.requires)}`);
-  if (o.estimated) c.push("cena szacunkowa");
+  if (o.mechanic && o.price != null && !plain) c.push({ t: esc(o.mechanic) });
+  if (o.min_qty > 1) c.push({ t: `przy zakupie ${o.min_qty} szt.` });
+  if (requiresApp(o)) c.push({ t: esc(o.requires), app: true });
+  if (o.estimated) c.push({ t: "cena szacunkowa" });
   return c;
 }
+
+const condTags = (conds) => conds.map((c) => `<span class="tag ${c.app ? "app" : ""}">${c.app ? icon("key") : ""}${c.t}</span>`).join("");
 
 function renderSheet() {
   const r = sheet.recipe;
@@ -224,7 +244,7 @@ function renderSheet() {
       <div class="c">${fmtPLN(l.cost)}${o && l.baseCost - l.cost > 0.01 ? `<s>${fmtPLN(l.baseCost)}</s>` : ""}</div>
       ${o ? `<div class="promo">${storeDot(o.store)}<span>${esc(o.name)}${o.brand && !o.name.includes(o.brand) ? " " + esc(o.brand) : ""}</span>
         <span>${offerPriceText(o)}${o.regular_price ? ` <s>${fmtPLN(o.regular_price)}</s>` : ""}${o.discount ? ` <span class="tag hot">−${o.discount}%</span>` : ""}</span>
-        ${conds.map((c) => `<span class="tag ${c.startsWith("🔑") ? "app" : ""}">${c}</span>`).join("")}
+        ${condTags(conds)}
         <span class="muted">${validText(o, true)}</span>
         ${o.url ? `<a class="link" href="${esc(o.url)}" target="_blank" rel="noopener">gazetka ↗</a>` : ""}</div>` : ""}
     </div>`;
@@ -232,20 +252,20 @@ function renderSheet() {
 
   $("#sheetBody").innerHTML = `
     <div class="sheet-top">
-      <button class="close" id="closeSheet" aria-label="Zamknij">✕</button>
+      <button class="close" id="closeSheet" aria-label="Zamknij">${icon("close")}</button>
       <div class="stepper" aria-label="Porcje"><button data-sd="-1" aria-label="Mniej porcji">−</button><output>${sheet.servings}</output><button data-sd="1" aria-label="Więcej porcji">+</button></div>
     </div>
     <div class="sheet-title">
       <div class="emoji" aria-hidden="true">${esc(r.emoji || "🍽️")}</div>
       <div><h2 id="sheetTitle">${esc(r.name)}</h2>
-        <div class="meta"><span>⏱ ${r.time} min</span><span>📊 ${esc(r.level || "łatwe")}</span><span>${esc(DIET[r.diet] || "")}</span><span>${r.meal.join(" / ")}</span></div></div>
+        <div class="meta"><span>${icon("clock")}${r.time} min</span><span>${icon("level")}${esc(r.level || "łatwe")}</span><span>${esc(DIET[r.diet] || "")}</span><span>${r.meal.join(" / ")}</span></div></div>
     </div>
     <div class="summary">
       <div class="price-line" style="margin-top:0"><span class="price-big">${fmtPLN(plan.total)}</span>
         <span class="muted">${fmtPLN(plan.perServing)} / porcja · ${porcje(sheet.servings)}</span></div>
       <div class="price-line" style="margin-top:6px">${plan.saved > 0.05 ? `<span class="pill save">Oszczędzasz ${fmtPLN(plan.saved)} (${plan.promoCount} ${plan.promoCount === 1 ? "promocja" : plan.promoCount < 5 ? "promocje" : "promocji"})</span>` : `<span class="pill warn">Bez promocji — ceny regularne</span>`}</div>
       <div class="storetabs" role="tablist" aria-label="Gdzie kupić">${tabs.map((t) => `<button role="tab" data-store="${t.id}" class="${t.id === sheet.store ? "on" : ""}" aria-selected="${t.id === sheet.store}">
-        ${t.id === "mix" ? "🧺 Najtaniej" : `<i style="background:${STORES[t.id].color}"></i>${STORES[t.id].name}`} <small>${fmtPLN(t.p.total)}</small></button>`).join("")}</div>
+        ${t.id === "mix" ? `${icon("basket")}Najtaniej` :`<i style="background:${STORES[t.id].color}"></i>${STORES[t.id].name}`} <small>${fmtPLN(t.p.total)}</small></button>`).join("")}</div>
       <p class="muted" style="font-size:12.5px;margin:8px 2px 0">${(() => {
         const pay = checkoutCost(plan);
         return pay > plan.total + 0.5
@@ -258,10 +278,10 @@ function renderSheet() {
     ${r.pantry?.length ? `<div class="sec-h"><span>Z szafki (nie liczymy)</span></div><div class="pantry">${r.pantry.map((p) => `<span>${esc(p)}</span>`).join("")}</div>` : ""}
     <div class="sec-h"><span>Przygotowanie</span><span>dotknij krok = zrobione</span></div>
     <ol class="steps">${r.steps.map((s, i) => `<li data-step="${i}" class="${sheet.done.has(i) ? "done" : ""}">${esc(s)}</li>`).join("")}</ol>
-    ${r.tip ? `<div class="tip">💡 ${esc(r.tip)}</div>` : ""}
+    ${r.tip ? `<div class="tip">${icon("bulb")}<span>${esc(r.tip)}</span></div>` : ""}
     <div class="sheet-actions">
-      <button class="btn primary" id="copyList">📋 Lista zakupów</button>
-      <button class="btn ghost" id="shareRecipe">↗ Udostępnij</button>
+      <button class="btn primary" id="copyList">${icon("list")}Lista zakupów</button>
+      <button class="btn ghost" id="shareRecipe">${icon("share")}Udostępnij</button>
     </div>`;
 }
 
@@ -345,7 +365,7 @@ function renderDeals() {
           <div class="sub2">${storeDot(o.store)}${o.package ? `<span>${esc(o.package)}</span>` : ""}<span>${validText(o)}</span>
           ${o.url ? `<a class="link" href="${esc(o.url)}" target="_blank" rel="noopener">gazetka ↗</a>` : ""}</div></div>
         <div class="pr">${o.price != null ? `<b>${fmtPLN(o.price)}${o.price_per === "kg" ? "<small>/kg</small>" : ""}</b>` : `<b style="font-size:14px">${esc(o.mechanic || "promo")}</b>`}${o.regular_price ? `<s>${fmtPLN(o.regular_price)}</s>` : ""}</div>
-        ${o.discount || conds.length ? `<div class="tags">${o.discount ? `<span class="tag hot">−${o.discount}%</span>` : ""}${conds.map((c) => `<span class="tag ${c.startsWith("🔑") ? "app" : ""}">${c}</span>`).join("")}</div>` : ""}
+        ${o.discount || conds.length ? `<div class="tags">${o.discount ? `<span class="tag hot">−${o.discount}%</span>` : ""}${condTags(conds)}</div>` : ""}
       </div>`;
     }).join("") + `</section>`;
   }
@@ -368,7 +388,7 @@ function renderInfo() {
     else if (current.length) badge = `<span class="badge">${oferty(n)}</span>`;
     else if (s?.mode === "manual") badge = `<span class="badge manual">ręcznie</span>`;
     else if (s) badge = `<span class="badge manual">${s.leaflets?.length ? "brak aktualnych gazetek" : "brak gazetek"}</span>`;
-    const lfs = current.map((l) => `<small>📰 ${l.url ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>` : esc(l.title)} · ${ddmm(l.valid_from)}–${ddmm(l.valid_to)}</small>`).join("");
+    const lfs = current.map((l) => `<small>${icon("leaflet")}${l.url ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>` : esc(l.title)} · ${ddmm(l.valid_from)}–${ddmm(l.valid_to)}</small>`).join("");
     return `<div class="src"><div class="st">${storeDot(id)}${badge}</div>${lfs}${s?.note ? `<small>${esc(s.note)}</small>` : ""}${s?.error ? `<small>${esc(s.error)}</small>` : ""}${s?.stale ? `<small>Pokazujemy wcześniej pobrane oferty.</small>` : ""}</div>`;
   }).join("");
   $("#info").innerHTML = `

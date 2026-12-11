@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#E8552B"/>
-<circle cx="166" cy="166" r="76" fill="#FFFFFF"/><circle cx="166" cy="166" r="44" fill="#FBD3C2"/><circle cx="346" cy="346" r="76" fill="#FFFFFF"/><circle cx="346" cy="346" r="44" fill="#FBD3C2"/>
-<g transform="rotate(45 256 256)" fill="#FFC93C"><rect x="219" y="62" width="16" height="96" rx="8"/><rect x="248" y="62" width="16" height="96" rx="8"/><rect x="277" y="62" width="16" height="96" rx="8"/><path d="M219 140H293V156C293 192 272 204 266 220V240H246V220C240 204 219 192 219 156Z"/><path d="M246 236H266L276 416Q277 448 256 448Q235 448 236 416Z"/></g>
+<rect width="512" height="512" rx="112" fill="#1E5A44"/>
+<circle cx="166" cy="166" r="76" fill="#FFFFFF"/><circle cx="166" cy="166" r="44" fill="#CFE3D7"/><circle cx="346" cy="346" r="76" fill="#FFFFFF"/><circle cx="346" cy="346" r="44" fill="#CFE3D7"/>
+<g transform="rotate(45 256 256)" fill="#F5C542"><rect x="219" y="62" width="16" height="96" rx="8"/><rect x="248" y="62" width="16" height="96" rx="8"/><rect x="277" y="62" width="16" height="96" rx="8"/><path d="M219 140H293V156C293 192 272 204 266 220V240H246V220C240 204 219 192 219 156Z"/><path d="M246 236H266L276 416Q277 448 256 448Q235 448 236 416Z"/></g>
 </svg>
