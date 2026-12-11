@@ -273,6 +273,10 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   daniem, „Pokaż wszystkie” — 204 karty, wszystkie z miniaturą, filtr „do 20 min” — 35 kart + karta
   dnia, przepisy śledzia w śmietanie i sałatki gyros w obu trybach). Nowe dania w rankingu: dziś 9
   w pierwszej dwunastce, jutro 8.
+- Na żywo (commit 65d5ac0, wdrożenie ok. 15 s): 205 przepisów, 205 zdjęć w `photos.json`, 71 składników,
+  2020 ofert; w czystym Chrome karta dnia ze zdjęciem (kurczak w sosie koperkowym), „Pokaż wszystkie” —
+  204 karty z miniaturą, 0 emoji, widoczne miniatury wczytane, SW aktywny; przepis gołąbków ze zdjęciem.
+  Podglądy: `cache/zdjecia_nowe109.jpg`, `cache/zrzuty_205_przepisow.jpg`.
 
 ## Do zrobienia / pomysły
 
