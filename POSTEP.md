@@ -182,7 +182,12 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   światło z okna, kąt 45°) + opis każdego dania po angielsku; seed z crc32 id (stały, powtarzalny).
 - Wynik: `app/img/dania/<id>.webp` 960x528 i `<id>-m.webp` 192x192 (kwadrat ze środka), surowe PNG
   w `cache/zdjecia/` (poza gitem). `app/data/photos.json` = lista dań ze zdjęciem; danie bez zdjęcia
-  (albo gdy obrazek się nie wczyta, np. offline) pokazuje emoji.
+  (albo gdy obrazek się nie wczyta, np. offline) pokazuje emoji. Zdjęcie ma 56/56 dań, razem 2,1 MB
+  (średnio 34 KB duże + 4,5 KB miniatura, największe 52 KB); całość ok. 17 minut.
+- Przejrzane wszystkie: trzy wymagały dokładniejszego opisu i drugiego podejścia (`--only`): pizza na tortilli
+  wyszła złożona jak wrap, naleśniki z pomarańczowym nadzieniem zamiast twarogu, tortellini jak świderki.
+  Przy nowym daniu zawsze obejrzeć zdjęcie, zanim trafi do aplikacji. Podgląd wszystkich naraz:
+  `cache/zdjecia_wszystkie.jpg` (poza gitem).
 - Aplikacja: zdjęcie na całą szerokość u góry karty dnia (16:9, na szerokim ekranie 2:1), miniatura 84 px
   na liście, zaokrąglone zdjęcie nad tytułem przepisu. W Info dopisek, że zdjęcia są poglądowe (z AI).
   `sw.js` `ozp-v6`: zdjęcia „najpierw pamięć” (nie ma ich w SHELL, pobierają się, gdy danie pojawi się
@@ -190,7 +195,10 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   brak osieroconych plików, rozmiary plików).
 - Nowy przepis: dopisz opis w `zdjecia_dan.json`, uruchom ComfyUI i `tools/zdjecia_dan.py` (robi tylko
   brakujące). Inne ujęcie dania: `"seed": <liczba>` przy opisie i `--only <id>`; potem podbić `VERSION`
-  w `sw.js`, bo zdjęcia są w pamięci telefonu na stałe.
+  w `sw.js`, bo zdjęcia są w pamięci telefonu na stałe. Po wszystkim zamknąć ComfyUI (trzyma kilka GB VRAM).
+- Sprawdzone: pytest 39 (w tym 4 nowe), testy silnika 8/8, zrzuty w obu trybach (karta dnia, lista, przepis,
+  Info), szeroki ekran (dwie kolumny, zdjęcie 2:1), konsola bez błędów; commit 7e5a35c, strona na żywo
+  w czystym Chrome: zdjęcia się wczytują, SW aktywny z pamięcią `ozp-v6`.
 
 ## Do zrobienia / pomysły
 
