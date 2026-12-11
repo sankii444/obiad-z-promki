@@ -406,8 +406,8 @@
    ],
    "steps": [
     "Rozgrzej piekarnik do 200°C. Ugotuj makaron w osolonej wodzie 2 minuty krócej niż podano na opakowaniu.",
-    "Podziel brokuł na małe różyczki i gotuj w tym samym garnku przez 4 minuty; odcedź.",
-    "W garnku rozpuść 15 g masła, wmieszaj mąkę i podgrzewaj minutę.",
+    "Podziel brokuł na małe różyczki i wrzuć do garnka z makaronem na ostatnie 4 minuty gotowania; odcedź razem.",
+    "W garnku rozpuść 15 g masła, wmieszaj 1 łyżkę mąki i podgrzewaj minutę.",
     "Stopniowo wlewaj mleko, mieszając; gotuj 3–4 minuty, aż sos zgęstnieje. Dopraw pieprzem i dodaj połowę startego sera.",
     "Wymieszaj sos z makaronem i brokułem, przełóż do naczynia żaroodpornego i posyp resztą sera.",
     "Zapiekaj 15–18 minut, aż ser się roztopi i lekko zarumieni."
@@ -807,6 +807,7 @@
    ],
    "pantry": [
     "olej",
+    "sól",
     "pieprz",
     "miód",
     "woda"
@@ -867,11 +868,11 @@
     "olej",
     "sól",
     "pieprz",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda"
    ],
    "steps": [
-    "Pokrój cebulę i pieczarki; zagotuj 700 ml wody z kostką rosołową, około 5 minut.",
+    "Pokrój cebulę i pieczarki; zagotuj 700 ml wody z kostką warzywną, około 5 minut.",
     "Rozgrzej odrobinę oleju na patelni i smaż cebulę 3 minuty.",
     "Dodaj pieczarki i smaż 5 minut, aż odparuje większość wody.",
     "Wsyp ryż i mieszaj przez minutę.",
@@ -1366,7 +1367,7 @@
     {
      "id": "smietana",
      "qty": 100,
-     "amount": "100 ml (mały kleks na porcję)",
+     "amount": "100 ml śmietany do podania",
      "optional": false
     }
    ],
@@ -1448,7 +1449,7 @@
     "Dodaj pomidory, sól, pieprz, paprykę mieloną i majeranek.",
     "Duś bez przykrycia 15–17 minut, aż warzywa zmiękną, a sos zgęstnieje."
    ],
-   "tip": "Leczo można schować do lodówki i odgrzać następnego dnia; podawaj samo albo z pieczywem, jeśli masz je z listy."
+   "tip": "Leczo można schować do lodówki i odgrzać następnego dnia; podawaj samo albo z pieczywem."
   },
   {
    "id": "gulasz-z-kielbasy-papryka-ziemniaki",
@@ -1509,7 +1510,7 @@
    "steps": [
     "Pokrój kiełbasę w plasterki, ziemniaki w kostkę, a cebulę i paprykę w kawałki (8 minut).",
     "Podsmaż kiełbasę i cebulę w garnku 5 minut.",
-    "Dodaj paprykę, ziemniaki, koncentrat, przyprawy i 350 ml wody.",
+    "Dodaj paprykę, ziemniaki, koncentrat i 350 ml wody; dopraw solą, pieprzem, papryką mieloną i majerankiem.",
     "Przykryj i gotuj na małym ogniu 22–25 minut, mieszając co kilka minut, aż ziemniaki zmiękną.",
     "Jeśli sos jest zbyt rzadki, gotuj bez przykrycia 2–3 minuty."
    ],
@@ -1535,7 +1536,7 @@
     {
      "id": "fasola",
      "qty": 480,
-     "amount": "2 małe puszki fasoli, po odsączeniu ok. 240 g każda",
+     "amount": "2 puszki fasoli (po odsączeniu ok. 240 g każda)",
      "optional": false
     },
     {
@@ -2344,13 +2345,13 @@
     "sól",
     "pieprz",
     "musztarda",
-    "czosnek"
+    "czosnek granulowany"
    ],
    "steps": [
     "Pokrój kurczaka w paski, dopraw solą i pieprzem.",
     "Usmaż kurczaka na odrobinie oleju, aż będzie gotowy w środku — 8–10 minut.",
     "Pokrój chleb w kostkę i podsmaż na tej samej patelni na chrupko — 4–5 minut.",
-    "Wymieszaj jogurt z łyżeczką musztardy, odrobiną czosnku, solą i pieprzem.",
+    "Wymieszaj jogurt z łyżeczką musztardy, odrobiną czosnku granulowanego, solą i pieprzem.",
     "Porwij sałatę, dodaj kurczaka i grzanki, polej sosem i posyp startym serem."
    ],
    "tip": "Sos jogurtowy jest tańszą i lżejszą alternatywą dla gotowego sosu cezar."
@@ -2422,7 +2423,7 @@
     "Skrop oliwą, dopraw pieprzem i oregano; sól dodaj oszczędnie.",
     "Podawaj z bułkami."
    ],
-   "tip": "Pokrojone warzywa i fetę można kupić z promocji, ale sałatkę najlepiej zjeść od razu."
+   "tip": "Fetę i warzywa kupuj z promocji, a sałatkę jedz od razu — pokrojone warzywa szybko puszczają sok."
   },
   {
    "id": "zupa-pomidorowa-z-makaronem",
@@ -2477,16 +2478,16 @@
     "sól",
     "pieprz",
     "cukier",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda"
    ],
    "steps": [
     "Posiekaj cebulę i zetrzyj marchew — 5 minut.",
     "Podsmaż cebulę w garnku na odrobinie oleju — 3 minuty.",
-    "Dodaj marchew, pomidory, 700 ml wody i kostkę rosołową.",
+    "Dodaj marchew, pomidory, 700 ml wody i kostkę warzywną.",
     "Gotuj zupę — 15 minut.",
     "Dodaj makaron i gotuj do miękkości według czasu na opakowaniu.",
-    "Zdejmij garnek z ognia, zahartuj śmietanę kilkoma łyżkami zupy i wmieszaj. Dopraw."
+    "Zdejmij garnek z ognia, zahartuj śmietanę kilkoma łyżkami zupy i wmieszaj. Dopraw solą, pieprzem i szczyptą cukru."
    ],
    "tip": "Użyj małego makaronu, który można ugotować bezpośrednio w zupie, oszczędzając drugi garnek."
   },
@@ -2543,13 +2544,13 @@
     "olej",
     "sól",
     "pieprz",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda"
    ],
    "steps": [
     "Pokrój brokuł na różyczki, obierz i pokrój ziemniaki oraz posiekaj cebulę — 7 minut.",
     "W garnku podsmaż cebulę na odrobinie oleju — 3 minuty.",
-    "Dodaj brokuł, ziemniaki, kostkę rosołową i 700 ml wody.",
+    "Dodaj brokuł, ziemniaki, kostkę warzywną i 700 ml wody.",
     "Gotuj pod przykryciem, aż warzywa zmiękną — około 18 minut.",
     "Zblenduj zupę na gładko, wlej mleko i dopraw solą oraz pieprzem.",
     "Pokrój chleb w kostkę i podsmaż na suchej patelni na chrupko — 4–5 minut. Podaj z zupą."
@@ -2576,25 +2577,25 @@
     {
      "id": "ziemniaki",
      "qty": 350,
-     "amount": "ok. 2–3 ziemniaki",
+     "amount": "2–3 ziemniaki (ok. 350 g)",
      "optional": false
     },
     {
      "id": "ogorki_kiszone",
      "qty": 180,
-     "amount": "ok. 3–4 ogórki",
+     "amount": "3–4 ogórki kiszone (ok. 180 g)",
      "optional": false
     },
     {
      "id": "marchew",
      "qty": 90,
-     "amount": "1 marchew",
+     "amount": "1 marchew (ok. 90 g)",
      "optional": false
     },
     {
      "id": "cebula",
      "qty": 60,
-     "amount": "½ cebuli",
+     "amount": "½ cebuli (ok. 60 g)",
      "optional": false
     },
     {
@@ -2608,14 +2609,14 @@
     "olej",
     "sól",
     "pieprz",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda",
     "koperek suszony"
    ],
    "steps": [
     "Obierz ziemniaki i marchew; pokrój je w małą kostkę, a cebulę posiekaj (7 minut).",
     "W garnku rozgrzej olej i zeszklij cebulę (3 minuty).",
-    "Dodaj ziemniaki, marchew, kostkę rosołową i 900 ml wody; gotuj pod przykryciem (20 minut).",
+    "Dodaj ziemniaki, marchew, kostkę warzywną i 900 ml wody; gotuj pod przykryciem (20 minut).",
     "Zetrzyj ogórki kiszone na tarce, dodaj do garnka i gotuj (7 minut).",
     "Zahartuj śmietanę kilkoma łyżkami gorącej zupy, wlej do garnka; dopraw pieprzem i koperkiem (3 minuty)."
    ],
@@ -2648,19 +2649,19 @@
     {
      "id": "marchew",
      "qty": 180,
-     "amount": "2 marchewki",
+     "amount": "2 marchewki (ok. 180 g)",
      "optional": false
     },
     {
      "id": "cebula",
      "qty": 120,
-     "amount": "1 cebula",
+     "amount": "1 cebula (ok. 120 g)",
      "optional": false
     },
     {
      "id": "czosnek",
      "qty": 5,
-     "amount": "1 mały ząbek",
+     "amount": "1 mały ząbek czosnku (ok. 5 g)",
      "optional": false
     }
    ],
@@ -2668,15 +2669,14 @@
     "olej",
     "sól",
     "pieprz",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda",
-    "kumin suszony",
     "papryka mielona"
    ],
    "steps": [
     "Posiekaj cebulę i czosnek, a marchew pokrój w cienkie plasterki (6 minut).",
     "Rozgrzej olej w garnku; podsmaż cebulę i marchew (5 minut).",
-    "Dodaj czosnek, soczewicę, kostkę rosołową i 750 ml wody (2 minuty).",
+    "Dodaj czosnek, soczewicę, kostkę warzywną i 750 ml wody (2 minuty).",
     "Gotuj pod przykryciem, aż soczewica i marchew zmiękną (20 minut).",
     "Rozgnieć zupę tłuczkiem lub zmiksuj, jeśli masz blender; dopraw solą, pieprzem i papryką (2 minuty)."
    ],
@@ -2715,7 +2715,7 @@
     {
      "id": "cebula",
      "qty": 120,
-     "amount": "1 cebula",
+     "amount": "1 cebula (ok. 120 g)",
      "optional": false
     }
    ],
@@ -2886,7 +2886,7 @@
     {
      "id": "czosnek",
      "qty": 5,
-     "amount": "1 mały ząbek",
+     "amount": "1 mały ząbek czosnku (ok. 5 g)",
      "optional": false
     }
    ],
@@ -2953,12 +2953,12 @@
     "sól",
     "pieprz",
     "woda",
-    "czosnek suszony"
+    "czosnek granulowany"
    ],
    "steps": [
     "Zagotuj osoloną wodę w garnku i ugotuj kopytka zgodnie z czasem na opakowaniu (5 minut).",
     "Odcedź kopytka, zostawiając 2 łyżki wody z gotowania (2 minuty).",
-    "W tym samym garnku rozpuść masło, dodaj szpinak i czosnek suszony; podgrzewaj, aż szpinak zmięknie (5 minut).",
+    "W tym samym garnku rozpuść masło, dodaj szpinak i czosnek granulowany; podgrzewaj, aż szpinak zmięknie (5 minut).",
     "Dodaj kopytka i zachowaną wodę, wymieszaj i dopraw pieprzem (3 minuty).",
     "Zetrzyj ser żółty na wierzch i podgrzewaj pod przykryciem, aż się rozpuści (3 minuty)."
    ],
@@ -3147,7 +3147,7 @@
     "oliwa",
     "sól",
     "pieprz",
-    "natka/koperek suszony",
+    "natka suszona",
     "chili"
    ],
    "steps": [
@@ -3208,7 +3208,7 @@
     "sól",
     "pieprz",
     "mąka",
-    "czosnek",
+    "czosnek granulowany",
     "papryka mielona"
    ],
    "steps": [
@@ -3216,7 +3216,7 @@
     "Drobno posiekaj cebulę i wymieszaj z ciecierzycą, jajkiem, 2 łyżkami mąki, solą, pieprzem i papryką.",
     "Uformuj 6 małych kotletów; jeśli masa jest zbyt luźna, dodaj jeszcze łyżkę mąki.",
     "Rozgrzej olej na patelni i smaż kotlety po 4–5 minut z każdej strony, aż się zarumienią.",
-    "Wymieszaj jogurt z odrobiną soli, pieprzu i szczyptą suszonego czosnku.",
+    "Wymieszaj jogurt z odrobiną soli, pieprzu i szczyptą czosnku granulowanego.",
     "Podawaj kotlety z sosem jogurtowym."
    ],
    "tip": "Niewykorzystaną połowę ciecierzycy przełóż do zamkniętego pojemnika i zużyj następnego dnia."
@@ -3646,7 +3646,7 @@
     {
      "id": "majonez",
      "qty": 20,
-     "amount": "1⅓ łyżki majonezu (20 ml)",
+     "amount": "1 czubata łyżka majonezu (ok. 20 ml)",
      "optional": false
     },
     {
@@ -4108,7 +4108,7 @@
     }
    ],
    "pantry": [
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda",
     "olej",
     "sól",
@@ -4116,7 +4116,7 @@
    ],
    "steps": [
     "Podziel kalafior na różyczki i pokrój ziemniaka w kostkę; zajmie to około 5 minut.",
-    "Włóż warzywa do garnka, zalej wodą tak, by je przykryła, dodaj kostkę rosołową i gotuj 20 minut.",
+    "Włóż warzywa do garnka, zalej wodą tak, by je przykryła, dodaj kostkę warzywną i gotuj 20 minut.",
     "W międzyczasie pokrój chleb w kostkę i podsmaż na odrobinie oleju na patelni przez 5 minut.",
     "Gdy warzywa zmiękną, odlej część wywaru do kubka i rozgnieć je dokładnie widelcem w garnku.",
     "Wlej mleko, dopraw pieprzem i solą, a w razie potrzeby dolej wywaru; podgrzewaj 2 minuty.",
@@ -4301,7 +4301,7 @@
    "steps": [
     "Pokrój kiełbasę i cebulę, a ziemniaki oraz marchew obierz i pokrój w kostkę.",
     "W garnku rozgrzej odrobinę oleju i smaż kiełbasę z cebulą 5 minut.",
-    "Dodaj ziemniaki, marchew, kostkę rosołową i 900 ml wody; gotuj 15 minut.",
+    "Dodaj ziemniaki, marchew, kostkę rosołową, liść laurowy i 900 ml wody; gotuj 15 minut.",
     "Dodaj posiekaną kapustę kiszoną i majeranek.",
     "Gotuj pod przykryciem 25 minut, aż warzywa będą miękkie; dopraw pieprzem i w razie potrzeby solą."
    ],
@@ -4385,7 +4385,7 @@
     "obiad"
    ],
    "diet": "mieso",
-   "time": 60,
+   "time": 45,
    "servings": 2,
    "level": "średnie",
    "emoji": "🥩",
@@ -4491,13 +4491,13 @@
     "olej",
     "sól",
     "pieprz",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda"
    ],
    "steps": [
     "Pokrój por i cebulę w plasterki, a obrane ziemniaki w kostkę.",
     "W garnku rozgrzej olej i smaż por z cebulą 5 minut.",
-    "Dodaj ziemniaki, kostkę rosołową i 750 ml wody.",
+    "Dodaj ziemniaki, kostkę warzywną i 750 ml wody.",
     "Gotuj pod przykryciem 20 minut, aż ziemniaki będą miękkie.",
     "Zdejmij garnek z ognia, dodaj śmietanę i zblenduj na krem; dopraw solą i pieprzem."
    ],
@@ -4749,13 +4749,13 @@
     "olej",
     "sól",
     "pieprz",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda"
    ],
    "steps": [
     "Pokrój cebulę i ziemniaka w kostkę.",
     "W garnku rozgrzej olej i smaż cebulę 3 minuty.",
-    "Dodaj ziemniaka, groszek, 500 ml wody i kostkę rosołową; gotuj 15 minut.",
+    "Dodaj ziemniaka, groszek, 500 ml wody i kostkę warzywną; gotuj 15 minut.",
     "Zblenduj zupę, wmieszaj mleko i dopraw solą oraz pieprzem.",
     "Pokrój chleb w kostkę i podsmaż na suchej patelni 3–4 minuty; podaj z zupą."
    ],
@@ -5046,6 +5046,7 @@
    ],
    "pantry": [
     "olej",
+    "sól",
     "pieprz"
    ],
    "steps": [
@@ -5444,7 +5445,6 @@
     "sól",
     "pieprz",
     "papryka mielona",
-    "kumin",
     "chili"
    ],
    "steps": [
@@ -5507,6 +5507,7 @@
    "pantry": [
     "miód",
     "olej",
+    "sól",
     "pieprz",
     "woda"
    ],
@@ -6316,12 +6317,12 @@
     "sól",
     "pieprz",
     "woda",
-    "kostka rosołowa",
+    "kostka warzywna",
     "papryka mielona"
    ],
    "steps": [
     "Nagrzej piekarnik do 220°C. Papryki przekrój i usuń gniazda, pomidory przekrój na pół, cebulę obierz i pokrój. Ułóż warzywa na blasze, skrop olejem i piecz 25 minut.",
-    "Przełóż upieczone warzywa do garnka. Dodaj posiekany czosnek, 500 ml wody i pół kostki rosołowej.",
+    "Przełóż upieczone warzywa do garnka. Dodaj posiekany czosnek, 500 ml wody i pół kostki warzywnej.",
     "Gotuj 8 minut na małym ogniu, dopraw solą, pieprzem i papryką mieloną.",
     "Zmiksuj warzywa blenderem na gładki krem (bez blendera rozgnieć je dokładnie tłuczkiem); gotuj jeszcze 2 minuty.",
     "Bułki pokrój w kostkę i podsmaż na suchej patelni 4–5 minut. Podaj z zupą."
@@ -6381,12 +6382,12 @@
     "sól",
     "pieprz",
     "woda",
-    "kostka rosołowa"
+    "kostka warzywna"
    ],
    "steps": [
     "Pieczarki pokrój w plasterki, cebulę posiekaj, a ziemniaki obierz i pokrój w kostkę.",
     "W garnku rozgrzej olej. Smaż cebulę i pieczarki 7 minut, aż odparuje większość wody.",
-    "Dodaj ziemniaki, 800 ml wody i kostkę rosołową. Gotuj 12 minut.",
+    "Dodaj ziemniaki, 800 ml wody i kostkę warzywną. Gotuj 12 minut.",
     "Wsyp makaron i gotuj tyle minut, ile podano na opakowaniu, zwykle 7–9.",
     "Zdejmij garnek z ognia, wmieszaj śmietanę i dopraw pieprzem oraz solą."
    ],
@@ -6451,13 +6452,13 @@
     "sól",
     "pieprz",
     "woda",
-    "kostka rosołowa",
+    "kostka warzywna",
     "oregano"
    ],
    "steps": [
     "Posiekaj cebulę, marchew pokrój w drobną kostkę, a cukinię w półplasterki.",
     "Rozgrzej olej w garnku i smaż cebulę z marchewką 4 minuty.",
-    "Dodaj cukinię, pomidory, 700 ml wody, pół kostki rosołowej i oregano. Gotuj 15 minut.",
+    "Dodaj cukinię, pomidory, 700 ml wody, pół kostki warzywnej i oregano. Gotuj 15 minut.",
     "Wsyp makaron i gotuj zgodnie z czasem podanym na opakowaniu.",
     "Dodaj odsączoną fasolę, podgrzewaj 3 minuty i dopraw solą oraz pieprzem."
    ],
@@ -6509,12 +6510,12 @@
     "sól",
     "pieprz",
     "woda",
-    "kostka rosołowa",
+    "kostka warzywna",
     "koperek suszony"
    ],
    "steps": [
     "Podziel kalafior na małe różyczki. Ziemniaki i marchew obierz, pokrój w kostkę.",
-    "Włóż warzywa do garnka, zalej 900 ml wody i dodaj kostkę rosołową.",
+    "Włóż warzywa do garnka, zalej 900 ml wody i dodaj kostkę warzywną.",
     "Gotuj pod przykryciem 20–25 minut, aż ziemniaki i kalafior zmiękną.",
     "Wlej mleko, dodaj suszony koperek i podgrzewaj 2 minuty bez mocnego gotowania.",
     "Dopraw solą i pieprzem, podziel na porcje."
@@ -6582,7 +6583,7 @@
     "Ugotuj ryż w garnku według instrukcji na opakowaniu, odcedź i odstaw.",
     "Kurczaka pokrój w cienkie paski, pieczarki w plasterki.",
     "W tym samym garnku rozgrzej olej i smaż kurczaka 5 minut, mieszając.",
-    "Dodaj pieczarki i smaż 3 minuty. Wlej 400 ml wody oraz mleczko kokosowe.",
+    "Dodaj pieczarki i smaż 3 minuty. Wlej 400 ml wody i mleczko kokosowe, dodaj pół kostki rosołowej.",
     "Dodaj sos sojowy, szczyptę curry i chili. Gotuj 10 minut, aż kurczak będzie całkowicie ugotowany.",
     "Dopraw do smaku i podaj z ryżem."
    ],
@@ -6637,15 +6638,14 @@
     }
    ],
    "pantry": [
-    "olej",
     "sól",
     "pieprz",
     "woda",
-    "kostka rosołowa"
+    "kostka warzywna"
    ],
    "steps": [
     "Ziemniaki obierz i pokrój w małą kostkę. Jajka włóż do garnka z wodą i gotuj 9 minut od zagotowania, potem wyjmij.",
-    "Do tego samego garnka wlej 700 ml świeżej wody, dodaj pół kostki rosołowej i ziemniaki. Gotuj 12 minut.",
+    "Do tego samego garnka wlej 700 ml świeżej wody, dodaj pół kostki warzywnej i ziemniaki. Gotuj 12 minut.",
     "Dodaj szpinak oraz posiekany ząbek czosnku i gotuj 4 minuty.",
     "Wlej mleko, podgrzewaj 2 minuty i dopraw solą oraz pieprzem.",
     "Obierz jajka, przekrój na połówki i podaj z zupą."
@@ -7804,14 +7804,14 @@
     "olej",
     "sól",
     "pieprz",
-    "kostka rosołowa",
+    "kostka warzywna",
     "woda"
    ],
    "steps": [
     "Posiekaj cebulę i pokrój pieczarki.",
     "Podsmaż cebulę w garnku na oleju przez 3 minuty.",
     "Dodaj pieczarki i smaż 6 minut, aż zmiękną.",
-    "Wsyp pęczak i wymieszaj; stopniowo wlewaj 600 ml gorącej wody z rozpuszczoną kostką rosołową.",
+    "Wsyp pęczak i wymieszaj; stopniowo wlewaj 600 ml gorącej wody z rozpuszczoną kostką warzywną.",
     "Gotuj pod przykryciem 30–35 minut, mieszając co kilka minut; w razie potrzeby dolej trochę wody.",
     "Dopraw pieprzem i solą, a na koniec wmieszaj ser."
    ],
@@ -10183,7 +10183,7 @@
     {
      "id": "majonez",
      "qty": 30,
-     "amount": "2 łyżki majonezu",
+     "amount": "2 łyżki majonezu (30 ml)",
      "optional": false
     }
    ],
