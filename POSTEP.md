@@ -137,6 +137,37 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   początkowego”, więc po zmianie ikony trzeba usunąć aplikację z ekranu i dodać ją ponownie; Android
   i komputer podmieniają ikonę same po aktualizacji manifestu.
 
+## 2026-12-11 — nowy wygląd: kolory „Bazylia” i pasek-kapsuła
+
+- Prośba: „bardziej estetyczny i inna kolorystyka”, potem „inny rozstaw ikonek” na dolnym pasku. Wybór
+  użytkownika („Tak, polecany”) spośród 4 zestawów kolorów (Bazylia, Bakłażan, Limonka, Malina)
+  i 4 układów paska (dotychczasowy, Kapsuła, Środek, Zwarty): **Bazylia + Kapsuła**.
+- Kolory są w zmiennych CSS (`styles.css`): tło #F3F0E8, karty #FFF, marka #1E5A44, akcent #F5C542
+  (główny przycisk i oszczędność w karcie dnia, znaczniki rabatów); ciemny tryb: tło #0E1411,
+  marka #3F9A72, karta dnia #1C4A39. Kolory sklepów (kropki) bez zmian.
+- Wygląd: lżejsze fonty (600–700 zamiast 800–900), cienie zamiast obwódek, karta „Pomysł na dziś”
+  w jednolitym kolorze marki z żółtym przyciskiem, spokojniejsze kafelki dni.
+- Ikony interfejsu to obrysy SVG (`ICONS` i `icon()` w `app.js`, pasek w `index.html`); emoji zostały tylko
+  przy jedzeniu (dania, kategorie). `offerConditions()` zwraca `{t, app}` zamiast tekstu z 🔑, a `condTags()`
+  rysuje znaczniki (warunek z aplikacją sklepu dostaje ikonę klucza).
+- Dolny pasek: wyśrodkowana, pływająca kapsuła; otwarta sekcja wypełniona kolorem marki z podpisem,
+  pozostałe same ikony (podpis ukryty tylko wizualnie, czytnik ekranu go odczyta; `title` na przyciskach).
+  `--tabbar: 70px` (kapsuła 56 px + 14 px od dołu): od tego liczą się dolny odstęp treści i toast.
+- Ikona przekolorowana (`make_icons.py`: tło #1E5A44, środek talerzy #CFE3D7, widelec #F5C542). Manifest:
+  `theme_color` i `background_color` #F3F0E8; `theme-color` w `index.html` osobno dla jasnego (#F3F0E8)
+  i ciemnego trybu (#0E1411). `sw.js`: `ozp-v5`. Na iPhonie nowa ikona pojawi się dopiero po usunięciu
+  i ponownym dodaniu aplikacji do ekranu początkowego.
+- Sprawdzone: pytest 35, testy silnika 8/8, zrzuty wszystkich ekranów w obu trybach, strona na żywo
+  w czystym Chrome (SW aktywny, cache `ozp-v5`). W panelu przeglądarki Claude rejestracja SW na stronie
+  na żywo kończy się błędem „An unknown error occurred when fetching the script”: to sprawa panelu,
+  bo lokalnie i w zwykłym Chrome działa.
+- `tools/zrzuty.mjs`: `node tools/zrzuty.mjs <katalog poza repo> <zadania.json>` robi zrzuty 390x844 @2x
+  przez Chrome DevTools (zadanie: `name`, `url`, `scheme` light/dark, opcjonalnie `wait`, `eval`, `delay`).
+  Zwykłe `chrome --headless --screenshot` się nie nadaje (okno ma min. ok. 500 px szerokości), a zrzut
+  strony z kilkoma iframe'ami bywa pusty.
+- Uwaga przy edycji skryptem: `Path.write_text` w Windows zapisuje CRLF. `styles.css` i `app.js` mają CRLF,
+  reszta plików LF, więc zapisywać `write_bytes` albo narzędziem Edit.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
