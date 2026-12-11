@@ -396,14 +396,63 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   occurred when fetching the script”, choć sw.js zwraca 200). Na localhost rejestruje się normalnie, więc to
   ograniczenie panelu, a nie aplikacji.
 
+## 2026-12-11 (noc, 3) — sycące obiady
+
+- 11 lekkich obiadów (ok. 210–360 kcal na porcję) dostało tani dodatek pasujący do dania. Id przepisów bez
+  zmian (od nich zależą zdjęcia), zmieniły się nazwy:
+
+  | Danie (nowa nazwa) | Dodatek | kcal | Białko | Koszt porcji* |
+  |---|---|---|---|---|
+  | Zupa ogórkowa z ziemniakami | 4 kromki chleba, ziemniaki 350 → 400 g | 307 → 576 | 5 → 14 g | 2,10 → 3,18 zł |
+  | Placki z cukinii z fetą i sosem czosnkowym | 100 g fety w masie, mąka w gramach | 240 → 475 | 12 → 23 g | 4,39 → 5,76 zł |
+  | Kotlety z ciecierzycy z kuskusem i sosem jogurtowym | 120 g kuskusu | 340 → 550 | 15 → 22 g | 2,49 → 3,24 zł |
+  | Zupa krem z kalafiora z serem i grzankami | ser topiony, 3 kromki na grzanki | 350 → 515 | 12 → 19 g | 3,14 → 4,73 zł |
+  | Kalafior zapiekany z ziemniakami i serem | 400 g ziemniaków w naczyniu | 324 → 535 | 18 → 24 g | 4,59 → 5,29 zł |
+  | Zupa krem z pora i ziemniaków z grzanką z serem | grzanki z serem z patelni | 334 → 588 | 7 → 19 g | 2,78 → 4,33 zł |
+  | Barszcz czerwony z ziemniakami i fasolą | puszka fasoli, śmietana | 329 → 512 | 7 → 16 g | 1,50 → 3,11 zł |
+  | Zupa z ciecierzycy z makaronem i szpinakiem | 100 g drobnego makaronu | 307 → 482 | 13 → 19 g | 3,93 → 4,38 zł |
+  | Krem z pieczonej papryki z fetą i grzankami | 100 g fety | 363 → 493 | 10 → 17 g | 5,56 → 6,93 zł |
+  | Zupa kalafiorowa z kurczakiem i ziemniakami | 300 g filetu, śmietana zamiast mleka | 209 → 472 | 9 → 44 g | 2,62 → 7,04 zł |
+  | Zupa szpinakowa z jajkiem na twardo | 2 jajka na osobę, 4 kromki chleba | 234 → 512 | 15 → 28 g | 3,66 → 5,75 zł |
+
+  \* ceny regularne z `ingredients.json` (bez promocji).
+- Przy okazji:
+  - kotlety z ciecierzycy miały błędną radę o „połowie ciecierzycy” (240 g po odsączeniu to cała puszka);
+    teraz rada o kuskusie;
+  - kalafiorowa jest teraz mięsna (wege 91 → 90, mięsne 86 → 87).
+  - Kroki i spiżarnie dopasowane do dodatków: woda do kuskusu, kostka rosołowa w kalafiorowej, grzanki
+    z serem robione w czasie gotowania zupy.
+  - Czasy: kalafior zapiekany 45 → 50 min, zupa z ciecierzycy 25 → 30, kalafiorowa 40 → 45.
+- Zdjęcia: 7 dań wygląda teraz inaczej (kuskus, ziemniaki w zapiekance, grzanka, fasola i śmietana, feta,
+  kurczak), więc zrobiłem nowe zdjęcia lokalnie (ComfyUI + Wan 2.2, ok. 17 s na zdjęcie; ComfyUI potem
+  zamknięty).
+  - Przy trzech zdjęciach pierwsza próba nie wyszła:
+    - krem z pora: ser na grzance wyszedł jak żółtko; poprawione dokładniejszym opisem;
+    - kalafiorowa: jeden wielki kawałek kurczaka, a kalafiora nie było widać; poprawione dokładniejszym opisem;
+    - zupa z ciecierzycy: w trzech próbach model rysował tylko ciecierzycę, bez makaronu; zostało zdjęcie
+      z pomidorami i szpinakiem.
+  - Pozostałe 4 zdjęcia pasują bez zmian: feta jest w środku placków, ser topiony rozpuszczony w zupie,
+    chleb leży obok zupy.
+  - `sw.js` `ozp-v7`, bo zdjęcia są w pamięci telefonu „najpierw pamięć”.
+- Sprawdzone:
+  - audyt: wszystkie 11 ma 472–588 kcal i 14–44 g białka; kolejne uwagi audytu przy nich to tylko
+    „ziemniaki 75–125 g na porcję” w zupach i „makaron 50 g na porcję” w zupie, czyli fałszywe alarmy
+    (ziemniaki zagęszczają, makaron do zupy);
+  - `check_recipes` 0 problemów (mediana kosztu porcji 5,58 → 5,69 zł), pytest 39, testy silnika 11/11;
+  - lokalnie: nowe nazwy, kroki i zdjęcia w przepisach, stara pamięć `ozp-v6` usunięta, konsola bez błędów;
+  - na żywo (commit 84506cf, czysty Chrome przez `tools/zrzuty.mjs`): service worker `ozp-v7` aktywny,
+    przepisy z nowymi nazwami i zdjęciami; pliki zdjęć na stronie identyczne z lokalnymi (SHA-256).
+- Lekko poniżej progu 430 kcal zostały: krem z brokułu (426), nuggetsy (421), krem z soczewicy (417)
+  i zupa rybna (408). Do tego kilka obiadów ma mało białka (10–13 g): risotto, gnocchi z pesto, aglio e olio,
+  placki ziemniaczane, pomidorowa, kartoflanka, pieczarki w śmietanie, ziemniaki pieczone. To normalne
+  porcje tych dań, więc zostawione.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).
-- Lekkie obiady (11 przepisów, ok. 210–360 kcal na porcję, głównie zupy) — dodać pieczywo lub dodatek albo
-  zostawić tylko „kolacja”.
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).
 
 ## Znane drobiazgi
