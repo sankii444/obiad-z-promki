@@ -232,6 +232,8 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
 - Sprawdzone: pytest 39, testy silnika 8/8, `check_recipes.py` 0 uwag; zrzuty (karta dnia, filtr
   „do 20 min” = 14 dań, wszystkie z miniaturą, przepisy kotletów jajecznych i hot dogów w obu trybach).
   Nowe dania w rankingu: dziś 3 w pierwszej dwunastce, jutro 6.
+- Na żywo (commit 221e7a1, wdrożenie ok. 25 s): 96 przepisów, 96 zdjęć, 63 składniki, 2017 ofert;
+  w czystym Chrome karta dnia ze zdjęciem, filtr „do 20 min” — 12 miniatur wczytanych, pierwsze hot dogi, SW aktywny.
 
 ## Do zrobienia / pomysły
 
