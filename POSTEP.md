@@ -235,11 +235,53 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
 - Na żywo (commit 221e7a1, wdrożenie ok. 25 s): 96 przepisów, 96 zdjęć, 63 składniki, 2017 ofert;
   w czystym Chrome karta dnia ze zdjęciem, filtr „do 20 min” — 12 miniatur wczytanych, pierwsze hot dogi, SW aktywny.
 
+## 2026-12-11 (wieczór, 2) — 109 nowych przepisów (razem 205) i 8 nowych składników
+
+- Prośba: „dodaj więcej przepisów, ma być ich mnóstwo, żeby nie było monotonii”. Doszło 109 dań: 15 zup,
+  15 makaronów i gnocchi, 13 z kaszą lub ryżem (kuskus, kaszotto, jambalaya, tikka masala, risotto, curry
+  z tofu), 18 polskich (śledzie, placek po węgiersku, kopytka z kapustą, racuchy, naleśniki, kluski
+  kładzione, gzik, bitki, wątróbka), 10 z drobiu, 6 z mielonego i pizze, 12 rybnych, 20 szybkich kolacji
+  (sałatki, kanapki, tosty, jajecznica, hummus, tofucznica). Razem 205: 91 wege, 86 mięsnych, 28 rybnych;
+  167 na obiad, 94 na kolację; do 20 min 36 (było 14), 21–30 min 45, 31–45 min 90, 46–60 min 34.
+- Nowe składniki (71 zamiast 63): `sledz` (filety, matjasy, krajanka; bez koreczków, sałatek, śledzi
+  w sosach i zalewach), `watrobka` (drobiowa), `makrela_puszka` (makrela lub szproty w pomidorach),
+  `ser_topiony`, `tofu`, `buraki`, `jablka`, `banany`. Kasza ma w nazwie też jaglaną i kuskus (słowa
+  kluczowe już były). 23 nowe przypadki w `tests/test_offers.py`; „Ser topiony bloczek” i „Wiejskie filety
+  śledziowe z cebulą” mają teraz swoje składniki (wcześniej test oczekiwał braku dopasowania).
+- Oferty: zwykły przebieg z modelem o 19:43 (7 wywołań gemini-3.1-flash-lite): 2020 ofert, 503 dopasowane
+  (było 454): śledź 22 (od 19,99 zł/kg), ser topiony 11, jabłka 7, buraki 4, makrela/szproty w pomidorach 2,
+  wątróbka 1, banany 1, tofu 0. Zniknęło 15 ofert z podmienionych stron Lidla, żadna nie pasowała do składnika.
+- Szkice: w `tools/draft_recipes.py` linia „---” zaczyna nową serię partii (stara partia 14 ma 5 dań
+  i wchłonęłaby nowe); partie 15–30, odpowiadał gpt-6-luna. Przejrzane ręcznie wszystkie 109. Poprawki:
+  model zamienił kuskus i kaszę jaglaną na bulgur i jęczmienną (nazwa składnika ich nie wymieniała) —
+  przywrócone; czosnek wpisany do „szafki” → składnik; kumin (spoza listy przypraw) → chili/oregano;
+  mąka, bułka tarta i musztarda jako składniki → szafka; tortellini i pierogi w daniach wege doprecyzowane
+  („z serem lub szpinakiem”, „ruskich”, także w starym przepisie z tortellini); sos serowy z brokułem na
+  serze topionym; smażenie „w tym samym garnku” po odcedzeniu ziemniaków → patelnia; wrap grzany przed
+  nałożeniem sałaty; jajka gotowane razem z ziemniakami opisane wprost; id skrócone do ≤ 50 znaków.
+- Koszt porcji (ceny bazowe): od 1,10 zł (aglio e olio) do 15,55 zł (krewetki), mediana 5,58 zł.
+- Zdjęcia: 109 nowych opisów w `zdjecia_dan.json` (bez dodatków, których nie ma w przepisie), wygenerowane
+  lokalnie (18 s na zdjęcie, ok. 35 min). Przejrzane wszystkie; 14 poprawionych opisem i `"seed"`:
+  gołąbki bez zawijania (wychodziły zawinięte; pomogło dopiero niewspominanie o „cabbage roll”), dwie
+  wątróbki (wyglądały jak cała pierś), śledź z cebulką (cała ryba), sałatka śledziowa (bez śledzia),
+  zapiekanka rybna (rybia głowa; „no fish head” w opisie nie pomaga, pomogła zapiekanka typu gratin
+  z „small cubes of white fish fillet”), kurczak z kopytkami (raz tortellini, raz pierogi; opis jako
+  gnocchi), caprese (bez mozzarelli), sałatka z tortellini (wyszedł świderek), jambalaya (nie było ryżu),
+  shepherd's pie, jajka w sosie musztardowym, kopytka z kiszoną kapustą, sałatka z makrelą wędzoną.
+  Zdjęcie ma 205/205 dań: 410 plików WebP, razem 7,95 MB (duże średnio 33 KB, największe 55 KB).
+- Sprawdzone: pytest 39, testy silnika 8/8, `check_recipes.py` 0 uwag; zrzuty (karta dnia z nowym
+  daniem, „Pokaż wszystkie” — 204 karty, wszystkie z miniaturą, filtr „do 20 min” — 35 kart + karta
+  dnia, przepisy śledzia w śmietanie i sałatki gyros w obu trybach). Nowe dania w rankingu: dziś 9
+  w pierwszej dwunastce, jutro 8.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
-- Składniki do rozważenia: karp (sezonowo), indyk, śledź, owoce (schab i karkówka są od 2026-12-11).
+- Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
+  śledź, wątróbka, tofu, buraki, jabłka i banany).
+- Ranking przy 205 daniach: w pierwszej dwunastce bywają podobne dania (dziś kurczak i ryba „w sosie
+  koperkowym”); można by rozrzucać dania o tym samym sosie lub głównym składniku.
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).
 
 ## Znane drobiazgi

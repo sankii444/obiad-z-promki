@@ -2,7 +2,8 @@
 
 Użycie:  .venv\\Scripts\\python tools\\draft_recipes.py [plik_z_daniami.txt]
 Wynik:   tools/drafts/batch_XX.json  (potem: python tools/check_recipes.py --merge)
-Partie po 7 dań; gotowa partia (plik już jest) jest pomijana, więc nowe dania dopisuj na końcu listy.
+Partie po 7 dań; gotowa partia (plik już jest) jest pomijana, więc nowe dania dopisuj na końcu listy,
+najlepiej po linii „---”, od której zaczyna się nowa seria partii.
 
 Szkice zawsze trzeba sprawdzić (tools/check_recipes.py) — model potrafi się pomylić.
 """
@@ -116,6 +117,116 @@ Kopytka z sosem pieczarkowym | obiad | wege
 Kotlety jajeczne z ziemniakami i mizerią | obiad | wege
 Zupa gulaszowa z mięsem mielonym | obiad
 Pieczarki faszerowane serem z pieczywem | kolacja | wege
+---
+Barszcz czerwony z buraków z ziemniakami | obiad | wege
+Krupnik z kaszą jęczmienną na udkach z kurczaka | obiad
+Szybki rosół z makaronem na udkach z kurczaka | obiad
+Zupa serowo-porowa z mięsem mielonym i serkiem topionym | obiad
+Zupa z ciecierzycy z pomidorami i szpinakiem | obiad | wege
+Kartoflanka — zupa ziemniaczana z boczkiem i majerankiem | obiad
+Zupa fasolowa z kiełbasą | obiad
+Krem z pieczonej papryki i pomidorów z grzankami | obiad | wege
+Zupa pieczarkowa z makaronem | obiad | wege
+Minestrone z makaronem i fasolą | obiad | wege
+Zupa kalafiorowa z ziemniakami i koperkiem | obiad | wege
+Zupa kokosowa z kurczakiem i pieczarkami w stylu tajskim, z ryżem | obiad
+Zupa szpinakowa z jajkiem na twardo | obiad | wege
+Domowy ramen z kurczakiem, jajkiem i sosem sojowym | obiad
+Zupa rybna z warzywami i ziemniakami | obiad
+Spaghetti aglio e olio z czosnkiem i chili | obiad, kolacja | wege | szybkie
+Makaron z pesto, pomidorami i mozzarellą | obiad, kolacja | wege | szybkie
+Leniwa lasagne z mięsem mielonym z jednego garnka | obiad
+Spaghetti z klopsikami w sosie pomidorowym | obiad
+Makaron z kiełbasą, papryką i cebulą | obiad
+Makaron po azjatycku z warzywami, jajkiem i sosem sojowym | obiad, kolacja | wege
+Makaron z sosem z soczewicy i pomidorów (wege bolognese) | obiad | wege
+Tortellini z pieczarkami w sosie śmietanowym | obiad, kolacja | szybkie
+Makaron z twarogiem i skwarkami z boczku | obiad
+Zapiekany makaron z jabłkami i cynamonem | obiad, kolacja | wege
+Makaron z makrelą w pomidorach z puszki | obiad, kolacja | szybkie
+Penne arrabbiata z mozzarellą | obiad, kolacja | wege | szybkie
+Makaron z szynką i groszkiem w sosie śmietanowym | obiad, kolacja | szybkie
+Gnocchi z pesto i pomidorkami | obiad, kolacja | wege | szybkie
+Gnocchi zapiekane w sosie pomidorowym z mozzarellą | obiad | wege
+Kuskus z warzywami i ciecierzycą | obiad, kolacja | wege | szybkie
+Kaszotto z pęczaku z pieczarkami | obiad | wege
+Kasza jaglana z jabłkiem i cynamonem | kolacja | wege
+Jambalaya z kiełbasą i kurczakiem | obiad
+Kurczak tikka masala z ryżem | obiad
+Gołąbki bez zawijania — zapiekanka z kapusty, mięsa mielonego i ryżu | obiad
+Ryż z tofu i warzywami w sosie sojowym | obiad, kolacja | wege
+Bulgur z kurczakiem, cukinią i papryką z jednej patelni | obiad
+Wątróbka drobiowa z cebulą i jabłkiem z ziemniakami purée | obiad
+Wątróbka drobiowa w sosie śmietanowym z kaszą gryczaną | obiad
+Risotto z kurczakiem i groszkiem | obiad
+Pęczak z kiełbasą, kapustą i papryką | obiad
+Curry z tofu i warzyw z mleczkiem kokosowym i ryżem | obiad | wege
+Śledź w śmietanie z jabłkiem i ziemniakami | obiad, kolacja
+Śledź z cebulką i ziemniakami w mundurkach | obiad, kolacja
+Sałatka śledziowa z burakami, jabłkiem i jajkiem | kolacja
+Placek po węgiersku z gulaszem wieprzowym | obiad
+Kurczak w sosie koperkowym z ziemniakami | obiad
+Ziemniaki zapiekane z kiełbasą, papryką i cebulą z jednej blachy | obiad
+Kopytka z kiszoną kapustą i boczkiem | obiad
+Pierogi (gotowe) zapiekane w sosie śmietanowym z serem | obiad
+Racuchy z jabłkami | obiad, kolacja | wege
+Naleśniki ze szpinakiem i fetą | obiad, kolacja | wege
+Kluski kładzione z masłem i bułką tartą | obiad | wege
+Kotlety z kaszy gryczanej z pieczarkami i sosem jogurtowym | obiad | wege
+Ziemniaki z gzikiem (twarożek ze śmietaną i cebulką) | obiad, kolacja | wege
+Schab duszony z jabłkami i cebulą z ryżem | obiad
+Bitki wieprzowe w sosie cebulowym z kaszą gryczaną | obiad
+Jajka w sosie musztardowym z ziemniakami | obiad | wege
+Buraczki zasmażane z jajkiem sadzonym i ziemniakami | obiad | wege
+Naleśniki z bananem i jogurtem | kolacja | wege
+Kurczak w sosie musztardowo-miodowym z ziemniakami | obiad
+Udka w sosie barbecue z pieczonymi ziemniakami | obiad
+Fajitas z kurczakiem i papryką w tortilli | obiad, kolacja
+Udka duszone w pomidorach z papryką i ryżem | obiad
+Kurczak w sosie serowym z brokułem i ryżem | obiad
+Nuggetsy z kurczaka z piekarnika z sosem jogurtowym i surówką | obiad, kolacja
+Sałatka z kurczakiem, kuskusem i warzywami | kolacja
+Kurczak w sosie paprykowym z kopytkami | obiad
+Pierś z kurczaka faszerowana szpinakiem i fetą z ryżem | obiad
+Sałatka gyros warstwowa z kurczakiem | kolacja
+Enchiladas — zapiekane tortille z mięsem mielonym, fasolą i serem | obiad
+Zapiekanka ziemniaczana z mięsem mielonym i warzywami (shepherd's pie) | obiad
+Cukinia faszerowana mięsem mielonym i ryżem | obiad
+Papryka faszerowana mięsem mielonym i ryżem | obiad
+Pizza na gotowym cieście z kiełbasą i papryką | obiad, kolacja
+Pizza margherita na gotowym cieście | obiad, kolacja | wege
+Łosoś w sosie cytrynowo-śmietanowym z kaszą bulgur | obiad
+Ryba po grecku z pieczywem | obiad, kolacja
+Kotleciki z tuńczyka z ryżem i sałatką z ogórka | obiad, kolacja
+Ryba w sosie koperkowym z ziemniakami | obiad
+Curry rybne z mleczkiem kokosowym i ryżem | obiad
+Łosoś teriyaki z ryżem i ogórkiem | obiad
+Krewetki w sosie pomidorowym z czosnkiem i ryżem | obiad
+Sałatka z wędzoną makrelą, ziemniakami i ogórkiem kiszonym | kolacja
+Zapiekanka z ryby i ziemniaków w sosie serowym | obiad
+Pasta z makreli w pomidorach na kanapki z ogórkiem | kolacja | szybkie
+Wrap z tuńczykiem, kukurydzą i sałatą | kolacja | szybkie
+Sałatka nicejska z tuńczykiem, jajkiem i ziemniakami | kolacja
+Tofucznica z pomidorami i pieczywem | kolacja | wege | szybkie
+Hummus domowy z pieczywem i warzywami | kolacja | wege | szybkie
+Fasola po meksykańsku z ryżem (chili sin carne) | obiad | wege
+Kotlety kalafiorowe z ziemniakami i surówką | obiad | wege
+Zapiekanka z kaszy gryczanej z pieczarkami i serem | obiad | wege
+Placki bananowe z jogurtem | kolacja | wege | szybkie
+Sałatka z buraków, fety i jabłka | kolacja | wege | szybkie
+Sałatka caprese z pieczywem | kolacja | wege | szybkie
+Bruschetta z pomidorami i czosnkiem | kolacja | wege | szybkie
+Tosty francuskie z jogurtem i bananem | kolacja | wege | szybkie
+Twarożek z cebulką i ogórkiem na pieczywie | kolacja | wege | szybkie
+Sałatka z ciecierzycą, pomidorami i ogórkiem | kolacja | wege | szybkie
+Sałatka ziemniaczana z ogórkiem kiszonym i jajkiem | kolacja | wege
+Pieczone warzywa z kaszą bulgur i fetą | obiad | wege
+Tarta z cukinią i serem na cieście francuskim | obiad, kolacja | wege
+Ziemniaki pieczone z sosem czosnkowym i surówką z kapusty | obiad, kolacja | wege
+Pieczarki duszone w śmietanie z ziemniakami | obiad | wege
+Jajecznica z pieczarkami i cebulką z pieczywem | kolacja | wege | szybkie
+Sałatka z tortellini, szpinakiem i pomidorami | kolacja | szybkie
+Kiełbaski smażone z cebulą i musztardą z pieczywem | kolacja | szybkie
 """
 
 SCHEMA_HINT = """{
@@ -215,8 +326,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     src = sys.argv[1] if len(sys.argv) > 1 else None
     text = pathlib.Path(src).read_text(encoding="utf-8") if src else DISHES
-    dishes = [l.strip() for l in text.splitlines() if l.strip()]
-    batches = [dishes[i:i + 7] for i in range(0, len(dishes), 7)]
+    # Linia „---” zaczyna nową serię partii, żeby niepełna ostatnia partia poprzedniej serii nie wchłonęła nowych dań.
+    sections = [[l.strip() for l in sec.splitlines() if l.strip()] for sec in re.split(r"(?m)^---\s*$", text)]
+    batches = [sec[i:i + 7] for sec in sections for i in range(0, len(sec), 7)]
     with cf.ThreadPoolExecutor(max_workers=3) as ex:
         for msg in ex.map(lambda p: draft(p[0] + 1, p[1]), enumerate(batches)):
             print(msg, flush=True)
