@@ -33,7 +33,9 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
 5. **Aplikacja** (`app/engine.js`): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
-   koszt porcji, czas + odrobina losowości) i pokazuje „Pomysł na dziś”.
+   koszt porcji, czas + odrobina losowości) i pokazuje „Pomysł na dziś”. Rotacja: dania pokazane wcześniej
+   w tym tygodniu tracą punkty, „Pomysł na dziś” nie powtarza się w tym samym tygodniu, a podobne dania
+   (np. dwa „w sosie koperkowym”) są rozsunięte w pierwszej trzynastce (`ROTATION` w `engine.js`).
 
 ### Źródła
 

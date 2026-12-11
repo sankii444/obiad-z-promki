@@ -158,16 +158,104 @@ export function seededRandom(seed) {
   };
 }
 
+// ------------------------------------------------------------------ rotacja i różnorodność
 /**
- * Ranking pomysłów na dany dzień.
- * opts: { date, stores, meal: "obiad"|"kolacja"|null, maxTime, diet: null|"wege"|"mieso"|"ryba",
- *         servings, withApps, onlyPromo, seed }
+ * Rotacja propozycji, żeby przez tydzień tej samej gazetki nie wygrywały codziennie te same dania.
+ * Co było „Pomysłem na dziś” (hero) albo w pierwszej trzynastce (shown) w poprzednich dniach tego samego
+ * tygodnia, traci punkty; kara maleje z każdym dniem (decay). Podobne dania w pierwszych `visible` miejscach
+ * rozsuwa kara similar × podobieństwo (0–1).
  */
-export function suggest(recipes, ingredientsList, offers, opts) {
-  const ingredients = Object.fromEntries(ingredientsList.map((i) => [i.id, i]));
-  const today = offersForDate(offers, opts.date, { stores: opts.stores, withApps: opts.withApps });
+export const ROTATION = { visible: 13, hero: 3.5, shown: 1.6, decay: 0.7, similar: 3.5 };
+
+/** Przesunięcie daty YYYY-MM-DD o n dni (w UTC, więc bez kłopotów ze zmianą czasu). */
+export function addDays(iso, n) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Poniedziałek tygodnia, w którym leży data YYYY-MM-DD. */
+export function weekStart(iso) {
+  return addDays(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
+}
+
+const BASES = [
+  ["makaron", ["makaron"]], ["tortellini", ["tortellini"]], ["pierogi", ["pierogi"]], ["kopytka", ["kopytka_gnocchi"]],
+  ["ryż", ["ryz"]], ["kasza", ["kasza"]], ["ziemniaki", ["ziemniaki"]], ["tortilla", ["tortilla"]],
+  ["ciasto", ["ciasto_francuskie"]], ["pieczywo", ["chleb", "bulki", "bagietka"]],
+];
+const DISTINCT_BASES = new Set(["tortellini", "pierogi", "kopytka", "tortilla", "ciasto"]);
+const PROTEINS = [
+  ["kurczak", ["filet_drobiowy", "udka_kurczaka"]], ["mielone", ["mieso_mielone"]], ["wieprzowina", ["wieprzowina"]],
+  ["wątróbka", ["watrobka"]], ["ryba", ["ryba_biala", "losos", "makrela", "makrela_puszka", "tunczyk", "sledz", "krewetki"]],
+  ["wędliny", ["kielbasa", "parowki", "boczek", "szynka"]], ["strączki", ["soczewica", "ciecierzyca", "fasola", "tofu"]],
+  ["ser", ["twarog", "feta", "mozzarella", "ser_zolty", "ser_topiony"]], ["jajka", ["jajka"]],
+];
+const SOUP_RX = /^(zupa|krem|kapuśniak|kartoflanka|barszcz|krupnik|minestrone|rosół|szybki rosół|żurek)/i;
+const PROFILES = new WeakMap();
+
+/** Rdzenie słów z nazwy (6 liter: „ziemniakami” = „ziemniaki”), baza dania, główne białko, czy to zupa. */
+function profile(r) {
+  let p = PROFILES.get(r);
+  if (!p) {
+    const ids = new Set(r.ingredients.filter((x) => !x.optional).map((x) => x.id));
+    const first = (groups) => groups.find(([, list]) => list.some((id) => ids.has(id)))?.[0] || null;
+    const words = new Set(
+      r.name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2).map((w) => w.slice(0, 6)),
+    );
+    p = { words, base: first(BASES), protein: first(PROTEINS), soup: SOUP_RX.test(r.name) };
+    PROFILES.set(r, p);
+  }
+  return p;
+}
+
+/** Podobieństwo dwóch przepisów 0–1: wspólne słowa w nazwie, ta sama baza i to samo białko, dwie zupy. */
+export function similarity(a, b) {
+  const p = profile(a), q = profile(b);
+  let common = 0;
+  for (const w of p.words) if (q.words.has(w)) common++;
+  let s = common / Math.max(1, p.words.size + q.words.size - common);
+  if (p.base && p.base === q.base) {
+    if (p.protein && p.protein === q.protein) s = Math.max(s, 0.6);
+    else if (DISTINCT_BASES.has(p.base)) s = Math.max(s, 0.4);
+  }
+  if (p.soup && q.soup) s = Math.max(s, 0.3);
+  return s;
+}
+
+/**
+ * Kolejność z rozrzuceniem podobnych dań: pierwsze n miejsc wybierane po kolei, a każde danie traci
+ * weight × największe podobieństwo do już wybranych. score w wyniku to wynik po tej karze, a od drugiego
+ * miejsca nierosnący. notFirst = id przepisów, które nie mogą być pierwsze (chyba że nie ma innych).
+ */
+export function diversify(items, n = ROTATION.visible, weight = ROTATION.similar, notFirst = null) {
+  const pool = [...items].sort((a, b) => b.score - a.score);
+  const eff = pool.map((x) => x.score);
+  const taken = pool.map(() => false);
+  const out = [];
+  for (let k = 0; k < Math.min(n, pool.length); k++) {
+    let bi = -1;
+    for (let i = 0; i < pool.length; i++) {
+      if (taken[i] || (k === 0 && notFirst?.has(pool[i].recipe.id))) continue;
+      if (bi < 0 || eff[i] > eff[bi]) bi = i;
+    }
+    if (bi < 0) bi = pool.findIndex((_, i) => !taken[i]); // każde danie było już pierwsze
+    taken[bi] = true;
+    out.push({ ...pool[bi], score: eff[bi] });
+    for (let i = 0; i < pool.length; i++) {
+      if (!taken[i]) eff[i] = Math.min(eff[i], pool[i].score - weight * similarity(pool[i].recipe, pool[bi].recipe));
+    }
+  }
+  const rest = pool.map((x, i) => i).filter((i) => !taken[i]).sort((a, b) => eff[b] - eff[a]);
+  for (const i of rest) out.push({ ...pool[i], score: eff[i] });
+  return out;
+}
+
+/** Ranking jednego dnia bez rotacji; penalty = kary z poprzednich dni (id przepisu -> punkty). */
+function rankDay(recipes, ingredients, offers, opts, date, penalty) {
+  const today = offersForDate(offers, date, { stores: opts.stores, withApps: opts.withApps });
   const idx = indexOffers(today, ingredients);
-  const rnd = seededRandom(`${opts.date}|${opts.seed || 0}`);
+  const rnd = seededRandom(`${date}|${opts.seed || 0}`);
   const out = [];
   for (const r of recipes) {
     if (opts.meal && !r.meal.includes(opts.meal)) continue;
@@ -179,10 +267,38 @@ export function suggest(recipes, ingredientsList, offers, opts) {
     const savedShare = p.saved / Math.max(1, p.total + p.saved);
     const score =
       p.saved * 0.9 + p.promoCount * 1.2 + savedShare * 6 - p.perServing * 0.6 + (60 - r.time) / 25 + rnd() * 2.2;
-    out.push({ ...p, plans, score });
+    out.push({ ...p, plans, score: score - (penalty?.get(r.id) || 0) });
   }
-  out.sort((a, b) => b.score - a.score);
   return { items: out, idx, offersToday: today };
+}
+
+/**
+ * Ranking pomysłów na dany dzień.
+ * opts: { date, stores, meal: "obiad"|"kolacja"|null, maxTime, diet: null|"wege"|"mieso"|"ryba",
+ *         servings, withApps, onlyPromo, seed, rotate (domyślnie true) }
+ * Z rotacją liczy po kolei dni od poniedziałku: każdy dzień widzi to samo, co pokazały poprzednie dni
+ * tygodnia (przy tych samych filtrach), więc wynik jest powtarzalny i nie wymaga pamięci w telefonie.
+ */
+export function suggest(recipes, ingredientsList, offers, opts) {
+  const ingredients = Object.fromEntries(ingredientsList.map((i) => [i.id, i]));
+  if (opts.rotate === false || !/^\d{4}-\d{2}-\d{2}$/.test(opts.date || "")) {
+    const res = rankDay(recipes, ingredients, offers, opts, opts.date, null);
+    res.items.sort((a, b) => b.score - a.score);
+    return res;
+  }
+  const R = ROTATION;
+  const penalty = new Map();
+  const heroes = new Set(); // „Pomysł na dziś” może się powtórzyć najwcześniej w następnym tygodniu
+  for (let d = weekStart(opts.date); ; d = addDays(d, 1)) {
+    const res = rankDay(recipes, ingredients, offers, opts, d, penalty);
+    res.items = diversify(res.items, R.visible, R.similar, heroes);
+    if (d >= opts.date) return res;
+    if (res.items.length) heroes.add(res.items[0].recipe.id);
+    for (const [id, v] of penalty) penalty.set(id, v * R.decay);
+    res.items.slice(0, R.visible).forEach((it, i) => {
+      penalty.set(it.recipe.id, (penalty.get(it.recipe.id) || 0) + (i === 0 ? R.hero : R.shown));
+    });
+  }
 }
 
 /**

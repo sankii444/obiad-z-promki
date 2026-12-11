@@ -354,18 +354,47 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   - kolacji do 20 min jest 36;
   - porcja ma w medianie ok. 600 kcal i 27 g białka (szacunek bez soli, przypraw i części mąki).
 
+## 2026-12-11 (noc, 2) — rotacja propozycji
+
+- Problem z analizy przepisów: przy gazetkach ważnych cały tydzień wygrywały te same dania. Bez rotacji
+  w tygodniu 7–13.12 były tylko 4–6 różnych kart dnia (zależnie od filtrów), a pierwsza trzynastka
+  pokazywała w tygodniu 24–41 dań z 205.
+- `engine.js`:
+  - `suggest()` liczy dni po kolei od poniedziałku tego tygodnia, z tymi samymi filtrami. Dania z karty
+    dnia tracą 3,5 pkt, a z pierwszej trzynastki 1,6 pkt; kara maleje ×0,7 z każdym dniem.
+  - „Pomysł na dziś” nie powtarza się w tym samym tygodniu, chyba że nie ma innych dań.
+  - `diversify()` rozsuwa podobne dania w pierwszej trzynastce: 3,5 pkt × podobieństwo.
+  - `similarity()` liczy podobieństwo: wspólne rdzenie słów z nazwy; ta sama baza i to samo białko = 0,6;
+    te same pierogi, kopytka, tortellini, tortilla lub ciasto = 0,4; dwie zupy = 0,3.
+  - Wagi są w `ROTATION`. `rotate: false` przywraca stary ranking (używa go test).
+  - Wynik jest powtarzalny: każdy dzień przelicza poprzednie dni, więc telefon nic nie zapamiętuje.
+    Czas liczenia ok. 9,5 ms w niedzielę (7 dni) wobec 0,8 ms bez rotacji.
+- Symulacja (wszystkie sklepy, 6 zestawów filtrów, tygodnie 7.12 i 14.12):
+
+  | Wskaźnik | Przed | Po |
+  |---|---|---|
+  | różne karty dnia w tygodniu | 3–6 z 7 | 7 z 7 |
+  | różne dania w pierwszej trzynastce przez tydzień | 24–41 | 45–61 |
+  | pary podobnych dań w trzynastce dziennie | 5–19 | 0,7–4,7 |
+
+  Karty dnia mają nadal 3–5 promocji. Średnia oszczędność karty dnia spadła o 0–1,7 zł, bo nie zawsze
+  wygrywa danie z największą oszczędnością.
+- Ponowny start rotacji co poniedziałek. Wtedy i tak zmienia się większość gazetek, więc powtórka
+  z niedzieli jest mało prawdopodobna.
+- Testy silnika: 11/11. Nowe testy:
+  - przez tydzień tych samych promocji 7 różnych kart dnia (bez rotacji są powtórki);
+  - wynik jest powtarzalny;
+  - `diversify` i `similarity`;
+  - daty.
+- Lokalnie: brak błędów w konsoli; dziś karta dnia to kurczak w sosie koperkowym (nie był kartą od
+  poniedziałku), jutro ryba w panierce zamiast ryby w sosie koperkowym.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).
-- Ranking przy 205 daniach — dwa problemy:
-  - w pierwszej dwunastce bywają podobne dania (dziś kurczak i ryba „w sosie koperkowym”);
-  - przez cały tydzień gazetki wygrywają te same dania (symulacja 11–17.12: 4 różne karty dnia).
-
-  Pomysły: kara dla dań z kart dnia z poprzednich 2–3 dni; rozrzucanie dań o tym samym sosie lub głównym
-  składniku.
 - Lekkie obiady (11 przepisów, ok. 210–360 kcal na porcję, głównie zupy) — dodać pieczywo lub dodatek albo
   zostawić tylko „kolacja”.
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).

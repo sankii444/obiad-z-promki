@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn, notEnded } from "../app/engine.js";
+import {
+  offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn, notEnded,
+  addDays, weekStart, similarity, diversify,
+} from "../app/engine.js";
 
 const ingList = JSON.parse(readFileSync(new URL("../app/data/ingredients.json", import.meta.url))).items;
 const recipes = JSON.parse(readFileSync(new URL("../app/data/recipes.json", import.meta.url))).recipes;
@@ -73,9 +76,52 @@ test("suggest zwraca posortowane pomysły z filtrami", () => {
     assert.ok(it.recipe.meal.includes("obiad"));
     assert.ok(it.promoCount > 0);
   }
-  for (let i = 1; i < res.items.length; i++) assert.ok(res.items[i - 1].score >= res.items[i].score);
+  // pierwsze miejsce może być wymuszone rotacją, dalej wynik nie rośnie
+  for (let i = 2; i < res.items.length; i++) assert.ok(res.items[i - 1].score >= res.items[i].score);
+  const old = suggest(recipes, ingList, offers, {
+    date: "2026-12-11", stores: ["lidl", "biedronka"], meal: "obiad", maxTime: 45, servings: 2, withApps: true, rotate: false,
+  });
+  for (let i = 1; i < old.items.length; i++) assert.ok(old.items[i - 1].score >= old.items[i].score);
   const wege = suggest(recipes, ingList, offers, { date: "2026-12-11", stores: ["lidl"], diet: "wege", servings: 2, withApps: true });
   assert.ok(wege.items.every((x) => x.recipe.diet === "wege"));
+});
+
+test("daty: addDays i poniedziałek tygodnia", () => {
+  assert.equal(addDays("2026-12-31", 1), "2027-01-01");
+  assert.equal(addDays("2026-03-29", 1), "2026-03-30"); // zmiana czasu
+  assert.equal(weekStart("2026-12-13"), "2026-12-07"); // niedziela -> poniedziałek
+  assert.equal(weekStart("2026-12-14"), "2026-12-14");
+});
+
+test("rotacja: przez tydzień tych samych promocji codziennie inny „Pomysł na dziś”", () => {
+  const week = { valid_from: "2026-12-14", valid_to: "2026-12-20" };
+  const offers = ["filet_drobiowy", "ziemniaki", "makaron", "jajka", "smietana"].map((ingredient) =>
+    offer({ ingredient, price: null, factor: 0.6, ...week }));
+  const opts = { stores: ["lidl"], servings: 2, withApps: true };
+  const days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays("2026-12-14", i));
+  const heroes = days.map((date) => suggest(recipes, ingList, offers, { ...opts, date }).items[0].recipe.id);
+  assert.equal(new Set(heroes).size, 7, heroes.join(", "));
+  // bez rotacji te same promocje dają powtórki, więc test sprawdza coś prawdziwego
+  const old = days.map((date) => suggest(recipes, ingList, offers, { ...opts, date, rotate: false }).items[0].recipe.id);
+  assert.ok(new Set(old).size < 7, old.join(", "));
+  // ten sam dzień liczony drugi raz daje tę samą kolejność (bez pamięci w telefonie)
+  const once = suggest(recipes, ingList, offers, { ...opts, date: "2026-12-17" }).items.map((x) => x.recipe.id);
+  const twice = suggest(recipes, ingList, offers, { ...opts, date: "2026-12-17" }).items.map((x) => x.recipe.id);
+  assert.deepEqual(once, twice);
+  // wczorajszy „Pomysł na dziś” nie jest dziś pierwszy
+  assert.notEqual(once[0], heroes[2]);
+});
+
+test("różnorodność: podobne dania rozsunięte, wykluczone nie trafia na pierwsze miejsce", () => {
+  const R = (id) => recipes.find((x) => x.id === id);
+  const a = R("kurczak-w-sosie-koperkowym-z-ziemniakami"), b = R("ryba-w-sosie-koperkowym-z-ziemniakami");
+  const c = R("spaghetti-bolognese");
+  assert.ok(similarity(a, b) >= 0.5, `${similarity(a, b)}`);
+  assert.ok(similarity(a, c) < 0.3, `${similarity(a, c)}`);
+  const items = [{ recipe: a, score: 10 }, { recipe: b, score: 9.9 }, { recipe: c, score: 9 }];
+  assert.deepEqual(diversify(items, 3, 3).map((x) => x.recipe.id), [a.id, c.id, b.id]);
+  assert.deepEqual(diversify(items, 3, 3, new Set([a.id])).map((x) => x.recipe.id), [b.id, c.id, a.id]);
+  assert.deepEqual(diversify(items, 3, 0).map((x) => x.recipe.id), [a.id, b.id, c.id]); // bez kary = zwykły ranking
 });
 
 test("shoppingList i formatowanie", () => {
