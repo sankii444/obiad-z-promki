@@ -2576,8 +2576,8 @@
    "ingredients": [
     {
      "id": "ziemniaki",
-     "qty": 350,
-     "amount": "2–3 ziemniaki (ok. 350 g)",
+     "qty": 400,
+     "amount": "3 ziemniaki (ok. 400 g)",
      "optional": false
     },
     {
@@ -2603,6 +2603,12 @@
      "qty": 60,
      "amount": "60 ml śmietany",
      "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "4 kromki chleba (ok. 200 g)",
+     "optional": false
     }
    ],
    "pantry": [
@@ -2618,7 +2624,7 @@
     "W garnku rozgrzej olej i zeszklij cebulę (3 minuty).",
     "Dodaj ziemniaki, marchew, kostkę warzywną i 900 ml wody; gotuj pod przykryciem (20 minut).",
     "Zetrzyj ogórki kiszone na tarce, dodaj do garnka i gotuj (7 minut).",
-    "Zahartuj śmietanę kilkoma łyżkami gorącej zupy, wlej do garnka; dopraw pieprzem i koperkiem (3 minuty)."
+    "Zahartuj śmietanę kilkoma łyżkami gorącej zupy, wlej do garnka i dopraw pieprzem oraz koperkiem (3 minuty); podawaj z chlebem."
    ],
    "tip": "Jeśli zupa ma być bardziej kwaśna, dolej łyżkę soku z ogórków kiszonych."
   },
@@ -2849,7 +2855,7 @@
   },
   {
    "id": "placki-z-cukinii-z-sosem-czosnkowym",
-   "name": "Placki z cukinii z sosem czosnkowym",
+   "name": "Placki z cukinii z fetą i sosem czosnkowym",
    "meal": [
     "kolacja",
     "obiad"
@@ -2878,6 +2884,12 @@
      "optional": false
     },
     {
+     "id": "feta",
+     "qty": 100,
+     "amount": "100 g sera typu feta",
+     "optional": false
+    },
+    {
      "id": "jogurt_naturalny",
      "qty": 120,
      "amount": "120 g jogurtu naturalnego",
@@ -2898,8 +2910,8 @@
     "koperek suszony"
    ],
    "steps": [
-    "Zetrzyj cukinię na grubych oczkach, posól i odstaw (5 minut).",
-    "Odciśnij cukinię rękami, dodaj 2 jajka, 5 łyżek mąki i pieprz; wymieszaj (3 minuty).",
+    "Zetrzyj cukinię na grubych oczkach, lekko posól (feta jest słona) i odstaw (5 minut).",
+    "Odciśnij cukinię rękami, dodaj 2 jajka, pokruszoną fetę, 60 g mąki (ok. 6 łyżek) i pieprz; wymieszaj (3 minuty).",
     "Wymieszaj jogurt z przeciśniętym czosnkiem, koperkiem i szczyptą soli; odstaw sos (2 minuty).",
     "Rozgrzej cienką warstwę oleju na patelni i smaż małe placki po 3 minuty z każdej strony (18 minut).",
     "Podawaj placki z sosem czosnkowym (2 minuty)."
@@ -3162,7 +3174,7 @@
   },
   {
    "id": "kotlety-z-ciecierzycy-z-sosem-jogurtowym",
-   "name": "Kotlety z ciecierzycy z sosem jogurtowym",
+   "name": "Kotlety z ciecierzycy z kuskusem i sosem jogurtowym",
    "meal": [
     "obiad",
     "kolacja"
@@ -3182,6 +3194,12 @@
      "id": "ciecierzyca",
      "qty": 240,
      "amount": "240 g odsączonej ciecierzycy",
+     "optional": false
+    },
+    {
+     "id": "kasza",
+     "qty": 120,
+     "amount": "120 g kuskusu",
      "optional": false
     },
     {
@@ -3209,17 +3227,19 @@
     "pieprz",
     "mąka",
     "czosnek granulowany",
-    "papryka mielona"
+    "papryka mielona",
+    "woda"
    ],
    "steps": [
     "Odsącz ciecierzycę i rozgnieć ją widelcem w misce.",
     "Drobno posiekaj cebulę i wymieszaj z ciecierzycą, jajkiem, 2 łyżkami mąki, solą, pieprzem i papryką.",
     "Uformuj 6 małych kotletów; jeśli masa jest zbyt luźna, dodaj jeszcze łyżkę mąki.",
     "Rozgrzej olej na patelni i smaż kotlety po 4–5 minut z każdej strony, aż się zarumienią.",
+    "W tym czasie zalej kuskus w misce 180 ml osolonego wrzątku, przykryj na 5 minut i rozluźnij widelcem.",
     "Wymieszaj jogurt z odrobiną soli, pieprzu i szczyptą czosnku granulowanego.",
-    "Podawaj kotlety z sosem jogurtowym."
+    "Podawaj kotlety z kuskusem i sosem jogurtowym."
    ],
-   "tip": "Niewykorzystaną połowę ciecierzycy przełóż do zamkniętego pojemnika i zużyj następnego dnia."
+   "tip": "Kuskusu nie trzeba gotować — wystarczy zalać go wrzątkiem i przykryć na 5 minut."
   },
   {
    "id": "frittata-ziemniaczana-z-cebula",
@@ -4066,7 +4086,7 @@
   },
   {
    "id": "zupa-krem-z-kalafiora-z-grzankami",
-   "name": "Zupa krem z kalafiora z grzankami",
+   "name": "Zupa krem z kalafiora z serem i grzankami",
    "meal": [
     "obiad",
     "kolacja"
@@ -4101,9 +4121,15 @@
      "optional": false
     },
     {
-     "id": "chleb",
+     "id": "ser_topiony",
      "qty": 100,
-     "amount": "2 kromki (ok. 100 g)",
+     "amount": "100 g sera topionego",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 120,
+     "amount": "3 kromki chleba (ok. 120 g)",
      "optional": false
     }
    ],
@@ -4119,20 +4145,20 @@
     "Włóż warzywa do garnka, zalej wodą tak, by je przykryła, dodaj kostkę warzywną i gotuj 20 minut.",
     "W międzyczasie pokrój chleb w kostkę i podsmaż na odrobinie oleju na patelni przez 5 minut.",
     "Gdy warzywa zmiękną, odlej część wywaru do kubka i rozgnieć je dokładnie widelcem w garnku.",
-    "Wlej mleko, dopraw pieprzem i solą, a w razie potrzeby dolej wywaru; podgrzewaj 2 minuty.",
+    "Wlej mleko, dodaj pokrojony ser topiony i mieszaj przez 3 minuty, aż się rozpuści; dopraw pieprzem i solą, a w razie potrzeby dolej wywaru.",
     "Podawaj z grzankami."
    ],
    "tip": "Bez blendera zupa będzie mniej gładka; rozgnieć warzywa dokładnie widelcem i dolej wywaru do pożądanej konsystencji."
   },
   {
    "id": "kalafior-zapiekany-z-serem-i-bulka-tarta",
-   "name": "Kalafior zapiekany z serem i bułką tartą",
+   "name": "Kalafior zapiekany z ziemniakami i serem",
    "meal": [
     "obiad",
     "kolacja"
    ],
    "diet": "wege",
-   "time": 45,
+   "time": 50,
    "servings": 2,
    "level": "łatwe",
    "emoji": "🧀",
@@ -4146,6 +4172,12 @@
      "id": "kalafior",
      "qty": 600,
      "amount": "600 g różyczek",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 400,
+     "amount": "3 ziemniaki (ok. 400 g)",
      "optional": false
     },
     {
@@ -4167,10 +4199,10 @@
     "bułka tarta"
    ],
    "steps": [
-    "Rozgrzej piekarnik do 200°C; podziel kalafior na różyczki, co zajmie około 5 minut.",
-    "Gotuj kalafior w osolonej wodzie przez 8–10 minut, aż lekko zmięknie, ale się nie rozpada.",
-    "Odcedź kalafior i przełóż do naczynia żaroodpornego.",
-    "Posyp startym serem i bułką tartą, a na wierzchu rozłóż kawałki masła.",
+    "Rozgrzej piekarnik do 200°C. Obierz ziemniaki i pokrój w kostkę ok. 2 cm, a kalafior podziel na różyczki; zajmie to około 8 minut.",
+    "Gotuj ziemniaki w osolonej wodzie 5 minut, dodaj kalafior i gotuj razem jeszcze 8 minut, aż lekko zmiękną, ale nie będą się rozpadać.",
+    "Odcedź warzywa, przełóż do naczynia żaroodpornego i oprósz pieprzem.",
+    "Posyp startym serem i 3 łyżkami bułki tartej, a na wierzchu rozłóż kawałki masła.",
     "Zapiekaj 20 minut, aż ser się roztopi, a wierzch zarumieni."
    ],
    "tip": "Mrożone różyczki skracają przygotowanie — wrzuć je do wrzątku bez wcześniejszego rozmrażania."
@@ -4446,7 +4478,7 @@
   },
   {
    "id": "krem-z-pora-i-ziemniakow",
-   "name": "Zupa krem z pora i ziemniaków",
+   "name": "Zupa krem z pora i ziemniaków z grzanką z serem",
    "meal": [
     "obiad",
     "kolacja"
@@ -4485,6 +4517,18 @@
      "qty": 60,
      "amount": "½ cebuli (ok. 60 g)",
      "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 120,
+     "amount": "2 duże kromki chleba (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 60,
+     "amount": "60 g sera żółtego",
+     "optional": false
     }
    ],
    "pantry": [
@@ -4499,7 +4543,9 @@
     "W garnku rozgrzej olej i smaż por z cebulą 5 minut.",
     "Dodaj ziemniaki, kostkę warzywną i 750 ml wody.",
     "Gotuj pod przykryciem 20 minut, aż ziemniaki będą miękkie.",
-    "Zdejmij garnek z ognia, dodaj śmietanę i zblenduj na krem; dopraw solą i pieprzem."
+    "W tym czasie zetrzyj ser, połóż kromki chleba na suchej patelni, posyp serem, przykryj i podgrzewaj na małym ogniu 4 minuty, aż ser się roztopi.",
+    "Zdejmij garnek z ognia, dodaj śmietanę i zblenduj na krem; dopraw solą i pieprzem.",
+    "Podawaj zupę z grzankami z serem przekrojonymi na pół."
    ],
    "tip": "Nie masz blendera? Rozgnieć ziemniaki tłuczkiem i zostaw zupę w rustykalnej wersji."
   },
@@ -5836,7 +5882,7 @@
   },
   {
    "id": "barszcz-czerwony-z-burakow-z-ziemniakami",
-   "name": "Barszcz czerwony z buraków z ziemniakami",
+   "name": "Barszcz czerwony z ziemniakami i fasolą",
    "meal": [
     "obiad"
    ],
@@ -5864,6 +5910,12 @@
      "optional": false
     },
     {
+     "id": "fasola",
+     "qty": 240,
+     "amount": "240 g odsączonej fasoli z puszki",
+     "optional": false
+    },
+    {
      "id": "marchew",
      "qty": 90,
      "amount": "1 marchew, ok. 90 g",
@@ -5873,6 +5925,12 @@
      "id": "cebula",
      "qty": 60,
      "amount": "½ cebuli, ok. 60 g",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 60,
+     "amount": "60 ml śmietany do podania",
      "optional": false
     }
    ],
@@ -5888,8 +5946,9 @@
     "Obierz ziemniaki i marchew, pokrój w kostkę; cebulę posiekaj (5 minut).",
     "Podsmaż cebulę w garnku na odrobinie oleju (3 minuty).",
     "Dodaj ziemniaki, marchew i 900 ml wody. Posól i gotuj do miękkości (15 minut).",
-    "Pokrój buraki, dodaj do garnka i gotuj (8 minut).",
-    "Dopraw pieprzem, majerankiem i 1 łyżeczką octu; spróbuj i podawaj (2 minuty)."
+    "Pokrój buraki i dodaj do garnka razem z odsączoną fasolą; gotuj (8 minut).",
+    "Dopraw pieprzem, majerankiem i 1 łyżeczką octu; spróbuj (2 minuty).",
+    "Podawaj z łyżką śmietany na każdym talerzu."
    ],
    "tip": "Gotowane buraki skracają czas; jeśli kupisz surowe, ugotuj je wcześniej lub wybierz już ugotowane."
   },
@@ -6079,12 +6138,12 @@
   },
   {
    "id": "zupa-z-ciecierzycy-z-pomidorami-i-szpinakiem",
-   "name": "Zupa z ciecierzycy z pomidorami i szpinakiem",
+   "name": "Zupa z ciecierzycy z makaronem i szpinakiem",
    "meal": [
     "obiad"
    ],
    "diet": "wege",
-   "time": 25,
+   "time": 30,
    "servings": 2,
    "level": "łatwe",
    "emoji": "🍅",
@@ -6104,6 +6163,12 @@
      "id": "pomidory_puszka",
      "qty": 400,
      "amount": "400 g pomidorów z puszki",
+     "optional": false
+    },
+    {
+     "id": "makaron",
+     "qty": 100,
+     "amount": "100 g drobnego makaronu",
      "optional": false
     },
     {
@@ -6136,11 +6201,12 @@
    "steps": [
     "Posiekaj cebulę i czosnek (3 minuty).",
     "Podsmaż cebulę na odrobinie oleju (3 minuty), dodaj czosnek i paprykę mieloną (30 sekund).",
-    "Dodaj pomidory, odsączoną ciecierzycę i 250 ml wody. Gotuj (12 minut).",
+    "Dodaj pomidory, odsączoną ciecierzycę i 700 ml wody; zagotuj (5 minut).",
+    "Wsyp makaron i gotuj, aż zmięknie, często mieszając (10 minut).",
     "Dodaj szpinak i gotuj, aż zwiędnie lub się rozmrozi (4 minuty).",
     "Dopraw solą, pieprzem i chili do smaku (1 minuta)."
    ],
-   "tip": "Odsączoną ciecierzycę z puszki możesz opłukać wodą, żeby zupa miała łagodniejszy smak."
+   "tip": "Makaron wchłania wodę — jeśli zupa za bardzo zgęstnieje, dolej trochę wrzątku."
   },
   {
    "id": "kartoflanka-z-boczkiem",
@@ -6266,7 +6332,7 @@
   },
   {
    "id": "krem-z-pieczonej-papryki-i-pomidorow-z-grzankami",
-   "name": "Krem z pieczonej papryki i pomidorów z grzankami",
+   "name": "Krem z pieczonej papryki z fetą i grzankami",
    "meal": [
     "obiad"
    ],
@@ -6310,6 +6376,12 @@
      "qty": 2,
      "amount": "2 bułki",
      "optional": false
+    },
+    {
+     "id": "feta",
+     "qty": 100,
+     "amount": "100 g sera typu feta",
+     "optional": false
     }
    ],
    "pantry": [
@@ -6325,7 +6397,7 @@
     "Przełóż upieczone warzywa do garnka. Dodaj posiekany czosnek, 500 ml wody i pół kostki warzywnej.",
     "Gotuj 8 minut na małym ogniu, dopraw solą, pieprzem i papryką mieloną.",
     "Zmiksuj warzywa blenderem na gładki krem (bez blendera rozgnieć je dokładnie tłuczkiem); gotuj jeszcze 2 minuty.",
-    "Bułki pokrój w kostkę i podsmaż na suchej patelni 4–5 minut. Podaj z zupą."
+    "Bułki pokrój w kostkę i podsmaż na suchej patelni 4–5 minut. Podaj zupę z pokruszoną fetą i grzankami."
    ],
    "tip": "Jeśli nie masz piekarnika, podsmaż pokrojone warzywa w garnku i duś pod przykryciem do miękkości."
   },
@@ -6466,21 +6538,27 @@
   },
   {
    "id": "zupa-kalafiorowa-z-ziemniakami-i-koperkiem",
-   "name": "Zupa kalafiorowa z ziemniakami i koperkiem",
+   "name": "Zupa kalafiorowa z kurczakiem i ziemniakami",
    "meal": [
     "obiad"
    ],
-   "diet": "wege",
-   "time": 40,
+   "diet": "mieso",
+   "time": 45,
    "servings": 2,
    "level": "łatwe",
    "emoji": "🥦",
    "tags": [
     "zupa",
-    "warzywa",
+    "kurczak",
     "jednogarnkowe"
    ],
    "ingredients": [
+    {
+     "id": "filet_drobiowy",
+     "qty": 300,
+     "amount": "300 g filetu z kurczaka",
+     "optional": false
+    },
     {
      "id": "kalafior",
      "qty": 400,
@@ -6489,8 +6567,8 @@
     },
     {
      "id": "ziemniaki",
-     "qty": 300,
-     "amount": "2 ziemniaki (ok. 300 g)",
+     "qty": 400,
+     "amount": "3 ziemniaki (ok. 400 g)",
      "optional": false
     },
     {
@@ -6500,9 +6578,9 @@
      "optional": false
     },
     {
-     "id": "mleko",
+     "id": "smietana",
      "qty": 100,
-     "amount": "100 ml mleka",
+     "amount": "100 ml śmietany",
      "optional": false
     }
    ],
@@ -6510,14 +6588,14 @@
     "sól",
     "pieprz",
     "woda",
-    "kostka warzywna",
+    "kostka rosołowa",
     "koperek suszony"
    ],
    "steps": [
-    "Podziel kalafior na małe różyczki. Ziemniaki i marchew obierz, pokrój w kostkę.",
-    "Włóż warzywa do garnka, zalej 900 ml wody i dodaj kostkę warzywną.",
-    "Gotuj pod przykryciem 20–25 minut, aż ziemniaki i kalafior zmiękną.",
-    "Wlej mleko, dodaj suszony koperek i podgrzewaj 2 minuty bez mocnego gotowania.",
+    "Pokrój filet w kostkę ok. 2 cm. Kalafior podziel na małe różyczki, a ziemniaki i marchew obierz i pokrój w kostkę.",
+    "Włóż kurczaka, ziemniaki i marchew do garnka, zalej 1 l wody, dodaj kostkę rosołową i gotuj pod przykryciem 10 minut.",
+    "Dodaj kalafior i gotuj jeszcze 12–15 minut, aż warzywa zmiękną.",
+    "Zahartuj śmietanę kilkoma łyżkami gorącej zupy i wlej do garnka; dodaj suszony koperek i podgrzewaj 2 minuty bez mocnego gotowania.",
     "Dopraw solą i pieprzem, podziel na porcje."
    ],
    "tip": "Użyj mrożonego kalafiora, jeśli jest w promocji; wrzuć go do garnka bez rozmrażania."
@@ -6620,14 +6698,20 @@
     },
     {
      "id": "jajka",
-     "qty": 2,
-     "amount": "2 jajka",
+     "qty": 4,
+     "amount": "4 jajka",
      "optional": false
     },
     {
      "id": "mleko",
      "qty": 100,
      "amount": "100 ml mleka",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 160,
+     "amount": "4 kromki chleba (ok. 160 g)",
      "optional": false
     },
     {
@@ -6648,7 +6732,7 @@
     "Do tego samego garnka wlej 700 ml świeżej wody, dodaj pół kostki warzywnej i ziemniaki. Gotuj 12 minut.",
     "Dodaj szpinak oraz posiekany ząbek czosnku i gotuj 4 minuty.",
     "Wlej mleko, podgrzewaj 2 minuty i dopraw solą oraz pieprzem.",
-    "Obierz jajka, przekrój na połówki i podaj z zupą."
+    "Obierz jajka, przekrój na połówki i podaj z zupą oraz chlebem."
    ],
    "tip": "Mrożony szpinak jest zwykle tani i można dodać go prosto z zamrażarki."
   },
