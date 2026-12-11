@@ -10,6 +10,15 @@
   "background_color": "#F3F0E8",
   "theme_color": "#F3F0E8",
   "categories": ["food", "lifestyle", "shopping"],
+  "shortcuts": [
+    {
+      "name": "Promocje na dziś",
+      "short_name": "Promocje",
+      "description": "Składniki w promocji w wybranych sklepach",
+      "url": "./?tab=promocje",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

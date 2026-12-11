@@ -132,8 +132,8 @@ test("shoppingList i formatowanie", () => {
   assert.equal(mak.packs, 1);
   assert.equal(mak.pay, ING.makaron.pack.price); // przy kasie całe opakowanie
   assert.ok(checkoutCost(plan) >= plan.total - 1e-9);
-  // promocja "przy zakupie 3 szt." wymusza 3 sztuki przy kasie
-  const promo = { offer: { store: "lidl", price: 1.99, price_per: "opak", pack_qty: 200, min_qty: 3 }, unit: 0.00995 };
+  // promocja "przy zakupie 3 szt." wymusza 3 sztuki przy kasie (makaron poczeka w szafce, więc to się opłaca)
+  const promo = { offer: { store: "lidl", price: 1.99, price_per: "opak", pack_qty: 500, min_qty: 3 }, unit: 0.00398 };
   const p2 = priceRecipe(r, ING, new Map([["makaron", new Map([["lidl", promo]])]]), { store: "lidl" });
   const m2 = shoppingList(p2).find((x) => x.line.item.id === "makaron");
   assert.equal(m2.packs, 3);
@@ -141,6 +141,37 @@ test("shoppingList i formatowanie", () => {
   assert.equal(fmtPLN(12.5).replace(/\s/g, " "), "12,50 zł");
   assert.equal(fmtQty(1500, "g"), "1,5 kg");
   assert.equal(fmtQty(2, "szt"), "2 szt.");
+});
+
+test("duże opakowanie albo „przy zakupie 6 szt.” przegrywa, gdy przepis potrzebuje mało", () => {
+  const r = (qty) => ({ id: "t", servings: 2, ingredients: [{ id: "mleko", qty }] });
+  const six = offer({ ingredient: "mleko", price: 2.25, price_per: "szt", pack_qty: 1000, min_qty: 6, unit_price: 0.00225 });
+  const milk = indexOffers([six], ING);
+  assert.equal(priceRecipe(r(100), ING, milk).promoCount, 0); // 6 l mleka do 100 ml sosu: lepiej zwykły karton
+  assert.equal(priceRecipe(r(2000), ING, milk).promoCount, 1); // przy 2 l promocja się opłaca
+  // ten sam sklep ma też pojedynczy karton w promocji: wybieramy go, choć litr wychodzi drożej niż w szóstce
+  const one = offer({ ingredient: "mleko", price: 2.99, price_per: "szt", pack_qty: 1000, unit_price: 0.00299 });
+  const p = priceRecipe(r(500), ING, indexOffers([six, one], ING), { store: "lidl" });
+  assert.equal(p.lines[0].deal.offer.price, 2.99);
+  assert.ok(Math.abs(checkoutCost(p) - 2.99) < 1e-9);
+  // 30 jajek za 17,99 zamiast 10 za 12,99: przy 4 jajkach dalej warto (jajka długo postoją)
+  const eggs = indexOffers([offer({ ingredient: "jajka", price: 17.99, price_per: "szt", pack_qty: 30, unit_price: 17.99 / 30 })], ING);
+  assert.equal(priceRecipe({ id: "t", servings: 2, ingredients: [{ id: "jajka", qty: 4 }] }, ING, eggs).promoCount, 1);
+  // „2+1 gratis” bez gramatury: 3 opakowania boczku do 100 g nie, do 400 g tak
+  const twoPlusOne = indexOffers([offer({ ingredient: "boczek", price: null, factor: 2 / 3, min_qty: 3 })], ING);
+  const bocz = (qty) => priceRecipe({ id: "t", servings: 2, ingredients: [{ id: "boczek", qty }] }, ING, twoPlusOne);
+  assert.equal(bocz(100).promoCount, 0);
+  assert.equal(bocz(400).promoCount, 1);
+  assert.equal(shoppingList(bocz(400))[0].packs, 3);
+  // warzywa kupujesz w całych sztukach, mięso na wagę
+  const veg = priceRecipe({ id: "t", servings: 2, ingredients: [{ id: "papryka", qty: 100 }, { id: "filet_drobiowy", qty: 300 }] },
+    ING, new Map());
+  const [pap, fil] = shoppingList(veg);
+  assert.equal(pap.piece, true);
+  assert.equal(pap.packs, 1);
+  assert.ok(Math.abs(pap.pay - (ING.papryka.piece * ING.papryka.pack.price) / ING.papryka.pack.qty) < 1e-9);
+  assert.equal(fil.pack, null);
+  assert.ok(Math.abs(fil.pay - fil.line.cost) < 1e-9);
 });
 
 test("validOn obsługuje wyliczone dni (tylko w środy)", () => {

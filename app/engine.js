@@ -41,7 +41,10 @@ export function offersForDate(offers, date, { stores = null, withApps = true } =
   );
 }
 
-/** Indeks: składnik -> sklep -> najlepsza oferta (najniższa cena jednostkowa). */
+/**
+ * Indeks: składnik -> sklep -> najlepsza oferta (najniższa cena jednostkowa), a w all wszystkie oferty tego sklepu
+ * tańsze niż zwykle: przy małej ilości w przepisie mniejsze opakowanie bywa lepsze niż najtańszy kilogram (pickDeal).
+ */
 export function indexOffers(offers, ingredients) {
   const idx = new Map();
   for (const o of offers) {
@@ -53,10 +56,64 @@ export function indexOffers(offers, ingredients) {
     if (unit >= base * 0.98) continue; // nie taniej niż zwykła cena w dyskoncie: dla studenta to żadna okazja
     let byStore = idx.get(o.ingredient);
     if (!byStore) idx.set(o.ingredient, (byStore = new Map()));
+    const d = { offer: o, unit };
     const cur = byStore.get(o.store);
-    if (!cur || unit < cur.unit) byStore.set(o.store, { offer: o, unit });
+    if (!cur) byStore.set(o.store, { ...d, all: [d] });
+    else {
+      cur.all.push(d);
+      if (unit < cur.unit) Object.assign(cur, d);
+    }
   }
   return idx;
+}
+
+/**
+ * Ile trzeba kupić, żeby mieć qty składnika. Z promocją: opakowania z gazetki (także „przy zakupie 3 szt.”),
+ * a na wagę — całe sztuki warzyw. Bez promocji: opakowanie z cennika, całe sztuki warzyw (piece: papryka ok. 200 g)
+ * albo dokładnie tyle, ile trzeba (loose: mięso, ryby, ziemniaki na wagę).
+ * Wynik: pack (null = na wagę), packs, buy = ile zabierasz do domu, piece = liczone w sztukach warzyw.
+ */
+export function purchase(qty, ing, o = null) {
+  const byPiece = ing.unit === "g" && !!ing.piece && !ing.loose;
+  let pack;
+  if (!o) pack = ing.loose ? null : byPiece ? ing.piece : ing.pack.qty;
+  else if (/^(kg|l)$/.test(o.price_per || "")) pack = byPiece ? ing.piece : null;
+  // „2+1 gratis”, „drugi 50% taniej” bez gramatury: zakładamy zwykłe opakowanie (mięso na wagę: ok. 500 g)
+  else pack = o.pack_qty || (o.min_qty > 1 ? (ing.loose ? 500 : ing.pack.qty) : null);
+  const piece = byPiece && pack === ing.piece;
+  // sztuki warzyw bywają większe (cebula 120–150 g), opakowania mają stałą wagę
+  let packs = pack ? Math.max(1, Math.ceil(qty / pack - (piece ? 0.25 : 0.05))) : null;
+  if (packs && o?.min_qty > 1) packs = Math.max(packs, o.min_qty); // "przy zakupie 3 szt."
+  return { pack, packs, buy: packs ? packs * pack : qty, piece };
+}
+
+/**
+ * Jaką część resztek (kupionych ponad przepis) liczymy jako stratę przy wyborze promocji: kasza czy puszka
+ * poczeka do następnego obiadu, mięso można zamrozić, śmietana i pieczywo szybko się psują.
+ */
+export const LEFTOVER_WASTE = {
+  zboza: 0.15, puszki: 0.15, mrozonki: 0.15, dodatki: 0.15, mieso: 0.25, ryby: 0.25, nabial: 0.3, warzywa: 0.3, pieczywo: 0.5,
+};
+
+/**
+ * Najlepsza z promocji (cands) dla qty składnika albo null, gdy lepiej kupić bez promocji. Porównujemy koszt
+ * zużytej ilości plus część resztek (LEFTOVER_WASTE): 6 litrów mleka („przy zakupie 6 szt.”) do 100 ml sosu
+ * albo 4 kg cebuli do jednej cebuli to dla studenta gorszy wybór niż zwykłe małe opakowanie.
+ */
+export function pickDeal(cands, qty, ing) {
+  const base = basePrice(ing);
+  const w = LEFTOVER_WASTE[ing.cat] ?? 0.3;
+  const eff = (unit, o) => qty * unit + Math.max(0, purchase(qty, ing, o).buy - qty) * unit * w;
+  let best = null;
+  let bestEff = eff(base, null);
+  for (const d of cands) {
+    const e = eff(Math.min(d.unit, base), d.offer);
+    if (e < bestEff - 1e-9) {
+      best = d;
+      bestEff = e;
+    }
+  }
+  return best;
 }
 
 export function basePrice(ing) {
@@ -98,15 +155,10 @@ export function priceRecipe(recipe, ingredients, idx, { store = "mix", servings 
     if (!ing) continue;
     const qty = item.qty * scale;
     const base = basePrice(ing);
-    let deal = null;
+    // "mix" = oferty ze wszystkich wybranych sklepów, inaczej tylko z jednego; wybór z uwzględnieniem opakowań
     const byStore = idx.get(item.id);
-    if (byStore) {
-      if (store === "mix") {
-        for (const d of byStore.values()) if (!deal || d.unit < deal.unit) deal = d;
-      } else {
-        deal = byStore.get(store) || null;
-      }
-    }
+    const entries = !byStore ? [] : store === "mix" ? [...byStore.values()] : byStore.has(store) ? [byStore.get(store)] : [];
+    const deal = pickDeal(entries.flatMap((e) => e.all || [e]), qty, ing);
     const unit = deal ? Math.min(deal.unit, base) : base;
     const cost = qty * unit;
     const regular = deal ? regularUnit(deal, base) : base;
@@ -302,21 +354,23 @@ export function suggest(recipes, ingredientsList, offers, opts) {
 }
 
 /**
- * Lista zakupów: ile opakowań kupić i ile to kosztuje przy kasie.
- * pack = wielkość opakowania (z gazetki albo bazowa), null gdy kupuje się na wagę lub nie wiadomo.
+ * Lista zakupów: ile opakowań (albo sztuk warzyw) kupić i ile to kosztuje przy kasie.
+ * pack = wielkość opakowania lub sztuki, null gdy kupuje się na wagę lub nie wiadomo (patrz purchase).
  */
 export function shoppingList(plan) {
   return plan.lines
     .filter((l) => !l.optional)
     .map((l) => {
-      const o = l.deal?.offer;
-      const byWeight = !!(o && /^(kg|l)$/.test(o.price_per || ""));
-      const pack = byWeight ? null : o ? o.pack_qty || null : l.ing.pack.qty;
-      let packs = pack ? Math.max(1, Math.ceil(l.qty / pack - 0.05)) : null;
-      if (packs && o?.min_qty > 1) packs = Math.max(packs, o.min_qty); // "przy zakupie 3 szt."
+      const o = l.deal?.offer || null;
+      const { pack, packs, piece } = purchase(l.qty, l.ing, o);
+      const base = basePrice(l.ing);
       let pay = l.cost; // na wagę / nieznane opakowanie: płacisz za to, co zużyjesz
-      if (packs) pay = o ? (o.price != null ? packs * o.price : l.cost) : packs * l.ing.pack.price;
-      return { line: l, pack, packs, store: o ? o.store : null, pay };
+      if (packs) {
+        if (!o && pack === l.ing.pack.qty) pay = packs * l.ing.pack.price;
+        else if (o && o.price != null && !piece && !/^(kg|l)$/.test(o.price_per || "")) pay = packs * o.price;
+        else pay = packs * pack * (o ? Math.min(l.deal.unit, base) : base);
+      }
+      return { line: l, pack, packs, piece, store: o ? o.store : null, pay };
     });
 }
 

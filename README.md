@@ -36,6 +36,16 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    koszt porcji, czas + odrobina losowości) i pokazuje „Pomysł na dziś”. Rotacja: dania pokazane wcześniej
    w tym tygodniu tracą punkty, „Pomysł na dziś” nie powtarza się w tym samym tygodniu, a podobne dania
    (np. dwa „w sosie koperkowym”) są rozsunięte w pierwszej trzynastce (`ROTATION` w `engine.js`).
+   Promocję dla składnika silnik wybiera z uwzględnieniem tego, ile trzeba kupić (`pickDeal`, `purchase`): całe
+   opakowania, „przy zakupie 6 szt.”, całe sztuki warzyw. Część resztek liczy jako stratę (`LEFTOVER_WASTE`:
+   kasza i puszki 15%, mięso i ryby 25%, nabiał i warzywa 30%, pieczywo 50%), więc 6 litrów mleka do 100 ml sosu
+   przegrywa ze zwykłym kartonem, a 30 jajek za cenę 15 wygrywa z dziesiątką.
+
+W aplikacji: wyszukiwarka przepisów (po nazwie, składnikach, posiłku i diecie, z odmianą końcówek), przy każdej
+promocji link „N przepisów” z tym składnikiem, filtry z przyciskami „Gotowe” i „Wyczyść filtry”, przycisk
+„Zainstaluj aplikację” na Androidzie (zakładka Info) i skrót „Promocje” z ikony aplikacji. Aplikacja zostawiona
+otwarta w tle po powrocie sama przechodzi na nowy dzień i co pół godziny pobiera świeże dane. Na laptopie
+(szerokość od 900 px) zdjęcie dania stoi obok opisu, a promocje są w dwóch kolumnach.
 
 ### Źródła
 
@@ -114,8 +124,9 @@ node --test tests/engine.test.mjs
 ## Dane
 
 - `app/data/ingredients.json` — 71 składników: kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
-  w dyskoncie (`pack`), waga sztuki (`piece`), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna końcówka)
-  i wykluczenia `not`.
+  w dyskoncie (`pack`), waga sztuki (`piece`; bez promocji kupujesz całe sztuki), `loose` = sprzedawane na wagę
+  (mięso, ryby, ziemniaki: kupujesz tyle, ile trzeba), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna
+  końcówka) i wykluczenia `not`.
 - `app/data/recipes.json` — 205 przepisów (maks. 60 min, 2 porcje bazowo): składniki z ilościami w jednostce
   bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka. Szkice przygotował model
   (`tools/draft_recipes.py`), sprawdza je `tools/check_recipes.py` (czasy, ilości, dieta, znane składniki).

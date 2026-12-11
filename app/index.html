@@ -18,6 +18,7 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <noscript><p class="noscript">Obiad z Promki potrzebuje włączonego JavaScriptu w przeglądarce.</p></noscript>
   <header class="top">
     <div class="brand">
       <img src="icons/icon.svg" alt="" width="40" height="40">
@@ -35,34 +36,34 @@
 
   <nav class="dates" id="dates" aria-label="Wybierz dzień"></nav>
 
-  <section id="filters" class="filters" hidden>
+  <section id="filters" class="filters" aria-label="Filtry" hidden>
     <div class="f-row">
-      <span class="f-label">Sklepy w pobliżu</span>
-      <div class="chips" id="storeChips"></div>
+      <span class="f-label" id="lblStores">Sklepy w pobliżu</span>
+      <div class="chips" id="storeChips" role="group" aria-labelledby="lblStores"></div>
     </div>
     <div class="f-row">
-      <span class="f-label">Posiłek</span>
-      <div class="seg" id="mealSeg">
+      <span class="f-label" id="lblMeal">Posiłek</span>
+      <div class="seg" id="mealSeg" role="group" aria-labelledby="lblMeal">
         <button data-v="">Wszystko</button><button data-v="obiad">Obiad</button><button data-v="kolacja">Kolacja</button>
       </div>
     </div>
     <div class="f-row">
-      <span class="f-label">Maks. czas</span>
-      <div class="seg" id="timeSeg">
+      <span class="f-label" id="lblTime">Maks. czas</span>
+      <div class="seg" id="timeSeg" role="group" aria-labelledby="lblTime">
         <button data-v="20">20 min</button><button data-v="30">30</button><button data-v="45">45</button><button data-v="60">60</button>
       </div>
     </div>
     <div class="f-row">
-      <span class="f-label">Dieta</span>
-      <div class="seg" id="dietSeg">
+      <span class="f-label" id="lblDiet">Dieta</span>
+      <div class="seg" id="dietSeg" role="group" aria-labelledby="lblDiet">
         <button data-v="">Wszystko</button><button data-v="mieso">Mięsne</button><button data-v="wege">Wege</button><button data-v="ryba">Ryby</button>
       </div>
     </div>
     <div class="f-row two">
       <div>
-        <span class="f-label">Porcje</span>
-        <div class="stepper" id="servingsStep">
-          <button data-d="-1" aria-label="Mniej porcji">−</button><output id="servingsOut">2</output><button data-d="1" aria-label="Więcej porcji">+</button>
+        <span class="f-label" id="lblServings">Porcje</span>
+        <div class="stepper" id="servingsStep" role="group" aria-labelledby="lblServings">
+          <button data-d="-1" aria-label="Mniej porcji">−</button><output id="servingsOut" aria-live="polite">2</output><button data-d="1" aria-label="Więcej porcji">+</button>
         </div>
       </div>
       <label class="switch">
@@ -71,21 +72,34 @@
         <span>Mam aplikacje sklepów<br><small>Moja Biedronka, Lidl Plus, Żappka</small></span>
       </label>
     </div>
+    <div class="f-actions">
+      <button class="btn ghost" id="resetFiltersPanel" hidden>Wyczyść filtry</button>
+      <button class="btn primary" id="filtersDone">Gotowe</button>
+    </div>
   </section>
 
   <main>
-    <section id="view-ideas" class="view" aria-live="polite">
+    <section id="view-ideas" class="view">
       <div id="hero"></div>
-      <div class="list-head">
-        <h2>Więcej pomysłów</h2>
-        <span class="muted" id="countInfo"></span>
+      <div id="listHead" class="list-wrap">
+        <div class="list-head">
+          <h2 id="listTitle">Więcej pomysłów</h2>
+          <span class="muted" id="countInfo" aria-live="polite"></span>
+        </div>
+        <label class="search">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input type="search" id="recipeSearch" placeholder="Szukaj przepisu: kurczak, makaron…" aria-label="Szukaj przepisu" autocomplete="off" enterkeyhint="search">
+        </label>
       </div>
       <div id="list" class="cards"></div>
     </section>
 
     <section id="view-deals" class="view" hidden>
       <div class="deals-tools">
-        <input type="search" id="dealSearch" placeholder="Szukaj: ser, kurczak…" autocomplete="off">
+        <label class="search">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input type="search" id="dealSearch" placeholder="Szukaj: ser, kurczak…" aria-label="Szukaj w promocjach" autocomplete="off" enterkeyhint="search">
+        </label>
         <label class="mini-check"><input type="checkbox" id="allFood"> wszystkie spożywcze</label>
       </div>
       <div id="deals"></div>
@@ -97,7 +111,7 @@
   </main>
 
   <nav class="tabbar" aria-label="Sekcje">
-    <button data-tab="ideas" title="Pomysły" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17A8.5 7.5 0 0 1 3.5 11z"/><path d="M9.5 20.5h5M9 7.5c0-1.3 1.2-1.7 1.2-3M13.6 7.5c0-1.3 1.2-1.7 1.2-3"/></svg><span>Pomysły</span></button>
+    <button data-tab="ideas" title="Pomysły" class="on" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17A8.5 7.5 0 0 1 3.5 11z"/><path d="M9.5 20.5h5M9 7.5c0-1.3 1.2-1.7 1.2-3M13.6 7.5c0-1.3 1.2-1.7 1.2-3"/></svg><span>Pomysły</span></button>
     <button data-tab="deals" title="Promocje"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l7.9 7.9a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg><span>Promocje</span></button>
     <button data-tab="info" title="Info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg><span>Info</span></button>
   </nav>
