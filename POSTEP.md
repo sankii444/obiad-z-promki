@@ -388,6 +388,13 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   - daty.
 - Lokalnie: brak błędów w konsoli; dziś karta dnia to kurczak w sosie koperkowym (nie był kartą od
   poniedziałku), jutro ryba w panierce zamiast ryby w sosie koperkowym.
+- Na żywo (commit 836747f, w czystym Chrome przez `tools/zrzuty.mjs`):
+  - `engine.js` z `ROTATION`, service worker aktywny i steruje stroną;
+  - dziś kurczak w sosie koperkowym, jutro ryba w panierce, 12 kart.
+
+  W panelu przeglądarki aplikacji Claude service worker strony na GitHub Pages się nie rejestruje („An unknown error
+  occurred when fetching the script”, choć sw.js zwraca 200). Na localhost rejestruje się normalnie, więc to
+  ograniczenie panelu, a nie aplikacji.
 
 ## Do zrobienia / pomysły
 
