@@ -278,14 +278,96 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   204 karty z miniaturą, 0 emoji, widoczne miniatury wczytane, SW aktywny; przepis gołąbków ze zdjęciem.
   Podglądy: `cache/zdjecia_nowe109.jpg`, `cache/zrzuty_205_przepisow.jpg`.
 
+## 2026-12-11 (noc) — analiza wszystkich 205 przepisów
+
+- Audyt skryptem: kroki ↔ składniki ↔ szafka, ilości na porcję, czasy, dieta, tekst, szacunek kcal
+  i białka, podobne składy. Skrypt był jednorazowy i nie trafił do repo. Starsze 96 przepisów przeczytane w całości, z nowszych 109 te, które
+  audyt oznaczył.
+- Poprawione (commit d4c47c5, 49 zmian w 35 przepisach):
+  - 14 dań wege miało w szafce zwykłą kostkę rosołową, a popularne kostki są z kurczaka →
+    „kostka warzywna” w szafce i w krokach;
+  - szafka zgodna z krokami:
+    - sól w 3 przepisach z ryżem lub brokułem „w osolonej wodzie”;
+    - usunięty nieużywany kumin (2 przepisy) i olej (zupa szpinakowa);
+    - „czosnek” i „czosnek suszony” → „czosnek granulowany” (3 przepisy);
+    - „natka/koperek suszony” → „natka suszona”;
+  - kroki:
+    - liść laurowy w kapuśniaku, cukier w pomidorowej, kostka w zupie kokosowej;
+    - przyprawy po imieniu w gulaszu z kiełbasy;
+    - w zapiekance makaronowej brokuł „na ostatnie 4 minuty” i „1 łyżka mąki”;
+  - ilości:
+    - z gramami: ogórkowa, krem z soczewicy, pierogi z boczkiem, placki z cukinii, sałatka gyros,
+      placki ziemniaczane;
+    - „1 czubata łyżka majonezu” zamiast „1⅓ łyżki”;
+  - schabowe 45 min zamiast 60, bo ziemniaki gotują się w czasie panierowania;
+  - dwie wskazówki (leczo, sałatka grecka).
+- Bez zmian (fałszywe alarmy audytu):
+  - „około 3 minut” to poprawny dopełniacz;
+  - „koperty” w naleśnikach;
+  - czasy z krokami równoległymi (burrito, udka, ziemniaki z kiełbasą, sałatka ziemniaczana);
+  - ilości typu „2 papryki (ok. 200 g każda)”.
+
+  Tagi przepisów nie są nigdzie wyświetlane, więc ich niespójność nie przeszkadza (np. „szybkie” przy 25–35 min).
+- Do decyzji — lekkie obiady:
+  - 11 przepisów oznaczonych jako obiad ma tylko ok. 210–360 kcal na porcję:
+    - zupy bez pieczywa: kalafiorowa, szpinakowa, ogórkowa, barszcz, z ciecierzycy, krem z pora,
+      krem z kalafiora, krem z papryki;
+    - placki z cukinii, kotlety z ciecierzycy, kalafior zapiekany.
+  - 2 kolacje mają ok. 260–290 kcal (sałatki z burakami i z ciecierzycą).
+  - Pomysł: pieczywo albo inny dodatek jako stały składnik, albo zostawić im tylko „kolacja”.
+- Do decyzji — monotonia propozycji. Symulacja 11–17.12 (wszystkie sklepy, bez filtrów):
+  - karta dnia: tylko 4 różne dania w 7 dni (ryba w sosie koperkowym 3 razy, pierogi zapiekane 2 razy);
+  - pierwsza dwunastka: 41 różnych dań z 205;
+  - powód: losowość w wyniku to najwyżej 2,2 pkt, a oszczędność z gazetek ważnych cały tydzień daje
+    kilkanaście punktów.
+- Statystyki — główna baza (stały składnik):
+
+  | Baza | Liczba przepisów |
+  |---|---|
+  | ziemniaki | 50 |
+  | makaron | 37 |
+  | ryż | 35 |
+  | pieczywo | 23 |
+  | bez bazy | 21 |
+  | kasza | 16 |
+  | tortilla | 9 |
+  | kopytka i pierogi | 8 |
+  | ciasto francuskie | 6 |
+
+- Statystyki — główne białko:
+
+  | Białko | Liczba przepisów |
+  |---|---|
+  | kurczak | 33 |
+  | wędliny | 29 |
+  | ser i twaróg | 29 |
+  | ryby | 28 |
+  | jajka | 24 |
+  | same warzywa | 22 |
+  | strączki i tofu | 16 |
+  | mięso mielone | 14 |
+  | wieprzowina | 8 |
+  | wątróbka | 2 |
+
+- Statystyki — pozostałe:
+  - zup jest 23;
+  - kolacji do 20 min jest 36;
+  - porcja ma w medianie ok. 600 kcal i 27 g białka (szacunek bez soli, przypraw i części mąki).
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).
-- Ranking przy 205 daniach: w pierwszej dwunastce bywają podobne dania (dziś kurczak i ryba „w sosie
-  koperkowym”); można by rozrzucać dania o tym samym sosie lub głównym składniku.
+- Ranking przy 205 daniach — dwa problemy:
+  - w pierwszej dwunastce bywają podobne dania (dziś kurczak i ryba „w sosie koperkowym”);
+  - przez cały tydzień gazetki wygrywają te same dania (symulacja 11–17.12: 4 różne karty dnia).
+
+  Pomysły: kara dla dań z kart dnia z poprzednich 2–3 dni; rozrzucanie dań o tym samym sosie lub głównym
+  składniku.
+- Lekkie obiady (11 przepisów, ok. 210–360 kcal na porcję, głównie zupy) — dodać pieczywo lub dodatek albo
+  zostawić tylko „kolacja”.
 - Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).
 
 ## Znane drobiazgi
