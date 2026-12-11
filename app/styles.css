@@ -182,6 +182,20 @@ main { padding: 0 14px; }
 .card .cost { font-family: var(--font-display); font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; margin-right: 2px; }
 .card .cost small { font-family: var(--font); font-weight: 500; color: var(--muted); font-size: 12px; }
 .card .pill { font-size: 12px; padding: 3px 9px; }
+
+/* ---------- zdjęcia dań (poglądowe, z AI): pas u góry karty dnia, miniatura na liście, nagłówek przepisu */
+.hero-photo {
+  display: block; width: calc(100% + 40px); max-width: none; height: auto; margin: -20px -20px 16px;
+  aspect-ratio: 16 / 9; object-fit: cover; background: rgba(255, 255, 255, 0.08);
+}
+.card .thumb {
+  flex: 0 0 auto; width: 84px; height: 84px; border-radius: 16px; object-fit: cover; background: var(--surface-2);
+}
+.sheet-photo {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 16px;
+  border-radius: 22px; background: var(--surface-2); box-shadow: var(--shadow-sm);
+}
+@media (min-width: 640px) { .hero-photo, .sheet-photo { aspect-ratio: 2 / 1; } }
 .empty { text-align: center; padding: 40px 16px; color: var(--muted); }
 .empty b { display: block; font-size: 18px; color: var(--ink); margin-bottom: 6px; }
 

@@ -120,6 +120,10 @@ node --test tests/engine.test.mjs
 - `app/data/offers.json` — wynik pipeline'u: status sklepów i gazetek + oferty (`price`, `regular_price`,
   `unit_price` za jednostkę składnika, `pack_qty`, `min_qty`, `requires`, `valid_from`/`valid_to`/`days`,
   `promo`, link do strony gazetki).
+- `app/img/dania/` — poglądowe zdjęcia dań z AI: `<id>.webp` 960×528 (karta dnia, przepis) i `<id>-m.webp`
+  192×192 (lista); `app/data/photos.json` to lista dań, które mają zdjęcie (reszta pokazuje emoji). Robi je
+  `tools/zdjecia_dan.py` lokalnie (ComfyUI + Wan 2.2 TI2V-5B, ok. 20 s na zdjęcie na RTX 4060) z opisów w
+  `tools/zdjecia_dan.json`; nowy przepis = dopisz opis i uruchom skrypt (generuje tylko brakujące).
 
 ## Ograniczenia
 

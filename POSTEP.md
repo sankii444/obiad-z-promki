@@ -168,6 +168,30 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
 - Uwaga przy edycji skryptem: `Path.write_text` w Windows zapisuje CRLF. `styles.css` i `app.js` mają CRLF,
   reszta plików LF, więc zapisywać `write_bytes` albo narzędziem Edit.
 
+## 2026-12-11 (wieczór) — prawdziwe zdjęcia dań zamiast emoji
+
+- Prośba: zamiast ikonek jedzenia prawdziwe zdjęcia, zrobione innym AI (nie kredytami Higgsfield, bo te są
+  na Shortsy Price Decoded). Sprawdzone przez OmniRoute: ChatGPT (codex) odmawia, „Codex image_generation is
+  unavailable on free-plan accounts” (konto jest darmowe); Gemini z klucza AI Studio: obrazy
+  `gemini-2.5-flash-image` i `gemini-3.1-flash-image-preview` zwracają 429 (darmowy limit na obrazy wyczerpany
+  lub zerowy). Zostało generowanie lokalne, za darmo, na RTX 4060.
+- `tools/zdjecia_dan.py` + `tools/zdjecia_dan.json`: ComfyUI z `Spiderfoot\LocalVideo` (start:
+  `Spiderfoot\LocalVideoTools\start_comfyui.cmd` przez Eksplorator) i model Wan 2.2 TI2V-5B, jedna klatka
+  1280x704, 20 kroków uni_pc, cfg 5, shift 5, dekodowanie kafelkami; ok. 17 s na zdjęcie. Wersja z LoRA
+  FastWan (4 kroki) daje rozmyte, „szyte” zdjęcia, więc odpada. Wspólny styl (biały talerz, jasny dębowy stół,
+  światło z okna, kąt 45°) + opis każdego dania po angielsku; seed z crc32 id (stały, powtarzalny).
+- Wynik: `app/img/dania/<id>.webp` 960x528 i `<id>-m.webp` 192x192 (kwadrat ze środka), surowe PNG
+  w `cache/zdjecia/` (poza gitem). `app/data/photos.json` = lista dań ze zdjęciem; danie bez zdjęcia
+  (albo gdy obrazek się nie wczyta, np. offline) pokazuje emoji.
+- Aplikacja: zdjęcie na całą szerokość u góry karty dnia (16:9, na szerokim ekranie 2:1), miniatura 84 px
+  na liście, zaokrąglone zdjęcie nad tytułem przepisu. W Info dopisek, że zdjęcia są poglądowe (z AI).
+  `sw.js` `ozp-v6`: zdjęcia „najpierw pamięć” (nie ma ich w SHELL, pobierają się, gdy danie pojawi się
+  na ekranie), `data/photos.json` w SHELL. Test `tests/test_photos.py` (lista ⊆ przepisy, oba rozmiary,
+  brak osieroconych plików, rozmiary plików).
+- Nowy przepis: dopisz opis w `zdjecia_dan.json`, uruchom ComfyUI i `tools/zdjecia_dan.py` (robi tylko
+  brakujące). Inne ujęcie dania: `"seed": <liczba>` przy opisie i `--only <id>`; potem podbić `VERSION`
+  w `sw.js`, bo zdjęcia są w pamięci telefonu na stałe.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.

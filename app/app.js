@@ -67,16 +67,28 @@ function toast(msg) {
 }
 const storeDot = (id) => `<span class="storedot"><i style="background:${STORES[id]?.color || "#999"}"></i>${esc(STORES[id]?.name || id)}</span>`;
 
+// Zdjęcia dań (poglądowe, z AI; robi je tools/zdjecia_dan.py): duże w karcie dnia i w przepisie,
+// kwadratowe na liście. Danie bez zdjęcia dostaje emoji (tak samo, gdy obrazek się nie wczyta).
+const dishEmoji = (r) => `<div class="emoji" aria-hidden="true">${esc(r.emoji || "🍽️")}</div>`;
+function dishPhoto(r, cls, { small = false, first = false } = {}) {
+  if (!state.data.photos.has(r.id)) return "";
+  const [w, h] = small ? [192, 192] : [960, 528];
+  return `<img class="${cls}" src="img/dania/${encodeURIComponent(r.id)}${small ? "-m" : ""}.webp" width="${w}" height="${h}" alt=""
+    data-emoji="${esc(r.emoji || "🍽️")}" decoding="async" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+}
+
 // ------------------------------------------------------------------ dane
 async function loadData() {
   const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
-  const [rec, ing, off] = await Promise.all([
+  const [rec, ing, off, ph] = await Promise.all([
     get("data/recipes.json"), get("data/ingredients.json"),
     get("data/offers.json").catch(() => ({ offers: [], stores: {}, generated_at: null })),
+    get("data/photos.json").catch(() => ({ ids: [] })),
   ]);
   return {
     recipes: rec.recipes, ingredients: ing.items, cats: ing.categories,
     ing: Object.fromEntries(ing.items.map((i) => [i.id, i])), file: off, offers: off.offers || [],
+    photos: new Set(ph.ids || []),
   };
 }
 
@@ -126,10 +138,12 @@ function storePills(plan) {
 
 function heroHTML(it) {
   const r = it.recipe;
+  const photo = dishPhoto(r, "hero-photo", { first: true });
   return `<article class="hero">
+    ${photo}
     <div class="kicker">${state.pick ? "Inny pomysł" : `Pomysł na ${state.date === isoDate(new Date()) ? "dziś" : ddmm(state.date)}`} · ${r.meal.map((m) => m).join(" / ")}</div>
     <div class="row">
-      <div class="emoji" aria-hidden="true">${esc(r.emoji || "🍽️")}</div>
+      ${photo ? "" : dishEmoji(r)}
       <div>
         <h2>${esc(r.name)}</h2>
         <div class="meta"><span>${icon("clock")}${r.time} min</span><span>${icon("people")}${porcje(it.servings)}</span><span>${esc(DIET[r.diet] || "")}</span></div>
@@ -151,7 +165,7 @@ function heroHTML(it) {
 function cardHTML(it) {
   const r = it.recipe;
   return `<button class="card" data-open="${esc(r.id)}">
-    <div class="emoji" aria-hidden="true">${esc(r.emoji || "🍽️")}</div>
+    ${dishPhoto(r, "thumb", { small: true }) || dishEmoji(r)}
     <div style="min-width:0">
       <h3>${esc(r.name)}</h3>
       <div class="meta"><span>${icon("clock")}${r.time} min</span><span>${esc(DIET[r.diet] || "")}</span>${it.promoCount ? `<span>${icon("tag")}${it.promoCount} w promocji</span>` : ""}</div>
@@ -234,6 +248,7 @@ function renderSheet() {
     { id: "mix", p: priceRecipe(r, ing, idx, { store: "mix", servings: sheet.servings }) }]
     .filter((t) => t.id === "mix" || t.p.promoCount > 0 || t.id === sheet.store);
   const sameAmount = sheet.servings === r.servings;
+  const photo = dishPhoto(r, "sheet-photo", { first: true });
 
   const ingRows = plan.lines.map((l) => {
     const o = l.deal?.offer;
@@ -255,8 +270,9 @@ function renderSheet() {
       <button class="close" id="closeSheet" aria-label="Zamknij">${icon("close")}</button>
       <div class="stepper" aria-label="Porcje"><button data-sd="-1" aria-label="Mniej porcji">−</button><output>${sheet.servings}</output><button data-sd="1" aria-label="Więcej porcji">+</button></div>
     </div>
+    ${photo}
     <div class="sheet-title">
-      <div class="emoji" aria-hidden="true">${esc(r.emoji || "🍽️")}</div>
+      ${photo ? "" : dishEmoji(r)}
       <div><h2 id="sheetTitle">${esc(r.name)}</h2>
         <div class="meta"><span>${icon("clock")}${r.time} min</span><span>${icon("level")}${esc(r.level || "łatwe")}</span><span>${esc(DIET[r.diet] || "")}</span><span>${r.meal.join(" / ")}</span></div></div>
     </div>
@@ -400,6 +416,7 @@ function renderInfo() {
       <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach. Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
       <li>Część promocji wymaga aplikacji sklepu lub zakupu kilku sztuk — oznaczamy to przy cenie. Możesz je wyłączyć w filtrach.</li>
       <li>Ceny regularne składników są orientacyjne (dyskonty, grudzień 2026). Przyprawy, olej, mąkę i sól traktujemy jak zapas z szafki.</li>
+      <li>Zdjęcia dań są poglądowe: wygenerowała je sztuczna inteligencja, więc Twoje danie może wyglądać trochę inaczej.</li>
       <li>Ceny mogą się różnić w zależności od regionu i sklepu. Aplikacja nie jest powiązana z żadną siecią handlową.</li></ul></div>
     <div class="info-card"><h3>Na telefonie jak aplikacja</h3><p>iPhone: Safari → <b>Udostępnij</b> → <b>Do ekranu początkowego</b>. Android: Chrome → menu ⋮ → <b>Zainstaluj aplikację</b>.</p></div>`;
 }
@@ -484,6 +501,18 @@ function bind() {
     savePrefs();
     renderAll();
   });
+  // Zdjęcie się nie wczytało (np. offline, a nie było go w pamięci): w jego miejsce wraca emoji.
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.emoji) return;
+    const em = document.createElement("div");
+    em.className = "emoji";
+    em.setAttribute("aria-hidden", "true");
+    em.textContent = img.dataset.emoji;
+    if (img.classList.contains("thumb")) return img.replaceWith(em);
+    img.closest(".hero, .sheet-inner")?.querySelector(".row, .sheet-title")?.prepend(em);
+    img.remove();
+  }, true);
   document.addEventListener("click", (e) => {
     const open = e.target.closest("[data-open]");
     if (open) return openRecipe(open.dataset.open);
