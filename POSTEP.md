@@ -447,13 +447,91 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   placki ziemniaczane, pomidorowa, kartoflanka, pieczarki w śmietanie, ziemniaki pieczone. To normalne
   porcje tych dań, więc zostawione.
 
+## 2026-12-11 (noc, 4) — dopracowanie z każdej strony
+
+- Silnik: przy wyborze promocji liczy się to, ile trzeba kupić (`purchase`, `pickDeal`, `LEFTOVER_WASTE`
+  w `engine.js`).
+  - Wcześniej zawsze wygrywała promocja z najniższą ceną za kg, nawet 6 l mleka („przy zakupie 6 szt.”)
+    do 100 ml sosu, 4 kg worek cebuli do jednej cebuli albo masło klarowane jako „masło”.
+  - Teraz koszt zużytej ilości plus część resztek porównujemy ze zwykłym zakupem. Jako stratę liczymy:
+    kasza, puszki, mrożonki, dodatki 15%; mięso i ryby 25%; nabiał i warzywa 30%; pieczywo 50%.
+    Indeks trzyma wszystkie promocje sklepu dla składnika (`all`), nie tylko najtańszą za kg.
+  - Bez promocji: warzywa kupujesz w całych sztukach (`piece`), mięso, ryby i ziemniaki na wagę (nowa flaga
+    `loose` przy 8 składnikach w `ingredients.json`), resztę w opakowaniu z cennika.
+  - „2+1 gratis” albo „drugi 50% taniej” bez gramatury (36 ofert): zakładamy zwykłe opakowanie (mięso ok. 500 g)
+    razy wymaganą liczbę sztuk; wcześniej kwota przy kasie tych zakupów była zaniżona.
+  - Efekt na 13 pierwszych propozycjach z 4 dni (52 dania, wszystkie sklepy):
+    - mediana „przy kasie / koszt dania”: 4,16 → 3,03;
+    - dania, przy których kasa przewyższa koszt dania o ponad 15 zł: 41 → 24;
+    - najwyższa kwota przy kasie: 58 → 34 zł; kurczak w sosie koperkowym 35,86 → 10,85 zł.
+    - `suggest` trwa ok. 15 ms.
+  - Zmienił się ranking, więc i „Pomysł na dziś”: 11.12 makaron z krewetkami (5,20 zł/porcja), 12.12 sałatka
+    jarzynowa z pieczywem, 13.12 szpinak z jajkiem sadzonym, 14.12 kotlety jajeczne.
+- Wyszukiwarka przepisów nad listą: szuka w nazwie, składnikach, tagach, posiłku i diecie. Działa bez polskich
+  znaków, od początku słowa („sos” nie znajduje „łosoś”) i z ucinaniem końcówek („ziemniaki” znajduje
+  „ziemniakami”). Wyniki: kurczak 34, łosoś/losos 4, „makaron szpinak” 3, ziemniaki 53, ryby 28, „kolacja wege” 57.
+- Z promocji do przepisów: przy każdej promocji przycisk „N przepisów” (przy obecnych filtrach, bez składników
+  opcjonalnych). Przenosi do listy przepisów z tym składnikiem.
+- Filtry:
+  - przyciski „Gotowe” i „Wyczyść filtry” (ten drugi widać, gdy coś zmieniono);
+  - przy każdym sklepie liczba promocji, także 0; sklepy bez promocji idą na koniec;
+  - porcje do 8, jak w przepisie;
+  - podtytuł pokazuje wybrany czas.
+- Przepis:
+  - tytuł karty przeglądarki to nazwa dania;
+  - zły albo stary link `#p/...` zamyka przepis, czyści adres i pokazuje „Nie znaleziono tego przepisu”;
+  - karty na liście są linkami (Ctrl+klik otwiera nową kartę);
+  - kroki da się odhaczać z klawiatury;
+  - na liście zakupów warzywa są w sztukach: „Papryka — 100 g (kup 1 szt.)”.
+- Info:
+  - nazwy gazetek bez powtórzeń: „Biedronka: Codziennie niskie ceny P - oferta od 10.12” → „Codziennie niskie
+    ceny”, a Netto „Gazetka T51A Food 2026” → „Gazetka spożywcza”;
+  - bez notatek technicznych (np. „wklej link w config.json”);
+  - sieci bez gazetek mają plakietkę „bez gazetki” i zdanie wyjaśnienia;
+  - przycisk „Zainstaluj aplikację” na Androidzie (`beforeinstallprompt`); w zainstalowanej aplikacji karty
+    instalacji nie ma;
+  - „Jak to działa?” wspomina o rotacji.
+- Manifest: skrót „Promocje” (przytrzymanie ikony na Androidzie). `?tab=promocje` i `?tab=info` działają też jako
+  zwykłe linki.
+- Aplikacja w tle:
+  - po powrocie po północy przechodzi na nowy dzień;
+  - po 30 min od wczytania pobiera świeże dane;
+  - gdy nie da się wczytać danych, pokazuje „Sprawdź połączenie z internetem” z przyciskiem „Spróbuj ponownie”
+    i sama ponawia po powrocie sieci.
+- Dostępność:
+  - `aria-pressed` w filtrach i sklepach przepisu, `aria-current` w dolnym pasku;
+  - opisy dni dla czytnika („Dziś 11.12, 59 składników w promocji”) i nazwane grupy filtrów;
+  - widoczna ramka fokusu i `<noscript>`.
+- Laptop (od 900 px szerokości): zdjęcie dania po lewej, opis po prawej; promocje w dwóch kolumnach.
+- Drobne:
+  - „Nadziś” → „Na dziś”;
+  - wspólna odmiana liczebników (`plural`);
+  - licznik „205 przepisów” bez dopisku, gdy wszystkie mają promocje;
+  - komunikaty w jednej linii.
+- Aktualizacja bez ryzyka: przy wolnej sieci service worker może podać nowy `app.js` ze starym `engine.js` albo
+  `index.html` z pamięci.
+  - Dlatego `app.js` importuje z `engine.js` tylko to, co już było, a nowe elementy strony obsługuje warunkowo
+    (`on`, `show`, `text`).
+  - `sw.js` bez zmian (`ozp-v7`).
+- Sprawdzone:
+  - pytest 39; testy silnika 12/12, w tym nowe: duże opakowanie i „przy zakupie 6 szt.” przegrywają przy małej
+    ilości, 30 jajek wygrywa, „2+1” boczku tylko przy 400 g;
+  - `check_recipes` 0 problemów;
+  - lokalnie w panelu: konsola bez błędów, wyszukiwarka, filtry, północ, klawiatura, laptop 1280×800;
+  - zrzuty telefonu w obu motywach;
+  - na żywo (commit f8dff7e, czysty Chrome przez `tools/zrzuty.mjs`): service worker `ozp-v7` aktywny;
+    „kurczak” → 34 przepisy; `?tab=promocje` → Promocje z czystym adresem; 360 promocji z linkiem do przepisów;
+    „Parówki” → 3 przepisy; sklepy z liczbami; zły link → komunikat; nazwy gazetek w Info; tytuł karty z nazwą
+    dania.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).
-- Ranking mógłby karać przepisy wymagające drogich opakowań XXL (teraz tylko informacja „przy kasie”).
+- Kwota przy kasie mogłaby lekko wpływać na ranking. Od 2026-12-11 opakowania liczą się już przy wyborze
+  promocji, ale sam ranking patrzy na koszt zużytej ilości.
 
 ## Znane drobiazgi
 
