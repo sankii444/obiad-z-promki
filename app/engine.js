@@ -67,7 +67,9 @@ export function indexOffers(offers, ingredients) {
   return idx;
 }
 
-const BIG_PACK_RX = /\b(mega|maxi)\s*pak|\bxxl\b|duża paka|rodzinn/i;
+const BIG_PACK_RX = /\b(mega|maxi)\s*pak|\bxxl\b|duża paka|rodzinn|próżniow/i; // „schab pakowany próżniowo” = cały kawałek
+const packFromPrice = (o) =>
+  /^(szt|opak)$/.test(o.price_per || "") && o.price > 0 && o.unit_price > 0 ? Math.round((o.price / o.unit_price) * 10) / 10 : null;
 
 /**
  * Ile trzeba kupić, żeby mieć qty składnika. Z promocją: opakowania z gazetki (także „przy zakupie 3 szt.”),
@@ -81,8 +83,9 @@ export function purchase(qty, ing, o = null) {
   if (!o) pack = ing.loose ? null : byPiece ? ing.piece : ing.pack.qty;
   // cena za kg „Mega Paka” / XXL: w opakowaniu jest co najmniej kilogram, a nie tyle, ile potrzebujesz
   else if (/^(kg|l)$/.test(o.price_per || "")) pack = byPiece ? ing.piece : BIG_PACK_RX.test(o.name || "") ? 1000 : null;
-  // „2+1 gratis”, „drugi 50% taniej” bez gramatury: zakładamy zwykłe opakowanie (mięso na wagę: ok. 500 g)
-  else pack = o.pack_qty || (o.min_qty > 1 ? (ing.loose ? 500 : ing.pack.qty) : null);
+  // bez gramatury: z ceny za sztukę i ceny jednostkowej (jaja za 14,99 zł po 0,75 zł = 20 jaj), a przy „2+1 gratis”,
+  // „drugi 50% taniej” bez żadnej z nich zwykłe opakowanie (mięso na wagę: ok. 500 g)
+  else pack = o.pack_qty || packFromPrice(o) || (o.min_qty > 1 ? (ing.loose ? 500 : ing.pack.qty) : null);
   const piece = byPiece && pack === ing.piece;
   // sztuki warzyw bywają większe (cebula 120–150 g), opakowania mają stałą wagę
   let packs = pack ? Math.max(1, Math.ceil(qty / pack - (piece ? 0.25 : 0.05))) : null;

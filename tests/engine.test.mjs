@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn, notEnded,
-  addDays, weekStart, similarity, diversify, SCORE,
+  addDays, weekStart, similarity, diversify, SCORE, purchase,
 } from "../app/engine.js";
 
 const ingList = JSON.parse(readFileSync(new URL("../app/data/ingredients.json", import.meta.url))).items;
@@ -189,6 +189,10 @@ test("duże opakowanie albo „przy zakupie 6 szt.” przegrywa, gdy przepis pot
   assert.equal(bocz(100).promoCount, 0);
   assert.equal(bocz(400).promoCount, 1);
   assert.equal(shoppingList(bocz(400))[0].packs, 3);
+  // gazetka bez gramatury, ale z ceną jednostkową: 14,99 zł po 0,75 zł to 20 jaj, płacisz za całe opakowanie
+  const kokoszki = indexOffers([offer({ ingredient: "jajka", store: "netto", price: 14.99, price_per: "szt", unit_price: 0.75 })], ING);
+  const jaj = shoppingList(priceRecipe({ id: "t", servings: 2, ingredients: [{ id: "jajka", qty: 4 }] }, ING, kokoszki))[0];
+  assert.deepEqual([jaj.pack, jaj.packs, jaj.pay], [20, 1, 14.99]);
   // filet „Mega Paka” za kilogram: kupujesz cały kilogram, więc do 100 g się nie opłaca, do 250 g tak
   const mega = indexOffers([offer({ ingredient: "filet_drobiowy", name: "Świeży filet z piersi kurczaka, Mega Paka",
     price: 12.99, price_per: "kg", unit_price: 0.01299 })], ING);
@@ -197,6 +201,9 @@ test("duże opakowanie albo „przy zakupie 6 szt.” przegrywa, gdy przepis pot
   assert.equal(fil1(250).promoCount, 1);
   assert.deepEqual([shoppingList(fil1(250))[0].pack, shoppingList(fil1(250))[0].packs], [1000, 1]);
   assert.ok(Math.abs(checkoutCost(fil1(250)) - 12.99) < 1e-9);
+  // schab pakowany próżniowo to cały kawałek (co najmniej kilogram), kiełbasa z lady za kilogram — tyle, ile trzeba
+  assert.equal(purchase(300, ING.wieprzowina, { price_per: "kg", name: "Schab wieprzowy bez kości pakowany próżniowo" }).pack, 1000);
+  assert.equal(purchase(200, ING.kielbasa, { price_per: "kg", name: "Kiełbasa Podwawelska" }).pack, null);
   // warzywa kupujesz w całych sztukach, mięso na wagę
   const veg = priceRecipe({ id: "t", servings: 2, ingredients: [{ id: "papryka", qty: 100 }, { id: "filet_drobiowy", qty: 300 }] },
     ING, new Map());
