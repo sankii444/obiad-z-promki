@@ -1,6 +1,6 @@
 {
-"generated_at": "2026-12-11T19:43",
-"today": "2026-12-11",
+"generated_at": "2026-12-12T09:31",
+"today": "2026-12-12",
 "stores": {
 "biedronka": {
 "name": "Biedronka",
@@ -123,6 +123,14 @@
 "name": "Netto",
 "mode": "auto",
 "leaflets": [
+{
+"id": "netto-eS2j9p6W",
+"title": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=1",
+"valid_from": "2026-12-12",
+"valid_to": "2026-12-13",
+"pages": 9
+},
 {
 "id": "netto-ew4rLCid",
 "title": "Netto: Gazetka T51A Food 2026",
@@ -397,10 +405,10 @@
 "package": "340 g",
 "price": 3.39,
 "price_per": "szt",
-"regular_price": 3.99,
+"regular_price": null,
 "estimated": false,
-"mechanic": null,
-"factor": null,
+"mechanic": "-15%",
+"factor": 0.85,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-07",
@@ -411,7 +419,7 @@
 "ingredient": "kukurydza",
 "unit_price": 0.009971,
 "pack_qty": 340.0,
-"discount": 15,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/kukurydza-40360000.html",
 "page": 50
@@ -579,12 +587,12 @@
 "page": 2
 },
 {
-"id": "aldi-7c53352181",
+"id": "aldi-f2d4544967",
 "store": "aldi",
 "name": "Szynka konserwowa",
 "brand": "KRAKUS",
 "package": "455 g",
-"price": 9.99,
+"price": 9.35,
 "price_per": "szt",
 "regular_price": 15.59,
 "estimated": false,
@@ -598,9 +606,9 @@
 "promo": true,
 "day_text": null,
 "ingredient": "szynka",
-"unit_price": 0.021956,
+"unit_price": 0.020549,
 "pack_qty": 455.0,
-"discount": 36,
+"discount": 40,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/szynka-konserwowa-15460000.html",
 "page": 8
@@ -714,17 +722,17 @@
 "page": 36
 },
 {
-"id": "aldi-ae3453748c",
+"id": "aldi-234776d752",
 "store": "aldi",
 "name": "Borówki amerykańskie",
 "brand": null,
 "package": "300 g",
-"price": 16.99,
+"price": 15.99,
 "price_per": "szt",
-"regular_price": 19.99,
+"regular_price": null,
 "estimated": false,
-"mechanic": null,
-"factor": null,
+"mechanic": "-15%",
+"factor": 0.85,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-07",
@@ -735,7 +743,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 15,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/borowki-amerykanskie-82740002.html",
 "page": 4
@@ -1288,10 +1296,10 @@
 "package": "280 g",
 "price": 8.49,
 "price_per": "szt",
-"regular_price": 9.99,
+"regular_price": null,
 "estimated": false,
-"mechanic": null,
-"factor": null,
+"mechanic": "-15%",
+"factor": 0.85,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-07",
@@ -1302,7 +1310,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 15,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/grzyby-marynowane-8760001.html",
 "page": 17
@@ -1362,12 +1370,12 @@
 "page": 17
 },
 {
-"id": "aldi-f77e920fc4",
+"id": "aldi-d289313c96",
 "store": "aldi",
 "name": "Kaki",
 "brand": null,
 "package": "1 szt.",
-"price": 1.99,
+"price": 2.49,
 "price_per": "szt",
 "regular_price": 4.99,
 "estimated": false,
@@ -1383,7 +1391,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 60,
+"discount": 50,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/kaki-62060000.html",
 "page": 1
@@ -1639,10 +1647,10 @@
 "package": "300 g",
 "price": 5.49,
 "price_per": "szt",
-"regular_price": 6.99,
+"regular_price": null,
 "estimated": false,
-"mechanic": null,
-"factor": null,
+"mechanic": "-21%",
+"factor": 0.79,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-07",
@@ -1653,7 +1661,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 21,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/krajanka-piernikowa-w-lukrze-80249330000.html",
 "page": 38
@@ -1747,10 +1755,10 @@
 "package": "450 g",
 "price": 5.99,
 "price_per": "szt",
-"regular_price": 7.39,
+"regular_price": null,
 "estimated": false,
-"mechanic": null,
-"factor": null,
+"mechanic": "-18%",
+"factor": 0.8200000000000001,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-07",
@@ -1761,7 +1769,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 19,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/makowiec-80040950000.html",
 "page": 40
@@ -1774,10 +1782,10 @@
 "package": "2,3 kg",
 "price": 18.99,
 "price_per": "szt",
-"regular_price": 24.99,
+"regular_price": null,
 "estimated": false,
-"mechanic": null,
-"factor": null,
+"mechanic": "-24%",
+"factor": 0.76,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-07",
@@ -1788,7 +1796,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 24,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/mandarynki-62230000.html",
 "page": 3
@@ -2125,10 +2133,10 @@
 "package": "300 g",
 "price": 5.49,
 "price_per": "szt",
-"regular_price": 6.99,
+"regular_price": null,
 "estimated": false,
-"mechanic": null,
-"factor": null,
+"mechanic": "-21%",
+"factor": 0.79,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-07",
@@ -2139,7 +2147,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 21,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 7-13.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/piernik-w-polewie-z-nadzieniem-sliwkowym-80173710000.html",
 "page": 39
@@ -4170,33 +4178,6 @@
 "page": 55
 },
 {
-"id": "biedronka-843ba56621",
-"store": "biedronka",
-"name": "Krewetki białe blanszowane mrożone Marinero",
-"brand": "Marinero",
-"package": "225 g",
-"price": 9.99,
-"price_per": "opak",
-"regular_price": 19.99,
-"estimated": false,
-"mechanic": "1+1 gratis",
-"factor": 0.5,
-"min_qty": 2,
-"requires": "karta lub apka Moja Biedronka",
-"valid_from": "2026-12-11",
-"valid_to": "2026-12-11",
-"days": null,
-"promo": true,
-"day_text": "piątek 11.12",
-"ingredient": "krewetki",
-"unit_price": 0.0444,
-"pack_qty": 225.0,
-"discount": 50,
-"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 10.12",
-"url": "https://www.biedronka.pl/pl/press,id,j3yld2hsa,title,codziennie-niskie-ceny-p-oferta-od-10-12",
-"page": 4
-},
-{
 "id": "biedronka-d0fa2adb8e",
 "store": "biedronka",
 "name": "Krewetki blanszowane",
@@ -5167,33 +5148,6 @@
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 07.12",
 "url": "https://www.biedronka.pl/pl/press,id,j3uxppgx3,title,codziennie-niskie-ceny-p-oferta-od-07-12",
 "page": 58
-},
-{
-"id": "biedronka-7df1a19673",
-"store": "biedronka",
-"name": "Wszystkie ogórki Nasza Spiżarnia",
-"brand": "Nasza Spiżarnia",
-"package": null,
-"price": null,
-"price_per": null,
-"regular_price": null,
-"estimated": false,
-"mechanic": "drugi za 1 zł",
-"factor": null,
-"min_qty": 2,
-"requires": "karta lub apka Moja Biedronka",
-"valid_from": "2026-12-11",
-"valid_to": "2026-12-11",
-"days": null,
-"promo": true,
-"day_text": "piątek 11.12",
-"ingredient": "ogorek",
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 10.12",
-"url": "https://www.biedronka.pl/pl/press,id,j3yld2hsa,title,codziennie-niskie-ceny-p-oferta-od-10-12",
-"page": 4
 },
 {
 "id": "biedronka-861549462c",
@@ -15753,12 +15707,12 @@
 "page": 58
 },
 {
-"id": "dino-b79743cce5",
+"id": "dino-0e2bd5a1d8",
 "store": "dino",
 "name": "Ciabatta wysokobiałkowa",
 "brand": null,
 "package": "80 g",
-"price": 1.29,
+"price": 0.99,
 "price_per": "szt",
 "regular_price": null,
 "estimated": false,
@@ -15769,15 +15723,15 @@
 "valid_from": "2026-12-09",
 "valid_to": "2026-12-15",
 "days": null,
-"promo": false,
+"promo": true,
 "day_text": null,
 "ingredient": "bagietka",
-"unit_price": 4.03125,
+"unit_price": 3.09375,
 "pack_qty": 0.32,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_52_f0355688_QS6frK4.webp",
-"page": 52
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_53_831bda45_Fdvsvrg.webp",
+"page": 53
 },
 {
 "id": "dino-f335f84253",
@@ -15803,8 +15757,8 @@
 "pack_qty": 1,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_51_3ce396ae_d6NAwQo.webp",
-"page": 51
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_52_a63352a0_kTNXj4s.webp",
+"page": 52
 },
 {
 "id": "dino-227dbe1976",
@@ -15830,8 +15784,8 @@
 "pack_qty": 1,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_52_f0355688_QS6frK4.webp",
-"page": 52
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_53_831bda45_Fdvsvrg.webp",
+"page": 53
 },
 {
 "id": "dino-07f825a429",
@@ -15857,7 +15811,7 @@
 "pack_qty": 1000.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_d92b7c0d_feivsq8.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_633eb693_xCdJCCo.webp",
 "page": 58
 },
 {
@@ -15884,8 +15838,8 @@
 "pack_qty": 420.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_51_3ce396ae_d6NAwQo.webp",
-"page": 51
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_52_a63352a0_kTNXj4s.webp",
+"page": 52
 },
 {
 "id": "dino-b3409cb769",
@@ -15911,8 +15865,8 @@
 "pack_qty": 500.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_51_3ce396ae_d6NAwQo.webp",
-"page": 51
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_52_a63352a0_kTNXj4s.webp",
+"page": 52
 },
 {
 "id": "dino-73df99f47b",
@@ -15938,7 +15892,7 @@
 "pack_qty": 4.17,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_eb758bb5_X04XG8L.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_7551f940_gmhv24a.webp",
 "page": 59
 },
 {
@@ -15965,7 +15919,7 @@
 "pack_qty": 250.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_d92b7c0d_feivsq8.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_633eb693_xCdJCCo.webp",
 "page": 58
 },
 {
@@ -15992,7 +15946,7 @@
 "pack_qty": 500.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_32_3feb3ff2_5RFvrOa.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_32_2fb5272e_9NKnMFx.webp",
 "page": 32
 },
 {
@@ -16019,7 +15973,7 @@
 "pack_qty": 240.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_38_bc08505d_46ttuVD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_38_b2531dc5_YfBJFWZ.webp",
 "page": 38
 },
 {
@@ -16046,7 +16000,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_eb758bb5_X04XG8L.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_7551f940_gmhv24a.webp",
 "page": 59
 },
 {
@@ -16073,7 +16027,7 @@
 "pack_qty": 30.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_38b56c84_FI98hU4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_67c5aba3_RG2RNVs.webp",
 "page": 1
 },
 {
@@ -16100,7 +16054,7 @@
 "pack_qty": 10.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_65_c8580b26_gbJ0Scb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_65_9da1a20a_yMaRv26.webp",
 "page": 65
 },
 {
@@ -16127,7 +16081,7 @@
 "pack_qty": 180.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_9151395a_COdzDmx.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_91226c05_8J0487c.webp",
 "page": 60
 },
 {
@@ -16154,7 +16108,7 @@
 "pack_qty": 250.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_9151395a_COdzDmx.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_91226c05_8J0487c.webp",
 "page": 60
 },
 {
@@ -16181,7 +16135,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_d92b7c0d_feivsq8.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_633eb693_xCdJCCo.webp",
 "page": 58
 },
 {
@@ -16208,7 +16162,7 @@
 "pack_qty": 800.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_68_2cd54fa6_78EKCsC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_68_4f786570_xRcwfg1.webp",
 "page": 68
 },
 {
@@ -16235,7 +16189,7 @@
 "pack_qty": 280.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_46_3c4d0120_lZDmW4K.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_46_249e88c1_uGF9Fja.webp",
 "page": 46
 },
 {
@@ -16262,7 +16216,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_47_a431acb6_PcWtBx6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_47_c69a2e72_QrhxWX6.webp",
 "page": 47
 },
 {
@@ -16289,7 +16243,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_46_3c4d0120_lZDmW4K.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_46_249e88c1_uGF9Fja.webp",
 "page": 46
 },
 {
@@ -16316,7 +16270,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_45_f074653f_mx2PyaO.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_45_7d53f281_uuEZ2cW.webp",
 "page": 45
 },
 {
@@ -16343,7 +16297,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_45_f074653f_mx2PyaO.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_45_7d53f281_uuEZ2cW.webp",
 "page": 45
 },
 {
@@ -16370,7 +16324,7 @@
 "pack_qty": 230.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_c89a5496_d9sNuwz.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_71e40d15_zsnMo9H.webp",
 "page": 37
 },
 {
@@ -16397,7 +16351,7 @@
 "pack_qty": 250.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_faa90238_r6P0HTZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_97234527_cEHQlcL.webp",
 "page": 40
 },
 {
@@ -16424,7 +16378,7 @@
 "pack_qty": 840.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_c89a5496_d9sNuwz.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_71e40d15_zsnMo9H.webp",
 "page": 37
 },
 {
@@ -16451,7 +16405,7 @@
 "pack_qty": 400.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_78660123_I6MzIOn.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_1da9805a_QcHF9rq.webp",
 "page": 29
 },
 {
@@ -16478,7 +16432,7 @@
 "pack_qty": 500.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_78660123_I6MzIOn.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_1da9805a_QcHF9rq.webp",
 "page": 29
 },
 {
@@ -16505,7 +16459,7 @@
 "pack_qty": 500.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_78660123_I6MzIOn.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_1da9805a_QcHF9rq.webp",
 "page": 29
 },
 {
@@ -16532,7 +16486,7 @@
 "pack_qty": 500.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_78660123_I6MzIOn.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_1da9805a_QcHF9rq.webp",
 "page": 29
 },
 {
@@ -16559,7 +16513,7 @@
 "pack_qty": 170.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_faa90238_r6P0HTZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_97234527_cEHQlcL.webp",
 "page": 40
 },
 {
@@ -16613,7 +16567,7 @@
 "pack_qty": 500.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_8acec105_9ZlMu8n.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_7d67a6d9_Mlsl4No.webp",
 "page": 64
 },
 {
@@ -16640,7 +16594,7 @@
 "pack_qty": 500.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_8acec105_9ZlMu8n.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_7d67a6d9_Mlsl4No.webp",
 "page": 64
 },
 {
@@ -16667,7 +16621,7 @@
 "pack_qty": 1000.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_66_64f3be83_OhL26b3.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_66_0735b916_PFMZF7Z.webp",
 "page": 66
 },
 {
@@ -16694,7 +16648,7 @@
 "pack_qty": 1000.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_66_64f3be83_OhL26b3.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_66_0735b916_PFMZF7Z.webp",
 "page": 66
 },
 {
@@ -16721,7 +16675,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_d92b7c0d_feivsq8.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_633eb693_xCdJCCo.webp",
 "page": 58
 },
 {
@@ -16748,7 +16702,7 @@
 "pack_qty": 440.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_30ef1191_7TNnE3v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_b750bd0b_wtR6nOf.webp",
 "page": 67
 },
 {
@@ -16775,7 +16729,7 @@
 "pack_qty": 270.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_d92b7c0d_feivsq8.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_58_633eb693_xCdJCCo.webp",
 "page": 58
 },
 {
@@ -16802,7 +16756,7 @@
 "pack_qty": 750.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_38b56c84_FI98hU4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_67c5aba3_RG2RNVs.webp",
 "page": 1
 },
 {
@@ -16829,7 +16783,7 @@
 "pack_qty": 800.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_faa90238_r6P0HTZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_97234527_cEHQlcL.webp",
 "page": 40
 },
 {
@@ -16856,7 +16810,7 @@
 "pack_qty": 800.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_faa90238_r6P0HTZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_97234527_cEHQlcL.webp",
 "page": 40
 },
 {
@@ -16883,7 +16837,7 @@
 "pack_qty": 1000.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_4b3f86ff_vhqxibN.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_b84155b5_BmoQGIR.webp",
 "page": 31
 },
 {
@@ -16910,7 +16864,7 @@
 "pack_qty": 1,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_68_2cd54fa6_78EKCsC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_68_4f786570_xRcwfg1.webp",
 "page": 68
 },
 {
@@ -16937,7 +16891,7 @@
 "pack_qty": 90.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_afc88a49_Zv2yCsp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_23ddf88a_twozra6.webp",
 "page": 62
 },
 {
@@ -16964,7 +16918,7 @@
 "pack_qty": 90.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_afc88a49_Zv2yCsp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_23ddf88a_twozra6.webp",
 "page": 62
 },
 {
@@ -16991,7 +16945,7 @@
 "pack_qty": 90.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_afc88a49_Zv2yCsp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_23ddf88a_twozra6.webp",
 "page": 62
 },
 {
@@ -17018,7 +16972,7 @@
 "pack_qty": 200.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_c2fb1d9b_qxxUGvw.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_db1b832c_sdYXMh5.webp",
 "page": 61
 },
 {
@@ -17045,7 +16999,7 @@
 "pack_qty": 1000.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_c2fb1d9b_qxxUGvw.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_db1b832c_sdYXMh5.webp",
 "page": 61
 },
 {
@@ -17072,7 +17026,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_46_3c4d0120_lZDmW4K.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_46_249e88c1_uGF9Fja.webp",
 "page": 46
 },
 {
@@ -17099,7 +17053,7 @@
 "pack_qty": 120.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_30ef1191_7TNnE3v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_b750bd0b_wtR6nOf.webp",
 "page": 67
 },
 {
@@ -17126,7 +17080,7 @@
 "pack_qty": 250.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_78660123_I6MzIOn.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_1da9805a_QcHF9rq.webp",
 "page": 29
 },
 {
@@ -17153,7 +17107,7 @@
 "pack_qty": 250.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_65_c8580b26_gbJ0Scb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_65_9da1a20a_yMaRv26.webp",
 "page": 65
 },
 {
@@ -17180,7 +17134,7 @@
 "pack_qty": 4000.0,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_38b56c84_FI98hU4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_67c5aba3_RG2RNVs.webp",
 "page": 1
 },
 {
@@ -17207,7 +17161,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_81_181f1bab_2UQhaG1.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_81_ec37837c_FNSlOIX.webp",
 "page": 81
 },
 {
@@ -17234,7 +17188,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_2cfb1fed_jlf5pp9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_71f91e29_AULKTp9.webp",
 "page": 23
 },
 {
@@ -17261,7 +17215,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_212538cc_iM7ZwMl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_c7130fe5_ql6PfUM.webp",
 "page": 22
 },
 {
@@ -17288,7 +17242,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_212538cc_iM7ZwMl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_c7130fe5_ql6PfUM.webp",
 "page": 22
 },
 {
@@ -17315,7 +17269,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_212538cc_iM7ZwMl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_c7130fe5_ql6PfUM.webp",
 "page": 22
 },
 {
@@ -17342,7 +17296,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_667673fe_7AEKn87.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_d68ee81b_LxxCWmg.webp",
 "page": 24
 },
 {
@@ -17369,7 +17323,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_33_0e241a32_lhEfUqR.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_33_c9423335_RPfZOs4.webp",
 "page": 33
 },
 {
@@ -17396,7 +17350,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_33_0e241a32_lhEfUqR.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_33_c9423335_RPfZOs4.webp",
 "page": 33
 },
 {
@@ -17423,7 +17377,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_33_0e241a32_lhEfUqR.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_33_c9423335_RPfZOs4.webp",
 "page": 33
 },
 {
@@ -17450,7 +17404,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -17477,7 +17431,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -17558,7 +17512,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_ecc1df76_N3JOfH9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_43fa2920_bUwhekT.webp",
 "page": 9
 },
 {
@@ -17585,7 +17539,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_ecc1df76_N3JOfH9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_43fa2920_bUwhekT.webp",
 "page": 9
 },
 {
@@ -17612,7 +17566,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_014bb28a_jdaF2y4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_9c930fac_avh3JOf.webp",
 "page": 88
 },
 {
@@ -17639,7 +17593,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_82d7ab95_9PdDB0v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_9072a30b_bywMbwe.webp",
 "page": 13
 },
 {
@@ -17693,7 +17647,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_ecc1df76_N3JOfH9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_43fa2920_bUwhekT.webp",
 "page": 9
 },
 {
@@ -17720,7 +17674,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_11_f678e360_X6LR2kF.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_11_63b26f22_3b2UmTR.webp",
 "page": 11
 },
 {
@@ -17747,7 +17701,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_93_0b228c93_0zSMQ7z.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_93_f7df56bd_ojbFUx3.webp",
 "page": 93
 },
 {
@@ -17774,7 +17728,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_262fffb7_xEDmPV5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_0af46d97_4qefjGB.webp",
 "page": 34
 },
 {
@@ -17801,7 +17755,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_32_3feb3ff2_5RFvrOa.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_32_2fb5272e_9NKnMFx.webp",
 "page": 32
 },
 {
@@ -17828,7 +17782,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_4b3f86ff_vhqxibN.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_b84155b5_BmoQGIR.webp",
 "page": 31
 },
 {
@@ -17855,7 +17809,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_83_007ed7fa_ZWCMBGa.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_83_89e81ca8_OBa8DxH.webp",
 "page": 83
 },
 {
@@ -17882,7 +17836,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -17909,7 +17863,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -17936,7 +17890,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_96fe49d7_VCX5Rpp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_d434d7ab_ucW1MDE.webp",
 "page": 76
 },
 {
@@ -17963,7 +17917,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_4b3f86ff_vhqxibN.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_b84155b5_BmoQGIR.webp",
 "page": 31
 },
 {
@@ -17990,7 +17944,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_96fe49d7_VCX5Rpp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_d434d7ab_ucW1MDE.webp",
 "page": 76
 },
 {
@@ -18017,7 +17971,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_96fe49d7_VCX5Rpp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_d434d7ab_ucW1MDE.webp",
 "page": 76
 },
 {
@@ -18044,8 +17998,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_54_292fb525_s8lXRGa.webp",
-"page": 54
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_55_b2b28ee4_CgR6vu2.webp",
+"page": 55
 },
 {
 "id": "dino-9c7cd1f619",
@@ -18071,7 +18025,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_96fe49d7_VCX5Rpp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_d434d7ab_ucW1MDE.webp",
 "page": 76
 },
 {
@@ -18098,7 +18052,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -18125,7 +18079,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -18152,7 +18106,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_14_8095fd4b_NVwoX4V.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_14_53c6fe60_OFIggqA.webp",
 "page": 14
 },
 {
@@ -18179,8 +18133,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_54_292fb525_s8lXRGa.webp",
-"page": 54
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_55_b2b28ee4_CgR6vu2.webp",
+"page": 55
 },
 {
 "id": "dino-395561b732",
@@ -18206,8 +18160,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_55_1490ff93_CAzEeau.webp",
-"page": 55
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_56_acb44f5a_I9LMvkq.webp",
+"page": 56
 },
 {
 "id": "dino-24fdee2610",
@@ -18233,7 +18187,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_bd15f256_qiAdcW5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_83d2af51_BnYZA46.webp",
 "page": 69
 },
 {
@@ -18260,8 +18214,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_52_f0355688_QS6frK4.webp",
-"page": 52
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_53_831bda45_Fdvsvrg.webp",
+"page": 53
 },
 {
 "id": "dino-9f408e3bce",
@@ -18287,7 +18241,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_12_e39b459f_c9NUVHj.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_12_b9890cac_oDkgsnO.webp",
 "page": 12
 },
 {
@@ -18314,7 +18268,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_7_13c36cbe_xVDF7Pz.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_7_899a8354_Vh6IDqc.webp",
 "page": 7
 },
 {
@@ -18368,7 +18322,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_14_8095fd4b_NVwoX4V.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_14_53c6fe60_OFIggqA.webp",
 "page": 14
 },
 {
@@ -18422,7 +18376,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_62c77fbe_HI3NHtl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_da5c9f40_hxwT6OE.webp",
 "page": 87
 },
 {
@@ -18449,7 +18403,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_eb758bb5_X04XG8L.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_7551f940_gmhv24a.webp",
 "page": 59
 },
 {
@@ -18476,7 +18430,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_9420d841_cz6B3nu.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_87dce973_CQdl8Sz.webp",
 "page": 17
 },
 {
@@ -18503,7 +18457,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_bd15f256_qiAdcW5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_83d2af51_BnYZA46.webp",
 "page": 69
 },
 {
@@ -18530,7 +18484,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_9151395a_COdzDmx.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_91226c05_8J0487c.webp",
 "page": 60
 },
 {
@@ -18557,7 +18511,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_9420d841_cz6B3nu.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_87dce973_CQdl8Sz.webp",
 "page": 17
 },
 {
@@ -18584,7 +18538,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_9420d841_cz6B3nu.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_87dce973_CQdl8Sz.webp",
 "page": 17
 },
 {
@@ -18611,7 +18565,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_bd15f256_qiAdcW5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_83d2af51_BnYZA46.webp",
 "page": 69
 },
 {
@@ -18638,7 +18592,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_9d2ffced_CP0Onv2.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_7852ed7d_k3TuLFk.webp",
 "page": 78
 },
 {
@@ -18665,7 +18619,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_9d2ffced_CP0Onv2.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_7852ed7d_k3TuLFk.webp",
 "page": 78
 },
 {
@@ -18692,7 +18646,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_56902d24_Z8DI4BB.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_dd3e0cdb_E3Zm5aI.webp",
 "page": 19
 },
 {
@@ -18719,7 +18673,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_81_181f1bab_2UQhaG1.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_81_ec37837c_FNSlOIX.webp",
 "page": 81
 },
 {
@@ -18746,7 +18700,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_2cfb1fed_jlf5pp9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_71f91e29_AULKTp9.webp",
 "page": 23
 },
 {
@@ -18773,7 +18727,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_2cfb1fed_jlf5pp9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_71f91e29_AULKTp9.webp",
 "page": 23
 },
 {
@@ -18800,7 +18754,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -18827,7 +18781,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_12_e39b459f_c9NUVHj.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_12_b9890cac_oDkgsnO.webp",
 "page": 12
 },
 {
@@ -18881,7 +18835,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_82d7ab95_9PdDB0v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_9072a30b_bywMbwe.webp",
 "page": 13
 },
 {
@@ -18908,7 +18862,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_11_f678e360_X6LR2kF.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_11_63b26f22_3b2UmTR.webp",
 "page": 11
 },
 {
@@ -18935,7 +18889,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_82d7ab95_9PdDB0v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_9072a30b_bywMbwe.webp",
 "page": 13
 },
 {
@@ -18962,7 +18916,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_82d7ab95_9PdDB0v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_13_9072a30b_bywMbwe.webp",
 "page": 13
 },
 {
@@ -18989,7 +18943,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_90_7d81cefe_LVRKEIy.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_90_25854a15_0B50yiY.webp",
 "page": 90
 },
 {
@@ -19016,7 +18970,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_7a5af0c0_AQJxbZy.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_e3b8b689_DRDbxxG.webp",
 "page": 39
 },
 {
@@ -19043,7 +18997,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_0a42a14a_S80ipKE.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_8f909ac3_O5kNDfQ.webp",
 "page": 16
 },
 {
@@ -19070,7 +19024,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_0a42a14a_S80ipKE.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_8f909ac3_O5kNDfQ.webp",
 "page": 16
 },
 {
@@ -19097,7 +19051,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_212538cc_iM7ZwMl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_c7130fe5_ql6PfUM.webp",
 "page": 22
 },
 {
@@ -19124,7 +19078,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_212538cc_iM7ZwMl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_c7130fe5_ql6PfUM.webp",
 "page": 22
 },
 {
@@ -19151,7 +19105,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_86_6c841b19_2c5gvrx.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_86_92968f79_wSiK0fa.webp",
 "page": 86
 },
 {
@@ -19178,7 +19132,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_86_6c841b19_2c5gvrx.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_86_92968f79_wSiK0fa.webp",
 "page": 86
 },
 {
@@ -19205,7 +19159,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_48_332572ac_rP21Xw2.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_48_09abb68c_lDCC3x2.webp",
 "page": 48
 },
 {
@@ -19232,7 +19186,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -19259,7 +19213,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -19286,7 +19240,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -19313,7 +19267,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_56902d24_Z8DI4BB.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_dd3e0cdb_E3Zm5aI.webp",
 "page": 19
 },
 {
@@ -19340,7 +19294,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_56902d24_Z8DI4BB.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_dd3e0cdb_E3Zm5aI.webp",
 "page": 19
 },
 {
@@ -19394,7 +19348,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_56902d24_Z8DI4BB.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_dd3e0cdb_E3Zm5aI.webp",
 "page": 19
 },
 {
@@ -19421,7 +19375,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_9151395a_COdzDmx.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_91226c05_8J0487c.webp",
 "page": 60
 },
 {
@@ -19448,7 +19402,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_30ef1191_7TNnE3v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_b750bd0b_wtR6nOf.webp",
 "page": 67
 },
 {
@@ -19475,7 +19429,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_cf1dbba9_efojsAC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_5d4c3c8a_tOokWIx.webp",
 "page": 28
 },
 {
@@ -19502,7 +19456,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_95bb0b0b_m2ZC94E.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_b18e35bc_e2CqeEX.webp",
 "page": 30
 },
 {
@@ -19529,7 +19483,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_eb758bb5_X04XG8L.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_7551f940_gmhv24a.webp",
 "page": 59
 },
 {
@@ -19556,7 +19510,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_103_eb200690_gzlDw6P.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_103_2412fd0f_6fFbriG.webp",
 "page": 103
 },
 {
@@ -19583,16 +19537,16 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_38_bc08505d_46ttuVD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_38_b2531dc5_YfBJFWZ.webp",
 "page": 38
 },
 {
-"id": "dino-0df5b7e5c0",
+"id": "dino-b702c48084",
 "store": "dino",
 "name": "Kapuśniaczek",
 "brand": null,
 "package": "75 g",
-"price": 1.99,
+"price": 1.69,
 "price_per": "szt",
 "regular_price": null,
 "estimated": false,
@@ -19610,8 +19564,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_52_f0355688_QS6frK4.webp",
-"page": 52
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_53_831bda45_Fdvsvrg.webp",
+"page": 53
 },
 {
 "id": "dino-2732aeea74",
@@ -19637,7 +19591,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_32_3feb3ff2_5RFvrOa.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_32_2fb5272e_9NKnMFx.webp",
 "page": 32
 },
 {
@@ -19691,7 +19645,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_94521940_yLjok6Q.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_263ec4f7_Sl1AA0y.webp",
 "page": 104
 },
 {
@@ -19745,7 +19699,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_361d9f01_Z8KsVff.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_26f246ac_3HDeepv.webp",
 "page": 20
 },
 {
@@ -19772,7 +19726,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_94521940_yLjok6Q.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_263ec4f7_Sl1AA0y.webp",
 "page": 104
 },
 {
@@ -19799,7 +19753,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_361d9f01_Z8KsVff.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_26f246ac_3HDeepv.webp",
 "page": 20
 },
 {
@@ -19853,7 +19807,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_361d9f01_Z8KsVff.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_26f246ac_3HDeepv.webp",
 "page": 20
 },
 {
@@ -19907,7 +19861,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_361d9f01_Z8KsVff.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_26f246ac_3HDeepv.webp",
 "page": 20
 },
 {
@@ -19934,7 +19888,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_361d9f01_Z8KsVff.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_20_26f246ac_3HDeepv.webp",
 "page": 20
 },
 {
@@ -19988,7 +19942,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_c2fb1d9b_qxxUGvw.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_db1b832c_sdYXMh5.webp",
 "page": 61
 },
 {
@@ -20015,7 +19969,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_c89a5496_d9sNuwz.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_71e40d15_zsnMo9H.webp",
 "page": 37
 },
 {
@@ -20042,7 +19996,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_c89a5496_d9sNuwz.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_71e40d15_zsnMo9H.webp",
 "page": 37
 },
 {
@@ -20069,7 +20023,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_2658018c_KZcbY5l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_6528e0f1_P5WcunH.webp",
 "page": 26
 },
 {
@@ -20096,7 +20050,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_2658018c_KZcbY5l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_6528e0f1_P5WcunH.webp",
 "page": 26
 },
 {
@@ -20123,7 +20077,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_97_2f6be145_KSTwxld.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_97_6a18d82a_Xbw8wTc.webp",
 "page": 97
 },
 {
@@ -20150,7 +20104,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_56902d24_Z8DI4BB.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_dd3e0cdb_E3Zm5aI.webp",
 "page": 19
 },
 {
@@ -20177,7 +20131,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_56902d24_Z8DI4BB.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_19_dd3e0cdb_E3Zm5aI.webp",
 "page": 19
 },
 {
@@ -20204,7 +20158,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_014bb28a_jdaF2y4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_9c930fac_avh3JOf.webp",
 "page": 88
 },
 {
@@ -20231,7 +20185,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_014bb28a_jdaF2y4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_9c930fac_avh3JOf.webp",
 "page": 88
 },
 {
@@ -20258,7 +20212,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_014bb28a_jdaF2y4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_88_9c930fac_avh3JOf.webp",
 "page": 88
 },
 {
@@ -20285,7 +20239,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_89_6192bc3c_X8ejrcZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_89_cb08086a_ri9rwdu.webp",
 "page": 89
 },
 {
@@ -20312,7 +20266,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_667673fe_7AEKn87.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_d68ee81b_LxxCWmg.webp",
 "page": 24
 },
 {
@@ -20339,7 +20293,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_cc09a909_9fTsnBi.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_7da8294c_SLpbPBP.webp",
 "page": 41
 },
 {
@@ -20366,7 +20320,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_7aefded6_YwGSAR4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_e57b154a_aH5nZ91.webp",
 "page": 79
 },
 {
@@ -20393,7 +20347,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_48_332572ac_rP21Xw2.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_48_09abb68c_lDCC3x2.webp",
 "page": 48
 },
 {
@@ -20420,7 +20374,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_cc09a909_9fTsnBi.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_7da8294c_SLpbPBP.webp",
 "page": 41
 },
 {
@@ -20447,7 +20401,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_9d2ffced_CP0Onv2.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_7852ed7d_k3TuLFk.webp",
 "page": 78
 },
 {
@@ -20474,7 +20428,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_7aefded6_YwGSAR4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_e57b154a_aH5nZ91.webp",
 "page": 79
 },
 {
@@ -20501,7 +20455,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_7aefded6_YwGSAR4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_e57b154a_aH5nZ91.webp",
 "page": 79
 },
 {
@@ -20528,7 +20482,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_7aefded6_YwGSAR4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_e57b154a_aH5nZ91.webp",
 "page": 79
 },
 {
@@ -20555,7 +20509,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_7aefded6_YwGSAR4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_e57b154a_aH5nZ91.webp",
 "page": 79
 },
 {
@@ -20582,7 +20536,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_7aefded6_YwGSAR4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_79_e57b154a_aH5nZ91.webp",
 "page": 79
 },
 {
@@ -20609,7 +20563,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_9d2ffced_CP0Onv2.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_78_7852ed7d_k3TuLFk.webp",
 "page": 78
 },
 {
@@ -20636,7 +20590,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -20663,7 +20617,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_15_922a9026_dUewunX.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_15_967bdf19_BJs14gP.webp",
 "page": 15
 },
 {
@@ -20690,7 +20644,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_40b2339e_DlmkS5j.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_6fde6c21_dC06dZx.webp",
 "page": 77
 },
 {
@@ -20717,7 +20671,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_15_922a9026_dUewunX.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_15_967bdf19_BJs14gP.webp",
 "page": 15
 },
 {
@@ -20744,7 +20698,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_262fffb7_xEDmPV5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_0af46d97_4qefjGB.webp",
 "page": 34
 },
 {
@@ -20771,7 +20725,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_ec8840a4_2wQAquk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_faa1440a_CxJxP1q.webp",
 "page": 43
 },
 {
@@ -20798,7 +20752,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_ec8840a4_2wQAquk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_faa1440a_CxJxP1q.webp",
 "page": 43
 },
 {
@@ -20825,7 +20779,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_ec8840a4_2wQAquk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_faa1440a_CxJxP1q.webp",
 "page": 43
 },
 {
@@ -20852,7 +20806,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_ec8840a4_2wQAquk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_43_faa1440a_CxJxP1q.webp",
 "page": 43
 },
 {
@@ -20879,7 +20833,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_8acec105_9ZlMu8n.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_7d67a6d9_Mlsl4No.webp",
 "page": 64
 },
 {
@@ -20906,7 +20860,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_8acec105_9ZlMu8n.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_64_7d67a6d9_Mlsl4No.webp",
 "page": 64
 },
 {
@@ -20933,7 +20887,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_95bb0b0b_m2ZC94E.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_b18e35bc_e2CqeEX.webp",
 "page": 30
 },
 {
@@ -20960,7 +20914,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_97_2f6be145_KSTwxld.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_97_6a18d82a_Xbw8wTc.webp",
 "page": 97
 },
 {
@@ -20987,7 +20941,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_47_a431acb6_PcWtBx6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_47_c69a2e72_QrhxWX6.webp",
 "page": 47
 },
 {
@@ -21014,7 +20968,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_96fe49d7_VCX5Rpp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_d434d7ab_ucW1MDE.webp",
 "page": 76
 },
 {
@@ -21041,7 +20995,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_95bb0b0b_m2ZC94E.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_b18e35bc_e2CqeEX.webp",
 "page": 30
 },
 {
@@ -21068,7 +21022,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_0a42a14a_S80ipKE.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_8f909ac3_O5kNDfQ.webp",
 "page": 16
 },
 {
@@ -21095,8 +21049,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_55_1490ff93_CAzEeau.webp",
-"page": 55
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_56_acb44f5a_I9LMvkq.webp",
+"page": 56
 },
 {
 "id": "dino-ec2ab2a8c5",
@@ -21122,7 +21076,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_cc09a909_9fTsnBi.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_7da8294c_SLpbPBP.webp",
 "page": 41
 },
 {
@@ -21149,7 +21103,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_cf1dbba9_efojsAC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_5d4c3c8a_tOokWIx.webp",
 "page": 28
 },
 {
@@ -21176,7 +21130,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_27_f1fa32fe_owAGggl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_27_bfe326da_f5w6uBu.webp",
 "page": 27
 },
 {
@@ -21203,7 +21157,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_9420d841_cz6B3nu.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_87dce973_CQdl8Sz.webp",
 "page": 17
 },
 {
@@ -21230,7 +21184,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_2cfb1fed_jlf5pp9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_71f91e29_AULKTp9.webp",
 "page": 23
 },
 {
@@ -21257,7 +21211,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_cf1dbba9_efojsAC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_5d4c3c8a_tOokWIx.webp",
 "page": 28
 },
 {
@@ -21284,7 +21238,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_9151395a_COdzDmx.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_60_91226c05_8J0487c.webp",
 "page": 60
 },
 {
@@ -21311,7 +21265,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_39f6ec5d_ex0FHBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_c6283b61_iE2JEq2.webp",
 "page": 5
 },
 {
@@ -21338,7 +21292,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_39f6ec5d_ex0FHBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_c6283b61_iE2JEq2.webp",
 "page": 5
 },
 {
@@ -21365,7 +21319,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_cf1dbba9_efojsAC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_5d4c3c8a_tOokWIx.webp",
 "page": 28
 },
 {
@@ -21392,7 +21346,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_cf1dbba9_efojsAC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_5d4c3c8a_tOokWIx.webp",
 "page": 28
 },
 {
@@ -21419,7 +21373,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_cf1dbba9_efojsAC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_5d4c3c8a_tOokWIx.webp",
 "page": 28
 },
 {
@@ -21446,7 +21400,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_cf1dbba9_efojsAC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_28_5d4c3c8a_tOokWIx.webp",
 "page": 28
 },
 {
@@ -21473,7 +21427,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_40b2339e_DlmkS5j.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_6fde6c21_dC06dZx.webp",
 "page": 77
 },
 {
@@ -21500,7 +21454,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_39f6ec5d_ex0FHBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_c6283b61_iE2JEq2.webp",
 "page": 5
 },
 {
@@ -21527,7 +21481,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_66_64f3be83_OhL26b3.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_66_0735b916_PFMZF7Z.webp",
 "page": 66
 },
 {
@@ -21608,7 +21562,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_2_c3f2273f_ii8uoc5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_2_ef6a1b9b_dEhUny2.webp",
 "page": 2
 },
 {
@@ -21635,7 +21589,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -21662,7 +21616,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -21689,7 +21643,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_40b2339e_DlmkS5j.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_6fde6c21_dC06dZx.webp",
 "page": 77
 },
 {
@@ -21770,7 +21724,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_39f6ec5d_ex0FHBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_c6283b61_iE2JEq2.webp",
 "page": 5
 },
 {
@@ -21797,35 +21751,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_39f6ec5d_ex0FHBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_c6283b61_iE2JEq2.webp",
 "page": 5
-},
-{
-"id": "dino-27be059f37",
-"store": "dino",
-"name": "Napój izotoniczny multifruit Dr Witt",
-"brand": null,
-"package": "0,75 l",
-"price": 1.39,
-"price_per": "szt",
-"regular_price": null,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-11",
-"valid_to": "2026-12-13",
-"days": null,
-"promo": false,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Dino: Weekendowe okazje",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/dino_week_v6piatek_page_2_nfaiXkz.webp",
-"page": 2
 },
 {
 "id": "dino-093fe69464",
@@ -21878,7 +21805,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -21905,7 +21832,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -21932,7 +21859,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_31873f82_njUvbpD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_f8368e76_fBDJOat.webp",
 "page": 4
 },
 {
@@ -21986,7 +21913,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -22013,7 +21940,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_31873f82_njUvbpD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_f8368e76_fBDJOat.webp",
 "page": 4
 },
 {
@@ -22040,7 +21967,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_adacb827_Bvz0POZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_fc67c459_dNyaqUr.webp",
 "page": 72
 },
 {
@@ -22067,7 +21994,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_5d1f12f9_8yosVAU.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_02b160f4_PCivbaC.webp",
 "page": 84
 },
 {
@@ -22094,7 +22021,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_38_bc08505d_46ttuVD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_38_b2531dc5_YfBJFWZ.webp",
 "page": 38
 },
 {
@@ -22121,7 +22048,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_78660123_I6MzIOn.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_1da9805a_QcHF9rq.webp",
 "page": 29
 },
 {
@@ -22148,7 +22075,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -22175,7 +22102,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_c89a5496_d9sNuwz.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_37_71e40d15_zsnMo9H.webp",
 "page": 37
 },
 {
@@ -22202,7 +22129,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_83_007ed7fa_ZWCMBGa.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_83_89e81ca8_OBa8DxH.webp",
 "page": 83
 },
 {
@@ -22229,7 +22156,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_101_4a02238f_Xgb0oP0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_101_839dd4b5_q6iCUkf.webp",
 "page": 101
 },
 {
@@ -22256,7 +22183,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_101_4a02238f_Xgb0oP0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_101_839dd4b5_q6iCUkf.webp",
 "page": 101
 },
 {
@@ -22283,7 +22210,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_bd15f256_qiAdcW5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_69_83d2af51_BnYZA46.webp",
 "page": 69
 },
 {
@@ -22310,7 +22237,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -22337,7 +22264,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -22364,8 +22291,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_54_292fb525_s8lXRGa.webp",
-"page": 54
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_55_b2b28ee4_CgR6vu2.webp",
+"page": 55
 },
 {
 "id": "dino-2259ebcfac",
@@ -22391,7 +22318,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_15_922a9026_dUewunX.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_15_967bdf19_BJs14gP.webp",
 "page": 15
 },
 {
@@ -22418,7 +22345,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_11_f678e360_X6LR2kF.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_11_63b26f22_3b2UmTR.webp",
 "page": 11
 },
 {
@@ -22445,7 +22372,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_94521940_yLjok6Q.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_263ec4f7_Sl1AA0y.webp",
 "page": 104
 },
 {
@@ -22472,7 +22399,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_94521940_yLjok6Q.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_263ec4f7_Sl1AA0y.webp",
 "page": 104
 },
 {
@@ -22499,7 +22426,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_2658018c_KZcbY5l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_6528e0f1_P5WcunH.webp",
 "page": 26
 },
 {
@@ -22526,7 +22453,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_c37f4ec6_bNvpQ8l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_11a396bf_3jP6q7A.webp",
 "page": 73
 },
 {
@@ -22607,7 +22534,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_adacb827_Bvz0POZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_fc67c459_dNyaqUr.webp",
 "page": 72
 },
 {
@@ -22688,7 +22615,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_c7029ab6_EAakp0h.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_ae3e5a79_Mu7k1lV.webp",
 "page": 74
 },
 {
@@ -22715,7 +22642,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_adacb827_Bvz0POZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_fc67c459_dNyaqUr.webp",
 "page": 72
 },
 {
@@ -22742,7 +22669,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_adacb827_Bvz0POZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_fc67c459_dNyaqUr.webp",
 "page": 72
 },
 {
@@ -22769,7 +22696,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_c37f4ec6_bNvpQ8l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_11a396bf_3jP6q7A.webp",
 "page": 73
 },
 {
@@ -22796,7 +22723,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_c7029ab6_EAakp0h.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_ae3e5a79_Mu7k1lV.webp",
 "page": 74
 },
 {
@@ -22823,7 +22750,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_c7029ab6_EAakp0h.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_ae3e5a79_Mu7k1lV.webp",
 "page": 74
 },
 {
@@ -22850,7 +22777,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_c37f4ec6_bNvpQ8l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_11a396bf_3jP6q7A.webp",
 "page": 73
 },
 {
@@ -22877,7 +22804,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_c37f4ec6_bNvpQ8l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_11a396bf_3jP6q7A.webp",
 "page": 73
 },
 {
@@ -22904,7 +22831,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_c7029ab6_EAakp0h.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_74_ae3e5a79_Mu7k1lV.webp",
 "page": 74
 },
 {
@@ -22931,7 +22858,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_71_ebad6a29_YNTXIBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_71_91780194_edvVSm8.webp",
 "page": 71
 },
 {
@@ -22958,7 +22885,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_c37f4ec6_bNvpQ8l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_73_11a396bf_3jP6q7A.webp",
 "page": 73
 },
 {
@@ -23012,7 +22939,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_adacb827_Bvz0POZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_72_fc67c459_dNyaqUr.webp",
 "page": 72
 },
 {
@@ -23039,7 +22966,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_cc09a909_9fTsnBi.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_41_7da8294c_SLpbPBP.webp",
 "page": 41
 },
 {
@@ -23066,7 +22993,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_eb758bb5_X04XG8L.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_59_7551f940_gmhv24a.webp",
 "page": 59
 },
 {
@@ -23120,7 +23047,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_94521940_yLjok6Q.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_263ec4f7_Sl1AA0y.webp",
 "page": 104
 },
 {
@@ -23147,7 +23074,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -23174,7 +23101,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -23201,7 +23128,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -23228,7 +23155,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_96fe49d7_VCX5Rpp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_76_d434d7ab_ucW1MDE.webp",
 "page": 76
 },
 {
@@ -23255,7 +23182,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_2658018c_KZcbY5l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_6528e0f1_P5WcunH.webp",
 "page": 26
 },
 {
@@ -23282,7 +23209,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_2658018c_KZcbY5l.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_26_6528e0f1_P5WcunH.webp",
 "page": 26
 },
 {
@@ -23309,7 +23236,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_89_6192bc3c_X8ejrcZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_89_cb08086a_ri9rwdu.webp",
 "page": 89
 },
 {
@@ -23336,7 +23263,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_27_f1fa32fe_owAGggl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_27_bfe326da_f5w6uBu.webp",
 "page": 27
 },
 {
@@ -23363,7 +23290,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_27_f1fa32fe_owAGggl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_27_bfe326da_f5w6uBu.webp",
 "page": 27
 },
 {
@@ -23390,7 +23317,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_262fffb7_xEDmPV5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_0af46d97_4qefjGB.webp",
 "page": 34
 },
 {
@@ -23417,7 +23344,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_212538cc_iM7ZwMl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_c7130fe5_ql6PfUM.webp",
 "page": 22
 },
 {
@@ -23444,7 +23371,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_262fffb7_xEDmPV5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_0af46d97_4qefjGB.webp",
 "page": 34
 },
 {
@@ -23471,7 +23398,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_212538cc_iM7ZwMl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_22_c7130fe5_ql6PfUM.webp",
 "page": 22
 },
 {
@@ -23498,7 +23425,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_7a5af0c0_AQJxbZy.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_e3b8b689_DRDbxxG.webp",
 "page": 39
 },
 {
@@ -23525,7 +23452,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_ecc1df76_N3JOfH9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_43fa2920_bUwhekT.webp",
 "page": 9
 },
 {
@@ -23552,7 +23479,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_ecc1df76_N3JOfH9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_9_43fa2920_bUwhekT.webp",
 "page": 9
 },
 {
@@ -23579,7 +23506,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_5d1f12f9_8yosVAU.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_02b160f4_PCivbaC.webp",
 "page": 84
 },
 {
@@ -23606,7 +23533,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -23633,7 +23560,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_667673fe_7AEKn87.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_d68ee81b_LxxCWmg.webp",
 "page": 24
 },
 {
@@ -23660,7 +23587,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_667673fe_7AEKn87.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_24_d68ee81b_LxxCWmg.webp",
 "page": 24
 },
 {
@@ -23687,7 +23614,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_4b3f86ff_vhqxibN.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_31_b84155b5_BmoQGIR.webp",
 "page": 31
 },
 {
@@ -23714,8 +23641,8 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_55_1490ff93_CAzEeau.webp",
-"page": 55
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_56_acb44f5a_I9LMvkq.webp",
+"page": 56
 },
 {
 "id": "dino-fb5a9555ce",
@@ -23741,7 +23668,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_7a5af0c0_AQJxbZy.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_e3b8b689_DRDbxxG.webp",
 "page": 39
 },
 {
@@ -23768,7 +23695,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_91_a6e94e51_T00PGbI.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_91_b6e84ce2_wZMFtaZ.webp",
 "page": 91
 },
 {
@@ -23795,7 +23722,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_68_2cd54fa6_78EKCsC.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_68_4f786570_xRcwfg1.webp",
 "page": 68
 },
 {
@@ -23822,7 +23749,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_faa90238_r6P0HTZ.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_40_97234527_cEHQlcL.webp",
 "page": 40
 },
 {
@@ -23849,7 +23776,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_47_a431acb6_PcWtBx6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_47_c69a2e72_QrhxWX6.webp",
 "page": 47
 },
 {
@@ -23876,7 +23803,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_65_c8580b26_gbJ0Scb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_65_9da1a20a_yMaRv26.webp",
 "page": 65
 },
 {
@@ -23903,7 +23830,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_63_b2cb2dfc_dNCCwFE.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_63_313b152b_SsblL3q.webp",
 "page": 63
 },
 {
@@ -23930,7 +23857,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_afc88a49_Zv2yCsp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_23ddf88a_twozra6.webp",
 "page": 62
 },
 {
@@ -23957,7 +23884,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_afc88a49_Zv2yCsp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_23ddf88a_twozra6.webp",
 "page": 62
 },
 {
@@ -23984,7 +23911,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_afc88a49_Zv2yCsp.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_62_23ddf88a_twozra6.webp",
 "page": 62
 },
 {
@@ -24011,7 +23938,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_38b56c84_FI98hU4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_67c5aba3_RG2RNVs.webp",
 "page": 1
 },
 {
@@ -24038,7 +23965,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_40b2339e_DlmkS5j.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_77_6fde6c21_dC06dZx.webp",
 "page": 77
 },
 {
@@ -24065,7 +23992,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_91_a6e94e51_T00PGbI.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_91_b6e84ce2_wZMFtaZ.webp",
 "page": 91
 },
 {
@@ -24092,7 +24019,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_95bb0b0b_m2ZC94E.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_b18e35bc_e2CqeEX.webp",
 "page": 30
 },
 {
@@ -24119,7 +24046,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_95bb0b0b_m2ZC94E.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_30_b18e35bc_e2CqeEX.webp",
 "page": 30
 },
 {
@@ -24146,7 +24073,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_31873f82_njUvbpD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_f8368e76_fBDJOat.webp",
 "page": 4
 },
 {
@@ -24173,7 +24100,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_39f6ec5d_ex0FHBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_c6283b61_iE2JEq2.webp",
 "page": 5
 },
 {
@@ -24200,7 +24127,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_31873f82_njUvbpD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_f8368e76_fBDJOat.webp",
 "page": 4
 },
 {
@@ -24254,7 +24181,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_9420d841_cz6B3nu.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_17_87dce973_CQdl8Sz.webp",
 "page": 17
 },
 {
@@ -24281,7 +24208,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_78660123_I6MzIOn.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_29_1da9805a_QcHF9rq.webp",
 "page": 29
 },
 {
@@ -24308,7 +24235,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_39f6ec5d_ex0FHBb.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_5_c6283b61_iE2JEq2.webp",
 "page": 5
 },
 {
@@ -24335,7 +24262,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_91_a6e94e51_T00PGbI.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_91_b6e84ce2_wZMFtaZ.webp",
 "page": 91
 },
 {
@@ -24362,7 +24289,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_262fffb7_xEDmPV5.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_34_0af46d97_4qefjGB.webp",
 "page": 34
 },
 {
@@ -24389,7 +24316,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_94521940_yLjok6Q.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_104_263ec4f7_Sl1AA0y.webp",
 "page": 104
 },
 {
@@ -24416,7 +24343,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_45_f074653f_mx2PyaO.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_45_7d53f281_uuEZ2cW.webp",
 "page": 45
 },
 {
@@ -24443,7 +24370,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_99_8f5e3478_4Wuyf6p.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_99_961e4acd_N085UF7.webp",
 "page": 99
 },
 {
@@ -24470,7 +24397,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_97_2f6be145_KSTwxld.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_97_6a18d82a_Xbw8wTc.webp",
 "page": 97
 },
 {
@@ -24497,7 +24424,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_5d1f12f9_8yosVAU.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_02b160f4_PCivbaC.webp",
 "page": 84
 },
 {
@@ -24524,7 +24451,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_92_8e032a17_ElTv3LY.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_92_15d7a4bc_pHLEw2f.webp",
 "page": 92
 },
 {
@@ -24551,7 +24478,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_5d1f12f9_8yosVAU.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_84_02b160f4_PCivbaC.webp",
 "page": 84
 },
 {
@@ -24578,7 +24505,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_83_007ed7fa_ZWCMBGa.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_83_89e81ca8_OBa8DxH.webp",
 "page": 83
 },
 {
@@ -24605,7 +24532,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_38b56c84_FI98hU4.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_1_67c5aba3_RG2RNVs.webp",
 "page": 1
 },
 {
@@ -24632,7 +24559,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_30ef1191_7TNnE3v.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_67_b750bd0b_wtR6nOf.webp",
 "page": 67
 },
 {
@@ -24659,7 +24586,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -24686,7 +24613,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -24713,7 +24640,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -24740,7 +24667,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_7e40bc9b_s4LEnd6.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_8_e43422bf_31HEn1r.webp",
 "page": 8
 },
 {
@@ -24767,7 +24694,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_2cfb1fed_jlf5pp9.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_23_71f91e29_AULKTp9.webp",
 "page": 23
 },
 {
@@ -24794,7 +24721,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_93_0b228c93_0zSMQ7z.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_93_f7df56bd_ojbFUx3.webp",
 "page": 93
 },
 {
@@ -24821,7 +24748,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -24848,7 +24775,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_31873f82_njUvbpD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_f8368e76_fBDJOat.webp",
 "page": 4
 },
 {
@@ -24875,7 +24802,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_31873f82_njUvbpD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_f8368e76_fBDJOat.webp",
 "page": 4
 },
 {
@@ -24902,7 +24829,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_31873f82_njUvbpD.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_4_f8368e76_fBDJOat.webp",
 "page": 4
 },
 {
@@ -24929,7 +24856,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_622528d1_YHPv7kM.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_3_30c1e61c_P6OdwEN.webp",
 "page": 3
 },
 {
@@ -24956,7 +24883,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_0a42a14a_S80ipKE.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_16_8f909ac3_O5kNDfQ.webp",
 "page": 16
 },
 {
@@ -24983,7 +24910,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_14_8095fd4b_NVwoX4V.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_14_53c6fe60_OFIggqA.webp",
 "page": 14
 },
 {
@@ -25010,7 +24937,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -25037,7 +24964,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -25064,7 +24991,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_18e231e2_eG5l3r0.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_36_77b57fb3_OMdVY1O.webp",
 "page": 36
 },
 {
@@ -25091,7 +25018,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_62c77fbe_HI3NHtl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_da5c9f40_hxwT6OE.webp",
 "page": 87
 },
 {
@@ -25118,7 +25045,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_62c77fbe_HI3NHtl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_da5c9f40_hxwT6OE.webp",
 "page": 87
 },
 {
@@ -25145,7 +25072,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_62c77fbe_HI3NHtl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_da5c9f40_hxwT6OE.webp",
 "page": 87
 },
 {
@@ -25172,7 +25099,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_62c77fbe_HI3NHtl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_da5c9f40_hxwT6OE.webp",
 "page": 87
 },
 {
@@ -25199,7 +25126,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_62c77fbe_HI3NHtl.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_87_da5c9f40_hxwT6OE.webp",
 "page": 87
 },
 {
@@ -25226,7 +25153,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_7a5af0c0_AQJxbZy.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_39_e3b8b689_DRDbxxG.webp",
 "page": 39
 },
 {
@@ -25253,7 +25180,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_c2fb1d9b_qxxUGvw.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_61_db1b832c_sdYXMh5.webp",
 "page": 61
 },
 {
@@ -25280,7 +25207,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_48_332572ac_rP21Xw2.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_48_09abb68c_lDCC3x2.webp",
 "page": 48
 },
 {
@@ -25307,7 +25234,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_18_7f64cc7d_cN5ZhzP.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_18_4da45626_cvBa96C.webp",
 "page": 18
 },
 {
@@ -25334,7 +25261,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -25361,7 +25288,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_2e91a77a_93pLZZk.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_35_12b20349_fUSdw6C.webp",
 "page": 35
 },
 {
@@ -25388,7 +25315,7 @@
 "pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 50 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_12_e39b459f_c9NUVHj.webp",
+"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_380_12_b9890cac_oDkgsnO.webp",
 "page": 12
 },
 {
@@ -29280,33 +29207,6 @@
 "page": 1
 },
 {
-"id": "lidl-a5867a25a9",
-"store": "lidl",
-"name": "Wszystkie orzechy pakowane Alesto",
-"brand": "Alesto",
-"package": null,
-"price": null,
-"price_per": null,
-"regular_price": null,
-"estimated": false,
-"mechanic": "drugi, tańszy produkt -66%",
-"factor": 0.6699999999999999,
-"min_qty": 2,
-"requires": "aplikacja Lidl Plus",
-"valid_from": "2026-12-11",
-"valid_to": "2026-12-11",
-"days": null,
-"promo": true,
-"day_text": "Tylko w piątek, 11.12",
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": 33,
-"leaflet": "Gazetka Lidl od 10.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-10-12-czw-kw50/view/flyer/page/12",
-"page": 12
-},
-{
 "id": "lidl-404d7103b0",
 "store": "lidl",
 "name": "Wszystkie warzywa i owoce mrożone Freshona",
@@ -30792,6 +30692,33 @@
 "page": 13
 },
 {
+"id": "netto-bab268259b",
+"store": "netto",
+"name": "Kukurydza konserwowa Pudliszki",
+"brand": null,
+"package": "400 g",
+"price": 3.99,
+"price_per": "szt",
+"regular_price": 6.65,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": "kukurydza",
+"unit_price": 0.009975,
+"pack_qty": 400.0,
+"discount": 40,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=5",
+"page": 5
+},
+{
 "id": "netto-28184bb260",
 "store": "netto",
 "name": "Kukurydza konserwowa Pudliszki",
@@ -32007,6 +31934,33 @@
 "page": 4
 },
 {
+"id": "netto-d4786d8eea",
+"store": "netto",
+"name": "Papryka czerwona słodka",
+"brand": null,
+"package": null,
+"price": 11.99,
+"price_per": "kg",
+"regular_price": 19.99,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": "papryka",
+"unit_price": 0.01199,
+"pack_qty": null,
+"discount": 40,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=2",
+"page": 2
+},
+{
 "id": "netto-98a61f28c5",
 "store": "netto",
 "name": "Papryka czerwona słodka",
@@ -32318,16 +32272,16 @@
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-13",
-"valid_to": "2026-12-20",
+"valid_to": "2026-12-13",
 "days": null,
 "promo": true,
-"day_text": "od 13.12 do 20.12",
+"day_text": "od 13.12 do 13.12",
 "ingredient": "pomidory",
 "unit_price": 0.01299,
 "pack_qty": null,
 "discount": 35,
-"leaflet": "Netto: Gazetka T51A Food 2026",
-"url": "https://www.netto.pl/gazetka-netto/?leafletid=ew4rLCid&page=1",
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=1",
 "page": 1
 },
 {
@@ -33112,6 +33066,33 @@
 "leaflet": "Netto: Gazetka T50A Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=ZGVtRQ8U&page=23",
 "page": 23
+},
+{
+"id": "netto-2fde40366f",
+"store": "netto",
+"name": "Filety śledziowe a’la matjas klasyczne Lisner",
+"brand": null,
+"package": "750 g",
+"price": 14.99,
+"price_per": "szt",
+"regular_price": 26.99,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": "sledz",
+"unit_price": 0.019987,
+"pack_qty": 750.0,
+"discount": 44,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=4",
+"page": 4
 },
 {
 "id": "netto-13920a9a64",
@@ -33924,6 +33905,33 @@
 "page": 14
 },
 {
+"id": "netto-0851d66881",
+"store": "netto",
+"name": "Twaróg półtłusty Miletto",
+"brand": null,
+"package": "1 kg",
+"price": 12.99,
+"price_per": "szt",
+"regular_price": 24.99,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": "twarog",
+"unit_price": 0.01299,
+"pack_qty": 1000.0,
+"discount": 48,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=3",
+"page": 3
+},
+{
 "id": "netto-9164a2e2a2",
 "store": "netto",
 "name": "Twaróg półtłusty Miletto",
@@ -34289,16 +34297,16 @@
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-13",
-"valid_to": "2026-12-16",
+"valid_to": "2026-12-13",
 "days": null,
 "promo": true,
-"day_text": "od 13.12 do 16.12",
+"day_text": "od 13.12 do 13.12",
 "ingredient": "wieprzowina",
 "unit_price": 0.01299,
 "pack_qty": 1000.0,
 "discount": 28,
-"leaflet": "Netto: Gazetka T51A Food 2026",
-"url": "https://www.netto.pl/gazetka-netto/?leafletid=ew4rLCid&page=1",
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=1",
 "page": 1
 },
 {
@@ -36028,6 +36036,33 @@
 "leaflet": "Netto: Gazetka T51A Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=ew4rLCid&page=35",
 "page": 35
+},
+{
+"id": "netto-5c057b8cbc",
+"store": "netto",
+"name": "Czekolada Milka",
+"brand": null,
+"package": null,
+"price": 16.99,
+"price_per": "szt",
+"regular_price": 21.99,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 23,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=6",
+"page": 6
 },
 {
 "id": "netto-f78c035cdf",
@@ -39297,6 +39332,33 @@
 "page": 45
 },
 {
+"id": "netto-24d3c370df",
+"store": "netto",
+"name": "Kapsułki do zmywarki Fairy",
+"brand": null,
+"package": "88 szt",
+"price": 89.99,
+"price_per": "szt",
+"regular_price": null,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": false,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": null,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=11",
+"page": 11
+},
+{
 "id": "netto-e5ab2a59ba",
 "store": "netto",
 "name": "Kapsułki do zmywarki Fairy",
@@ -39500,16 +39562,16 @@
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-13",
-"valid_to": "2026-12-20",
+"valid_to": "2026-12-13",
 "days": null,
 "promo": false,
-"day_text": "od 13.12 do 20.12",
+"day_text": "od 13.12 do 13.12",
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
 "discount": null,
-"leaflet": "Netto: Gazetka T51A Food 2026",
-"url": "https://www.netto.pl/gazetka-netto/?leafletid=ew4rLCid&page=1",
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=1",
 "page": 1
 },
 {
@@ -41552,17 +41614,17 @@
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-13",
-"valid_to": "2026-12-20",
+"valid_to": "2026-12-13",
 "days": null,
 "promo": true,
-"day_text": "od 13.12 do 20.12",
+"day_text": "od 13.12 do 13.12",
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
 "discount": 32,
-"leaflet": "Netto: Gazetka T51A Food 2026",
-"url": "https://www.netto.pl/gazetka-netto/?leafletid=ew4rLCid&page=1",
-"page": 1
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=2",
+"page": 2
 },
 {
 "id": "netto-4c3c7fc33d",
@@ -42159,6 +42221,33 @@
 "page": 12
 },
 {
+"id": "netto-54546785d1",
+"store": "netto",
+"name": "Miód nektarowy wielokwiatowy",
+"brand": null,
+"package": "2,2 kg",
+"price": 25.19,
+"price_per": "szt",
+"regular_price": 41.99,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 40,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=1",
+"page": 1
+},
+{
 "id": "netto-a8f0f2ce75",
 "store": "netto",
 "name": "Miód nektarowy wielokwiatowy",
@@ -42642,6 +42731,33 @@
 "discount": null,
 "leaflet": "Netto: Gazetka T51A Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=ew4rLCid&page=5",
+"page": 5
+},
+{
+"id": "netto-d51bb8597d",
+"store": "netto",
+"name": "Mąka Basia",
+"brand": null,
+"package": "900 g",
+"price": 2.99,
+"price_per": "szt",
+"regular_price": null,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": false,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": null,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=5",
 "page": 5
 },
 {
@@ -45386,17 +45502,17 @@
 "min_qty": 6,
 "requires": null,
 "valid_from": "2026-12-13",
-"valid_to": "2026-12-20",
+"valid_to": "2026-12-13",
 "days": null,
 "promo": true,
-"day_text": "od 13.12 do 20.12",
+"day_text": "od 13.12 do 13.12",
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
 "discount": 33,
-"leaflet": "Netto: Gazetka T51A Food 2026",
-"url": "https://www.netto.pl/gazetka-netto/?leafletid=ew4rLCid&page=2",
-"page": 2
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=8",
+"page": 8
 },
 {
 "id": "netto-937936b710",
@@ -45505,6 +45621,33 @@
 "leaflet": "Netto: Gazetka T50B Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=dogNsobL&page=32",
 "page": 32
+},
+{
+"id": "netto-d13dcc7fc7",
+"store": "netto",
+"name": "Piwo Żubr",
+"brand": null,
+"package": "500 ml",
+"price": 2.99,
+"price_per": "szt",
+"regular_price": 4.49,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 6,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 33,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=9",
+"page": 9
 },
 {
 "id": "netto-f6603a1832",
@@ -45694,6 +45837,33 @@
 "leaflet": "Netto: Gazetka T50B Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=dogNsobL&page=23",
 "page": 23
+},
+{
+"id": "netto-719f893321",
+"store": "netto",
+"name": "Pomarańcza",
+"brand": null,
+"package": null,
+"price": 3.49,
+"price_per": "kg",
+"regular_price": 7.15,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 51,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=1",
+"page": 1
 },
 {
 "id": "netto-5beb776400",
@@ -46180,6 +46350,33 @@
 "leaflet": "Netto: Gazetka T50B Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=dogNsobL&page=19",
 "page": 19
+},
+{
+"id": "netto-bc297c6e07",
+"store": "netto",
+"name": "Produkty do prania Vizir",
+"brand": null,
+"package": "3,465 kg",
+"price": 49.99,
+"price_per": "szt",
+"regular_price": null,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": false,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": null,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=11",
+"page": 11
 },
 {
 "id": "netto-3a00541cff",
@@ -47935,6 +48132,33 @@
 "leaflet": "Netto: Gazetka T50B Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=dogNsobL&page=19",
 "page": 19
+},
+{
+"id": "netto-a2dc8d8519",
+"store": "netto",
+"name": "Ser Gouda Włoszczowa",
+"brand": null,
+"package": "300 g",
+"price": 1.0,
+"price_per": "szt",
+"regular_price": 12.99,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-13",
+"valid_to": "2026-12-13",
+"days": null,
+"promo": true,
+"day_text": "od 13.12 do 13.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 92,
+"leaflet": "Netto: oferta na niedziele 2026_v2",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=eS2j9p6W&page=3",
+"page": 3
 },
 {
 "id": "netto-33962f6b8a",
