@@ -524,17 +524,71 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
     „Parówki” → 3 przepisy; sklepy z liczbami; zły link → komunikat; nazwy gazetek w Info; tytuł karty z nazwą
     dania.
 
+## 2026-12-12 — kwota przy kasie w rankingu
+
+- Na prośbę „Tak, uwzględnij”: kolejność propozycji bierze pod uwagę, ile zapłacisz przy kasie.
+  - Wszystkie wagi oceny są w stałej `SCORE` w `engine.js`.
+  - Nowa waga `leftovers: 0.2` to kara za każdą złotówkę zapłaconą przy kasie ponad koszt dania (resztki: całe
+    opakowania, „przy zakupie 3 szt.”, 1+1 gratis).
+  - Każda propozycja ma pole `checkout`.
+- Wybór wagi: porównałem 0–0,4 na 4 i 7 dniach w trzech ustawieniach (wszystkie sklepy, Biedronka+Lidl, wege).
+  - Przy 0,15 oszczędność prawie się nie zmienia.
+  - Przy 0,2 kwota przy kasie spada wyraźniej, a po doliczeniu 30% resztek jako straty to najtańszy wariant.
+  - 0,25 niewiele już dodaje.
+- Uczciwa kwota przy kasie (bez tego ranking promowałby dania z zaniżoną kwotą):
+  - oferta bez gramatury, ale z ceną za sztukę i ceną jednostkową: opakowanie = cena / cena jednostkowa
+    (13 ofert: jaja „Od Kokoszki” 14,99 zł po 0,75 zł = 20 jaj, feta 200 g, tuńczyk 120 g, ogórki 405 g,
+    śledzie 540 g). Wcześniej przy kasie liczyła się tylko zużyta ilość, np. 3 zł za 4 jajka;
+  - cena za kg z „Mega/Maxi Paka”, XXL, „porcja rodzinna” albo „pakowany próżniowo” w nazwie oznacza co najmniej
+    1 kg (9 ofert: filety Mega Paka i XXL, łosoś „porcja rodzinna”, schab, łopatka i podudzie próżniowo).
+    Wcześniej taka oferta była liczona na wagę: 250 g filetu z Mega Paki to 3,25 zł przy kasie;
+  - reszta mięsa za kilogram (kiełbasa z lady w Dino, filety w Aldi) dalej na wagę, bo gazetki nie podają wagi
+    tacki (w `offers.json` jest tylko „kg” albo „1 kg”).
+- Karta „Pomysł na dziś”: „przy kasie ok. X zł” zamiast „razem X zł”. Bez podpowiedzi `title`, bo czytnik ekranu
+  czytał ją zamiast kwoty.
+- Efekt na tygodniu 12–18.12 (13 pierwszych propozycji dziennie = 91 dań, wszystkie sklepy, w obu wariantach
+  już z uczciwą kwotą przy kasie):
+
+  | | stary ranking | nowy |
+  |---|---|---|
+  | kwota przy kasie (mediana / średnia) | 21,96 / 21,65 zł | 16,46 / 16,58 zł |
+  | ponad koszt dania (mediana / średnia) | 15,06 / 14,42 zł | 9,19 / 9,81 zł |
+  | dania z resztkami za ponad 15 zł | 46 | 22 |
+  | oszczędność (mediana / średnia) | 4,22 / 3,88 zł | 3,13 / 3,45 zł |
+  | koszt porcji (średnia) | 3,62 zł | 3,38 zł |
+
+  „Pomysł na dziś” w nowym rankingu:
+  - 12.12 ryż z kurczakiem i mrożonymi warzywami (3,11 zł/porcja, przy kasie 8,32 zł). Stary ranking dawał tu
+    schab w sosie pieczarkowym z całym schabem próżniowo, czyli 24,64 zł przy kasie;
+  - 13.12 leczo z kiełbasą (12,83 zł);
+  - 14.12 ryba w sosie koperkowym (18,02 zł);
+  - 15.12 ryba w panierce (26,60 zł);
+  - 16.12 pierogi zapiekane (20,76 zł);
+  - 17.12 leniwa lasagne (28,62 zł);
+  - 18.12 domowe burgery (13,84 zł).
+
+  `suggest` trwa ok. 9–12 ms.
+- Sprawdzone:
+  - testy silnika 13/13, w tym nowe: ranking na własnych składnikach (bez kary wygrywa danie z resztkami, z karą
+    to bez resztek); Mega Paka do 100 g nie, do 250 g tak, przy kasie 12,99 zł; 20 jaj za 14,99 zł; schab
+    próżniowo 1 kg, a kiełbasa z lady na wagę;
+  - pytest 39;
+  - lokalnie: kwota na karcie dnia równa kwocie w przepisie, konsola bez błędów;
+  - na żywo (commity f48d4a3 i b9210dc, czysty Chrome przez `tools/zrzuty.mjs`): service worker `ozp-v7`,
+    karta dnia „przy kasie ok. 8,32 zł” i ta sama kwota w przepisie, oba motywy.
+
 ## Do zrobienia / pomysły
 
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).
-- Kwota przy kasie mogłaby lekko wpływać na ranking. Od 2026-12-11 opakowania liczą się już przy wyborze
-  promocji, ale sam ranking patrzy na koszt zużytej ilości.
 
 ## Znane drobiazgi
 
 - Boczek surowy (Rzeźnik) liczy się jako „boczek” — przepisy z boczkiem działają z oboma.
 - Model czasem podaje cenę bez opakowania → brak ceny jednostkowej → oferta widoczna w Promocjach, ale nie
   wpływa na koszt przepisów.
+- Mięso w cenie za kilogram bez „Mega Paka”, XXL, „porcja rodzinna” ani „próżniowo” w nazwie liczymy na wagę
+  (tyle, ile trzeba). Tacka w sklepie bywa większa, ale gazetki nie podają jej wagi, więc kwota przy kasie może
+  wyjść trochę za niska.
