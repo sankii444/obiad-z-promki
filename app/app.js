@@ -187,7 +187,7 @@ function heroHTML(it) {
       <span class="price-big">${fmtPLN(it.perServing)} <small>/ porcja</small></span>
       ${it.saved > 0.05 ? `<span class="pill save">−${fmtPLN(it.saved)} dzięki promocjom</span>` : ""}
     </div>
-    <div class="price-line" style="margin-top:8px">${storePills(it)}<span class="muted" style="font-size:13px">razem ${fmtPLN(it.total)}</span></div>
+    <div class="price-line" style="margin-top:8px">${storePills(it)}<span class="muted" style="font-size:13px">przy kasie ok. ${fmtPLN(it.checkout ?? checkoutCost(it))}</span></div>
     ${it.promoCount ? `<div class="promo-chips">${promoChips(it)}</div>` : ""}
     <div class="actions">
       <button class="btn primary" data-open="${esc(r.id)}">Pokaż przepis</button>

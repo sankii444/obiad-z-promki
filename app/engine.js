@@ -67,6 +67,8 @@ export function indexOffers(offers, ingredients) {
   return idx;
 }
 
+const BIG_PACK_RX = /\b(mega|maxi)\s*pak|\bxxl\b|duża paka|rodzinn/i;
+
 /**
  * Ile trzeba kupić, żeby mieć qty składnika. Z promocją: opakowania z gazetki (także „przy zakupie 3 szt.”),
  * a na wagę — całe sztuki warzyw. Bez promocji: opakowanie z cennika, całe sztuki warzyw (piece: papryka ok. 200 g)
@@ -77,7 +79,8 @@ export function purchase(qty, ing, o = null) {
   const byPiece = ing.unit === "g" && !!ing.piece && !ing.loose;
   let pack;
   if (!o) pack = ing.loose ? null : byPiece ? ing.piece : ing.pack.qty;
-  else if (/^(kg|l)$/.test(o.price_per || "")) pack = byPiece ? ing.piece : null;
+  // cena za kg „Mega Paka” / XXL: w opakowaniu jest co najmniej kilogram, a nie tyle, ile potrzebujesz
+  else if (/^(kg|l)$/.test(o.price_per || "")) pack = byPiece ? ing.piece : BIG_PACK_RX.test(o.name || "") ? 1000 : null;
   // „2+1 gratis”, „drugi 50% taniej” bez gramatury: zakładamy zwykłe opakowanie (mięso na wagę: ok. 500 g)
   else pack = o.pack_qty || (o.min_qty > 1 ? (ing.loose ? 500 : ing.pack.qty) : null);
   const piece = byPiece && pack === ing.piece;
@@ -303,8 +306,17 @@ export function diversify(items, n = ROTATION.visible, weight = ROTATION.similar
   return out;
 }
 
+/**
+ * Wagi oceny dania (rankDay): punkty za każdą zaoszczędzoną złotówkę, za każdą promocję i za udział oszczędności
+ * w cenie; kara za koszt porcji; premia za każdą minutę poniżej 60; losowość (inna kolejność po „Inny pomysł”);
+ * kara za każdą złotówkę, którą przy kasie zapłacisz ponad koszt dania (całe opakowania, „przy zakupie 3 szt.”,
+ * 1+1 gratis) — resztki zjesz później, ale pieniądze wydajesz dziś.
+ */
+export const SCORE = { saved: 0.9, promo: 1.2, share: 6, perServing: 0.6, time: 0.04, random: 2.2, leftovers: 0.2 };
+
 /** Ranking jednego dnia bez rotacji; penalty = kary z poprzednich dni (id przepisu -> punkty). */
 function rankDay(recipes, ingredients, offers, opts, date, penalty) {
+  const S = SCORE;
   const today = offersForDate(offers, date, { stores: opts.stores, withApps: opts.withApps });
   const idx = indexOffers(today, ingredients);
   const rnd = seededRandom(`${date}|${opts.seed || 0}`);
@@ -317,9 +329,10 @@ function rankDay(recipes, ingredients, offers, opts, date, penalty) {
     const p = plans.best;
     if (opts.onlyPromo && p.promoCount === 0) continue;
     const savedShare = p.saved / Math.max(1, p.total + p.saved);
-    const score =
-      p.saved * 0.9 + p.promoCount * 1.2 + savedShare * 6 - p.perServing * 0.6 + (60 - r.time) / 25 + rnd() * 2.2;
-    out.push({ ...p, plans, score: score - (penalty?.get(r.id) || 0) });
+    const checkout = checkoutCost(p);
+    const score = p.saved * S.saved + p.promoCount * S.promo + savedShare * S.share - p.perServing * S.perServing +
+      (60 - r.time) * S.time + rnd() * S.random - Math.max(0, checkout - p.total) * S.leftovers;
+    out.push({ ...p, plans, checkout, score: score - (penalty?.get(r.id) || 0) });
   }
   return { items: out, idx, offersToday: today };
 }

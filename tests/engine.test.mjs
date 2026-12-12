@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn, notEnded,
-  addDays, weekStart, similarity, diversify,
+  addDays, weekStart, similarity, diversify, SCORE,
 } from "../app/engine.js";
 
 const ingList = JSON.parse(readFileSync(new URL("../app/data/ingredients.json", import.meta.url))).items;
@@ -86,6 +86,32 @@ test("suggest zwraca posortowane pomysły z filtrami", () => {
   assert.ok(wege.items.every((x) => x.recipe.diet === "wege"));
 });
 
+test("kwota przy kasie: danie, do którego kupujesz dużo na zapas, spada w rankingu", () => {
+  // własne składniki, żeby test nie zależał od cennika: litrowe opakowanie za 10 zł i mięso na wagę
+  const ings = [
+    { id: "duze", name: "Duże", unit: "g", cat: "nabial", pack: { qty: 1000, price: 10 } },
+    { id: "waga", name: "Na wagę", unit: "g", cat: "mieso", pack: { qty: 1000, price: 12 }, loose: true },
+  ];
+  const rec = (id, ing) => ({ id, name: id, time: 20, meal: ["obiad"], diet: "wege", servings: 2, ingredients: [{ id: ing, qty: 100 }] });
+  const list = [rec("resztki", "duze"), rec("bez-resztek", "waga")];
+  const run = () => suggest(list, ings, [], { date: "2026-12-11", stores: ["lidl"], servings: 2, withApps: true, rotate: false }).items;
+  const saved = { ...SCORE };
+  try {
+    SCORE.random = 0;
+    const withKasa = run();
+    assert.deepEqual(withKasa.map((x) => x.recipe.id), ["bez-resztek", "resztki"]);
+    const a = withKasa.find((x) => x.recipe.id === "resztki");
+    assert.ok(Math.abs(a.checkout - 10) < 1e-9 && Math.abs(a.total - 1) < 1e-9); // płacisz 10 zł za danie za 1 zł
+    SCORE.leftovers = 0;
+    const without = run(); // bez tej kary tańsze danie byłoby pierwsze
+    assert.deepEqual(without.map((x) => x.recipe.id), ["resztki", "bez-resztek"]);
+    const a0 = without.find((x) => x.recipe.id === "resztki");
+    assert.ok(Math.abs(a0.score - a.score - saved.leftovers * 9) < 1e-9);
+  } finally {
+    Object.assign(SCORE, saved);
+  }
+});
+
 test("daty: addDays i poniedziałek tygodnia", () => {
   assert.equal(addDays("2026-12-31", 1), "2027-01-01");
   assert.equal(addDays("2026-03-29", 1), "2026-03-30"); // zmiana czasu
@@ -163,6 +189,14 @@ test("duże opakowanie albo „przy zakupie 6 szt.” przegrywa, gdy przepis pot
   assert.equal(bocz(100).promoCount, 0);
   assert.equal(bocz(400).promoCount, 1);
   assert.equal(shoppingList(bocz(400))[0].packs, 3);
+  // filet „Mega Paka” za kilogram: kupujesz cały kilogram, więc do 100 g się nie opłaca, do 250 g tak
+  const mega = indexOffers([offer({ ingredient: "filet_drobiowy", name: "Świeży filet z piersi kurczaka, Mega Paka",
+    price: 12.99, price_per: "kg", unit_price: 0.01299 })], ING);
+  const fil1 = (qty) => priceRecipe({ id: "t", servings: 2, ingredients: [{ id: "filet_drobiowy", qty }] }, ING, mega);
+  assert.equal(fil1(100).promoCount, 0);
+  assert.equal(fil1(250).promoCount, 1);
+  assert.deepEqual([shoppingList(fil1(250))[0].pack, shoppingList(fil1(250))[0].packs], [1000, 1]);
+  assert.ok(Math.abs(checkoutCost(fil1(250)) - 12.99) < 1e-9);
   // warzywa kupujesz w całych sztukach, mięso na wagę
   const veg = priceRecipe({ id: "t", servings: 2, ingredients: [{ id: "papryka", qty: 100 }, { id: "filet_drobiowy", qty: 300 }] },
     ING, new Map());
