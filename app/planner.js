@@ -244,8 +244,11 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
 }
 
 // ------------------------------------------------------------------ różnorodność
+// Rodzaje kaszy to osobne składniki (ceny i promocje), ale dla różnorodności jedna baza. Lista jak w engine.js:
+// celowo nie importujemy jej stamtąd, bo stary engine.js z pamięci telefonu nie miałby tego eksportu.
+const KASZE = ["kasza_gryczana", "kasza_jeczmienna", "kasza_jaglana", "kuskus", "bulgur"];
 const BASE_GROUPS = [
-  ["makaron", ["makaron", "tortellini"]], ["ryz", ["ryz"]], ["kasza", ["kasza"]], ["ziemniaki", ["ziemniaki"]],
+  ["makaron", ["makaron", "tortellini"]], ["ryz", ["ryz"]], ["kasza", KASZE], ["ziemniaki", ["ziemniaki"]],
   ["pierogi", ["pierogi"]], ["kopytka", ["kopytka_gnocchi"]], ["tortilla", ["tortilla"]], ["ciasto", ["ciasto_francuskie"]],
   ["platki", ["platki_owsiane"]], ["pieczywo", ["chleb", "bulki", "bagietka"]],
 ];

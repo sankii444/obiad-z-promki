@@ -152,6 +152,21 @@ def test_matcher():
         "Mini pączki twarogowe z nadzieniem": None,
         "Kozi serek twarogowy Delikatesy": None,
         "Twaróg półtłusty Piątnica": "twarog",
+        # rodzaje kaszy to osobne składniki: promocja na gryczaną nie trafia do kuskusu
+        "Kasza gryczana prażona Plony Natury": "kasza_gryczana",
+        "Kasza jęczmienna wiejska gruba Kuchnia Smaku": "kasza_jeczmienna",
+        "Kasza jęczmienna pęczak": "kasza_jeczmienna",
+        "Pęczak jęczmienny Sonko": "kasza_jeczmienna",
+        "Kasza jaglana Melvit": "kasza_jaglana",
+        "Kasza kuskus Melvit": "kuskus",
+        "Kuskus perłowy": "kuskus",
+        "Kasza bulgur Sonko": "bulgur",
+        "Kasza manna błyskawiczna": None,
+        "Płatki jaglane": None,
+        "Mąka gryczana": None,
+        "Kaszka mleczna dla dzieci": None,
+        "Sałatka z kuskusem": None,
+        "Danie jarzynowa z cielęciną i kaszą jęczmienną Bobovita": None,
     }
     for name, want in cases.items():
         assert M.match(name)[0] == want, (name, M.match(name))

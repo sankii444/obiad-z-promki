@@ -628,12 +628,40 @@ Prośba: filtry planowania (śniadanie, obiad, kolacja), plan od 1 dnia do tygod
   18 pozycji, Przepisy 233 (232 z promocjami), link `#p/nalesniki-z-dzemem`, oba motywy. Poprawione po tym: link
   `#p/` zostaje w adresie, przepis z linku nie chowa się pod paskiem dni, przyciski karty planu mieszczą się na 375 px.
 
+## 2026-12-15 (wieczór) — kasza w pięciu rodzajach
+
+Prośba: „Tak, rozdziel kasze” (na pytanie, czy rozdzielić kaszę, żeby promocja na gryczaną nie trafiała do kuskusu).
+
+- `ingredients.json`: zamiast jednego składnika `kasza` jest pięć — `kasza_gryczana` (400 g / 3,99 zł, cena regularna
+  z gazetki Biedronki), `kasza_jeczmienna` (też pęczak; 400 g / 2,99 zł), `kasza_jaglana` (400 g / 4,99 zł), `kuskus`
+  (400 g / 3,99 zł), `bulgur` (400 g / 4,49 zł); razem 79 składników. Ceny poza gryczaną to szacunek. Słowa kluczowe
+  bez samego „kasza”, więc kasza manna, płatki jaglane, mąka gryczana i kaszki dla dzieci dalej nie pasują.
+- `recipes.json`: 19 przepisów ma właściwy rodzaj (gryczana 6, jęczmienna 4, jaglana 1, kuskus 5, bulgur 3), wzięty
+  z opisu ilości. „Pulpety w sosie pomidorowym z kaszą” nie mówiły, jaka kasza — teraz „150 g kaszy jęczmiennej”.
+- `engine.js`, `planner.js`: dla różnorodności to dalej jedna baza „kasza” (lista `KASZE` w obu plikach; planner nie
+  importuje jej z engine.js, bo stary engine.js z pamięci telefonu nie miałby takiego eksportu — API zostaje 8).
+- `offers.json` dopasowane od nowa bez pobierania gazetek: dwie gryczane (Biedronka „drugi za 1 zł”, Netto 900 g) →
+  `kasza_gryczana`. Dino „Kasza jęczmienna wiejska gruba Kuchnia Smaku 2,5 kg” za 3,89 zł dotąd odpadała jako za
+  tania (1,56 zł/kg, a próg to 15% ceny bazowej 12,48 zł/kg), teraz pasuje do jęczmiennej. Gazetka to potwierdza:
+  3,89 zł za sztukę przy zakupie 3 szt., 4,79 zł za 1 szt. Pozostałe dopasowania bez zmian.
+- `check_recipes.py`: opis ilości musi wymieniać rodzaj kaszy zgodny ze składnikiem. `test_offers.py`: 14 nowych
+  przypadków (każdy rodzaj, pęczak, kasza manna, płatki jaglane, mąka gryczana, kaszka, sałatka, danie gotowe).
+- Skutek na 200 planach (5 ustawień × 20 ziaren × start dziś i jutro): wcześniej 206 z 225 użyć kaszy brało
+  promocję na INNY rodzaj (najczęściej kasza jaglana na śniadanie z gryczanej Biedronki — 160 razy), teraz 0.
+  Średnio: kasa 106,12 → 105,43 zł, koszt dań 75,36 → 76,93 zł (kasze nie są już sztucznie tanie), psujące się
+  resztki 8,42 → 8,21 zł, trwałe 22,33 → 20,29 zł, wyjścia 2,04 → 2,00. Bitki i wątróbka z gryczaną trafiały do
+  planów głównie dzięki gryczanej kupionej „do jaglanej”; teraz w tych 200 planach ich nie ma, choć w rankingu
+  dnia stoją podobnie jak wcześniej (wątróbka 25. → 32., bitki 120. → 117.).
+- Sprawdzone: pytest 35, node 25, check_recipes 0 problemów. Podgląd: Promocje → gryczana „6 przepisów” (było 19),
+  po kliknięciu tylko 6 dań z gryczaną; „Kuskus z fetą” liczy kuskus po cenie bazowej; konsola bez błędów.
+- Znalezione przy okazji: dane Dino mają tylko nazwę i cenę, a warunek „przy zakupie 3 sztuk” jest wyłącznie na
+  obrazku strony, więc cena z Dino bywa ceną przy zakupie kilku sztuk (tu 3,89 zamiast 4,79 zł za 1 szt.).
+
 ## Do zrobienia / pomysły
 
-- Kasza: rozbić na rodzaje (kuskus, bulgur, gryczana, jaglana, jęczmienna) albo dać przepisom filtr słów
-  dla ofert — dziś promocja na kaszę gryczaną trafia też do kuskusu.
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
-- Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
+- Dino: warunki „przy zakupie N sztuk” są tylko na obrazkach stron, a strony bez oznaczonych produktów (ok. 15%)
+  nie mają danych — jedno i drugie można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).

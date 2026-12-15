@@ -151,7 +151,8 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
 
 ## Dane
 
-- `app/data/ingredients.json` — 75 składników: kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
+- `app/data/ingredients.json` — 79 składników (kasza w pięciu rodzajach: gryczana, jęczmienna z pęczakiem, jaglana,
+  kuskus, bulgur — promocja na jedną nie trafia do przepisu z inną): kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
   w dyskoncie (`pack`), waga sztuki (`piece`; bez promocji kupujesz całe sztuki), `loose` = sprzedawane na wagę
   (mięso, ryby, ziemniaki: kupujesz tyle, ile trzeba), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna
   końcówka) i wykluczenia `not`.
@@ -171,6 +172,6 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
 - Ceny regularne składników to szacunek (dyskonty, grudzień 2026); koszt dania liczony za zużytą ilość, a osobno
   pokazujemy, ile zapłacisz przy kasie za całe opakowania.
 - Plan nie zakłada mrożenia: mięso z dwupaku, którego nie zjesz w 2 dni, liczy jako resztkę do zjedzenia od razu.
-- „Kasza” to jeden składnik (gryczana, jęczmienna, jaglana, bulgur, kuskus), więc promocja na kaszę gryczaną może
-  trafić do przepisu z kuskusem — sprawdź nazwę produktu na liście zakupów.
+- Dino: dane gazetki mają tylko nazwę i cenę, a warunek „przy zakupie 3 sztuk” jest wyłącznie na obrazku strony,
+  więc cena z Dino bywa ceną przy zakupie kilku sztuk — warunek widać po kliknięciu „gazetka”.
 - Gazetki mogą różnić się regionalnie. Aplikacja nie jest powiązana z żadną siecią handlową.

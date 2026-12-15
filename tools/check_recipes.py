@@ -23,6 +23,9 @@ MEALS = {"sniadanie", "obiad", "kolacja"}
 EQUIPMENT = {"kuchenka", "piekarnik", "mikrofalowka", "airfryer"}
 # notatki modelu do samego siebie, które nie mogą trafić do aplikacji
 ARTIFACT_RX = re.compile(r"na liście|z listy składników|spoza listy|nie ma na liście|nie jest dostępn", re.I)
+# opis ilości musi mówić, jaka to kasza — i zgadzać się ze składnikiem, bo od niego zależy promocja
+KASZA_RX = {"kasza_gryczana": r"gryczan", "kasza_jeczmienna": r"jęczmien|pęczak", "kasza_jaglana": r"jaglan",
+            "kuskus": r"kuskus", "bulgur": r"bulgur"}
 
 
 def check_equipment(r):
@@ -90,6 +93,8 @@ def check(recipes):
             q = x.get("qty")
             if not isinstance(q, (int, float)) or not (lo <= q <= hi):
                 p.append(f"{x['id']} qty={q}{it['unit']}")
+            if x["id"] in KASZA_RX and not re.search(KASZA_RX[x["id"]], x.get("amount", ""), re.I):
+                p.append(f"{x['id']}: opis ilości nie mówi tej kaszy ({x.get('amount')})")
         if r.get("diet") == "wege":
             meat = [x["id"] for x in r["ingredients"] if ITEMS.get(x["id"], {}).get("cat") in ("mieso", "ryby")]
             if meat or any(x["id"] == "tunczyk" for x in r["ingredients"]):

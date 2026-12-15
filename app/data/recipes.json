@@ -970,7 +970,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kasza_gryczana",
      "qty": 160,
      "amount": "160 g kaszy gryczanej",
      "optional": false
@@ -1055,9 +1055,9 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "kasza_jeczmienna",
      "qty": 150,
-     "amount": "150 g kaszy",
+     "amount": "150 g kaszy jęczmiennej",
      "optional": false
     }
    ],
@@ -3447,7 +3447,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "kuskus",
      "qty": 120,
      "amount": "120 g kuskusu",
      "optional": false
@@ -5316,7 +5316,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "kasza_gryczana",
      "qty": 150,
      "amount": "150 g kaszy gryczanej",
      "optional": false
@@ -6476,7 +6476,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "kasza_jeczmienna",
      "qty": 70,
      "amount": "70 g kaszy jęczmiennej",
      "optional": false
@@ -8433,7 +8433,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kuskus",
      "qty": 150,
      "amount": "150 g kuskusu",
      "optional": false
@@ -8501,7 +8501,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kasza_jeczmienna",
      "qty": 180,
      "amount": "180 g kaszy jęczmiennej pęczak",
      "optional": false
@@ -8565,7 +8565,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kasza_jaglana",
      "qty": 150,
      "amount": "150 g kaszy jaglanej",
      "optional": false
@@ -8937,7 +8937,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "bulgur",
      "qty": 150,
      "amount": "150 g kaszy bulgur",
      "optional": false
@@ -9078,7 +9078,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "kasza_gryczana",
      "qty": 150,
      "amount": "150 g kaszy gryczanej",
      "optional": false
@@ -9210,7 +9210,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kasza_jeczmienna",
      "qty": 160,
      "amount": "160 g kaszy pęczak",
      "optional": false
@@ -10062,7 +10062,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kasza_gryczana",
      "qty": 150,
      "amount": "150 g kaszy gryczanej",
      "optional": false
@@ -10268,7 +10268,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "kasza_gryczana",
      "qty": 150,
      "amount": "150 g kaszy gryczanej",
      "optional": false
@@ -10884,7 +10884,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "kuskus",
      "qty": 150,
      "amount": "150 g kuskusu",
      "optional": false
@@ -11631,7 +11631,7 @@
      "optional": false
     },
     {
-     "id": "kasza",
+     "id": "bulgur",
      "qty": 150,
      "amount": "150 g kaszy bulgur",
      "optional": false
@@ -12700,7 +12700,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kasza_gryczana",
      "qty": 160,
      "amount": "160 g suchej kaszy gryczanej",
      "optional": false
@@ -13235,7 +13235,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "bulgur",
      "qty": 150,
      "amount": "150 g suchej kaszy bulgur",
      "optional": false
@@ -15131,7 +15131,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kuskus",
      "qty": 160,
      "amount": "160 g kuskusu",
      "optional": false
@@ -15196,7 +15196,7 @@
    ],
    "ingredients": [
     {
-     "id": "kasza",
+     "id": "kuskus",
      "qty": 160,
      "amount": "160 g kuskusu",
      "optional": false

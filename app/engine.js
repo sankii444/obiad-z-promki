@@ -240,9 +240,11 @@ export function weekStart(iso) {
   return addDays(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 }
 
+/** Rodzaje kaszy to osobne składniki (promocja na gryczaną nie trafia do kuskusu), ale dla różnorodności to jedna baza. */
+const KASZE = ["kasza_gryczana", "kasza_jeczmienna", "kasza_jaglana", "kuskus", "bulgur"];
 const BASES = [
   ["makaron", ["makaron"]], ["tortellini", ["tortellini"]], ["pierogi", ["pierogi"]], ["kopytka", ["kopytka_gnocchi"]],
-  ["ryż", ["ryz"]], ["kasza", ["kasza"]], ["ziemniaki", ["ziemniaki"]], ["tortilla", ["tortilla"]],
+  ["ryż", ["ryz"]], ["kasza", KASZE], ["ziemniaki", ["ziemniaki"]], ["tortilla", ["tortilla"]],
   ["ciasto", ["ciasto_francuskie"]], ["pieczywo", ["chleb", "bulki", "bagietka"]],
 ];
 const DISTINCT_BASES = new Set(["tortellini", "pierogi", "kopytka", "tortilla", "ciasto"]);
