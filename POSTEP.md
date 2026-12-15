@@ -656,6 +656,8 @@ Prośba: „Tak, rozdziel kasze” (na pytanie, czy rozdzielić kaszę, żeby pr
   po kliknięciu tylko 6 dań z gryczaną; „Kuskus z fetą” liczy kuskus po cenie bazowej; konsola bez błędów.
 - Znalezione przy okazji: dane Dino mają tylko nazwę i cenę, a warunek „przy zakupie 3 sztuk” jest wyłącznie na
   obrazku strony, więc cena z Dino bywa ceną przy zakupie kilku sztuk (tu 3,89 zamiast 4,79 zł za 1 szt.).
+- Poprawione przy sprawdzaniu: znaczek „przy zakupie 3 szt.” pokazywał się dwa razy, gdy gazetka podała ten warunek
+  jako mechanikę promocji (np. bułka XXL w Żabce). Teraz raz — w podglądzie 0 powtórzeń na 284 ofertach.
 
 ## Do zrobienia / pomysły
 

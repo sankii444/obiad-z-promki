@@ -378,8 +378,10 @@ function offerConditions(o) {
   const c = [];
   // "-33%" czy "-15 zł" to już widać w cenie i znaczku rabatu; pokazujemy tylko warunki typu "1+1", "przy zakupie 2"
   const plain = /^[\s−–-]*\d+(?:[.,]\d+)?\s*(?:%|zł)\s*$/i.test(o.mechanic || "");
-  if (o.mechanic && o.price != null && !plain) c.push({ t: esc(o.mechanic) });
-  if (o.min_qty > 1) c.push({ t: `przy zakupie ${o.min_qty} szt.` });
+  const mech = o.mechanic && o.price != null && !plain ? o.mechanic : "";
+  if (mech) c.push({ t: esc(mech) });
+  // bez drugiego „przy zakupie 3 szt.”, gdy gazetka podała dokładnie ten warunek jako mechanikę
+  if (o.min_qty > 1 && !/przy\s+zakupie/i.test(mech)) c.push({ t: `przy zakupie ${o.min_qty} szt.` });
   if (E.requiresApp(o)) c.push({ t: esc(o.requires), app: true });
   if (o.estimated) c.push({ t: "cena szacunkowa" });
   return c;
