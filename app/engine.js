@@ -1,6 +1,9 @@
 // Silnik "Obiad z Promki": dobiera przepisy do promocji z danego dnia.
 // Czyste funkcje bez DOM — testy: node --test tests/engine.test.mjs
 
+/** Wersja zestawu plików (jak w planner.js i app.js): inna = telefon podał z pamięci stary plik. */
+export const API = 8;
+
 export const STORES = {
   biedronka: { name: "Biedronka", color: "#E2231A" },
   lidl: { name: "Lidl", color: "#0050AA" },

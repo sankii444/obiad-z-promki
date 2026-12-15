@@ -19,6 +19,27 @@ ITEMS = {i["id"]: i for i in ING["items"]}
 
 # rozsądne widełki ilości na 2 porcje (w jednostce bazowej)
 LIMITS = {"g": (3, 1500), "ml": (5, 1500), "szt": (0.25, 12)}
+MEALS = {"sniadanie", "obiad", "kolacja"}
+EQUIPMENT = {"kuchenka", "piekarnik", "mikrofalowka", "airfryer"}
+# notatki modelu do samego siebie, które nie mogą trafić do aplikacji
+ARTIFACT_RX = re.compile(r"na liście|z listy składników|spoza listy|nie ma na liście|nie jest dostępn", re.I)
+
+
+def check_equipment(r):
+    """equipment: lista grup (w grupie wystarczy jeden sprzęt); kroki opisują pierwszy, dla reszty notka w alt."""
+    p = []
+    eq, alt = r.get("equipment"), r.get("alt", {})
+    if not isinstance(eq, list) or not all(isinstance(g, list) and g for g in eq):
+        return [f"equipment {eq!r}"]
+    for g in eq:
+        p += [f"nieznany sprzęt {x}" for x in g if x not in EQUIPMENT]
+        if len(set(g)) != len(g):
+            p.append(f"powtórzony sprzęt w grupie {g}")
+    needs_note = {x for g in eq for x in g[1:]}
+    p += [f"brak notki alt dla {x}" for x in sorted(needs_note - set(alt))]
+    p += [f"zbędna notka alt dla {x}" for x in sorted(set(alt) - needs_note)]
+    p += [f"pusta notka alt dla {x}" for x, v in alt.items() if not str(v).strip()]
+    return p
 
 
 def slug(s):
@@ -50,10 +71,16 @@ def check(recipes):
             p.append(f"porcje {r.get('servings')}")
         if r.get("diet") not in ("mieso", "ryba", "wege"):
             p.append(f"dieta {r.get('diet')}")
-        if not set(r.get("meal", [])) <= {"obiad", "kolacja"} or not r.get("meal"):
+        if not set(r.get("meal", [])) <= MEALS or not r.get("meal") or len(set(r["meal"])) != len(r["meal"]):
             p.append(f"posiłek {r.get('meal')}")
         if not (3 <= len(r.get("steps", [])) <= 10):
             p.append(f"kroków {len(r.get('steps', []))}")
+        p += check_equipment(r)
+        texts = [*r.get("steps", []), r.get("tip", ""), *r.get("alt", {}).values()]
+        if any(ARTIFACT_RX.search(t or "") for t in texts):
+            p.append("tekst o liście składników (notatka modelu)")
+        if "emoji" in r:
+            p.append("emoji (aplikacja nie pokazuje już obrazków)")
         for x in r.get("ingredients", []):
             it = ITEMS.get(x.get("id"))
             if not it:
@@ -89,9 +116,13 @@ def merge():
             seen.add(r["id"])
             for x in r["ingredients"]:
                 x.setdefault("optional", False)
+            r.pop("emoji", None)
+            r["meal"] = [{"śniadanie": "sniadanie"}.get(m, m) for m in r.get("meal", [])]
+            if not r.get("alt"):
+                r.pop("alt", None)
             out.append(r)
             added += 1
-    REC.write_text(json.dumps({"version": 1, "recipes": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    REC.write_text(json.dumps({"version": 2, "recipes": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"dopisano {added} nowych przepisów, razem {len(out)} -> {REC}")
 
 
@@ -102,7 +133,8 @@ def main():
     if "--list" in sys.argv:
         for r in recipes:
             ing = ", ".join(f"{x['id']}:{x['qty']:g}{'?' if x.get('optional') else ''}" for x in r["ingredients"])
-            print(f"[{r['time']:>2}min {cost(r):5.1f}zł {r['diet'][:4]} {'/'.join(m[0] for m in r['meal'])}] {r['name']} :: {ing} | szafka: {', '.join(r.get('pantry', []))}")
+            eq = " + ".join("/".join(g) for g in r.get("equipment", [])) or "bez gotowania"
+            print(f"[{r['time']:>2}min {cost(r):5.1f}zł {r['diet'][:4]} {'/'.join(m[0] for m in r['meal'])} {eq}] {r['name']} :: {ing} | szafka: {', '.join(r.get('pantry', []))}")
     probs = check(recipes)
     for rid, p in probs:
         print("PROBLEM", rid, "->", "; ".join(p))

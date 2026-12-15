@@ -577,8 +577,57 @@ Netto 551 ofert, Dino 330, Aldi 68 (Aldi ma w ofercie tygodnia głównie rzeczy 
   - na żywo (commity f48d4a3 i b9210dc, czysty Chrome przez `tools/zrzuty.mjs`): service worker `ozp-v7`,
     karta dnia „przy kasie ok. 8,32 zł” i ta sama kwota w przepisie, oba motywy.
 
+## 2026-12-15 — plan posiłków na 1–7 dni, sprzęt, bez zdjęć
+
+Prośba: filtry planowania (śniadanie, obiad, kolacja), plan od 1 dnia do tygodnia, wege / mięsne, sprzęt
+(mikrofalówka, piekarnik, airfryer, kuchenka), całkiem bez obrazków — same nazwy, a opis po rozwinięciu.
+
+- Dane:
+  - 4 nowe składniki (płatki owsiane, serek wiejski, dżem, owoce mrożone) = 75; 13 ofert z dziś dopasowanych
+    na nowo;
+  - przepisy dostały sprzęt: `equipment` = grupy (AND) zamienników (OR), np. `[["kuchenka"], ["piekarnik",
+    "airfryer"]]`, `[]` = bez gotowania (16 przepisów); kroki opisują pierwszy sprzęt z grupy, a `alt`
+    (45 przepisów) mówi, jak zrobić to w zamienniku; 18 dawnych przepisów oznaczonych też jako śniadanie;
+    emoji usunięte;
+  - 28 nowych przepisów (szkice gpt-6-luna, batch_31–34, każdy przeczytany i poprawiony: ilości owsianki
+    na noc i serka, jajka na miękko od wrzątku 4–6 min, parówki w mikrofalówce nakłute, mąka do „z szafki”);
+    razem 233: 35 śniadań, 178 obiadów, 107 kolacji; `check_recipes.py`: 0 problemów, koszt porcji 1,10 /
+    5,53 / 15,55 zł (min / mediana / max).
+- `app/planner.js` (nowy): plan dzień po dniu z zapasem resztek, ocena dania (ranking silnika + zapas − nowe
+  resztki ważone `WASTE` − gotówka − podobieństwo: ta sama baza / białko / nazwa, najmocniej tego samego dnia −
+  długie śniadanie w dzień roboczy), odrzucanie sklepów z małą oszczędnością, wyjścia na zakupy (okna zakupów,
+  najmniej wyjść), resztki po planie. Resztka jest dobra do „ostatni możliwy dzień zakupu + trwałość”, a jej
+  zjedzenie przesuwa zakup bliżej (okno `need`). Na 100 planach (4 warianty × 25 losowań) to dało 103,72 zł
+  przy kasie zamiast 105,37, psujące się resztki 8,99 zł zamiast 12,64, ale 1,98 wyjścia zamiast 1,72.
+- Interfejs (wersja plików 8):
+  - zakładki Plan / Przepisy / Promocje / Info; ustawienia: posiłki, dni 1–7 od dziś albo od jutra,
+    dieta Wszystko / Mięsne (z rybami) / Wege, sprzęt (domyślnie kuchenka, piekarnik, mikrofalówka; airfryer
+    wyłączony), czas, porcje, aplikacje, sklepy;
+  - Plan: zielona karta (kasa za plan, oszczędność, sklepy, dni zakupów, „Zmień”, „Lista zakupów”, „Nowy plan”)
+    i dni z wierszami dań; po dotknięciu opis w miejscu (fakty, sprzęt z notą „Bez piekarnika?”, koszt, składniki
+    z promocjami i „z zapasu”, z szafki, kroki, wskazówka, „Inny przepis”, „Udostępnij”);
+  - plan w `localStorage` `ozp-plan-v1` (`slots`, `skip`, `checked`, `seed`): sklepy / porcje / aplikacje
+    tylko przeliczają ceny, inne ustawienia zachowują pasujące dania, skończony plan losuje się od nowa;
+  - lista zakupów: wyjścia → sklepy, odhaczanie, „z szafki”, co zostanie (zjedz w kilka dni / poczeka),
+    kopiowanie i udostępnianie z jadłospisem; skrót „Lista zakupów” w manifeście (`#lista`);
+  - Przepisy: ranking `suggest` na wybrany dzień (przepisy przefiltrowane sprzętem, dietą i posiłkami), wyszukiwarka
+    też po sprzęcie, link `#p/<id>` otwiera przepis na górze listy, rozwinięty;
+  - wersje plików: `API = 8` w `engine.js`, `planner.js`, `app.js`, `<body data-v="8">`, `--api: 8`
+    w CSS, `recipes.json` `version: 2`; przy niezgodności (część plików z pamięci telefonu) aplikacja czyści
+    pamięć i przeładowuje się raz na minutę, a skrypt zapasowy w `index.html` robi to samo, gdy `app.js`
+    w ogóle nie wystartuje (12 s); `sw.js` `ozp-v8` pobiera pliki przy instalacji z `cache: "reload"`.
+- Bez obrazków: usunięte `app/img/dania` (410 zdjęć, 8,7 MB), `photos.json`, `tools/zdjecia_dan.py/.json`,
+  `tests/test_photos.py`, emoji kategorii w `ingredients.json`. Surowe zdjęcia w `cache/zdjecia` (233 MB, poza
+  gitem) zostały na dysku.
+- Sprawdzone: testy node 25 (silnik 13, planer 12), pytest 35; podgląd lokalny: telefon i laptop, jasny i ciemny,
+  „Inny przepis”, zmiana ustawień (7 dni, wege, tylko mikrofalówka), lista zakupów z odhaczaniem, Przepisy
+  z wyszukiwarką, link z promocji, `#p/`, konsola bez błędów.
+
 ## Do zrobienia / pomysły
 
+- Kasza: rozbić na rodzaje (kuskus, bulgur, gryczana, jaglana, jęczmienna) albo dać przepisom filtr słów
+  dla ofert — dziś promocja na kaszę gryczaną trafia też do kuskusu.
+- Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
 - Dino: strony bez oznaczonych produktów (ok. 15% stron) można by doczytać modelem.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,

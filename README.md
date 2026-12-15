@@ -1,9 +1,10 @@
 # Obiad z Promki
 
 Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Aldi, Netto, Dino,
-Żabka, Kaufland, Stokrotka, Auchan) i podpowiada **tani obiad albo kolację do 60 minut** z bazy 205 przepisów. Pokazuje koszt porcji,
-ile oszczędzasz dzięki promocjom, gdzie kupić składniki, warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”)
-i listę zakupów do skopiowania.
+Żabka, Kaufland, Stokrotka, Auchan) i układa z nich **plan tanich posiłków na 1–7 dni**: śniadania, obiady
+i kolacje do 60 minut z bazy 233 przepisów, z wybraną dietą (wege albo mięsne) i sprzętem, który masz (kuchenka,
+piekarnik, mikrofalówka, airfryer). Pokazuje koszt porcji, ile oszczędzasz dzięki promocjom, gdzie kupić składniki,
+warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”) i jedną listę zakupów na cały plan.
 
 **Aplikacja: https://sankii444.github.io/obiad-z-promki/**
 
@@ -31,7 +32,7 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
    10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 71 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
-5. **Aplikacja** (`app/engine.js`): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
+5. **Ranking przepisów** (`app/engine.js`, zakładka Przepisy): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
    koszt porcji, kwota przy kasie ponad koszt dania, czas + odrobina losowości; wagi w `SCORE`) i pokazuje
    „Pomysł na dziś”. Rotacja: dania pokazane wcześniej
@@ -43,12 +44,36 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    przegrywa ze zwykłym kartonem, a 30 jajek za cenę 15 wygrywa z dziesiątką. Gdy gazetka nie podaje gramatury,
    opakowanie liczymy z ceny i ceny jednostkowej (14,99 zł po 0,75 zł = 20 jaj), a „Mega Paka”, XXL, „porcja
    rodzinna” i mięso pakowane próżniowo w cenie za kilogram to co najmniej 1 kg.
+6. **Plan** (`app/planner.js`): dzień po dniu wybiera danie na każdy posiłek spośród przepisów pasujących do
+   ustawień (posiłek, dieta, sprzęt, czas) i prowadzi zapas: resztki z wcześniejszych zakupów (pół twarogu, druga
+   puszka pomidorów) idą do kolejnych posiłków, dopóki są dobre (`KEEP_DAYS` po otwarciu: mięso 2 dni, ryby 1,
+   nabiał 4, pieczywo 3; `SEALED_DAYS` dla całych opakowań). Ocena dania = ranking z `engine.js` + wykorzystany
+   zapas − nowe resztki (ważone tym, jak szybko się psują, `WASTE`) − gotówka przy kasie − kara za podobieństwo
+   (ta sama baza: makaron, ryż, zupa…; to samo białko; podobna nazwa; najmocniej tego samego dnia) − długie śniadanie
+   w dzień roboczy (wagi w `PLAN`). Sklep, który daje za małą oszczędność (poniżej 4 zł i 4% kosztu), wypada z planu.
+   Zakupy dzieli na wyjścia: każdy zakup ma okno od najwcześniejszego dnia (świeżość aż do ostatniego posiłku z tą
+   resztą, początek promocji, dziś) do dnia posiłku, a wyjść jest najmniej, ile się da (świeża ryba na piątek =
+   osobne wyjście w czwartek albo piątek).
 
-W aplikacji: karta „Pomysł na dziś” z kwotą przy kasie, wyszukiwarka przepisów (po nazwie, składnikach, posiłku i diecie, z odmianą końcówek), przy każdej
-promocji link „N przepisów” z tym składnikiem, filtry z przyciskami „Gotowe” i „Wyczyść filtry”, przycisk
-„Zainstaluj aplikację” na Androidzie (zakładka Info) i skrót „Promocje” z ikony aplikacji. Aplikacja zostawiona
-otwarta w tle po powrocie sama przechodzi na nowy dzień i co pół godziny pobiera świeże dane. Na laptopie
-(szerokość od 900 px) zdjęcie dania stoi obok opisu, a promocje są w dwóch kolumnach.
+W aplikacji są cztery zakładki. **Plan**: zielona karta z kwotą przy kasie za cały plan, oszczędnością, sklepami
+i dniami zakupów oraz przyciskami „Lista zakupów” i „Nowy plan”; pod nią dni z posiłkami — same nazwy dań, a po
+dotknięciu opis: czas, poziom, sprzęt (z zamiennikiem, gdy nie masz np. piekarnika), koszt, składniki z promocjami
+i dopiskiem „z zapasu”, kroki do odhaczania, wskazówka, „Inny przepis” i „Udostępnij”. Lista zakupów jest
+podzielona na wyjścia i sklepy, pozycje się odhacza, na dole „z szafki” i co zostanie po planie. Plan i odhaczone
+pozycje zostają w telefonie (`localStorage` `ozp-plan-v1`): zmiana sklepów, porcji czy aplikacji tylko przelicza
+ceny, inna zmiana ustawień zachowuje pasujące dania, a plan, który się skończył, losuje się od nowa. **Przepisy**:
+ranking na wybrany dzień z wyszukiwarką (po nazwie, składnikach, posiłku, diecie i sprzęcie, z odmianą końcówek),
+z tym samym opisem po rozwinięciu; link `#p/<id>` otwiera tu przepis. **Promocje**: oferty z wybranych sklepów
+z linkiem „N przepisów”. **Info**: źródła i daty gazetek, przycisk „Zainstaluj aplikację” na Androidzie.
+Ustawienia (przycisk w nagłówku): posiłki, liczba dni (1–7) od dziś albo od jutra, dieta, sprzęt, maks. czas, porcje,
+aplikacje sklepów i sklepy. Bez zdjęć i emoji. Skróty z ikony aplikacji: „Lista zakupów” i „Promocje”. Aplikacja
+zostawiona otwarta w tle po powrocie sama przechodzi na nowy dzień i co pół godziny pobiera świeże dane. Na laptopie
+(od 900 px) dni planu, przepisy i promocje są w dwóch kolumnach.
+
+Wersja plików: `API` w `engine.js`, `planner.js` i `app.js`, `<body data-v>` w `index.html` i `--api`
+w `styles.css` muszą być równe (a `version` w `recipes.json` równe `RECIPES_VERSION` w `app.js`). Inaczej
+aplikacja uzna, że telefon podał część plików z pamięci, wyczyści ją i wczyta stronę od nowa (najwyżej raz na
+minutę). Przy niezgodnej zmianie podbij wszystkie naraz, razem z `VERSION` w `sw.js`.
 
 ### Źródła
 
@@ -121,29 +146,31 @@ ale instalacja jako aplikacja i tryb offline wymagają HTTPS (np. GitHub Pages).
 
 ```powershell
 .venv\Scripts\python -m pytest -q tests
-node --test tests/engine.test.mjs
+node --test tests/engine.test.mjs tests/planner.test.mjs
 ```
 
 ## Dane
 
-- `app/data/ingredients.json` — 71 składników: kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
+- `app/data/ingredients.json` — 75 składników: kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
   w dyskoncie (`pack`), waga sztuki (`piece`; bez promocji kupujesz całe sztuki), `loose` = sprzedawane na wagę
   (mięso, ryby, ziemniaki: kupujesz tyle, ile trzeba), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna
   końcówka) i wykluczenia `not`.
-- `app/data/recipes.json` — 205 przepisów (maks. 60 min, 2 porcje bazowo): składniki z ilościami w jednostce
-  bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka. Szkice przygotował model
-  (`tools/draft_recipes.py`), sprawdza je `tools/check_recipes.py` (czasy, ilości, dieta, znane składniki).
+- `app/data/recipes.json` — 233 przepisy (maks. 60 min, 2 porcje bazowo; 35 śniadań, 178 obiadów, 107 kolacji):
+  składniki z ilościami w jednostce bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka,
+  sprzęt `equipment` = lista grup, w grupie zamienniki (`[["kuchenka"], ["piekarnik", "airfryer"]]` = kuchenka
+  i piekarnik albo airfryer; `[]` = bez gotowania, czajnik i garnek są zawsze). Kroki opisują pierwszy sprzęt
+  z grupy, a `alt` mówi, jak zrobić to w zamienniku. Szkice przygotował model (`tools/draft_recipes.py`),
+  sprawdza je `tools/check_recipes.py` (czasy, ilości, dieta, posiłki, sprzęt, znane składniki).
 - `app/data/offers.json` — wynik pipeline'u: status sklepów i gazetek + oferty (`price`, `regular_price`,
   `unit_price` za jednostkę składnika, `pack_qty`, `min_qty`, `requires`, `valid_from`/`valid_to`/`days`,
   `promo`, link do strony gazetki).
-- `app/img/dania/` — poglądowe zdjęcia dań z AI: `<id>.webp` 960×528 (karta dnia, przepis) i `<id>-m.webp`
-  192×192 (lista); `app/data/photos.json` to lista dań, które mają zdjęcie (reszta pokazuje emoji). Robi je
-  `tools/zdjecia_dan.py` lokalnie (ComfyUI + Wan 2.2 TI2V-5B, ok. 20 s na zdjęcie na RTX 4060) z opisów w
-  `tools/zdjecia_dan.json`; nowy przepis = dopisz opis i uruchom skrypt (generuje tylko brakujące).
 
 ## Ograniczenia
 
 - Ceny odczytuje model AI — może się pomylić. Każda promocja ma link do strony gazetki.
 - Ceny regularne składników to szacunek (dyskonty, grudzień 2026); koszt dania liczony za zużytą ilość, a osobno
   pokazujemy, ile zapłacisz przy kasie za całe opakowania.
+- Plan nie zakłada mrożenia: mięso z dwupaku, którego nie zjesz w 2 dni, liczy jako resztkę do zjedzenia od razu.
+- „Kasza” to jeden składnik (gryczana, jęczmienna, jaglana, bulgur, kuskus), więc promocja na kaszę gryczaną może
+  trafić do przepisu z kuskusem — sprawdź nazwę produktu na liście zakupów.
 - Gazetki mogą różnić się regionalnie. Aplikacja nie jest powiązana z żadną siecią handlową.

@@ -1,0 +1,494 @@
+// Planer posiłków „Obiad z Promki”: plan na 1–7 dni (śniadanie, obiad, kolacja) z promocji w gazetkach
+// i jedna lista zakupów. Czyste funkcje bez DOM — testy: node --test tests/planner.test.mjs
+//
+// engine.js importujemy jako przestrzeń nazw: gdy telefon poda z pamięci starszy engine.js, brak nowej funkcji
+// nie zatrzyma wczytywania aplikacji, a app.js wykryje różnicę wersji (API) i pobierze pliki od nowa.
+import * as E from "./engine.js";
+
+/** Wersja zestawu plików: engine.js, planner.js, app.js, index.html i styles.css muszą mieć tę samą. */
+export const API = 8;
+
+export const MEALS = ["sniadanie", "obiad", "kolacja"];
+export const MEAL_NAMES = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };
+export const EQUIPMENT = ["kuchenka", "piekarnik", "mikrofalowka", "airfryer"];
+export const EQUIPMENT_NAMES = { kuchenka: "kuchenka", piekarnik: "piekarnik", mikrofalowka: "mikrofalówka", airfryer: "airfryer" };
+
+/**
+ * Wagi planu (reszta jak w rankingu dnia, SCORE w engine.js):
+ * - leftover: kara za złotówkę kupioną ponad danie × WASTE kategorii (śmietana więcej niż kasza),
+ *   reuse: premia za złotówkę zapasu zużytą w kolejnym posiłku × WASTE — plan sam dobiera dania na resztki,
+ *   cash: kara za każdą złotówkę wydaną przy kasie ponad danie (2 paczki mrożonek do jednej owsianki);
+ * - similar: podobne nazwy dań blisko siebie; base / protein: ta sama baza (makaron, ryż, pieczywo…) albo to samo
+ *   białko w kolejnych dniach — kary sumują się, więc piąty makaron w tygodniu przegrywa nawet z droższym daniem;
+ *   sameDay: ta sama baza (poza pieczywem) albo białko tego samego dnia — prawie zakaz (dal i krem z soczewicy);
+ * - quickBreakfast: śniadanie w dzień roboczy, kara za minutę ponad 15;
+ * - sklep, w którym plan oszczędza mniej niż max(minStoreSaving, minStoreShare × koszt planu), wypada.
+ */
+export const PLAN = {
+  leftover: 1.0, reuse: 0.85, cash: 0.15, similar: 3.5, base: 2.6, protein: 1.2, sameDay: 6, quickBreakfast: 0.12, minStoreSaving: 4, minStoreShare: 0.04,
+};
+
+/** Jaka część resztek po planie to realna strata: mięso i pieczywo szybko się psują, kasza i puszki poczekają. */
+export const WASTE = { mieso: 0.55, ryby: 0.7, nabial: 0.45, pieczywo: 0.6, warzywa: 0.35, puszki: 0.08, zboza: 0.05, mrozonki: 0.05, dodatki: 0.1 };
+const waste = (ing) => WASTE[ing.cat] ?? 0.4;
+
+/** Ile dni da się zjeść resztki po zakupie: otwarte opakowanie (KEEP) i całe, nieotwarte (SEALED). */
+export const KEEP_DAYS = { mieso: 2, ryby: 1, nabial: 4, pieczywo: 3, warzywa: 5, puszki: 4, zboza: 60, mrozonki: 60, dodatki: 30 };
+const KEEP_ING = {
+  jajka: 21, ser_zolty: 10, maslo: 21, ser_topiony: 10, feta: 5, makrela: 4, sledz: 4, kielbasa: 7, parowki: 5, boczek: 7, szynka: 5,
+  ziemniaki: 14, cebula: 21, czosnek: 30, marchew: 14, jablka: 14, kapusta: 10, buraki: 10, cytryna: 14, ogorki_kiszone: 10,
+  kapusta_kiszona: 7, tortilla: 14, koncentrat: 7, mleko_kokosowe: 3, pesto: 7, majonez: 30, dzem: 21,
+};
+const SEALED_DAYS = { mieso: 4, ryby: 2, nabial: 10, pieczywo: 3, warzywa: 7, puszki: 365, zboza: 365, mrozonki: 365, dodatki: 180 };
+const SEALED_ING = { szynka: 10, kielbasa: 14, parowki: 14, boczek: 14, ser_zolty: 30, feta: 30, mozzarella: 14, jogurt_naturalny: 14, smietana: 14, maslo: 45 };
+export const keepDays = (ing) => KEEP_ING[ing.id] ?? KEEP_DAYS[ing.cat] ?? 3;
+const sealedDays = (ing) => Math.max(keepDays(ing), SEALED_ING[ing.id] ?? SEALED_DAYS[ing.cat] ?? 3);
+
+// ------------------------------------------------------------------ filtry
+/** Czy przepis zrobisz swoim sprzętem: z każdej grupy equipment masz coś (brak pola = kuchenka). */
+export function canCook(r, have) {
+  return (r.equipment ?? [["kuchenka"]]).every((g) => g.some((x) => have.includes(x)));
+}
+
+/** Dieta z filtrów: "wege" albo "mieso" (mięso lub ryba); pusta = wszystko. */
+export function dietOk(r, diet) {
+  return !diet || (diet === "wege" ? r.diet === "wege" : r.diet !== "wege");
+}
+
+/** Czy przepis pasuje do filtrów { meals, diet, equipment, maxTime } (brak pola = bez ograniczeń). */
+export function fits(r, f) {
+  return (!f.meals?.length || r.meal.some((m) => f.meals.includes(m))) && (!f.maxTime || r.time <= f.maxTime) &&
+    dietOk(r, f.diet) && (!f.equipment || canCook(r, f.equipment));
+}
+
+/** „kuchenka + piekarnik lub airfryer”, a bez gotowania: „bez gotowania”. */
+export function equipmentText(r) {
+  const eq = r.equipment ?? [["kuchenka"]];
+  return eq.length ? eq.map((g) => g.map((x) => EQUIPMENT_NAMES[x] || x).join(" lub ")).join(" + ") : "bez gotowania";
+}
+
+/**
+ * Notki o sprzęcie dla tego, co masz: gdy nie masz sprzętu z kroków (pierwszego w grupie, instead), wskazówka dla
+ * zamiennika (needed: true, najpierw), a gdy masz, inne Twoje zamienniki tylko dla informacji (needed: false).
+ */
+export function equipmentNotes(r, have) {
+  const out = [];
+  for (const g of r.equipment ?? []) {
+    const own = g.filter((x) => have.includes(x));
+    if (!own.length) continue;
+    if (own[0] !== g[0]) {
+      if (r.alt?.[own[0]]) out.push({ device: own[0], instead: g[0], text: r.alt[own[0]], needed: true });
+    } else {
+      for (const x of own.slice(1)) if (r.alt?.[x]) out.push({ device: x, text: r.alt[x], needed: false });
+    }
+  }
+  return out.sort((a, b) => b.needed - a.needed);
+}
+
+// ------------------------------------------------------------------ daty
+const noon = (iso) => Date.parse(`${iso}T12:00:00Z`);
+export const dayDiff = (a, b) => Math.round((noon(b) - noon(a)) / 86400000);
+const workday = (iso) => { const d = new Date(noon(iso)).getUTCDay(); return d >= 1 && d <= 5; };
+const maxIso = (...xs) => xs.filter(Boolean).reduce((a, b) => (b > a ? b : a));
+const byIso = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Posiłki planu po kolei: [{ key: "2026-12-15|obiad", date, meal }]. */
+export function planSlots(start, days, meals) {
+  const out = [];
+  for (let d = 0; d < days; d++) {
+    const date = E.addDays(start, d);
+    for (const meal of MEALS) if (meals.includes(meal)) out.push({ key: `${date}|${meal}`, date, meal });
+  }
+  return out;
+}
+
+/**
+ * Najwcześniejszy dzień zakupu składnika na posiłek w dniu date: od startu planu i od początku promocji,
+ * ale nie wcześniej, niż pozwala świeżość (ryba dzień wcześniej, makaron na starcie).
+ */
+function buyDate(start, offer, date, keep) {
+  const lo = maxIso(start, offer?.valid_from, E.addDays(date, -keep));
+  if (lo > date) return date;
+  if (offer?.days) return offer.days.find((x) => x >= lo && x <= date) || date; // „tylko w środy”
+  return lo;
+}
+
+// ------------------------------------------------------------------ zapas i zakupy
+/** Ile zapłacisz przy kasie za zakup p (wynik purchase) — tak samo jak shoppingList w engine.js. */
+function payFor(p, ing, deal, qty, unit, base) {
+  const o = deal?.offer || null;
+  if (!p.packs) return qty * unit;
+  if (!o && p.pack === ing.pack.qty) return p.packs * ing.pack.price;
+  if (o && o.price != null && !p.piece && !/^(kg|l)$/.test(o.price_per || "")) return p.packs * o.price;
+  return p.packs * p.pack * (o ? Math.min(deal.unit, base) : base);
+}
+
+/**
+ * Jak pickDeal w engine.js, ale resztki ważone WASTE planu i gotówką przy kasie: 2 opakowania szynki do kanapki
+ * to zwykle strata, a 1,5 kg mrożonek do owsianki to 20 zł wydane dziś.
+ */
+function pickDeal(cands, qty, ing) {
+  const base = E.basePrice(ing);
+  const w = waste(ing) * PLAN.leftover + PLAN.cash;
+  const eff = (unit, o) => qty * unit + Math.max(0, E.purchase(qty, ing, o).buy - qty) * unit * w;
+  let best = null, bestEff = eff(base, null);
+  for (const d of cands) {
+    const e = eff(Math.min(d.unit, base), d.offer);
+    if (e < bestEff - 1e-9) {
+      best = d;
+      bestEff = e;
+    }
+  }
+  return best;
+}
+
+function pickFrom(idx, id, qty, ing) {
+  const byStore = idx.get(id);
+  return byStore ? pickDeal([...byStore.values()].flatMap((e) => e.all || [e]), qty, ing) : null;
+}
+
+function addLot(pantry, id, lot) {
+  if (lot.qty <= 1e-9) return;
+  const lots = pantry.get(id) || [];
+  lots.push(lot);
+  lots.sort((a, b) => byIso(a.expires, b.expires)); // najpierw to, co się wcześniej zepsuje
+  pantry.set(id, lots);
+}
+
+/**
+ * Wycena posiłku w dniu date przy danym zapasie: najpierw resztki z wcześniejszych zakupów (jeszcze dobre), resztę
+ * kupujesz w najlepszej promocji z dozwolonych sklepów ważnej tego dnia albo w cenie regularnej. commit = zapisz
+ * zakupy i zużycie w zapasie. Zwraca linie składników, koszt dania (zużyte ilości), kwotę przy kasie (till),
+ * wartość nowych resztek (newLeft ważone WASTE, extraPay w złotych), zużytego zapasu (reuse) oraz zakupy.
+ */
+function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
+  const idx = ctx.idxFor(date);
+  const scale = ctx.servings / r.servings;
+  const lines = [];
+  const purchases = [];
+  const stores = new Set();
+  let cost = 0, baseCost = 0, till = 0, promoCount = 0, newLeft = 0, extraPay = 0, reuse = 0;
+  for (const item of r.ingredients) {
+    const ing = ctx.ingredients[item.id];
+    if (!ing) continue;
+    const qty = item.qty * scale;
+    const base = E.basePrice(ing);
+    const w = waste(ing);
+    if (item.optional) {
+      // opcjonalne pokazujemy z ceną, ale ich nie kupujemy i nie liczymy (jak priceRecipe)
+      const d = pickFrom(idx, item.id, qty, ing);
+      lines.push({ item, ing, qty, cost: qty * (d ? Math.min(d.unit, base) : base), baseCost: qty * base, deal: d, optional: true, pantry: 0 });
+      continue;
+    }
+    let left = qty, lineCost = 0, lineBase = 0, deal = null, from = null;
+    for (const lot of pantry.get(item.id) || []) {
+      if (left <= 1e-9) break;
+      if (lot.qty <= 1e-9 || lot.expires < date) continue;
+      const q = Math.min(left, lot.qty);
+      lineCost += q * lot.unit;
+      lineBase += q * lot.reg;
+      reuse += q * lot.unit * w;
+      deal ||= lot.deal;
+      from ||= lot.from;
+      left -= q;
+      if (commit) {
+        lot.qty -= q;
+        // resztę zjesz w dniu date, więc ten zakup nie może być wcześniej niż date − trwałość
+        lot.purchase.need = maxIso(lot.purchase.need, E.addDays(date, -lot.keep));
+      }
+    }
+    const fromPantry = qty - Math.max(0, left);
+    let buy = null;
+    if (left > 1e-9) {
+      const d = pickFrom(idx, item.id, left, ing);
+      const unit = d ? Math.min(d.unit, base) : base;
+      const reg = d ? E.regularUnit(d, base) : base;
+      const p = E.purchase(left, ing, d?.offer || null);
+      const pay = payFor(p, ing, d, left, unit, base);
+      const extra = Math.max(0, p.buy - left);
+      const lotUnit = p.buy > 0 ? pay / p.buy : unit;
+      lineCost += left * unit;
+      lineBase += left * reg;
+      till += pay;
+      newLeft += extra * lotUnit * w;
+      extraPay += extra * lotUnit;
+      if (d) deal = d;
+      buy = { qty: left, pack: p.pack, packs: p.packs, piece: p.piece, buyQty: p.buy, pay, deal: d, extra };
+      if (commit) {
+        const keep = keepDays(ing), sealedKeep = sealedDays(ing);
+        const buyOn = buyDate(ctx.start, d?.offer, date, keep);
+        // najpóźniej w dniu posiłku (promocję „tylko w środy” dokładnie w ten dzień); need = najwcześniej, podnosi
+        // się, gdy resztę zjesz później (wtedy kupisz bliżej, a wyjścia na zakupy liczy shoppingTrips)
+        const latest = d?.offer?.days ? buyOn : date;
+        const purchase = { ing, slot: slotKey, date, buyOn, latest, need: buyOn, ...buy };
+        // całe nieotwarte opakowania (druga puszka, druga szynka) poczekają dłużej niż otwarta reszta
+        const sealed = p.pack ? Math.floor(extra / p.pack + 1e-9) * p.pack : 0;
+        const lot = { ing, unit: lotUnit, reg, deal: d, from: slotKey, purchase };
+        addLot(pantry, item.id, { ...lot, qty: extra - sealed, keep, expires: E.addDays(latest, keep) });
+        addLot(pantry, item.id, { ...lot, qty: sealed, keep: sealedKeep, expires: E.addDays(latest, sealedKeep) });
+        purchases.push(purchase);
+      }
+    }
+    if (deal) {
+      promoCount++;
+      stores.add(deal.offer.store);
+    }
+    cost += lineCost;
+    baseCost += lineBase;
+    lines.push({ item, ing, qty, cost: lineCost, baseCost: lineBase, deal, optional: false, pantry: fromPantry, from, buy });
+  }
+  return {
+    lines, cost, baseCost, saved: Math.max(0, baseCost - cost), perServing: cost / ctx.servings, promoCount,
+    stores: [...stores], till, newLeft, extraPay, reuse, purchases,
+  };
+}
+
+// ------------------------------------------------------------------ różnorodność
+const BASE_GROUPS = [
+  ["makaron", ["makaron", "tortellini"]], ["ryz", ["ryz"]], ["kasza", ["kasza"]], ["ziemniaki", ["ziemniaki"]],
+  ["pierogi", ["pierogi"]], ["kopytka", ["kopytka_gnocchi"]], ["tortilla", ["tortilla"]], ["ciasto", ["ciasto_francuskie"]],
+  ["platki", ["platki_owsiane"]], ["pieczywo", ["chleb", "bulki", "bagietka"]],
+];
+const PROTEIN_GROUPS = [
+  ["kurczak", ["filet_drobiowy", "udka_kurczaka"]], ["mielone", ["mieso_mielone"]], ["wieprzowina", ["wieprzowina"]],
+  ["watrobka", ["watrobka"]], ["ryba", ["ryba_biala", "losos", "makrela", "makrela_puszka", "tunczyk", "sledz", "krewetki"]],
+  ["wedliny", ["kielbasa", "parowki", "boczek", "szynka"]], ["straczki", ["soczewica", "ciecierzyca", "fasola", "tofu"]],
+  ["jajka", ["jajka"]], ["twarog", ["twarog", "serek_wiejski"]],
+];
+const SOUP_RX = /^(zupa|krem|kapuśniak|kartoflanka|barszcz|krupnik|minestrone|rosół|szybki rosół|żurek)/i;
+const KINDS = new WeakMap();
+
+/** Baza dania (zupa, makaron, ryż, pieczywo…) i główne białko — do pilnowania różnorodności planu. */
+export function dishKind(r) {
+  let k = KINDS.get(r);
+  if (!k) {
+    const ids = new Set(r.ingredients.filter((x) => !x.optional).map((x) => x.id));
+    const first = (groups) => groups.find(([, list]) => list.some((id) => ids.has(id)))?.[0] || null;
+    k = { base: SOUP_RX.test(r.name) ? "zupa" : first(BASE_GROUPS), protein: first(PROTEIN_GROUPS) };
+    KINDS.set(r, k);
+  }
+  return k;
+}
+
+const NEAR = [0, 0.7, 0.5]; // dzień obok, dwa dni; dalej 0.3 (piąty makaron w tygodniu też boli)
+const SIM_NEAR = [1, 0.8, 0.5, 0.5]; // podobna nazwa; dalej 0.3
+
+/** Kara za podobieństwo do dań już w planie: nazwa (największa), baza i białko (sumowane, tego samego dnia sameDay). */
+function varietyPenalty(r, date, chosen) {
+  const k = dishKind(r);
+  let sim = 0, sum = 0;
+  for (const [key, c] of chosen) {
+    const dd = Math.abs(dayDiff(key.slice(0, 10), date));
+    const sc = E.similarity(r, c);
+    sim = Math.max(sim, (SIM_NEAR[dd] ?? 0.3) * sc);
+    const kc = dishKind(c);
+    const sameBase = !!k.base && k.base === kc.base;
+    const sameProtein = !!k.protein && k.protein === kc.protein;
+    if (dd === 0) {
+      if ((sameBase && k.base !== "pieczywo") || sameProtein) sum += PLAN.sameDay;
+      else if (sameBase) sum += PLAN.base * 0.3; // kanapki rano i zupa z pieczywem wieczorem to norma
+      // ten sam smak dwa razy jednego dnia (owsianka z jabłkiem rano, kasza z jabłkiem wieczorem)
+      if (sc >= 0.35) sum += PLAN.sameDay * 0.5;
+      continue;
+    }
+    const w = NEAR[dd] ?? 0.3;
+    if (sameBase) sum += w * PLAN.base * (k.base === "pieczywo" ? 0.3 : 1);
+    if (sameProtein) sum += w * PLAN.protein;
+  }
+  return sim * PLAN.similar + sum;
+}
+
+// ------------------------------------------------------------------ wybór dań
+/** Najlepsze danie na posiłek s przy tym, co już jest w planie (chosen) i w zapasie. */
+function pick(s, pool, chosen, pantry, ctx, o) {
+  const used = new Set([...chosen.values()].map((r) => r.id));
+  const skip = new Set(o.skip?.[s.key] || []);
+  const near = (r) => [...chosen].some(([k, c]) => c.id === r.id && Math.abs(dayDiff(k.slice(0, 10), s.date)) <= 2);
+  let cands = pool.filter((r) => !used.has(r.id) && !skip.has(r.id));
+  if (!cands.length) cands = pool.filter((r) => !skip.has(r.id) && !near(r)); // za mało przepisów: powtórka, ale nie w ciągu 2 dni
+  if (!cands.length) cands = pool.filter((r) => !used.has(r.id)); // „Inny” obszedł wszystkie: od początku
+  if (!cands.length) cands = pool.filter((r) => !near(r));
+  if (!cands.length) cands = pool;
+  const S = E.SCORE;
+  let best = null, bestScore = -Infinity;
+  for (const r of cands) {
+    const p = priceSlot(r, s.date, ctx, pantry, false);
+    const savedShare = p.saved / Math.max(1, p.cost + p.saved);
+    // losowość zależna od ziarna planu, posiłku i przepisu: zmiana sklepów nie miesza całego planu
+    const rnd = E.seededRandom(`${o.seed}|${s.key}|${r.id}`)();
+    let score = p.saved * S.saved + p.promoCount * S.promo + savedShare * S.share - p.perServing * S.perServing +
+      (60 - r.time) * S.time + rnd * S.random - p.newLeft * PLAN.leftover -
+      p.extraPay * PLAN.cash + p.reuse * PLAN.reuse - varietyPenalty(r, s.date, chosen);
+    if (s.meal === "sniadanie" && workday(s.date)) score -= Math.max(0, r.time - 15) * PLAN.quickBreakfast;
+    if (score > bestScore) {
+      best = r;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+function runPlan(recipes, ingredients, offers, o, slots, stores) {
+  const cache = new Map();
+  const ctx = {
+    ingredients, servings: o.servings, start: o.start,
+    idxFor(date) {
+      if (!cache.has(date)) cache.set(date, E.indexOffers(E.offersForDate(offers, date, { stores, withApps: o.withApps }), ingredients));
+      return cache.get(date);
+    },
+  };
+  const filt = { diet: o.diet, equipment: o.equipment, maxTime: o.maxTime };
+  const pools = Object.fromEntries(MEALS.map((m) => [m, recipes.filter((r) => r.meal.includes(m) && fits(r, filt))]));
+  const byId = new Map(recipes.map((r) => [r.id, r]));
+  // dania zapisane w planie (także te z „Inny”) zostają, jeśli dalej pasują do filtrów (minione zawsze)
+  const chosen = new Map();
+  for (const s of slots) {
+    const r = byId.get(o.fixed?.[s.key]);
+    if (r && r.meal.includes(s.meal) && (s.date < o.today || fits(r, filt))) chosen.set(s.key, r);
+  }
+  const fixedKeys = new Set(chosen.keys());
+  const pantry = new Map();
+  const out = [];
+  for (const s of slots) {
+    const r = chosen.get(s.key) || pick(s, pools[s.meal], chosen, pantry, ctx, o);
+    if (r) chosen.set(s.key, r);
+    const priced = r ? priceSlot(r, s.date, ctx, pantry, true, s.key) : { lines: [], purchases: [] };
+    out.push({ ...s, recipe: r || null, kept: fixedKeys.has(s.key), past: s.date < o.today, ...priced });
+  }
+  return { slots: out, stores, pantry, pools };
+}
+
+/** Oszczędność planu w każdym sklepie (posiłki od dziś): ile dają jego promocje. */
+function storeSavings(slots) {
+  const m = new Map();
+  for (const s of slots) {
+    if (!s.recipe || s.past) continue;
+    for (const l of s.lines) {
+      if (l.optional || !l.deal) continue;
+      const st = l.deal.offer.store;
+      m.set(st, (m.get(st) || 0) + Math.max(0, l.baseCost - l.cost));
+    }
+  }
+  return m;
+}
+
+// ------------------------------------------------------------------ plan
+/**
+ * Plan posiłków. opts: { start: "RRRR-MM-DD", days: 1–7, meals: ["sniadanie", "obiad", "kolacja"],
+ *   diet: ""|"wege"|"mieso", equipment: ["kuchenka", …], maxTime, servings, stores, withApps,
+ *   fixed: { "data|posiłek": idPrzepisu }, skip: { "data|posiłek": [id, …] }, seed, today }
+ * Dania wybiera po kolei, dzień po dniu, z zapasem resztek z wcześniejszych zakupów; potem odrzuca sklepy, które
+ * dają za małą oszczędność, i liczy plan jeszcze raz bez nich. Posiłki przed today są „minione”: nie wchodzą
+ * do listy zakupów ani do sum.
+ */
+export function planMeals(recipes, ingredientsList, offers, opts) {
+  const ingredients = Object.fromEntries(ingredientsList.map((i) => [i.id, i]));
+  const o = {
+    servings: 2, withApps: true, seed: 0, ...opts,
+    days: Math.min(7, Math.max(1, Math.round(opts.days || 1))),
+    meals: MEALS.filter((m) => (opts.meals?.length ? opts.meals : MEALS).includes(m)),
+    today: opts.today || opts.start,
+    stores: opts.stores?.length ? opts.stores : Object.keys(E.STORES),
+  };
+  const slots = planSlots(o.start, o.days, o.meals);
+  let stores = [...o.stores];
+  let res = runPlan(recipes, ingredients, offers, o, slots, stores);
+  for (let i = 0; i < o.stores.length; i++) {
+    const sav = storeSavings(res.slots);
+    if (sav.size <= 1) break;
+    const [weak, amount] = [...sav].sort((a, b) => a[1] - b[1])[0];
+    const cost = res.slots.reduce((t, s) => t + (s.recipe && !s.past ? s.cost : 0), 0);
+    if (amount >= Math.max(PLAN.minStoreSaving, PLAN.minStoreShare * cost)) break;
+    stores = stores.filter((s) => s !== weak);
+    res = runPlan(recipes, ingredients, offers, o, slots, stores);
+  }
+  return summarize(res, o);
+}
+
+/**
+ * Wyjścia na zakupy: każdy zakup ma okno [lo, hi] — od najwcześniejszego dnia (świeżość do posiłku i do ostatniego
+ * dnia, w którym zjesz resztę, początek promocji, dziś) do dnia posiłku. Najmniej wyjść daje zachłanne pokrycie: wyjście w ostatni dzień okna, które kończy się
+ * najwcześniej, a każdy zakup trafia na pierwsze wyjście w swoim oknie.
+ */
+function shoppingTrips(buys) {
+  const trips = [];
+  for (const b of [...buys].sort((a, c) => byIso(a.hi, c.hi))) {
+    if (!trips.some((t) => t >= b.lo && t <= b.hi)) trips.push(b.hi);
+  }
+  trips.sort(byIso);
+  for (const b of buys) b.trip = trips.find((t) => t >= b.lo && t <= b.hi);
+  return trips;
+}
+
+function summarize(res, o) {
+  const future = res.slots.filter((s) => s.recipe && !s.past);
+  const buys = [];
+  for (const s of future) {
+    for (const p of s.purchases) {
+      const lo = maxIso(p.need, o.today);
+      buys.push({ ...p, src: p, lo, hi: p.latest < lo ? lo : p.latest });
+    }
+  }
+  const tripDays = shoppingTrips(buys);
+  for (const b of buys) b.src.trip = b.trip; // resztki: trwałość od prawdziwego dnia zakupu
+  // ten sam składnik z tej samej oferty na tym samym wyjściu to jedna pozycja
+  const lines = new Map();
+  for (const p of buys) {
+    const key = `${p.ing.id}|${p.deal?.offer.id || "-"}|${p.trip}`;
+    let l = lines.get(key);
+    if (!l) {
+      l = { key, ing: p.ing, deal: p.deal, store: p.deal?.offer.store || null, trip: p.trip, pack: p.pack, piece: p.piece, packs: 0, buyQty: 0, qty: 0, pay: 0, uses: [] };
+      lines.set(key, l);
+    }
+    l.packs += p.packs || 0;
+    l.buyQty += p.buyQty;
+    l.qty += p.qty;
+    l.pay += p.pay;
+    if (!l.uses.includes(p.slot)) l.uses.push(p.slot);
+    if (l.pack !== p.pack) l.pack = null; // różne opakowania tej samej oferty: pokażemy samą ilość
+  }
+  const shopping = [...lines.values()].sort((a, b) =>
+    byIso(a.trip, b.trip) || (a.store || "~").localeCompare(b.store || "~") || a.ing.cat.localeCompare(b.ing.cat) ||
+    a.ing.name.localeCompare(b.ing.name, "pl"));
+  const trips = tripDays.map((date) => {
+    const ls = shopping.filter((l) => l.trip === date);
+    return { date, lines: ls, pay: ls.reduce((t, l) => t + l.pay, 0), stores: [...new Set(ls.map((l) => l.store).filter(Boolean))] };
+  });
+  const sum = (xs, f) => xs.reduce((t, x) => t + f(x), 0);
+  const cost = sum(future, (s) => s.cost);
+  const totals = {
+    till: sum(shopping, (l) => l.pay), cost, saved: sum(future, (s) => s.saved), meals: future.length,
+    perServing: future.length ? cost / (future.length * o.servings) : 0, promoCount: sum(future, (s) => s.promoCount),
+  };
+  const days = [];
+  for (const s of res.slots) {
+    if (!days.length || days[days.length - 1].date !== s.date) days.push({ date: s.date, past: s.past, slots: [] });
+    days[days.length - 1].slots.push(s);
+  }
+  const end = E.addDays(o.start, o.days - 1);
+  return {
+    start: o.start, end, today: o.today, servings: o.servings, slots: res.slots, days, shopping, trips, totals,
+    pantryItems: [...new Set(future.flatMap((s) => s.recipe.pantry || []))],
+    stores: [...new Set(shopping.map((l) => l.store).filter(Boolean))], allowedStores: res.stores,
+    leftovers: leftoversAfter(res.pantry, o, end),
+    poolSizes: Object.fromEntries(Object.entries(res.pools).map(([m, p]) => [m, p.length])),
+  };
+}
+
+/** Co zostanie po planie z zakupów od dziś: [{ ing, qty, value, keeps }], keeps = poczeka na kolejne dni. */
+function leftoversAfter(pantry, o, end) {
+  const out = [];
+  for (const lots of pantry.values()) {
+    for (const lot of lots) {
+      if (lot.qty <= 1e-6 || !lot.from || lot.from.slice(0, 10) < o.today) continue;
+      const exp = lot.purchase.trip ? E.addDays(lot.purchase.trip, lot.keep) : lot.expires;
+      const keeps = exp > E.addDays(end, 2);
+      const prev = out.find((x) => x.ing === lot.ing && x.keeps === keeps);
+      if (prev) {
+        prev.qty += lot.qty;
+        prev.value += lot.qty * lot.unit;
+      } else out.push({ ing: lot.ing, qty: lot.qty, value: lot.qty * lot.unit, keeps });
+    }
+  }
+  return out.sort((a, b) => b.value - a.value);
+}

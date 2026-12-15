@@ -1,7 +1,7 @@
 {
   "name": "Obiad z Promki",
   "short_name": "Obiad z Promki",
-  "description": "Tanie obiady i kolacje do 60 minut z dzisiejszych promocji w sklepach.",
+  "description": "Plan tanich posiłków na 1–7 dni z promocji w sklepach: śniadania, obiady i kolacje do 60 minut, z jedną listą zakupów.",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
@@ -11,6 +11,13 @@
   "theme_color": "#F3F0E8",
   "categories": ["food", "lifestyle", "shopping"],
   "shortcuts": [
+    {
+      "name": "Lista zakupów",
+      "short_name": "Lista",
+      "description": "Lista zakupów do Twojego planu posiłków",
+      "url": "./#lista",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
     {
       "name": "Promocje na dziś",
       "short_name": "Promocje",

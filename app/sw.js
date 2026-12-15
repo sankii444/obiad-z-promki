@@ -1,14 +1,15 @@
 // Service worker: zawsze najpierw sieć (świeże promocje i poprawki aplikacji),
 // a kopia z pamięci tylko bez internetu albo gdy sieć nie odpowie w 4 sekundy.
-const VERSION = "ozp-v7";
+const VERSION = "ozp-v8";
 const SHELL = [
-  "./", "index.html", "styles.css", "app.js", "engine.js", "manifest.webmanifest",
+  "./", "index.html", "styles.css", "app.js", "engine.js", "planner.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
-  "data/recipes.json", "data/ingredients.json", "data/offers.json", "data/photos.json",
+  "data/recipes.json", "data/ingredients.json", "data/offers.json",
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" = prosto z serwera, z pominięciem pamięci przeglądarki (inaczej do nowej wersji mógłby trafić stary plik)
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -36,19 +37,8 @@ async function networkFirst(req) {
   }
 }
 
-// Zdjęcia dań się nie zmieniają (nowe zdjęcia = nowy VERSION), więc najpierw pamięć, a sieć tylko za pierwszym razem.
-// Nie ma ich w SHELL: każde pobiera się dopiero wtedy, gdy danie pojawi się na ekranie.
-async function cacheFirst(req) {
-  const cache = await caches.open(VERSION);
-  const hit = await cache.match(req);
-  if (hit) return hit;
-  const res = await fetch(req);
-  if (res.ok) cache.put(req, res.clone());
-  return res;
-}
-
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  e.respondWith(url.pathname.includes("/img/dania/") ? cacheFirst(e.request) : networkFirst(e.request));
+  e.respondWith(networkFirst(e.request));
 });

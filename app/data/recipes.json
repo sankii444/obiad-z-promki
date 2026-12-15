@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "recipes": [
   {
    "id": "spaghetti-bolognese",
@@ -11,7 +11,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "sos pomidorowy"
@@ -79,7 +83,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie"
@@ -133,7 +141,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "kurczak",
@@ -196,7 +208,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "ryba",
@@ -260,7 +276,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥒",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "wege",
@@ -316,7 +336,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "kurczak",
@@ -366,7 +390,18 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 10–12 minut, aż ser się zarumieni."
+   },
    "tags": [
     "makaron",
     "wege",
@@ -424,7 +459,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "jedna patelnia"
@@ -481,7 +520,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie"
@@ -537,7 +580,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍅",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "tortellini",
     "szybkie"
@@ -593,7 +640,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍛",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "curry"
@@ -652,7 +703,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "jedna patelnia",
@@ -708,7 +763,11 @@
    "time": 40,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "kurczak"
@@ -773,7 +832,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥦",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "kurczak",
@@ -832,7 +895,11 @@
    "time": 40,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "jednopatelniowe",
@@ -891,7 +958,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kasza",
     "pieczarki",
@@ -948,7 +1019,11 @@
    "time": 45,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍅",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "mięso mielone",
     "kasza",
@@ -1014,7 +1089,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "soczewica",
     "ryż",
@@ -1081,7 +1160,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍛",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ciecierzyca",
     "szpinak",
@@ -1153,7 +1236,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌶️",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "mięso mielone",
     "fasola",
@@ -1220,7 +1307,11 @@
    "time": 55,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "mięso mielone",
     "ziemniaki",
@@ -1286,7 +1377,15 @@
    "time": 60,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze (190°C): udka 25–28 minut, a ziemniaki z cebulą osobno 18–20 minut, potrząsając koszem co 6–7 minut. Mięso przy kości nie może być różowe."
+   },
    "tags": [
     "kurczak",
     "ziemniaki",
@@ -1339,7 +1438,11 @@
    "time": 40,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ziemniaki",
     "wege",
@@ -1397,7 +1500,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jednogarnkowe",
     "kiełbasa",
@@ -1461,7 +1568,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥘",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jednogarnkowe",
     "kiełbasa",
@@ -1526,7 +1637,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🫘",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jednogarnkowe",
     "fasola",
@@ -1591,7 +1706,11 @@
    "time": 50,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥬",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jednogarnkowe",
     "kapusta",
@@ -1650,7 +1769,11 @@
    "time": 45,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryba",
     "ziemniaki",
@@ -1717,7 +1840,18 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "Łososia upiecz w airfryerze: 180°C przez 9–11 minut."
+   },
    "tags": [
     "ryż",
     "piekarnik"
@@ -1772,7 +1906,15 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze (190°C): udka 25–28 minut, a warzywa osobno 18–20 minut, potrząsając koszem co 6–7 minut. Mięso przy kości nie może być różowe."
+   },
    "tags": [
     "piekarnik",
     "jedna blacha"
@@ -1822,6 +1964,7 @@
    "id": "shakshuka-z-pieczywem",
    "name": "Shakshuka z pieczywem",
    "meal": [
+    "sniadanie",
     "kolacja",
     "obiad"
    ],
@@ -1829,7 +1972,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jajka",
     "jedna patelnia"
@@ -1886,13 +2033,18 @@
    "id": "omlet-z-warzywami-i-serem",
    "name": "Omlet z warzywami i serem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jajka",
     "szybkie"
@@ -1953,7 +2105,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌯",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "szybkie"
@@ -2015,7 +2171,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "tortilla",
     "szybkie"
@@ -2070,7 +2230,17 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍕",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer",
+     "kuchenka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: po jednej tortilli, 180°C przez 5–6 minut.",
+    "kuchenka": "Na patelni: piecz każdą tortillę pod przykryciem na małym ogniu 5–6 minut, aż ser się roztopi, a spód będzie chrupiący."
+   },
    "tags": [
     "tortilla",
     "piekarnik",
@@ -2132,7 +2302,20 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥖",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: bagietkę pokrój na krótsze kawałki i piecz w 180°C przez 5–7 minut.",
+    "mikrofalowka": "W mikrofalówce: 1–2 minuty na pełnej mocy, aż ser się roztopi (bagietka nie będzie chrupiąca)."
+   },
    "tags": [
     "piekarnik",
     "pieczarki",
@@ -2182,13 +2365,18 @@
    "id": "tosty-z-szynka-i-serem-z-salatka-z-pomidorow",
    "name": "Tosty z szynką i serem z sałatką z pomidorów",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "mieso",
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥪",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "szybkie",
     "patelnia",
@@ -2239,13 +2427,18 @@
    "id": "jajecznica-z-kielbasa-i-pomidorami-z-pieczywem",
    "name": "Jajecznica z kiełbasą i pomidorami z pieczywem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "mieso",
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "patelnia",
     "jajka",
@@ -2302,7 +2495,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "sałatka",
@@ -2366,7 +2563,7 @@
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [],
    "tags": [
     "sałatka",
     "bez_gotowania",
@@ -2435,7 +2632,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍅",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "makaron",
@@ -2502,7 +2703,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥦",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "brokuł",
@@ -2567,7 +2772,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "jednogarnkowe",
@@ -2639,7 +2848,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "jednogarnkowe",
@@ -2699,7 +2912,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "pierogi",
     "szybkie",
@@ -2751,7 +2968,11 @@
    "time": 35,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🧈",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "twaróg",
     "szybkie",
@@ -2798,6 +3019,7 @@
    "id": "nalesniki-z-twarogiem",
    "name": "Naleśniki z twarogiem",
    "meal": [
+    "sniadanie",
     "kolacja",
     "obiad"
    ],
@@ -2805,7 +3027,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥞",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "naleśniki",
     "twaróg",
@@ -2864,7 +3090,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥒",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "cukinia",
     "patelnia",
@@ -2929,7 +3159,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍽️",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kopytka",
     "szpinak",
@@ -2987,7 +3221,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "burgery",
     "szybkie"
@@ -3052,7 +3290,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌯",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "tortilla",
     "kurczak",
@@ -3124,7 +3366,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍤",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie"
@@ -3183,7 +3429,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧆",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wege",
     "ciecierzyca",
@@ -3252,7 +3502,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wege",
     "jajka",
@@ -3310,7 +3564,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jedna-patelnia",
     "kurczak",
@@ -3370,7 +3628,18 @@
    "time": 55,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 170°C przez 20–25 minut; gdy wierzch za szybko się rumieni, przykryj go folią."
+   },
    "tags": [
     "piekarnik",
     "ziemniaki",
@@ -3433,7 +3702,15 @@
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌭",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "W mikrofalówce: parówki nakłuj widelcem i podgrzewaj w miseczce z wodą 1,5–2 minuty; bułki podgrzej 15 sekund."
+   },
    "tags": [
     "parówki",
     "szybkie"
@@ -3487,7 +3764,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie"
@@ -3549,7 +3830,15 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥐",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: na papierze do pieczenia, partiami, 180°C przez 10–12 minut."
+   },
    "tags": [
     "parówki",
     "piekarnik"
@@ -3584,13 +3873,18 @@
    "id": "pasta-jajeczna-z-majonezem-na-pieczywie-z-pomidorem",
    "name": "Pasta jajeczna z majonezem na pieczywie z pomidorem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kanapki",
     "szybkie"
@@ -3639,13 +3933,18 @@
    "id": "pasta-z-wedzonej-makreli-z-jajkiem",
    "name": "Pasta z wędzonej makreli z jajkiem na kanapki",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "ryba",
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kanapki",
     "szybkie"
@@ -3701,7 +4000,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie"
@@ -3758,7 +4061,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "jednogarnkowe",
@@ -3809,7 +4116,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -3859,13 +4170,18 @@
    "id": "grzanki-z-jajkiem-serem-i-pomidorem",
    "name": "Grzanki z jajkiem sadzonym, serem i pomidorem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jajka",
     "szybkie",
@@ -3915,13 +4231,18 @@
    "id": "tortilla-z-jajecznica-papryka-i-serem",
    "name": "Tortilla z jajecznicą, papryką i serem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌯",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "tortilla",
     "szybkie",
@@ -3978,7 +4299,15 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "Ryż w mikrofalówce: przepłucz, zalej w dużej misce 300 ml wody, przykryj luźno i gotuj 10 minut na pełnej mocy, potem 5 minut na połowie mocy; odstaw na 5 minut."
+   },
    "tags": [
     "ryż",
     "tuńczyk",
@@ -4033,7 +4362,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "na-zimno",
@@ -4095,7 +4428,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "kalafior",
@@ -4161,7 +4498,18 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 10–12 minut."
+   },
    "tags": [
     "kalafior",
     "piekarnik",
@@ -4217,7 +4565,11 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍛",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "curry",
     "wege",
@@ -4283,7 +4635,11 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "jednogarnkowe",
@@ -4349,7 +4705,11 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jednogarnkowe",
     "tanie",
@@ -4420,7 +4780,11 @@
    "time": 45,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥩",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "schabowy",
     "ziemniaki",
@@ -4487,7 +4851,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "wege",
@@ -4559,7 +4927,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -4615,7 +4987,18 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥧",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w małej formie, która mieści się w koszu, 170°C przez 18–22 minuty, aż masa się zetnie."
+   },
    "tags": [
     "piekarnik",
     "tarta",
@@ -4682,7 +5065,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "sałatka",
     "bezmięsne"
@@ -4754,7 +5141,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍵",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "szybkie"
@@ -4818,7 +5209,18 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥧",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: na papierze do pieczenia, 180°C przez 12–15 minut; większy płat ciasta przetnij na pół."
+   },
    "tags": [
     "piekarnik",
     "wege"
@@ -4879,7 +5281,11 @@
    "time": 60,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "gulasz",
     "kasza"
@@ -4944,7 +5350,11 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍖",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "patelnia",
     "ziemniaki"
@@ -4995,7 +5405,11 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "sos"
@@ -5059,7 +5473,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥢",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wok",
     "szybkie"
@@ -5114,7 +5532,15 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze (190°C): ziemniaki z marchewką i cebulą 15 minut, potem dołóż rybę i brokuł i piecz jeszcze 8–10 minut."
+   },
    "tags": [
     "ryba",
     "piekarnik",
@@ -5176,7 +5602,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍅",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryba",
     "ryż",
@@ -5240,7 +5670,11 @@
    "time": 35,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🌯",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryba",
     "tortilla",
@@ -5312,7 +5746,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "łosoś",
@@ -5374,7 +5812,19 @@
    "time": 55,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "kuchenka",
+     "airfryer"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze (190°C): frytki 18–22 minuty, potrząsając koszem co 5 minut, potem kotlety skropione olejem 12–14 minut, w połowie przewróć."
+   },
    "tags": [
     "kurczak",
     "piekarnik",
@@ -5442,7 +5892,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "ryż",
@@ -5512,7 +5966,18 @@
    "time": 55,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "Udka w airfryerze: 180°C przez 25–28 minut, w połowie przewróć i posmaruj sosem; resztę sosu zagotuj w rondelku."
+   },
    "tags": [
     "kurczak",
     "ryż",
@@ -5576,7 +6041,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ziemniaki",
     "szpinak"
@@ -5637,7 +6106,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "pieczarki",
     "szybki-obiad"
@@ -5694,7 +6167,11 @@
    "time": 50,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jajka",
     "ziemniaki",
@@ -5754,7 +6231,11 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "mięso-mielone",
@@ -5833,7 +6314,18 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: 180°C przez 10–12 minut."
+   },
    "tags": [
     "pieczarki",
     "piekarnik",
@@ -5890,7 +6382,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "jednogarnkowe",
@@ -5962,7 +6458,11 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "kasza",
@@ -6026,7 +6526,11 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍜",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "makaron",
@@ -6083,7 +6587,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "jednogarnkowe",
@@ -6146,7 +6654,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍅",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "wege",
@@ -6218,7 +6730,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "ziemniaki",
@@ -6275,7 +6791,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "fasola",
@@ -6340,7 +6860,18 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍅",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "Warzywa upiecz w airfryerze: 200°C przez 15–18 minut, w połowie potrząśnij koszem."
+   },
    "tags": [
     "zupa",
     "piekarnik",
@@ -6411,7 +6942,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "makaron",
@@ -6475,7 +7010,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "makaron",
@@ -6546,7 +7085,11 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥦",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "kurczak",
@@ -6610,7 +7153,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥥",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "ryż",
@@ -6677,7 +7224,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "szpinak",
@@ -6746,7 +7297,11 @@
    "time": 40,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍜",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "makaron",
@@ -6824,7 +7379,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "zupa",
     "ryba",
@@ -6896,7 +7455,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -6941,7 +7504,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍅",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -6996,7 +7563,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jednogarnkowe",
     "makaron",
@@ -7060,7 +7631,11 @@
    "time": 45,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "mięso",
@@ -7125,7 +7700,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌶️",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "kiełbasa",
@@ -7190,7 +7769,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥢",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "wege"
@@ -7250,7 +7833,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "wege",
@@ -7322,7 +7909,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -7378,7 +7969,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥓",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "tani obiad"
@@ -7433,7 +8028,18 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍎",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 170°C przez 15–18 minut."
+   },
    "tags": [
     "makaron",
     "wege",
@@ -7497,7 +8103,11 @@
    "time": 18,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -7550,7 +8160,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌶️",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -7610,7 +8224,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "makaron",
     "szybkie",
@@ -7668,7 +8286,11 @@
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍝",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "gnocchi",
     "szybkie",
@@ -7724,7 +8346,18 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 12–15 minut."
+   },
    "tags": [
     "gnocchi",
     "piekarnik",
@@ -7788,7 +8421,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "szybkie",
     "ciecierzyca",
@@ -7840,7 +8477,7 @@
     "Dodaj odsączoną ciecierzycę, sól, pieprz i paprykę mieloną; wlej 250 ml wody i zagotuj (3 minuty).",
     "Zdejmij garnek z ognia, wsyp kuskus, wymieszaj, przykryj i odstaw na 5 minut; rozluźnij widelcem."
    ],
-   "tip": "Kuskus nie jest dostępny na liście składników, dlatego użyj bulguru; sprawdź jego czas gotowania na opakowaniu."
+   "tip": "Kuskusu nie trzeba gotować: wystarczy zalać go gorącym płynem i przykryć na 5 minut. Zrób od razu więcej — przyda się do sałatki na następny dzień."
   },
   {
    "id": "kaszotto-z-peczaku-z-pieczarkami",
@@ -7852,7 +8489,11 @@
    "time": 45,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kasza",
     "pieczarki",
@@ -7905,13 +8546,18 @@
    "id": "kasza-jaglana-z-jablkiem-i-cynamonem",
    "name": "Kasza jaglana z jabłkiem i cynamonem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍎",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kasza",
     "na-słodko",
@@ -7956,7 +8602,7 @@
     "W międzyczasie zetrzyj jabłka albo pokrój je w małą kostkę.",
     "Dodaj jabłka, cynamon i masło; podgrzewaj 3 minuty i dosłódź do smaku."
    ],
-   "tip": "Kasza jaglana nie znajduje się na liście składników; wybierz drobną kaszę jęczmienną i sprawdź czas gotowania na opakowaniu."
+   "tip": "Przelanie kaszy jaglanej wrzątkiem usuwa gorzki posmak. Zamiast jabłek możesz dodać banana albo mrożone owoce."
   },
   {
    "id": "jambalaya-z-kielbasa-i-kurczakiem",
@@ -7968,7 +8614,11 @@
    "time": 50,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "jednogarnkowe",
@@ -8041,7 +8691,11 @@
    "time": 45,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍛",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "ryż",
@@ -8121,7 +8775,20 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥘",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer",
+     "kuchenka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 15–18 minut.",
+    "kuchenka": "Bez piekarnika: wymieszaj wszystko w garnku z sosem pomidorowym i duś pod przykryciem na małym ogniu 20 minut, mieszając."
+   },
    "tags": [
     "kapusta",
     "ryż",
@@ -8193,7 +8860,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wege",
     "jedna patelnia"
@@ -8248,7 +8919,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "bulgur",
     "jedna patelnia",
@@ -8312,7 +8987,11 @@
    "time": 50,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍎",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wątróbka",
     "ziemniaki",
@@ -8381,7 +9060,11 @@
    "time": 40,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍛",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wątróbka",
     "kasza gryczana",
@@ -8440,7 +9123,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryż",
     "jednogarnkowe",
@@ -8511,7 +9198,11 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥘",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "pęczak",
     "jednogarnkowe",
@@ -8576,7 +9267,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍛",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "curry",
     "ryż",
@@ -8642,7 +9337,15 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "Ziemniaki w mikrofalówce: umyte i nakłute widelcem ułóż na talerzu i gotuj 10–12 minut na pełnej mocy (800 W), w połowie obróć; większe sztuki potrzebują dłużej."
+   },
    "tags": [
     "śledź",
     "ziemniaki"
@@ -8704,7 +9407,15 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "Ziemniaki w mikrofalówce: umyte i nakłute widelcem ułóż na talerzu i gotuj 10–12 minut na pełnej mocy (800 W), w połowie obróć; większe sztuki potrzebują dłużej."
+   },
    "tags": [
     "śledź",
     "ziemniaki",
@@ -8755,7 +9466,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "sałatka",
     "śledź",
@@ -8824,7 +9539,11 @@
    "time": 60,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wieprzowina",
     "placek",
@@ -8897,7 +9616,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "ziemniaki",
@@ -8963,7 +9686,15 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze (190°C): ziemniaki 15 minut, potem dołóż kiełbasę, paprykę i cebulę i piecz razem 12–15 minut, potrząsając koszem."
+   },
    "tags": [
     "piekarnik",
     "jedna blacha",
@@ -9020,7 +9751,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥓",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kopytka",
     "jedna patelnia"
@@ -9075,7 +9810,20 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 8–10 minut.",
+    "mikrofalowka": "W mikrofalówce: 3–4 minuty na pełnej mocy, aż ser się roztopi (bez rumianej skórki)."
+   },
    "tags": [
     "pierogi",
     "piekarnik"
@@ -9117,6 +9865,7 @@
    "id": "racuchy-z-jablkami",
    "name": "Racuchy z jabłkami",
    "meal": [
+    "sniadanie",
     "obiad",
     "kolacja"
    ],
@@ -9124,7 +9873,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍎",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "racuchy",
     "słodkie"
@@ -9176,7 +9929,11 @@
    "time": 40,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥬",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "naleśniki",
     "szpinak"
@@ -9239,7 +9996,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍽️",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kluski",
     "tani obiad"
@@ -9289,7 +10050,11 @@
    "time": 45,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kasza",
     "kotlety",
@@ -9354,7 +10119,15 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "Ziemniaki w mikrofalówce: umyte i nakłute widelcem ułóż na talerzu i gotuj 10–12 minut na pełnej mocy (800 W), w połowie obróć; większe sztuki potrzebują dłużej."
+   },
    "tags": [
     "ziemniaki",
     "twaróg",
@@ -9409,7 +10182,11 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍎",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "schab",
     "ryż",
@@ -9467,7 +10244,11 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "wieprzowina",
     "kasza",
@@ -9521,7 +10302,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jajka",
     "ziemniaki",
@@ -9575,7 +10360,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "buraki",
     "jajka",
@@ -9625,13 +10414,18 @@
    "id": "nalesniki-z-bananem-i-jogurtem",
    "name": "Naleśniki z bananem i jogurtem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥞",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "naleśniki",
     "banan",
@@ -9687,7 +10481,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍯",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "ziemniaki",
@@ -9735,7 +10533,15 @@
    "time": 60,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze (190°C): udka 25–28 minut, w połowie posmaruj sosem; ziemniaki osobno 18–20 minut. Mięso przy kości nie może być różowe."
+   },
    "tags": [
     "kurczak",
     "piekarnik",
@@ -9785,7 +10591,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌯",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "tortilla"
@@ -9842,7 +10652,11 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "ryż",
@@ -9908,7 +10722,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥦",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "ryż",
@@ -9974,7 +10792,15 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍗",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: 190°C przez 10–12 minut, w połowie przewróć."
+   },
    "tags": [
     "piekarnik",
     "kurczak",
@@ -10040,7 +10866,11 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "sałatka",
     "kurczak",
@@ -10090,9 +10920,9 @@
     "Pokrój kurczaka w kostkę, dopraw solą, pieprzem i oregano, a następnie usmaż na patelni (8 minut).",
     "Pokrój ogórka i pomidora w kostkę (3 minuty).",
     "Wymieszaj jogurt z solą i pieprzem (1 minuta).",
-    "Połącz bulgur, kurczaka i warzywa; podawaj z sosem jogurtowym (3 minuty)."
+    "Połącz kuskus, kurczaka i warzywa; podawaj z sosem jogurtowym (3 minuty)."
    ],
-   "tip": "Bulgur zastępuje kuskus, którego nie ma na liście; ugotuj od razu więcej i wykorzystaj do kolejnej sałatki."
+   "tip": "Zalej od razu więcej kuskusu — w 5 minut będzie gotowy, a reszta przyda się do sałatki na następny dzień."
   },
   {
    "id": "kurczak-w-sosie-paprykowym-z-kopytkami",
@@ -10104,7 +10934,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍲",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "kopytka"
@@ -10168,7 +11002,18 @@
    "time": 50,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🍽️",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: 180°C przez 18–20 minut; środek mięsa nie może być różowy."
+   },
    "tags": [
     "kurczak",
     "szpinak",
@@ -10228,7 +11073,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kurczak",
     "sałatka"
@@ -10297,7 +11146,20 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌯",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 8–10 minut.",
+    "mikrofalowka": "W mikrofalówce: przykryj naczynie i podgrzewaj 3–4 minuty na pełnej mocy, aż ser się roztopi."
+   },
    "tags": [
     "tortilla",
     "fasola",
@@ -10368,7 +11230,20 @@
    "time": 55,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥘",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer",
+     "kuchenka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 190°C przez 8–10 minut.",
+    "kuchenka": "Bez piekarnika: wyłóż puree na gorące mięso z warzywami i podawaj od razu, bez zapiekania."
+   },
    "tags": [
     "ziemniaki",
     "mięso mielone",
@@ -10445,7 +11320,18 @@
    "time": 55,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥒",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: 180°C przez 15–18 minut."
+   },
    "tags": [
     "cukinia",
     "ryż",
@@ -10516,7 +11402,18 @@
    "time": 60,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🫑",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu przykrytym folią 180°C przez 15 minut, potem posyp serem i piecz bez folii 3–4 minuty."
+   },
    "tags": [
     "papryka",
     "ryż",
@@ -10588,7 +11485,15 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍕",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: ciasto pokrój na kawałki, które zmieszczą się w koszu, i piecz partiami w 180°C przez 8–10 minut."
+   },
    "tags": [
     "pizza",
     "kiełbasa",
@@ -10651,7 +11556,15 @@
    "time": 25,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍕",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: ciasto pokrój na kawałki, które zmieszczą się w koszu, i piecz partiami w 180°C przez 8–10 minut."
+   },
    "tags": [
     "pizza",
     "wege",
@@ -10701,7 +11614,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "łosoś",
     "kasza"
@@ -10764,7 +11681,11 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryba",
     "pieczywo"
@@ -10829,7 +11750,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍚",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "tuńczyk",
     "ryż"
@@ -10894,7 +11819,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🐟",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "ryba",
     "ziemniaki"
@@ -10952,7 +11881,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍛",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "curry",
     "ryż",
@@ -11017,7 +11950,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍣",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "łosoś",
     "ryż",
@@ -11076,7 +12013,11 @@
    "time": 30,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍤",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "krewetki",
     "ryż",
@@ -11134,7 +12075,15 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "Ziemniaki w mikrofalówce: pokrojone w kostkę włóż do miski z 3 łyżkami wody, przykryj i gotuj 8–10 minut na pełnej mocy, mieszając w połowie."
+   },
    "tags": [
     "sałatka",
     "ziemniaki"
@@ -11189,7 +12138,18 @@
    "time": 55,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🧀",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 15–18 minut."
+   },
    "tags": [
     "piekarnik",
     "zapiekanka"
@@ -11246,13 +12206,14 @@
    "id": "pasta-z-makreli-w-pomidorach-na-kanapki-z-ogorkiem",
    "name": "Pasta z makreli w pomidorach na kanapki z ogórkiem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "ryba",
    "time": 10,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥪",
+   "equipment": [],
    "tags": [
     "kanapki",
     "szybkie"
@@ -11299,7 +12260,7 @@
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌯",
+   "equipment": [],
    "tags": [
     "wrap",
     "szybkie"
@@ -11345,7 +12306,7 @@
     "Odsącz tuńczyka i kukurydzę.",
     "Wymieszaj jogurt z łyżeczką musztardy, solą i pieprzem.",
     "Porwij liście sałaty i wymieszaj z tuńczykiem, kukurydzą oraz sosem.",
-    "Podgrzej tortille na suchej patelni po 30 sekund z każdej strony, nałóż farsz i zawiń ciasno."
+    "Jeśli lubisz ciepłe, podgrzej tortille 30 sekund na suchej patelni albo 15 sekund w mikrofalówce; nałóż farsz i zawiń ciasno."
    ],
    "tip": "Zawiń wrapy w papier lub folię, żeby wygodnie zabrać je na uczelnię."
   },
@@ -11359,7 +12320,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "sałatka",
     "jajka"
@@ -11422,13 +12387,18 @@
    "id": "tofucznica-z-pomidorami-i-pieczywem",
    "name": "Tofucznica z pomidorami i pieczywem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "tofu",
     "szybkie"
@@ -11485,7 +12455,7 @@
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🧆",
+   "equipment": [],
    "tags": [
     "ciecierzyca",
     "szybkie"
@@ -11553,7 +12523,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌶️",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "fasola",
     "ryż",
@@ -11629,7 +12603,11 @@
    "time": 50,
    "servings": 2,
    "level": "średnie",
-   "emoji": "🥦",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kalafior",
     "ziemniaki",
@@ -11701,7 +12679,20 @@
    "time": 50,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w naczyniu, które mieści się w koszu, 180°C przez 10–12 minut.",
+    "mikrofalowka": "W mikrofalówce: przykryj i podgrzewaj 4–5 minut na pełnej mocy, aż jajko się zetnie (wierzch się nie zarumieni)."
+   },
    "tags": [
     "kasza",
     "pieczarki",
@@ -11763,13 +12754,18 @@
    "id": "placki-bananowe-z-jogurtem",
    "name": "Placki bananowe z jogurtem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍌",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "szybkie",
     "banan",
@@ -11818,7 +12814,7 @@
    "time": 10,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [],
    "tags": [
     "szybkie",
     "sałatka",
@@ -11872,7 +12868,7 @@
    "time": 10,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍅",
+   "equipment": [],
    "tags": [
     "szybkie",
     "caprese",
@@ -11922,7 +12918,11 @@
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍞",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "szybkie",
     "pomidor",
@@ -11966,13 +12966,18 @@
    "id": "tosty-francuskie-z-jogurtem-i-bananem",
    "name": "Tosty francuskie z jogurtem i bananem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍌",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "szybkie",
     "patelnia"
@@ -12025,13 +13030,14 @@
    "id": "twarozek-z-cebulka-i-ogorkiem-na-pieczywie",
    "name": "Twarożek z cebulką i ogórkiem na pieczywie",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 10,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥒",
+   "equipment": [],
    "tags": [
     "szybkie",
     "bez-gotowania"
@@ -12090,7 +13096,7 @@
    "time": 10,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [],
    "tags": [
     "szybkie",
     "bez-gotowania"
@@ -12145,7 +13151,11 @@
    "time": 35,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jednogarnkowe",
     "sycące"
@@ -12207,7 +13217,18 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥣",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "Warzywa upiecz w airfryerze: 200°C przez 15–18 minut, w połowie potrząśnij koszem."
+   },
    "tags": [
     "piekarnik",
     "kasza"
@@ -12270,7 +13291,15 @@
    "time": 45,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥧",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: w małej formie, która mieści się w koszu, 170°C przez 18–22 minuty, aż środek się zetnie."
+   },
    "tags": [
     "piekarnik",
     "ciasto-francuskie"
@@ -12332,7 +13361,15 @@
    "time": 55,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥔",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: 190°C przez 20–25 minut, potrząsając koszem co 7 minut."
+   },
    "tags": [
     "piekarnik",
     "surówka"
@@ -12395,7 +13432,11 @@
    "time": 40,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍄",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "pieczarki",
     "ziemniaki",
@@ -12446,13 +13487,18 @@
    "id": "jajecznica-z-pieczarkami-i-cebulka-z-pieczywem",
    "name": "Jajecznica z pieczarkami i cebulką z pieczywem",
    "meal": [
+    "sniadanie",
     "kolacja"
    ],
    "diet": "wege",
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🍳",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "jajka",
     "szybkie",
@@ -12513,7 +13559,11 @@
    "time": 20,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🥗",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "tortellini",
     "sałatka",
@@ -12569,7 +13619,11 @@
    "time": 15,
    "servings": 2,
    "level": "łatwe",
-   "emoji": "🌭",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
    "tags": [
     "kiełbasa",
     "szybkie",
@@ -12608,6 +13662,1640 @@
     "Podawaj kiełbasę z cebulą, bułkami i musztardą."
    ],
    "tip": "Możesz użyć chleba zamiast bułek, jeśli jest tańszy lub już masz go w domu."
+  },
+  {
+   "id": "owsianka-z-jablkiem-i-cynamonem",
+   "name": "Owsianka z jabłkiem i cynamonem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka",
+     "kuchenka"
+    ]
+   ],
+   "alt": {
+    "kuchenka": "W garnku gotuj płatki z mlekiem 5–6 minut na małym ogniu, często mieszając."
+   },
+   "tags": [
+    "owsianka",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "platki_owsiane",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 400,
+     "amount": "400 ml",
+     "optional": false
+    },
+    {
+     "id": "jablka",
+     "qty": 180,
+     "amount": "1 jabłko (ok. 180 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "cynamon",
+    "miód"
+   ],
+   "steps": [
+    "Jabłko umyj, usuń gniazdo nasienne i pokrój w kostkę.",
+    "Wsyp płatki do dużej miski do mikrofalówki i wlej mleko.",
+    "Przykryj talerzykiem i podgrzewaj przy 800 W przez 2 minuty.",
+    "Wymieszaj, dodaj jabłko i podgrzewaj jeszcze 2–3 minuty, mieszając w połowie.",
+    "Dodaj cynamon i miód do smaku, wymieszaj i podawaj."
+   ],
+   "tip": "Jeśli jabłko jest miękkie i słodkie, dodaj mniej miodu."
+  },
+  {
+   "id": "owsianka-bananowa-na-mleku",
+   "name": "Owsianka bananowa na mleku",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 8,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka",
+     "kuchenka"
+    ]
+   ],
+   "alt": {
+    "kuchenka": "W garnku gotuj płatki z mlekiem 5–6 minut na małym ogniu, często mieszając."
+   },
+   "tags": [
+    "owsianka",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "platki_owsiane",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 400,
+     "amount": "400 ml",
+     "optional": false
+    },
+    {
+     "id": "banany",
+     "qty": 180,
+     "amount": "1 banan (ok. 180 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "cynamon"
+   ],
+   "steps": [
+    "Obierz banana i rozgnieć go widelcem.",
+    "Wsyp płatki do dużej miski do mikrofalówki, wlej mleko i dodaj połowę banana.",
+    "Przykryj talerzykiem i podgrzewaj przy 800 W przez 2 minuty.",
+    "Wymieszaj i podgrzewaj jeszcze 2–3 minuty, mieszając w połowie.",
+    "Dodaj resztę banana i cynamon do smaku, po czym podawaj."
+   ],
+   "tip": "Bardzo dojrzały banan dosłodzi owsiankę bez dodatku cukru."
+  },
+  {
+   "id": "owsianka-na-noc-z-jogurtem-i-owocami",
+   "name": "Owsianka na noc z jogurtem i mrożonymi owocami",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 5,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "owsianka",
+    "na-zimno",
+    "meal-prep"
+   ],
+   "ingredients": [
+    {
+     "id": "platki_owsiane",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 100,
+     "amount": "100 ml mleka",
+     "optional": false
+    },
+    {
+     "id": "owoce_mrozone",
+     "qty": 200,
+     "amount": "200 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "miód"
+   ],
+   "steps": [
+    "Podziel płatki i jogurt między dwa pojemniki lub miski.",
+    "Wymieszaj płatki z jogurtem i mlekiem, dodaj miód do smaku.",
+    "Na wierzchu rozłóż mrożone owoce.",
+    "Przykryj i wstaw do lodówki na noc, na co najmniej 6 godzin.",
+    "Rano wymieszaj i podawaj na zimno."
+   ],
+   "tip": "Przygotuj porcje w słoikach — rano łatwo zabrać je ze sobą."
+  },
+  {
+   "id": "jogurt-z-platkami-bananem-i-miodem",
+   "name": "Jogurt z płatkami owsianymi, bananem i miodem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 5,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "bez-gotowania",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "jogurt_naturalny",
+     "qty": 400,
+     "amount": "400 g",
+     "optional": false
+    },
+    {
+     "id": "platki_owsiane",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "banany",
+     "qty": 180,
+     "amount": "1 banan (ok. 180 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "miód"
+   ],
+   "steps": [
+    "Podziel jogurt między dwie miski.",
+    "Wsyp do każdej miski po połowie płatków i wymieszaj.",
+    "Obierz banana, pokrój w plasterki i rozłóż na porcjach.",
+    "Polej miodem do smaku i podawaj."
+   ],
+   "tip": "Płatki dodaj tuż przed jedzeniem, jeśli wolisz, by pozostały chrupiące."
+  },
+  {
+   "id": "kanapki-z-szynka-serem-i-pomidorem",
+   "name": "Kanapki z szynką, serem i pomidorem",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "kanapki",
+    "bez-gotowania",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 240,
+     "amount": "ok. 6 kromek (240 g)",
+     "optional": false
+    },
+    {
+     "id": "szynka",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "pieprz"
+   ],
+   "steps": [
+    "Umyj pomidora i pokrój go w cienkie plastry.",
+    "Pokrój ser w plastry, jeśli kupujesz go w kawałku.",
+    "Na kromkach chleba ułóż szynkę, ser i pomidora.",
+    "Dopraw pieprzem i podawaj."
+   ],
+   "tip": "Kanapki najlepiej składać tuż przed jedzeniem, żeby chleb nie nasiąkł sokiem z pomidora."
+  },
+  {
+   "id": "kanapki-z-serkiem-wiejskim-ogorkiem-i-pomidorem",
+   "name": "Kanapki z serkiem wiejskim, ogórkiem i pomidorem",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "kanapki",
+    "bez-gotowania",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 240,
+     "amount": "ok. 6 kromek (240 g)",
+     "optional": false
+    },
+    {
+     "id": "serek_wiejski",
+     "qty": 200,
+     "amount": "1 opakowanie (200 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 125,
+     "amount": "pół ogórka (ok. 125 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Umyj ogórka i pomidora, a następnie pokrój je w plastry.",
+    "Odsącz nadmiar płynu z serka, jeśli jest go dużo.",
+    "Rozsmaruj serek na kromkach chleba.",
+    "Ułóż na wierzchu plastry ogórka i pomidora.",
+    "Dopraw solą i pieprzem, po czym podawaj."
+   ],
+   "tip": "Nałóż warzywa tuż przed jedzeniem, aby kanapki pozostały zwarte."
+  },
+  {
+   "id": "kanapki-z-pasta-z-tunczyka-i-kukurydzy",
+   "name": "Kanapki z pastą z tuńczyka i kukurydzy",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "ryba",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "kanapki",
+    "bez-gotowania",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 240,
+     "amount": "ok. 6 kromek (240 g)",
+     "optional": false
+    },
+    {
+     "id": "tunczyk",
+     "qty": 120,
+     "amount": "120 g po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 100,
+     "amount": "100 g po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 30,
+     "amount": "2 łyżki (30 ml)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "pieprz"
+   ],
+   "steps": [
+    "Odsącz tuńczyka i kukurydzę.",
+    "Przełóż tuńczyka do miski i rozdrobnij widelcem.",
+    "Dodaj kukurydzę oraz majonez i wymieszaj.",
+    "Dopraw pieprzem do smaku.",
+    "Rozłóż pastę na kromkach chleba i podawaj."
+   ],
+   "tip": "Niewykorzystaną pastę przechowuj przykrytą w lodówce i zjedz w ciągu doby."
+  },
+  {
+   "id": "kanapki-z-twarogiem-i-dzemem",
+   "name": "Kanapki z twarogiem i dżemem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 5,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "bez-gotowania",
+    "kanapki"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 240,
+     "amount": "6 kromek (ok. 240 g)",
+     "optional": false
+    },
+    {
+     "id": "twarog",
+     "qty": 200,
+     "amount": "200 g",
+     "optional": false
+    },
+    {
+     "id": "dzem",
+     "qty": 60,
+     "amount": "4 łyżki (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [],
+   "steps": [
+    "Pokrusz twaróg i rozgnieć go widelcem.",
+    "Posmaruj kromki twarogiem.",
+    "Nałóż na każdą kromkę dżem i podawaj."
+   ],
+   "tip": "Wybierz dżem z promocji, a otwarty twaróg przechowuj w lodówce."
+  },
+  {
+   "id": "jajecznica-z-mikrofalowki-z-pomidorem-i-pieczywem",
+   "name": "Jajecznica z mikrofalówki z pomidorem i pieczywem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "mikrofalowka"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 sztuki",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 30,
+     "amount": "2 łyżki (30 ml)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 300,
+     "amount": "2 pomidory (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "5 kromek (ok. 200 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Wbij jajka do dużej miski do mikrofalówki, dodaj mleko, sól i pieprz, po czym roztrzep.",
+    "Przykryj miskę talerzykiem i podgrzewaj przy mocy 800 W przez 1 minutę.",
+    "Wyjmij ostrożnie i dokładnie wymieszaj jajka.",
+    "Podgrzewaj dalej przy 800 W, mieszając co 30–45 sekund, aż jajka się zetną, łącznie około 2–3 minut.",
+    "Pokrój pomidory i podaj z jajecznicą oraz pieczywem."
+   ],
+   "tip": "Zatrzymaj podgrzewanie, gdy jajka są jeszcze lekko wilgotne — dojdą od ciepła."
+  },
+  {
+   "id": "omlet-w-kubku-z-szynka-i-serem",
+   "name": "Omlet w kubku z szynką i serem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "mieso",
+   "time": 8,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "mikrofalowka",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 sztuki",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 30,
+     "amount": "2 łyżki (30 ml)",
+     "optional": false
+    },
+    {
+     "id": "szynka",
+     "qty": 60,
+     "amount": "60 g",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 50,
+     "amount": "50 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Pokrój szynkę, a ser zetrzyj lub drobno pokrój.",
+    "W dwóch dużych kubkach do mikrofalówki roztrzep po 2 jajka z łyżką mleka, solą i pieprzem.",
+    "Dodaj do każdego kubka połowę szynki i sera, po czym wymieszaj.",
+    "Przykryj kubki talerzykiem i podgrzewaj przy mocy 800 W przez 1 minutę.",
+    "Mieszaj co 30–45 sekund i podgrzewaj dalej, aż jajka się zetną, łącznie około 2–3 minut."
+   ],
+   "tip": "Użyj dużych kubków i napełnij je najwyżej do połowy, bo jajka rosną podczas podgrzewania."
+  },
+  {
+   "id": "jajka-sadzone-na-boczku-z-pieczywem-i-ogorkiem",
+   "name": "Jajka sadzone na boczku z pieczywem i ogórkiem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "mieso",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 sztuki",
+     "optional": false
+    },
+    {
+     "id": "boczek",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "5 kromek (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 125,
+     "amount": "pół ogórka (ok. 125 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "pieprz"
+   ],
+   "steps": [
+    "Pokrój boczek w paski, a ogórek w plastry.",
+    "Rozgrzej patelnię i smaż boczek 4–5 minut, aż się zarumieni.",
+    "Wbij jajka na patelnię między kawałki boczku.",
+    "Smaż 4–6 minut, aż białka się zetną; dopraw pieprzem.",
+    "Podawaj z pieczywem i pokrojonym ogórkiem."
+   ],
+   "tip": "Boczek zwykle wystarcza do natłuszczenia patelni, więc nie dodawaj oleju."
+  },
+  {
+   "id": "jajka-na-miekko-z-pieczywem-i-pomidorem",
+   "name": "Jajka na miękko z pieczywem i pomidorem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 12,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 sztuki",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "5 kromek (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 300,
+     "amount": "2 pomidory (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 20,
+     "amount": "20 g",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "sól"
+   ],
+   "steps": [
+    "Zagotuj w garnku tyle wody, żeby przykryła jajka.",
+    "Ostrożnie włóż jajka łyżką do wrzątku.",
+    "Gotuj 4–5 minut, jeśli lubisz płynne żółtko, albo 6 minut, jeśli półpłynne.",
+    "Przełóż jajka na chwilę do zimnej wody, żeby łatwiej je obrać.",
+    "Pokrój pomidory i podawaj jajka z pieczywem; posmaruj je masłem, jeśli używasz."
+   ],
+   "tip": "Jajka prosto z lodówki mogą wymagać dodatkowych 30 sekund gotowania."
+  },
+  {
+   "id": "parowki-z-musztarda-pieczywem-i-ogorkiem-kiszonym",
+   "name": "Parówki z musztardą, pieczywem i ogórkiem kiszonym",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "mieso",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "W mikrofalówce: parówki nakłuj widelcem, włóż do miski z 2 łyżkami wody, przykryj talerzykiem i podgrzewaj przy 800 W 1 minutę, obróć i podgrzewaj jeszcze 1 minutę."
+   },
+   "tags": [
+    "szybkie",
+    "parowki"
+   ],
+   "ingredients": [
+    {
+     "id": "parowki",
+     "qty": 240,
+     "amount": "4 parówki (ok. 240 g)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "5 kromek (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorki_kiszone",
+     "qty": 120,
+     "amount": "2 małe ogórki (ok. 120 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "musztarda",
+    "woda"
+   ],
+   "steps": [
+    "Włóż parówki do garnka i zalej wodą.",
+    "Podgrzewaj na kuchence na małym ogniu przez 5–7 minut; nie doprowadzaj do mocnego wrzenia.",
+    "Pokrój ogórki kiszone.",
+    "Podawaj parówki z musztardą, pieczywem i ogórkami."
+   ],
+   "tip": "Nie gotuj parówek długo — po podgrzaniu mogą popękać."
+  },
+  {
+   "id": "placuszki-owsiane-z-bananem",
+   "name": "Placuszki owsiane z bananem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 18,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "platki-owsiane",
+    "patelnia",
+    "bez-cukru"
+   ],
+   "ingredients": [
+    {
+     "id": "platki_owsiane",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "banany",
+     "qty": 180,
+     "amount": "1 duży banan (ok. 180 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 sztuki",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 60,
+     "amount": "4 łyżki (60 ml)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej"
+   ],
+   "steps": [
+    "Rozgnieć banana widelcem i wymieszaj z jajkami oraz mlekiem.",
+    "Wsyp płatki owsiane i wymieszaj; odstaw ciasto na 3 minuty.",
+    "Rozgrzej patelnię z odrobiną oleju na średnim ogniu.",
+    "Nakładaj małe porcje ciasta i smaż placuszki 2–3 minuty z każdej strony.",
+    "Powtarzaj, aż usmażysz całe ciasto; podawaj od razu."
+   ],
+   "tip": "Jeśli płatki są grube, rozgnieć je chwilę w dłoniach, żeby placuszki lepiej się trzymały."
+  },
+  {
+   "id": "placki-z-twarogu-serniczki",
+   "name": "Placki z twarogu (serniczki) z jogurtem i dżemem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "śniadanie",
+    "patelnia",
+    "słodkie"
+   ],
+   "ingredients": [
+    {
+     "id": "twarog",
+     "qty": 250,
+     "amount": "250 g twarogu",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 1,
+     "amount": "1 jajko",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 100,
+     "amount": "100 g jogurtu",
+     "optional": false
+    },
+    {
+     "id": "dzem",
+     "qty": 60,
+     "amount": "4 łyżki dżemu (60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "mąka",
+    "olej",
+    "sól"
+   ],
+   "steps": [
+    "Rozgnieć twaróg widelcem, dodaj jajko, mąkę i szczyptę soli. Wymieszaj 2 minuty.",
+    "Rozgrzej na patelni cienką warstwę oleju na średnim ogniu.",
+    "Nakładaj łyżką 6 małych placków i lekko je spłaszcz.",
+    "Smaż 3–4 minuty z każdej strony, aż będą rumiane i ścięte w środku.",
+    "Podawaj z jogurtem i dżemem."
+   ],
+   "tip": "Zrób mniejsze placki — łatwiej je przewrócić, a smażenie pójdzie szybciej."
+  },
+  {
+   "id": "cieple-kanapki-z-serem-i-pomidorem",
+   "name": "Ciepłe kanapki z serem i pomidorem",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: piecz kanapki w 180°C przez 5–7 minut, aż ser się roztopi.",
+    "mikrofalowka": "W mikrofalówce 800 W: podgrzewaj kanapki na talerzu 1–2 minuty, aż ser się roztopi."
+   },
+   "tags": [
+    "szybkie",
+    "kanapki",
+    "śniadanie"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 240,
+     "amount": "6 kromek chleba (ok. 240 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 100,
+     "amount": "100 g sera żółtego",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "pieprz",
+    "oregano"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C.",
+    "Pokrój pomidora w cienkie plastry, a ser w plastry lub zetrzyj.",
+    "Ułóż pomidora i ser na kromkach chleba, dopraw pieprzem i oregano.",
+    "Piecz na blasze 7–9 minut, aż ser się roztopi i lekko zarumieni."
+   ],
+   "tip": "Użyj czerstwego chleba — po podgrzaniu będzie chrupiący."
+  },
+  {
+   "id": "nalesniki-z-dzemem",
+   "name": "Naleśniki z dżemem",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "patelnia",
+    "słodkie",
+    "śniadanie"
+   ],
+   "ingredients": [
+    {
+     "id": "mleko",
+     "qty": 300,
+     "amount": "300 ml mleka",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 jajka",
+     "optional": false
+    },
+    {
+     "id": "dzem",
+     "qty": 100,
+     "amount": "100 g dżemu",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "mąka",
+    "olej",
+    "cukier",
+    "sól"
+   ],
+   "steps": [
+    "Wymieszaj mąkę, mleko, jajka, szczyptę soli i łyżeczkę cukru na gładkie ciasto. Odstaw na 5 minut.",
+    "Rozgrzej patelnię i posmaruj ją odrobiną oleju.",
+    "Wlej cienką porcję ciasta, porusz patelnią, by rozlało się po dnie.",
+    "Smaż naleśnik około 1–2 minuty, przewróć i smaż jeszcze minutę.",
+    "Powtórz z resztą ciasta, w razie potrzeby dodając odrobinę oleju.",
+    "Posmaruj naleśniki dżemem i złóż lub zwiń."
+   ],
+   "tip": "Jeśli ciasto zgęstnieje podczas smażenia, dolej 1–2 łyżki mleka."
+  },
+  {
+   "id": "ziemniaki-z-tunczykiem-i-sosem-jogurtowym",
+   "name": "Ziemniaki z mikrofalówki z tuńczykiem, kukurydzą i sosem jogurtowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "ryba",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "mikrofalówka",
+    "szybkie",
+    "ziemniaki"
+   ],
+   "ingredients": [
+    {
+     "id": "ziemniaki",
+     "qty": 600,
+     "amount": "4 średnie ziemniaki (ok. 600 g)",
+     "optional": false
+    },
+    {
+     "id": "tunczyk",
+     "qty": 120,
+     "amount": "120 g tuńczyka po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 100,
+     "amount": "100 g kukurydzy po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 120,
+     "amount": "120 g jogurtu naturalnego",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "koperek suszony"
+   ],
+   "steps": [
+    "Umyj ziemniaki i ponakłuwaj je widelcem w kilku miejscach.",
+    "Ułóż ziemniaki w dużej misce do mikrofalówki, przykryj talerzykiem i podgrzewaj przy 800 W przez 8 minut.",
+    "Obróć ziemniaki i podgrzewaj kolejne 6–8 minut; sprawdź widelcem, czy są miękkie.",
+    "Wymieszaj jogurt z solą, pieprzem i koperkiem.",
+    "Odsącz tuńczyka i kukurydzę, połącz je w misce.",
+    "Przekrój ziemniaki, nałóż tuńczyka z kukurydzą i polej sosem jogurtowym."
+   ],
+   "tip": "Dobierz ziemniaki podobnej wielkości, żeby ugotowały się równomiernie."
+  },
+  {
+   "id": "ziemniaki-z-kielbasa-cebula-i-ogorkiem",
+   "name": "Ziemniaki z mikrofalówki z kiełbasą, cebulką i ogórkiem kiszonym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "mikrofalówka",
+    "ziemniaki",
+    "sycące"
+   ],
+   "ingredients": [
+    {
+     "id": "ziemniaki",
+     "qty": 600,
+     "amount": "4 średnie ziemniaki (ok. 600 g)",
+     "optional": false
+    },
+    {
+     "id": "kielbasa",
+     "qty": 180,
+     "amount": "180 g kiełbasy",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorki_kiszone",
+     "qty": 120,
+     "amount": "2 ogórki kiszone (ok. 120 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "majeranek"
+   ],
+   "steps": [
+    "Umyj ziemniaki, ponakłuwaj widelcem i włóż do dużej miski do mikrofalówki. Przykryj talerzykiem.",
+    "Podgrzewaj przy 800 W przez 8 minut, obróć ziemniaki i podgrzewaj kolejne 6–8 minut, aż zmiękną.",
+    "W międzyczasie pokrój kiełbasę i cebulę, a ogórki kiszone w kostkę.",
+    "Wymieszaj kiełbasę i cebulę w misce do mikrofalówki z łyżeczką oleju. Przykryj talerzykiem i podgrzewaj 3 minuty przy 800 W.",
+    "Zamieszaj i podgrzewaj jeszcze 2–3 minuty, aż cebula zmięknie, a kiełbasa będzie gorąca.",
+    "Podawaj farsz na przekrojonych ziemniakach z ogórkiem kiszonym; dopraw solą, pieprzem i majerankiem."
+   ],
+   "tip": "Ogórki dodaj dopiero na końcu, żeby zachowały chrupkość."
+  },
+  {
+   "id": "makaron-z-mikrofalowki-z-pesto-i-pomidorami",
+   "name": "Makaron z mikrofalówki z pesto i pomidorami",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "mikrofalówka",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g suchego makaronu",
+     "optional": false
+    },
+    {
+     "id": "pesto",
+     "qty": 60,
+     "amount": "60 g pesto",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 200,
+     "amount": "200 g pomidorów",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "woda"
+   ],
+   "steps": [
+    "Wsyp makaron do dużej miski do mikrofalówki i zalej wodą tak, by przykrywała go na około 2 cm. Dodaj szczyptę soli.",
+    "Przykryj miskę talerzykiem, zostawiając niewielką szczelinę. Podgrzewaj przy 800 W przez 8 minut.",
+    "Ostrożnie zamieszaj i sprawdź makaron. Podgrzewaj dalej po 2 minuty, mieszając za każdym razem, aż będzie miękki; zwykle łącznie 10–14 minut.",
+    "Odlej nadmiar wody, zostawiając 2–3 łyżki w misce.",
+    "Pokrój pomidory w kostkę, dodaj do makaronu z pesto i wymieszaj.",
+    "Podgrzewaj bez przykrycia 1 minutę przy 800 W i podawaj."
+   ],
+   "tip": "Czas gotowania zależy od kształtu makaronu — sprawdzaj miękkość po pierwszych 8 minutach."
+  },
+  {
+   "id": "makaron-szynka-groszek-ser-mikrofalowka",
+   "name": "Makaron z szynką, groszkiem i serem z mikrofalówki",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "szybkie",
+    "mikrofalówka"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 180,
+     "amount": "180 g makaronu",
+     "optional": false
+    },
+    {
+     "id": "szynka",
+     "qty": 100,
+     "amount": "100 g szynki",
+     "optional": false
+    },
+    {
+     "id": "groszek",
+     "qty": 120,
+     "amount": "120 g mrożonego groszku",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 80,
+     "amount": "80 g sera żółtego",
+     "optional": false
+    },
+    {
+     "id": "mleko",
+     "qty": 100,
+     "amount": "100 ml mleka",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Wsyp makaron do dużej miski do mikrofalówki, zalej wodą tak, by był przykryty, i przykryj talerzykiem.",
+    "Gotuj przy 800 W przez 10 minut; zamieszaj w połowie. Sprawdź miękkość, a jeśli trzeba, dogotuj po 1–2 minuty.",
+    "Ostrożnie odlej większość wody, zostawiając około 2 łyżki.",
+    "Dodaj groszek, pokrojoną szynkę i mleko. Przykryj talerzykiem i podgrzewaj 3 minuty przy 800 W, mieszając po 1,5 minuty.",
+    "Dodaj starty ser, pieprz i szczyptę soli. Wymieszaj i podgrzewaj 1 minutę przy 800 W.",
+    "Wymieszaj ponownie i podawaj."
+   ],
+   "tip": "Mrożony groszek nie wymaga rozmrażania; szynkę możesz zastąpić taką, która akurat jest w promocji."
+  },
+  {
+   "id": "ryz-warzywa-jajko-mikrofalowka",
+   "name": "Ryż z mikrofalówki z mrożonymi warzywami i jajkiem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "ryż",
+    "jedna miska",
+    "mikrofalówka"
+   ],
+   "ingredients": [
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "warzywa_mrozone",
+     "qty": 250,
+     "amount": "250 g mrożonych warzyw",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 jajka",
+     "optional": false
+    },
+    {
+     "id": "sos_sojowy",
+     "qty": 15,
+     "amount": "15 ml sosu sojowego",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "olej"
+   ],
+   "steps": [
+    "Wsyp ryż do dużej miski do mikrofalówki, zalej 300 ml wody i przykryj talerzykiem.",
+    "Gotuj przy 800 W przez 12 minut, mieszając po 6 minutach. Odstaw pod przykryciem na 5 minut.",
+    "Dodaj mrożone warzywa, 2 łyżki wody i sos sojowy. Przykryj talerzykiem i podgrzewaj 5 minut przy 800 W, mieszając po 2–3 minutach.",
+    "W osobnym naczyniu roztrzep jajka z odrobiną soli i pieprzu.",
+    "Podgrzewaj jajka przy 800 W przez 1,5–2 minuty, mieszając co 30–45 sekund, aż całkowicie się zetną.",
+    "Wymieszaj jajka z ryżem i warzywami, dopraw pieprzem i podawaj."
+   ],
+   "tip": "Wykorzystaj dowolną mieszankę warzyw z promocji; sprawdź ryż przed końcem gotowania, bo czas zależy od jego rodzaju."
+  },
+  {
+   "id": "burrito-fasola-kukurydza-ser-mikrofalowka",
+   "name": "Burrito z fasolą, kukurydzą i serem z mikrofalówki",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "burrito",
+    "szybkie",
+    "wege"
+   ],
+   "ingredients": [
+    {
+     "id": "tortilla",
+     "qty": 2,
+     "amount": "2 tortille",
+     "optional": false
+    },
+    {
+     "id": "fasola",
+     "qty": 240,
+     "amount": "240 g odsączonej fasoli",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 100,
+     "amount": "100 g odsączonej kukurydzy",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 80,
+     "amount": "80 g sera żółtego",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 100,
+     "amount": "100 g passaty lub pomidorów z puszki",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "chili"
+   ],
+   "steps": [
+    "Odsącz fasolę i kukurydzę, a następnie przełóż je do dużej miski do mikrofalówki.",
+    "Dodaj passatę, szczyptę papryki i chili oraz pieprz. Wymieszaj.",
+    "Przykryj miskę talerzykiem i podgrzewaj 3 minuty przy 800 W, mieszając po 1,5 minuty.",
+    "Rozłóż farsz na tortillach, posyp startym serem i zawiń boki oraz spód.",
+    "Ułóż burrito na talerzu, przykryj talerzykiem i podgrzewaj przy 800 W przez 1 minutę.",
+    "Sprawdź, czy ser się roztopił; w razie potrzeby podgrzewaj jeszcze 30 sekund."
+   ],
+   "tip": "Farsz zrób z całej puszki fasoli, a nadmiar przechowaj w lodówce i zjedz następnego dnia."
+  },
+  {
+   "id": "fasolka-pomidorowa-kielbasa-mikrofalowka",
+   "name": "Fasolka w sosie pomidorowym z kiełbasą z mikrofalówki, z pieczywem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "fasola",
+    "szybkie",
+    "jedna miska"
+   ],
+   "ingredients": [
+    {
+     "id": "fasola",
+     "qty": 480,
+     "amount": "480 g odsączonej fasoli",
+     "optional": false
+    },
+    {
+     "id": "kielbasa",
+     "qty": 150,
+     "amount": "150 g kiełbasy",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 300,
+     "amount": "300 g pomidorów z puszki",
+     "optional": false
+    },
+    {
+     "id": "koncentrat",
+     "qty": 20,
+     "amount": "20 g koncentratu pomidorowego",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "200 g pieczywa",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "majeranek",
+    "papryka mielona"
+   ],
+   "steps": [
+    "Pokrój kiełbasę w półplasterki, a fasolę odsącz.",
+    "Włóż kiełbasę do dużej miski do mikrofalówki i podgrzewaj bez przykrycia 2 minuty przy 800 W.",
+    "Dodaj pomidory, koncentrat, fasolę, majeranek i szczyptę papryki. Wymieszaj.",
+    "Przykryj miskę talerzykiem i podgrzewaj 6 minut przy 800 W, mieszając po 3 minutach.",
+    "Dopraw pieprzem i w razie potrzeby solą. Odstaw na 1 minutę.",
+    "Podawaj z pieczywem."
+   ],
+   "tip": "Wybierz fasolę w puszce z dyskontu i odlej zalewę; resztki dania można przechować w lodówce do następnego dnia."
+  },
+  {
+   "id": "zupa-pomidorowa-ciecierzyca-mikrofalowka",
+   "name": "Zupa pomidorowa z ciecierzycą z mikrofalówki, z pieczywem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "zupa",
+    "ciecierzyca",
+    "jedna miska"
+   ],
+   "ingredients": [
+    {
+     "id": "ciecierzyca",
+     "qty": 240,
+     "amount": "240 g odsączonej ciecierzycy",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "400 g pomidorów z puszki",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 90,
+     "amount": "1 marchew (ok. 90 g)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "200 g pieczywa",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "woda",
+    "kostka rosołowa",
+    "sól",
+    "pieprz",
+    "cukier",
+    "oregano"
+   ],
+   "steps": [
+    "Zetrzyj marchew na tarce o grubych oczkach i przełóż do dużej miski do mikrofalówki.",
+    "Dodaj pomidory, 400 ml wody, pół kostki rosołowej, oregano i szczyptę cukru.",
+    "Przykryj miskę talerzykiem i podgrzewaj 8 minut przy 800 W, mieszając po 4 minutach.",
+    "Dodaj odsączoną ciecierzycę, wymieszaj i ponownie przykryj.",
+    "Podgrzewaj kolejne 5 minut przy 800 W, mieszając po 2–3 minutach.",
+    "Dopraw solą i pieprzem. Odstaw na 1 minutę i podawaj z pieczywem."
+   ],
+   "tip": "Jeśli zupa wyjdzie zbyt gęsta, dolej trochę wody i podgrzej jeszcze 1 minutę."
+  },
+  {
+   "id": "kuskus-tunczyk-papryka-kukurydza",
+   "name": "Kuskus z tuńczykiem, papryką i kukurydzą",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "ryba",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "kuskus",
+    "szybkie",
+    "bez gotowania"
+   ],
+   "ingredients": [
+    {
+     "id": "kasza",
+     "qty": 160,
+     "amount": "160 g kuskusu",
+     "optional": false
+    },
+    {
+     "id": "tunczyk",
+     "qty": 120,
+     "amount": "120 g odsączonego tuńczyka",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 150,
+     "amount": "150 g papryki",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 100,
+     "amount": "100 g odsączonej kukurydzy",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 1,
+     "amount": "sok z 1 cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "woda",
+    "sól",
+    "pieprz",
+    "oliwa"
+   ],
+   "steps": [
+    "Wsyp kuskus do miski, dodaj szczyptę soli i zalej 200 ml wrzątku.",
+    "Przykryj miskę talerzykiem i odstaw na 5 minut.",
+    "W tym czasie pokrój paprykę w drobną kostkę, odsącz kukurydzę i tuńczyka.",
+    "Rozdziel kuskus widelcem, dodaj paprykę, kukurydzę i tuńczyka.",
+    "Dodaj łyżkę oliwy, sok z cytryny i pieprz, po czym dokładnie wymieszaj."
+   ],
+   "tip": "Kuskus przygotujesz wrzątkiem z czajnika; jeśli nie masz cytryny, dopraw odrobiną octu z szafki."
+  },
+  {
+   "id": "kuskus-feta-ogorek-pomidory",
+   "name": "Kuskus z fetą, ogórkiem i pomidorami",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "kuskus",
+    "szybkie",
+    "wege",
+    "bez gotowania"
+   ],
+   "ingredients": [
+    {
+     "id": "kasza",
+     "qty": 160,
+     "amount": "160 g kuskusu",
+     "optional": false
+    },
+    {
+     "id": "feta",
+     "qty": 120,
+     "amount": "120 g fety",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 150,
+     "amount": "150 g ogórka",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 200,
+     "amount": "200 g pomidorów",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "woda",
+    "sól",
+    "pieprz",
+    "oliwa",
+    "oregano"
+   ],
+   "steps": [
+    "Wsyp kuskus do miski, dodaj szczyptę soli i zalej 200 ml wrzątku.",
+    "Przykryj miskę talerzykiem i odstaw na 5 minut.",
+    "Pokrój ogórka i pomidory w kostkę, a fetę pokrusz.",
+    "Rozdziel kuskus widelcem i dodaj pokrojone warzywa oraz fetę.",
+    "Dodaj łyżkę oliwy, oregano i pieprz, po czym delikatnie wymieszaj."
+   ],
+   "tip": "Najtańsze sezonowe pomidory sprawdzą się najlepiej; sałatkę możesz zabrać w pojemniku na uczelnię."
+  },
+  {
+   "id": "makaron-z-tunczykiem-z-mikrofalowki",
+   "name": "Makaron z mikrofalówki z tuńczykiem w sosie pomidorowym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "ryba",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "mikrofalówka",
+    "tuńczyk"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g suchego makaronu",
+     "optional": false
+    },
+    {
+     "id": "tunczyk",
+     "qty": 120,
+     "amount": "120 g tuńczyka po odsączeniu",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 puszka pomidorów (400 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "oregano"
+   ],
+   "steps": [
+    "Wsyp makaron do dużej miski do mikrofalówki i zalej wodą tak, by przykrywała go na około 2 cm. Dodaj szczyptę soli.",
+    "Przykryj miskę talerzykiem, zostawiając niewielką szczelinę. Podgrzewaj przy 800 W przez 8 minut.",
+    "Ostrożnie zamieszaj i gotuj dalej po 2 minuty, mieszając za każdym razem, aż makaron będzie miękki; zwykle łącznie 10–14 minut.",
+    "Odlej wodę, zostawiając 2–3 łyżki. Posiekaj cebulę i dodaj ją do makaronu z pomidorami z puszki.",
+    "Przykryj talerzykiem i podgrzewaj 3 minuty przy 800 W. Zamieszaj i podgrzewaj jeszcze 2 minuty.",
+    "Odsącz tuńczyka, dodaj go do sosu z oregano i pieprzem. Wymieszaj i podgrzewaj bez przykrycia 1 minutę."
+   ],
+   "tip": "Jeśli sos jest zbyt gęsty, wmieszaj łyżkę wody od gotowania makaronu."
   }
  ]
 }

@@ -227,6 +227,35 @@ Pieczarki duszone w śmietanie z ziemniakami | obiad | wege
 Jajecznica z pieczarkami i cebulką z pieczywem | kolacja | wege | szybkie
 Sałatka z tortellini, szpinakiem i pomidorami | kolacja | szybkie
 Kiełbaski smażone z cebulą i musztardą z pieczywem | kolacja | szybkie
+---
+Owsianka z jabłkiem i cynamonem | śniadanie | wege | szybkie | sprzęt: mikrofalówka lub kuchenka
+Owsianka bananowa na mleku | śniadanie | wege | szybkie | sprzęt: mikrofalówka lub kuchenka
+Owsianka na noc z jogurtem i mrożonymi owocami | śniadanie | wege | szybkie | sprzęt: bez gotowania (przygotuj wieczorem)
+Jogurt z płatkami owsianymi, bananem i miodem | śniadanie | wege | szybkie | sprzęt: bez gotowania
+Kanapki z szynką, serem i pomidorem | śniadanie, kolacja | szybkie | sprzęt: bez gotowania
+Kanapki z serkiem wiejskim, ogórkiem i pomidorem | śniadanie, kolacja | wege | szybkie | sprzęt: bez gotowania
+Kanapki z pastą z tuńczyka i kukurydzy | śniadanie, kolacja | szybkie | sprzęt: bez gotowania
+Kanapki z twarogiem i dżemem | śniadanie | wege | szybkie | sprzęt: bez gotowania
+Jajecznica z mikrofalówki z pomidorem i pieczywem | śniadanie | wege | szybkie | sprzęt: mikrofalówka
+Omlet w kubku z szynką i serem | śniadanie | szybkie | sprzęt: mikrofalówka
+Jajka sadzone na boczku z pieczywem i ogórkiem | śniadanie | szybkie | sprzęt: kuchenka
+Jajka na miękko z pieczywem i pomidorem | śniadanie | wege | szybkie | sprzęt: kuchenka
+Parówki z musztardą, pieczywem i ogórkiem kiszonym | śniadanie | szybkie | sprzęt: kuchenka lub mikrofalówka
+Placuszki owsiane z bananem | śniadanie | wege | szybkie | sprzęt: kuchenka (patelnia)
+Placki z twarogu (serniczki) z jogurtem i dżemem | śniadanie | wege | sprzęt: kuchenka (patelnia)
+Ciepłe kanapki z serem i pomidorem | śniadanie, kolacja | wege | szybkie | sprzęt: piekarnik, airfryer lub mikrofalówka
+Naleśniki z dżemem | śniadanie, kolacja | wege | sprzęt: kuchenka (patelnia)
+Ziemniaki z mikrofalówki z tuńczykiem, kukurydzą i sosem jogurtowym | obiad, kolacja | sprzęt: mikrofalówka
+Ziemniaki z mikrofalówki z kiełbasą, cebulką i ogórkiem kiszonym | obiad | sprzęt: mikrofalówka
+Makaron z mikrofalówki z pesto i pomidorami | obiad, kolacja | wege | sprzęt: mikrofalówka
+Makaron z mikrofalówki z tuńczykiem w sosie pomidorowym | obiad | sprzęt: mikrofalówka
+Makaron z szynką, groszkiem i serem z mikrofalówki | obiad, kolacja | sprzęt: mikrofalówka
+Ryż z mikrofalówki z mrożonymi warzywami i jajkiem | obiad, kolacja | wege | sprzęt: mikrofalówka
+Burrito z fasolą, kukurydzą i serem z mikrofalówki | obiad, kolacja | wege | szybkie | sprzęt: mikrofalówka
+Fasolka w sosie pomidorowym z kiełbasą z mikrofalówki, z pieczywem | obiad | szybkie | sprzęt: mikrofalówka
+Zupa pomidorowa z ciecierzycą z mikrofalówki, z pieczywem | obiad, kolacja | wege | sprzęt: mikrofalówka
+Kuskus z tuńczykiem, papryką i kukurydzą | obiad, kolacja | szybkie | sprzęt: tylko czajnik (wrzątek)
+Kuskus z fetą, ogórkiem i pomidorami | obiad, kolacja | wege | szybkie | sprzęt: tylko czajnik (wrzątek)
 """
 
 SCHEMA_HINT = """{
@@ -234,12 +263,13 @@ SCHEMA_HINT = """{
   {
    "id": "slug-bez-polskich-znakow",
    "name": "Nazwa dania",
-   "meal": ["obiad"] lub ["kolacja"] lub ["obiad","kolacja"],
+   "meal": lista z "sniadanie", "obiad", "kolacja" (np. ["sniadanie"] albo ["obiad","kolacja"]),
    "diet": "mieso" | "ryba" | "wege",
    "time": łączny czas w minutach (liczba całkowita, max 60, realistycznie),
    "servings": 2,
    "level": "łatwe" | "średnie",
-   "emoji": jedno emoji,
+   "equipment": [["mikrofalowka", "kuchenka"]] (grupy sprzętu, patrz wymagania; [] = bez gotowania),
+   "alt": {"kuchenka": "W garnku: ..."} (instrukcja dla każdego zamiennika; {} gdy grupy mają po jednym sprzęcie),
    "tags": ["krótkie tagi np. makaron, jednogarnkowe, meal-prep, piekarnik"],
    "ingredients": [
      {"id": "ID z listy", "qty": liczba w jednostce bazowej składnika, "amount": "ilość po ludzku, np. 1 cebula (ok. 120 g)", "optional": false}
@@ -263,18 +293,29 @@ def ingredient_table():
 
 def make_prompt(dishes):
     lines = "\n".join(f"{i+1}. {d}" for i, d in enumerate(dishes))
-    return f"""Piszesz przepisy do darmowej aplikacji dla studentów: tanie, smaczne obiady i kolacje z promocji w dyskontach.
-Napisz po jednym przepisie dla każdego dania z listy (format linii: nazwa | posiłek | ewentualnie wege | ewentualnie „szybkie” = łącznie najwyżej 20 minut):
+    return f"""Piszesz przepisy do darmowej aplikacji dla studentów: tanie, smaczne śniadania, obiady i kolacje z promocji w dyskontach.
+Napisz po jednym przepisie dla każdego dania z listy (format linii: nazwa | posiłek | ewentualnie wege | ewentualnie „szybkie” = łącznie najwyżej 20 minut | ewentualnie sprzęt):
 {lines}
 
 Wymagania:
-- Realistyczny łączny czas przygotowania (krojenie + gotowanie) NAJWYŻEJ 60 minut; podaj uczciwie.
-- 2 porcje, sprzęt studenta: kuchenka, jeden garnek/patelnia, ewentualnie piekarnik.
+- Realistyczny łączny czas przygotowania (krojenie + gotowanie) NAJWYŻEJ 60 minut; podaj uczciwie. Śniadania zwykle do 15–20 minut.
+- 2 porcje. Sprzęt: pole "equipment" to lista grup, a każda grupa to lista zamienników, z których wystarczy jeden.
+  Identyfikatory: "kuchenka" (palnik: garnek, patelnia), "piekarnik", "mikrofalowka", "airfryer". Czajnika (wrzątek),
+  miski, noża i zwykłych naczyń nie wpisuj — zakładamy, że są zawsze. Przykłady: tylko patelnia → [["kuchenka"]];
+  makaron z garnka zapiekany → [["kuchenka"], ["piekarnik", "airfryer"]]; bez gotowania albo tylko wrzątek z czajnika → [];
+  mikrofalówka albo garnek → [["mikrofalowka", "kuchenka"]]. Jeśli linia podaje sprzęt, trzymaj się go.
+- Kroki opisują PIERWSZY sprzęt z każdej grupy. Dla każdego zamiennika (dalsze pozycje w grupie) dopisz w "alt" jedną
+  krótką, konkretną instrukcję z czasem i mocą/temperaturą, np. {{"kuchenka": "W garnku: gotuj płatki z mlekiem 4–5 minut, mieszając."}}.
+- Mikrofalówka: moc 800 W, naczynie do mikrofalówki (duża miska, żeby nie wykipiało), przykrycie talerzykiem, mieszanie
+  w trakcie, podawaj czasy w minutach. Nigdy całych jajek w skorupce i nigdy surowego mięsa ani ryby — tylko wędliny,
+  parówki, kiełbasa, tuńczyk z puszki. Roztrzepane jajka mieszaj co 30–45 sekund.
 - Płatne składniki WYŁĄCZNIE z poniższej listy (pole "id" musi być dokładnie jednym z ID). Ilość "qty" podawaj w jednostce bazowej tego składnika (g, ml albo szt). Dla jajek, tortilli, bułek, bagietki, cytryny i sałaty jednostka to sztuki.
 - Rzeczy z szafki (nie liczymy ich ceny) wpisz tylko do "pantry": sól, pieprz, olej, oliwa, cukier, mąka, bułka tarta, kostka rosołowa, suszone przyprawy i zioła, ocet, ketchup, musztarda, miód, woda, chili, curry, kurkuma, papryka mielona, oregano, majeranek, natka/koperek suszony.
 - Nie używaj składników spoza listy i spoza szafki. Jeśli danie zwykle tego wymaga, zaproponuj zamiennik z listy.
 - Kroki: 4–9 krótkich, konkretnych kroków po polsku, z czasami (np. "smaż 5 minut"). Bez lania wody.
-- Porcje i ilości jak dla dwóch głodnych osób (np. 200 g suchego makaronu na 2 porcje, 150 g ryżu na 2 porcje, 300 g mięsa na 2 porcje).
+- Porcje i ilości jak dla dwóch głodnych osób (np. 200 g suchego makaronu na 2 porcje, 150 g ryżu na 2 porcje, 300 g mięsa na 2 porcje;
+  śniadanie: np. 100 g płatków owsianych, 4 jajka albo 4–6 kromek chleba (ok. 200–250 g) na 2 porcje).
+- Nie pisz w krokach ani w radzie o liście składników („nie ma na liście”) — to wewnętrzna instrukcja, nie dla czytelnika.
 
 Lista składników (id: nazwa (jednostka)):
 {ingredient_table()}

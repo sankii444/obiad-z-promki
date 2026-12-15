@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-15",
   "note": "Ceny bazowe (pack) to orientacyjne ceny regularne w dyskontach w grudniu 2026. Aplikacja używa ich, gdy składnik nie jest akurat w promocji. Słowa kluczowe (kw) dopasowuje się do znormalizowanej nazwy z gazetki: małe litery, bez polskich znaków; * na końcu słowa = dowolna końcówka. not = wykluczenia. loose = sprzedawane na wagę (kupujesz tyle, ile potrzeba); piece = waga jednej sztuki warzywa w gramach (bez loose kupujesz całe sztuki).",
   "categories": {
-    "mieso": {"name": "Mięso i wędliny", "emoji": "🍗"},
-    "ryby": {"name": "Ryby i owoce morza", "emoji": "🐟"},
-    "nabial": {"name": "Nabiał i jajka", "emoji": "🧀"},
-    "zboza": {"name": "Makarony, ryż, kasze", "emoji": "🍝"},
-    "pieczywo": {"name": "Pieczywo i tortille", "emoji": "🥖"},
-    "warzywa": {"name": "Warzywa i owoce", "emoji": "🥕"},
-    "puszki": {"name": "Puszki i słoiki", "emoji": "🥫"},
-    "mrozonki": {"name": "Mrożonki i gotowce", "emoji": "❄️"},
-    "dodatki": {"name": "Sosy i dodatki", "emoji": "🫙"}
+    "mieso": {"name": "Mięso i wędliny"},
+    "ryby": {"name": "Ryby i owoce morza"},
+    "nabial": {"name": "Nabiał i jajka"},
+    "zboza": {"name": "Makarony, ryż, kasze"},
+    "pieczywo": {"name": "Pieczywo i tortille"},
+    "warzywa": {"name": "Warzywa i owoce"},
+    "puszki": {"name": "Puszki i słoiki"},
+    "mrozonki": {"name": "Mrożonki i gotowce"},
+    "dodatki": {"name": "Sosy i dodatki"}
   },
   "items": [
     {"id": "filet_drobiowy", "name": "Filet z piersi kurczaka lub indyka", "cat": "mieso", "unit": "g", "pack": {"qty": 1000, "price": 24.99}, "loose": true,
@@ -226,6 +226,18 @@
      "not": ["sos*", "salatk*"]},
     {"id": "ciasto_francuskie", "name": "Ciasto francuskie / pizza (chłodzone)", "cat": "mrozonki", "unit": "g", "pack": {"qty": 275, "price": 5.49},
      "kw": ["ciasto francuskie", "ciasto na pizze", "ciasto do pizzy", "ciasto filo", "ciasto francuskie chlodzone"],
-     "not": ["ciastka", "ciasteczk*"]}
+     "not": ["ciastka", "ciasteczk*"]},
+    {"id": "platki_owsiane", "name": "Płatki owsiane", "cat": "zboza", "unit": "g", "pack": {"qty": 500, "price": 3.49},
+     "kw": ["platki owsiane", "owsiane platki", "platki owsiane gorskie", "platki owsiane blyskawiczne", "platki owsiane pelnoziarniste"],
+     "not": ["batonik*", "ciastk*", "ciasteczk*", "napoj*", "musli", "granola", "czekolad*", "owsianka", "kubek", "mleko", "z dodatk*", "dla dzieci"]},
+    {"id": "serek_wiejski", "name": "Serek wiejski", "cat": "nabial", "unit": "g", "pack": {"qty": 200, "price": 2.99},
+     "kw": ["serek wiejski", "ser wiejski", "serek ziarnisty", "twarozek ziarnisty"],
+     "not": ["z dodatk*", "owoc*", "truskaw*", "brzoskw*", "malin*", "z ziolami"]},
+    {"id": "dzem", "name": "Dżem lub konfitura", "cat": "dodatki", "unit": "g", "pack": {"qty": 280, "price": 5.49},
+     "kw": ["dzem*", "konfitur*", "powidl*", "produkt owocowy"],
+     "not": ["paczk*", "rogal*", "drozdzow*", "ciast*", "bulk*", "nadzien*", "biszkopt*", "wafl*", "herbat*", "jogurt*", "napoj*", "baton*", "z dzemem"]},
+    {"id": "owoce_mrozone", "name": "Owoce mrożone (truskawki, borówki, mieszanka)", "cat": "mrozonki", "unit": "g", "pack": {"qty": 450, "price": 8.99},
+     "kw": ["mrozon* truskawk*", "mrozon* borowk*", "mrozon* malin*", "mrozon* wisni*", "mrozon* owoc*", "owoce mrozone", "truskawki mrozone", "borowki mrozone", "maliny mrozone", "owoce lesne mrozone", "mieszanka kompotowa", "borowk* mrozna kraina", "truskawk* mrozna kraina", "malin* mrozna kraina", "owoce lesne mrozna kraina"],
+     "not": ["czekolad*", "lody", "deser*", "jogurt*", "sok*", "napoj*", "ciast*", "pierog*", "koktajl*", "smoothie"]}
   ]
 }
