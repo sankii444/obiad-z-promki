@@ -925,15 +925,18 @@ function focusRecipe(id) {
     history.replaceState(null, "", location.pathname);
     return;
   }
-  state.focus = id;
   state.query = "";
   state.queryIng = null;
   if ($("#recipeSearch")) $("#recipeSearch").value = "";
-  if (state.tab === "recipes") renderAll();
-  else {
+  if (state.tab === "recipes") {
+    state.focus = id;
+    renderAll();
+  } else {
+    // focus dopiero po zmianie zakładki: setTab z ustawionym focusem czyści go i zdejmuje #p/ z adresu
+    state.focus = null;
     state.tab = "";
     setTab("recipes");
-    state.focus = id; // setTab zmieniające zakładkę czyści focus, więc ustawiamy go jeszcze raz
+    state.focus = id;
     renderRecipes();
   }
   requestAnimationFrame(() => $(`[data-row="rec:${CSS.escape(id)}"]`)?.scrollIntoView({ block: "start" }));

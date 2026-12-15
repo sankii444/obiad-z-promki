@@ -622,6 +622,11 @@ Prośba: filtry planowania (śniadanie, obiad, kolacja), plan od 1 dnia do tygod
 - Sprawdzone: testy node 25 (silnik 13, planer 12), pytest 35; podgląd lokalny: telefon i laptop, jasny i ciemny,
   „Inny przepis”, zmiana ustawień (7 dni, wege, tylko mikrofalówka), lista zakupów z odhaczaniem, Przepisy
   z wyszukiwarką, link z promocji, `#p/`, konsola bez błędów.
+- Na żywo (commit 7558c47, wdrożenie ok. 30 s, Chrome przez `tools/zrzuty.mjs` na profilu, który miał wersję v7):
+  strona v8 od razu, bez samonaprawy; service worker `ozp-v8`, pamięć `ozp-v7` razem ze zdjęciami usunięta, na stronie
+  0 obrazków, stare adresy zdjęć dają 404; plan na 3 dni 51,68 zł przy kasie (Biedronka, Lidl, Netto), lista zakupów
+  18 pozycji, Przepisy 233 (232 z promocjami), link `#p/nalesniki-z-dzemem`, oba motywy. Poprawione po tym: link
+  `#p/` zostaje w adresie, przepis z linku nie chowa się pod paskiem dni, przyciski karty planu mieszczą się na 375 px.
 
 ## Do zrobienia / pomysły
 
