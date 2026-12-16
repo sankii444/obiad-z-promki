@@ -8,7 +8,7 @@ import * as E from "./engine.js";
 import * as P from "./planner.js";
 
 const API = 10;
-const RECIPES_VERSION = 3;
+const RECIPES_VERSION = 4;
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -65,6 +65,9 @@ const EQUIP_NAME = { kuchenka: "kuchenka", piekarnik: "piekarnik", mikrofalowka:
 const EQUIP_GEN = { kuchenka: "kuchenki", piekarnik: "piekarnika", mikrofalowka: "mikrofalówki", airfryer: "airfryera" };
 const DIET = { mieso: "mięsne", wege: "wege", ryba: "ryba", morze: "owoce morza" };
 const DIET_FILTER = { wege: "wege", mieso: "mięsne", morze: "owoce morza" };
+// dania z trendów w mediach społecznościowych (recipes.json: trend = { src, year, what })
+const TREND_FROM = { TikTok: "z TikToka", Instagram: "z Instagrama", "TikTok i Instagram": "z TikToka i Instagrama" };
+const trendTag = () => `<b class="tr">${icon("trend")}trend</b>`;
 const slotShort = (key) => { const [d, m] = key.split("|"); return `${WD[wday(d)]} ${MEAL_NAME[m]}`; };
 
 // Ikony interfejsu: obrys w kolorze tekstu.
@@ -86,6 +89,7 @@ const ICONS = {
   download: '<path d="M12 3.5v11M7.5 10 12 14.5 16.5 10M5 17.5v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1"/>',
   refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>',
   chevron: '<path d="M6.5 9.5 12 15l5.5-5.5"/>',
+  trend: '<path d="M3.5 16.5 9 11l4 4 7.5-7.5"/><path d="M15 7.5h5v5"/>',
   sliders: '<path d="M4 6h16M7 12h10M10 18h4"/>',
   box: '<path d="M4 8.5 12 4.5l8 4v7l-8 4-8-4z"/><path d="M4 8.5l8 4 8-4M12 12.5v7"/>',
   pot: '<path d="M4.5 10.5h15v5a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z"/><path d="M2.5 10.5h19M9 7.5c0-1 .8-1.5.8-2.5M14.2 7.5c0-1 .8-1.5.8-2.5"/>',
@@ -137,6 +141,7 @@ const state = {
   ...readPrefs(), tab: "plan", date: todayIso(), data: null, loadedAt: 0,
   result: null, resultKey: "", plan: null, planKey: "", ps: null, // ps = zapisany plan (localStorage)
   query: "", queryIng: null, showAll: false, focus: null, focusItem: null,
+  trendOnly: false, // Przepisy: tylko dania z trendów (TikTok, Instagram)
   open: new Set(), done: new Map(), // rozwinięte wiersze i odhaczone kroki przepisów
 };
 let installEvt = null; // Android/Chrome: zdarzenie „można zainstalować”, przycisk w zakładce Info
@@ -170,6 +175,7 @@ async function loadData() {
     // tekst do wyszukiwarki: nazwa, składniki, tagi, posiłek, dieta i sprzęt bez polskich znaków (szukamy od początku słowa)
     hay: new Map(rec.recipes.map((r) => [r.id, ` ${fold([r.name, ...r.ingredients.map((x) => ingMap[x.id]?.name || x.id),
       ...(r.tags || []), ...r.meal.map((m) => MEAL_NAME[m] || m), DIET[r.diet] || "", ...(r.equipment || []).flat().map((x) => EQUIP_NAME[x] || x),
+      ...(r.trend ? ["trend", "trendy", "viral", r.trend.src] : []),
     ].join(" ")).replace(/[^a-z0-9]+/g, " ")}`])),
   };
 }
@@ -329,6 +335,7 @@ function slotHTML(s) {
   const stock = s.lines.some((l) => !l.optional && l.pantry > 0);
   const meta = [`${r.time} min`, s.promoCount ? promocje(s.promoCount) : "ceny regularne"];
   if (stock) meta.push(`${icon("box")}z zapasu`);
+  if (r.trend) meta.push(trendTag());
   return rowHTML(`plan:${s.key}`, { type: MEAL_LABEL[s.meal], name: r.name, meta, cost: E.fmtPLN(s.cost) });
 }
 
@@ -431,6 +438,7 @@ function recipeBodyHTML(r, lines, o) {
       <span>${icon("clock")}${r.time} min</span><span>${icon("level")}${esc(r.level || "łatwe")}</span><span>${esc(DIET[r.diet] || "")}</span>
       <span>${icon("pot")}${esc(P.equipmentText(r))}</span><span>${icon("people")}${porcje(o.servings)}</span>
     </div>
+    ${r.trend ? `<div class="note trend">${icon("trend")}<span><b>Trend ${TREND_FROM[r.trend.src] || ""} (${r.trend.year}):</b> ${esc(r.trend.what)}</span></div>` : ""}
     ${notes.map((n) => `<div class="note ${n.needed ? "need" : ""}">${icon(n.needed ? "pot" : "bulb")}<span><b>${n.needed ? `Bez ${EQUIP_GEN[n.instead]}?` : "Albo:"}</b> ${esc(n.text)}</span></div>`).join("")}
     <div class="price-line cost-line">
       <span class="price-mid">${E.fmtPLN(o.cost)}</span><span class="muted">${E.fmtPLN(o.perServing)} / porcja</span>
@@ -532,7 +540,8 @@ function recRowHTML(it) {
   const r = it.recipe;
   return rowHTML(`rec:${r.id}`, {
     type: r.meal.map((m) => MEAL_NAME[m]).join(" · "), name: r.name,
-    meta: [`${r.time} min`, esc(DIET[r.diet] || ""), it.promoCount ? promocje(it.promoCount) : "", it.outside ? "poza Twoimi filtrami" : ""],
+    meta: [`${r.time} min`, esc(DIET[r.diet] || ""), it.promoCount ? promocje(it.promoCount) : "", r.trend ? trendTag() : "",
+      it.outside ? "poza Twoimi filtrami" : ""],
     cost: E.fmtPLN(it.perServing), costSub: "/ porcja",
   });
 }
@@ -545,6 +554,8 @@ function renderRecipes() {
   let list = items;
   if (state.queryIng) list = items.filter((x) => x.recipe.ingredients.some((i) => i.id === state.queryIng && !i.optional));
   else if (q) list = items.filter((x) => matchesQuery(x.recipe, q));
+  if (state.trendOnly) list = list.filter((x) => x.recipe.trend);
+  $$("#recQuick [data-quick]").forEach((b) => { b.classList.toggle("on", state.trendOnly); b.setAttribute("aria-pressed", String(state.trendOnly)); });
   if (state.focus) {
     // przepis z linku: na górze i rozwinięty, także gdy nie pasuje do filtrów
     let it = items.find((x) => x.recipe.id === state.focus);
@@ -558,8 +569,9 @@ function renderRecipes() {
       state.open.add(`rec:${state.focus}`);
     }
   }
-  const searching = Boolean(q || state.queryIng);
-  $("#listTitle").textContent = searching ? "Wyniki wyszukiwania" : `Przepisy na ${dayShort(state.date)}`;
+  const searching = Boolean(q || state.queryIng || state.trendOnly);
+  $("#listTitle").textContent = q || state.queryIng ? "Wyniki wyszukiwania" : state.trendOnly ? "Trendy z TikToka i Instagrama"
+    : `Przepisy na ${dayShort(state.date)}`;
   const withPromo = items.filter((x) => x.promoCount).length;
   $("#countInfo").textContent = searching ? (list.length ? przepisy(list.length) : "")
     : items.length ? (withPromo === items.length ? przepisy(items.length) : `${przepisy(items.length)} · ${withPromo} z promocjami`) : "";
@@ -571,7 +583,9 @@ function renderRecipes() {
     return;
   }
   if (!list.length) {
-    $("#list").innerHTML = `<div class="empty"><b>Nic nie znaleziono</b>Spróbuj innego słowa${filtersChanged() ? " albo poluzuj filtry (posiłki, dieta, sprzęt, czas)" : ""}.</div>`;
+    $("#list").innerHTML = state.trendOnly && !q && !state.queryIng
+      ? `<div class="empty"><b>Żaden trend nie pasuje do Twoich filtrów</b>Poluzuj filtry (posiłki, dieta, sprzęt, czas).</div>`
+      : `<div class="empty"><b>Nic nie znaleziono</b>Spróbuj innego słowa${filtersChanged() ? " albo poluzuj filtry (posiłki, dieta, sprzęt, czas)" : ""}.</div>`;
     return;
   }
   const shown = searching || state.showAll ? list : list.slice(0, 20);
@@ -847,7 +861,8 @@ function renderInfo() {
     <div class="info-card"><h3>Jak to działa?</h3>
       <p>Codziennie pobieramy aktualne gazetki sklepów, odczytujemy z nich ceny produktów spożywczych i dopasowujemy je do ${state.data.recipes.length} szybkich przepisów (maks. 60 minut): śniadań, obiadów i kolacji.</p>
       <p>W ustawieniach planu wybierz, na ile dni (od 1 do 7) i które posiłki planujesz, dietę i sprzęt, który masz (kuchenka, piekarnik, mikrofalówka, airfryer). Dieta „Owoce morza” daje obiady i kolacje z krewetkami, kalmarami, mrożoną mieszanką albo paluszkami surimi (przydaje się, gdy są w promocji), a śniadania zostają zwykłe. Plan dobiera dania z promocji tak, żeby resztki z jednego posiłku poszły do następnego, i liczy jedną listę zakupów — świeże rzeczy na później, żeby się nie zepsuły.</p>
-      <p>Dotknij nazwy dania, żeby zobaczyć składniki, ceny i przepis. „Inny przepis” wymienia jedno danie, „Nowy plan” losuje cały plan od nowa.</p></div>
+      <p>Dotknij nazwy dania, żeby zobaczyć składniki, ceny i przepis. „Inny przepis” wymienia jedno danie, „Nowy plan” losuje cały plan od nowa.</p>
+      <p>Dania oznaczone „trend” to nasze wersje przepisów popularnych na TikToku i Instagramie, przerobione na składniki z polskich dyskontów; w opisie dania jest krótko, na czym polega trend. Wszystkie znajdziesz w zakładce Przepisy pod przyciskiem „Trendy z TikToka i Instagrama”.</p></div>
     <div class="info-card"><h3>Źródła promocji</h3><p class="muted" style="font-size:13px">Ostatnia aktualizacja: ${esc(when)}</p>${rows}</div>
     <div class="info-card"><h3>Dobrze wiedzieć</h3><ul>
       <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach (warunki promocji Dino, np. „przy zakupie 3 szt.”, też odczytuje model). Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
@@ -1024,6 +1039,12 @@ function bind() {
   on("#recipeSearch", "input", (e) => {
     state.query = e.target.value;
     state.queryIng = null;
+    state.focus = null;
+    renderRecipes();
+  });
+  on("#recQuick", "click", (e) => {
+    if (!e.target.closest("[data-quick]")) return;
+    state.trendOnly = !state.trendOnly; // działa razem z wyszukiwarką: „makaron” + Trendy = makarony z trendów
     state.focus = null;
     renderRecipes();
   });

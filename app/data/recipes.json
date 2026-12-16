@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "recipes": [
   {
    "id": "spaghetti-bolognese",
@@ -17296,6 +17296,1491 @@
     "Dopraw papryką i sokiem z cytryny, po czym podawaj od razu."
    ],
    "tip": "Owoce morza dobrze odsącz po rozmrożeniu, inaczej kuskus wyjdzie wodnisty."
+  },
+  {
+   "id": "tacos-z-serka-wiejskiego-z-jajkiem",
+   "name": "Tacos z serka wiejskiego z jajkiem sadzonym i pomidorem",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ],
+    [
+     "kuchenka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: piecz po 2 placki na papierze do pieczenia w 180°C przez 12–15 minut, aż brzegi się zrumienią."
+   },
+   "tags": [
+    "wege",
+    "białkowe",
+    "jajka",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "serek_wiejski",
+     "qty": 400,
+     "amount": "2 opakowania (400 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 6,
+     "amount": "6 jajek: 2 do placków, 4 do smażenia",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 40,
+     "amount": "40 g, starty",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "chili"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C, a blachę wyłóż papierem do pieczenia.",
+    "Odlej z serka nadmiar płynu. Rozgnieć serek widelcem z 2 jajkami, startym serem, szczyptą soli i pieprzu (blenderem wyjdzie gładsza masa).",
+    "Rozsmaruj masę na papierze w 4 cienkie, okrągłe placki o średnicy ok. 15 cm.",
+    "Piecz 20–25 minut, aż placki będą zwarte, a brzegi zrumienione. Odstaw na 2 minuty, wtedy łatwiej zejdą z papieru.",
+    "W tym czasie pokrój pomidora w kostkę, a na patelni z odrobiną oleju usmaż 4 jajka sadzone (3–4 minuty).",
+    "Na każdy placek połóż jajko i pomidora, posyp chili i złóż jak tacos."
+   ],
+   "tip": "Placki możesz upiec wieczorem: rano wystarczy odgrzać je na suchej patelni i usmażyć jajka.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Placki z serka wiejskiego z jajkiem, pieczone zamiast tortilli, to jeden z białkowych hitów TikToka w 2026 r.; w oryginale z awokado i ostrym sosem, u nas z jajkiem sadzonym i pomidorem."
+   }
+  },
+  {
+   "id": "batat-z-serem-i-kielbasa",
+   "name": "Batat z roztopionym serem i kiełbasą",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka",
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "piekarnik": "W piekarniku: nakłute bataty piecz w 200°C przez 45–50 minut, aż będą miękkie, potem nałóż ser i kiełbasę i zapiekaj jeszcze 5 minut.",
+    "airfryer": "W airfryerze: nakłute bataty piecz w 200°C przez 35–40 minut, potem nałóż ser i kiełbasę i zapiekaj jeszcze 3–4 minuty."
+   },
+   "tags": [
+    "bataty",
+    "kiełbasa",
+    "mikrofalówka",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "bataty",
+     "qty": 600,
+     "amount": "2 bataty (ok. 300 g każdy)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 80,
+     "amount": "80 g, w plastrach",
+     "optional": false
+    },
+    {
+     "id": "kielbasa",
+     "qty": 150,
+     "amount": "150 g",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 100,
+     "amount": "100 g, do polania",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "papryka mielona"
+   ],
+   "steps": [
+    "Umyj bataty i nakłuj je widelcem w kilku miejscach. Połóż na talerzu do mikrofalówki.",
+    "Podgrzewaj przy mocy 800 W przez 8 minut, obróć i podgrzewaj jeszcze 3–5 minut, aż nóż łatwo wejdzie w środek.",
+    "W tym czasie pokrój kiełbasę w cienkie plasterki.",
+    "Przekrój bataty wzdłuż (uważaj na gorącą parę) i lekko rozgnieć miąższ widelcem. Dopraw solą, pieprzem i papryką.",
+    "Ułóż na batatach plastry sera i kiełbasę. Podgrzewaj 1–2 minuty, aż ser się roztopi.",
+    "Podawaj od razu, jeśli chcesz, z łyżką jogurtu."
+   ],
+   "tip": "W mikrofalówce batat jest miękki po kwadransie zamiast po godzinie; większe sztuki podgrzewaj dłużej, sprawdzając co minutę.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Miękki batat przykryty plastrami sera, czasem z kiełbaską, to prosty obiad, który na początku 2026 r. obiegł TikToka."
+   }
+  },
+  {
+   "id": "zupa-lazania-z-miesem-mielonym",
+   "name": "Zupa lazania z mięsem mielonym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "zupa",
+    "jednogarnkowe",
+    "makaron",
+    "mięso mielone"
+   ],
+   "ingredients": [
+    {
+     "id": "mieso_mielone",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "makaron",
+     "qty": 160,
+     "amount": "160 g: połamane płaty lazanii albo świderki",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 opakowanie passaty (400 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki",
+     "optional": false
+    },
+    {
+     "id": "twarog",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "mozzarella",
+     "qty": 125,
+     "amount": "1 kulka (125 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano",
+    "papryka mielona",
+    "kostka rosołowa",
+    "woda"
+   ],
+   "steps": [
+    "Posiekaj cebulę i czosnek. W dużym garnku rozgrzej łyżkę oleju i smaż cebulę 3 minuty.",
+    "Dodaj mięso i smaż 6–8 minut, rozbijając je łyżką na drobne kawałki.",
+    "Dodaj czosnek, oregano i paprykę, smaż minutę. Wlej passatę i 800 ml wody, wrzuć kostkę rosołową i zagotuj.",
+    "Wsyp połamany makaron i gotuj 10–12 minut, często mieszając, żeby nie przywarł do dna.",
+    "Rozgnieć twaróg widelcem z porwaną mozzarellą, szczyptą soli i pieprzu.",
+    "Nalej zupę do misek i na każdą połóż dużą łyżkę serowej masy; zamieszaj na talerzu, aż ser zacznie się ciągnąć."
+   ],
+   "tip": "Makaron w zupie pije płyn: jeśli gotujesz na dwa dni, ugotuj go osobno i dodawaj do odgrzanej zupy.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Lazania w wersji zupy: mięsny sos pomidorowy z łamanym makaronem i serową łyżką na wierzchu; jesienią 2026 r. jedna z najszybciej zyskujących popularność zup w sieci."
+   }
+  },
+  {
+   "id": "kremowa-zupa-pomidorowa-z-tortellini-i-szpinakiem",
+   "name": "Kremowa zupa pomidorowa z tortellini i szpinakiem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "wege",
+    "zupa",
+    "jednogarnkowe",
+    "tortellini"
+   ],
+   "ingredients": [
+    {
+     "id": "tortellini",
+     "qty": 250,
+     "amount": "1 opakowanie (250 g), z serem",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "400 g passaty albo pomidorów z puszki",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 100,
+     "amount": "100 g, świeży albo mrożony",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 100,
+     "amount": "100 ml śmietanki 18%",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 30,
+     "amount": "30 g, starty, do posypania",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano",
+    "kostka warzywna",
+    "cukier",
+    "woda"
+   ],
+   "steps": [
+    "Posiekaj cebulę i czosnek. W garnku rozgrzej łyżkę oleju i smaż cebulę 3 minuty, potem dodaj czosnek na minutę.",
+    "Wlej passatę i 600 ml wody, dodaj kostkę warzywną, oregano i szczyptę cukru. Gotuj 8 minut.",
+    "Wrzuć tortellini i gotuj tyle, ile podaje opakowanie (zwykle 3–5 minut).",
+    "Dodaj szpinak i mieszaj 2 minuty, aż zwiędnie albo się rozmrozi.",
+    "Zmniejsz ogień. Śmietankę wymieszaj w kubku z kilkoma łyżkami gorącej zupy, wlej do garnka i podgrzej minutę bez wrzenia. Dopraw solą i pieprzem.",
+    "Podawaj od razu, jeśli chcesz, posypane startym serem."
+   ],
+   "tip": "Jeśli gotujesz na zapas, tortellini dodawaj dopiero przy odgrzewaniu, bo w zupie szybko pęcznieją.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Kremowa zupa z tortellini to jeden z jesiennych hitów 2026 r.: gotowe pierożki gotują się kilka minut w zupie pomidorowej ze szpinakiem."
+   }
+  },
+  {
+   "id": "biale-chili-z-kurczakiem-fasola-i-kukurydza",
+   "name": "Białe chili z kurczakiem, fasolą i kukurydzą",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "jednogarnkowe",
+    "kurczak",
+    "fasola",
+    "meal-prep"
+   ],
+   "ingredients": [
+    {
+     "id": "filet_drobiowy",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "fasola",
+     "qty": 240,
+     "amount": "1 puszka białej fasoli (ok. 240 g po odsączeniu)",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 140,
+     "amount": "½ puszki (ok. 140 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_topiony",
+     "qty": 100,
+     "amount": "100 g",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "4 kromki pieczywa (ok. 200 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "chili",
+    "oregano",
+    "papryka mielona",
+    "kostka rosołowa",
+    "woda"
+   ],
+   "steps": [
+    "Pokrój kurczaka w kostkę ok. 2 cm, posiekaj cebulę i czosnek.",
+    "W garnku rozgrzej łyżkę oleju, smaż cebulę 3 minuty, dodaj kurczaka i smaż 5–6 minut, aż zbieleje.",
+    "Dodaj czosnek, ½ łyżeczki chili, łyżeczkę oregano i szczyptę papryki; smaż minutę.",
+    "Wsyp odsączoną fasolę i kukurydzę, wlej 400 ml wody i dodaj kostkę rosołową. Gotuj pod przykryciem 12–15 minut, aż kurczak będzie miękki i ugotowany w środku.",
+    "Rozgnieć łyżką część fasoli przy ściance garnka, dodaj ser topiony i mieszaj, aż się rozpuści, a chili zgęstnieje. Dopraw solą i pieprzem.",
+    "Podawaj gorące z pieczywem."
+   ],
+   "tip": "Chili smakuje jeszcze lepiej następnego dnia; w lodówce postoi 2–3 dni.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Białe chili to chili bez pomidorów: z kurczakiem, białą fasolą i kremowym serem; jeden z najszybciej zyskujących popularność przepisów jesieni 2026 r."
+   }
+  },
+  {
+   "id": "ramen-z-maslem-orzechowym-i-jajkiem",
+   "name": "Ramen z masłem orzechowym i jajkiem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "wege",
+    "szybkie",
+    "makaron",
+    "azjatyckie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron_instant",
+     "qty": 210,
+     "amount": "3 kostki makaronu z zupek błyskawicznych (ok. 210 g)",
+     "optional": false
+    },
+    {
+     "id": "maslo_orzechowe",
+     "qty": 60,
+     "amount": "3 łyżki (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "sos_sojowy",
+     "qty": 30,
+     "amount": "2 łyżki (30 ml)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 jajka",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 ząbek",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 125,
+     "amount": "½ ogórka, w słupkach",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "miód",
+    "ocet",
+    "chili",
+    "woda"
+   ],
+   "steps": [
+    "Zagotuj wodę w małym garnku, włóż jajka i gotuj 7 minut (żółtko zostanie miękkie). Przełóż je do zimnej wody.",
+    "W tym czasie zalej makaron wrzątkiem z czajnika (bez przypraw z saszetek) i odstaw pod talerzykiem na 3 minuty.",
+    "W dużej misce wymieszaj masło orzechowe, sos sojowy, starty czosnek, łyżeczkę miodu, łyżeczkę octu i szczyptę chili.",
+    "Dolej 4–5 łyżek gorącej wody spod makaronu i mieszaj, aż sos będzie gładki.",
+    "Odcedź makaron, przełóż do miski z sosem i dokładnie wymieszaj.",
+    "Obierz jajka, przekrój na pół i połóż na makaronie; jeśli masz, dodaj słupki ogórka."
+   ],
+   "tip": "Saszetki z przyprawami nie są tu potrzebne: zachowaj je do zwykłej zupki albo dodaj szczyptę do sosu, jeśli lubisz mocniejszy smak.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Makaron z zupek błyskawicznych w sosie z masła orzechowego i sosu sojowego to tani studencki hit TikToka, który w 2026 r. wyraźnie zyskał na popularności."
+   }
+  },
+  {
+   "id": "smash-burger-tacos",
+   "name": "Smash burger tacos z ogórkiem kiszonym i sosem burgerowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "tacos",
+    "burger",
+    "tortilla",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "mieso_mielone",
+     "qty": 300,
+     "amount": "300 g, najlepiej wołowe albo wieprzowo-wołowe",
+     "optional": false
+    },
+    {
+     "id": "tortilla",
+     "qty": 4,
+     "amount": "4 tortille",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 80,
+     "amount": "4 plastry (ok. 80 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorki_kiszone",
+     "qty": 100,
+     "amount": "2 ogórki (ok. 100 g)",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 40,
+     "amount": "3 łyżki (ok. 40 ml)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli, drobno posiekanej",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "ketchup",
+    "musztarda"
+   ],
+   "steps": [
+    "Wymieszaj majonez z łyżką ketchupu i łyżeczką musztardy — to sos burgerowy. Ogórki pokrój w plasterki.",
+    "Podziel mięso na 4 części i każdą rozpłaszcz cienko na całej tortilli, dociskając do placka. Posól i popieprz.",
+    "Rozgrzej patelnię z kroplą oleju. Połóż tortillę mięsem do dołu i smaż na średnim ogniu 3–4 minuty, aż mięso się zrumieni i będzie dosmażone.",
+    "Odwróć tortillę, połóż na mięsie plaster sera i smaż jeszcze 1–2 minuty, aż spód będzie chrupiący.",
+    "Tak samo usmaż pozostałe tortille, trzymając gotowe na ciepłym talerzu.",
+    "Na ser połóż ogórki, cebulę i sos, złóż na pół i podawaj od razu."
+   ],
+   "tip": "Rozsmaruj mięso naprawdę cienko: wtedy dosmaży się w kilka minut, zanim tortilla zdąży się przypalić.",
+   "trend": {
+    "src": "TikTok i Instagram",
+    "year": 2026,
+    "what": "Burger rozgnieciony cienko na tortilli i usmażony razem z nią; popularny w mediach społecznościowych od kilku lat, w 2026 r. trafił do prognoz trendów na kolejny rok."
+   }
+  },
+  {
+   "id": "gesta-salatka-z-fasoli-i-ciecierzycy-z-feta",
+   "name": "Gęsta sałatka z fasoli i ciecierzycy z fetą",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "sałatka",
+    "bez gotowania",
+    "meal-prep",
+    "strączki"
+   ],
+   "ingredients": [
+    {
+     "id": "fasola",
+     "qty": 240,
+     "amount": "1 puszka (ok. 240 g po odsączeniu)",
+     "optional": false
+    },
+    {
+     "id": "ciecierzyca",
+     "qty": 240,
+     "amount": "1 puszka (ok. 240 g po odsączeniu)",
+     "optional": false
+    },
+    {
+     "id": "feta",
+     "qty": 100,
+     "amount": "½ kostki (100 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 125,
+     "amount": "½ ogórka (ok. 125 g)",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 100,
+     "amount": "½ papryki (ok. 100 g)",
+     "optional": true
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ małej cebuli (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "ocet",
+    "musztarda",
+    "oregano",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Odsącz fasolę i ciecierzycę na sitku i przepłucz zimną wodą.",
+    "Pokrój pomidora, ogórka, paprykę i cebulę w drobną kostkę, mniej więcej wielkości ziaren fasoli.",
+    "W dużej misce wymieszaj 3 łyżki oliwy, sok z ½ cytryny, łyżeczkę octu, ½ łyżeczki musztardy, oregano, sól i pieprz.",
+    "Wsyp strączki i warzywa do sosu i dokładnie wymieszaj.",
+    "Pokrusz fetę na wierzch, delikatnie wymieszaj i odstaw na 5–10 minut, żeby fasola przeszła sosem."
+   ],
+   "tip": "Ta sałatka nie więdnie jak liściasta: w szczelnym pudełku w lodówce wytrzyma 2–3 dni, więc możesz zrobić podwójną porcję na lunch.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "„Dense bean salad”, czyli sałatka, w której zamiast liści jest dużo fasoli i drobno pokrojonych warzyw w winegrecie; viral 2026 r., bo syci i wytrzymuje kilka dni w lodówce."
+   }
+  },
+  {
+   "id": "pieczone-steki-z-kapusty-z-ziemniakami",
+   "name": "Pieczone steki z kapusty z ziemniakami i sosem czosnkowym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "wege",
+   "time": 50,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: najpierw ziemniaki w 200°C przez 15 minut, potem steki z kapusty w 190°C przez 15–18 minut (obróć w połowie), a na ostatnie 3 minuty posyp je serem."
+   },
+   "tags": [
+    "wege",
+    "kapusta",
+    "ziemniaki",
+    "pieczone"
+   ],
+   "ingredients": [
+    {
+     "id": "kapusta",
+     "qty": 700,
+     "amount": "½ główki białej kapusty (ok. 700 g)",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 500,
+     "amount": "3–4 ziemniaki (ok. 500 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 60,
+     "amount": "60 g, starty",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 150,
+     "amount": "150 g",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "majeranek"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 220°C. Ziemniaki pokrój w łódeczki, wymieszaj z łyżką oliwy, solą i papryką, rozłóż na blasze i piecz 15 minut.",
+    "Przekrój kapustę przez głąb na plastry grubości ok. 2 cm — głąb trzyma liście razem.",
+    "Wymieszaj 2 łyżki oliwy z 2 przeciśniętymi ząbkami czosnku, majerankiem, solą i pieprzem. Posmaruj kapustę z obu stron.",
+    "Dołóż kapustę na blachę obok ziemniaków i piecz 20 minut, aż brzegi się zrumienią.",
+    "W tym czasie wymieszaj jogurt z ostatnim ząbkiem czosnku, solą i pieprzem.",
+    "Posyp kapustę serem i piecz jeszcze 5 minut. Podawaj z ziemniakami i sosem."
+   ],
+   "tip": "Z reszty główki zrób surówkę albo kapustę zasmażaną — cała kapusta jest zwykle tańsza niż połówka.",
+   "trend": {
+    "src": "TikTok i Instagram",
+    "year": 2026,
+    "what": "Kapusta to jedno z warzyw 2026 r. w mediach społecznościowych; grube plastry pieczone do zrumienienia brzegów to najprostsza wersja tego trendu."
+   }
+  },
+  {
+   "id": "chrupiace-gniecione-ziemniaki-z-boczkiem",
+   "name": "Chrupiące gniecione ziemniaki z boczkiem, serem i sosem czosnkowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "mieso",
+   "time": 60,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: rozgniecione ziemniaki piecz w 200°C przez 15 minut, potem dołóż boczek i ser na 6–8 minut."
+   },
+   "tags": [
+    "ziemniaki",
+    "boczek",
+    "chrupiące",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "ziemniaki",
+     "qty": 800,
+     "amount": "ok. 10 małych ziemniaków (800 g)",
+     "optional": false
+    },
+    {
+     "id": "boczek",
+     "qty": 120,
+     "amount": "120 g, w kostce albo plasterkach",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 60,
+     "amount": "60 g, starty",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 150,
+     "amount": "150 g",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "koperek suszony",
+    "woda"
+   ],
+   "steps": [
+    "Umyj ziemniaki (nie obieraj) i gotuj w osolonej wodzie ok. 20 minut, aż będą miękkie.",
+    "Rozgrzej piekarnik do 220°C. Odcedź ziemniaki i odczekaj 3 minuty, aż odparują.",
+    "Ułóż je na blasze z papierem i rozgnieć każdego dnem szklanki na placek grubości ok. 1,5 cm.",
+    "Skrop olejem, posyp solą, pieprzem i papryką. Piecz 15–20 minut, aż brzegi będą chrupiące.",
+    "Rozłóż na ziemniakach pokrojony boczek, posyp serem i piecz jeszcze 8–10 minut.",
+    "W tym czasie wymieszaj jogurt z przeciśniętym czosnkiem, koperkiem i szczyptą soli. Podawaj ziemniaki z sosem."
+   ],
+   "tip": "Najlepsze są małe ziemniaki: szybciej się gotują i mają więcej chrupiących brzegów.",
+   "trend": {
+    "src": "TikTok i Instagram",
+    "year": 2026,
+    "what": "Ugotowane ziemniaki rozgniecione szklanką i zapieczone na chrupko to stały hit sieci, który wrócił w świątecznych trendach 2026 r. jako danie do dzielenia na desce."
+   }
+  },
+  {
+   "id": "kurczak-z-feta-i-ostrym-miodem-z-ryzem",
+   "name": "Kurczak z fetą i ostrym miodem, z ryżem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 45,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: kurczaka z pomidorami i fetą piecz w żaroodpornym naczyniu w 190°C przez 18–22 minuty, aż mięso będzie upieczone w środku."
+   },
+   "tags": [
+    "kurczak",
+    "feta",
+    "ryż",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "filet_drobiowy",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "feta",
+     "qty": 200,
+     "amount": "1 kostka (200 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 300,
+     "amount": "2 pomidory (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "miód",
+    "chili",
+    "papryka mielona",
+    "oregano",
+    "sól",
+    "pieprz",
+    "woda"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C. Kurczaka pokrój na duże kawałki i natrzyj oliwą, papryką, oregano, solą i pieprzem.",
+    "Na środek naczynia żaroodpornego połóż kostkę fety, a dookoła kurczaka, pomidory pokrojone w ósemki i plasterki czosnku. Skrop oliwą.",
+    "Piecz 25–30 minut, aż kurczak będzie upieczony w środku, a feta miękka.",
+    "W tym czasie ugotuj ryż w osolonej wodzie (ok. 15 minut) i odcedź.",
+    "Wymieszaj 2 łyżki miodu z ½ łyżeczki chili — to ostry miód.",
+    "Rozgnieć fetę z pomidorami na sos, wymieszaj z kurczakiem i polej ostrym miodem. Podawaj z ryżem."
+   ],
+   "tip": "Ostry miód zrób od razu w słoiczku: przyda się też do pizzy z tortilli i pieczonych warzyw.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Kurczak pieczony z całą kostką fety i polany miodem z chili łączy dwa sieciowe hity, pieczoną fetę i ostry miód; viral TikToka w 2026 r."
+   }
+  },
+  {
+   "id": "makaron-z-pieczona-feta-i-pomidorami",
+   "name": "Makaron z pieczoną fetą i pomidorami",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: fetę z pomidorami i czosnkiem piecz w żaroodpornym naczyniu w 190°C przez 15–18 minut."
+   },
+   "tags": [
+    "wege",
+    "makaron",
+    "feta",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g, np. penne albo świderki",
+     "optional": false
+    },
+    {
+     "id": "feta",
+     "qty": 200,
+     "amount": "1 kostka (200 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 450,
+     "amount": "3 pomidory albo 450 g koktajlowych",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 100,
+     "amount": "100 g, garść świeżego",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "oregano",
+    "chili",
+    "pieprz",
+    "sól",
+    "woda"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C. Pomidory pokrój w ósemki (koktajlowe zostaw w całości).",
+    "W naczyniu żaroodpornym ułóż na środku kostkę fety, a wokół pomidory i przekrojone ząbki czosnku. Polej 3 łyżkami oliwy, posyp oregano, chili i pieprzem.",
+    "Piecz 25 minut, aż pomidory popękają, a feta zmięknie.",
+    "W tym czasie ugotuj makaron w osolonej wodzie według opakowania. Odlej pół szklanki wody z gotowania.",
+    "Rozgnieć fetę z pomidorami i czosnkiem widelcem na kremowy sos; jeśli chcesz, wmieszaj szpinak.",
+    "Dodaj makaron i wymieszaj, w razie potrzeby rozrzedzając sos wodą z gotowania."
+   ],
+   "tip": "Sosu nie sól, bo feta jest wystarczająco słona; posól tylko wodę na makaron.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Kostka fety pieczona z pomidorami i wymieszana z makaronem to światowy hit TikToka z 2021 r., który wrócił w zestawieniach trendów na 2026 r."
+   }
+  },
+  {
+   "id": "jajka-sadzone-na-pescie-z-feta",
+   "name": "Jajka sadzone na peście z fetą, na grzankach",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "wege",
+    "jajka",
+    "szybkie",
+    "grzanki"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "pesto",
+     "qty": 40,
+     "amount": "2 łyżki (ok. 40 g)",
+     "optional": false
+    },
+    {
+     "id": "feta",
+     "qty": 60,
+     "amount": "60 g",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "4 kromki (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor, w plastrach",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "pieprz",
+    "chili"
+   ],
+   "steps": [
+    "Podpiecz kromki chleba na suchej patelni, po 1–2 minuty z każdej strony, i odłóż na talerze.",
+    "Na tę samą patelnię nałóż pesto i rozprowadź je łyżką na średnim ogniu; po ok. 30 sekundach zacznie skwierczeć.",
+    "Wbij na pesto jajka, przykryj i smaż 3–4 minuty, aż białka się zetną, a żółtka zostaną płynne.",
+    "Posyp jajka pokruszoną fetą, pieprzem i szczyptą chili.",
+    "Przełóż jajka razem z pesto na grzanki (jeśli chcesz, na plastry pomidora) i podawaj od razu."
+   ],
+   "tip": "Pesto i feta są słone, więc soli nie dodawaj; resztę pesto wymieszaj z makaronem na obiad.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Jajka smażone na pesto zamiast na tłuszczu wypromował TikTok w 2021 r.; w 2026 r. wciąż są na listach najpopularniejszych szybkich śniadań, często z fetą."
+   }
+  },
+  {
+   "id": "seafood-boil-z-krewetkami-kielbasa-i-ziemniakami",
+   "name": "Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "morze",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "krewetki",
+    "kiełbasa",
+    "ziemniaki",
+    "ostre"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g, mrożone wcześniej rozmrożone",
+     "optional": false
+    },
+    {
+     "id": "kielbasa",
+     "qty": 180,
+     "amount": "180 g",
+     "optional": false
+    },
+    {
+     "id": "ziemniaki",
+     "qty": 500,
+     "amount": "4 ziemniaki (ok. 500 g)",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 140,
+     "amount": "½ puszki (ok. 140 g)",
+     "optional": true
+    },
+    {
+     "id": "maslo",
+     "qty": 50,
+     "amount": "50 g",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "papryka mielona",
+    "chili",
+    "oregano",
+    "pieprz",
+    "woda"
+   ],
+   "steps": [
+    "Ziemniaki umyj, pokrój w ćwiartki i gotuj w osolonej wodzie 15 minut.",
+    "Dodaj do garnka kiełbasę pokrojoną w grube plastry i gotuj razem jeszcze 5 minut, aż ziemniaki będą miękkie. Odcedź, zostawiając 3 łyżki wody.",
+    "Na dużej patelni roztop masło, dodaj posiekany czosnek, łyżeczkę papryki, ½ łyżeczki oregano i chili do smaku; podgrzewaj minutę.",
+    "Dodaj krewetki i smaż 3–4 minuty, aż będą różowe w całości.",
+    "Wrzuć ziemniaki, kiełbasę i kukurydzę, dolej zachowaną wodę i wymieszaj, żeby wszystko pokryło się maślanym sosem.",
+    "Skrop sokiem z cytryny i podawaj od razu, najlepiej prosto z patelni na środek stołu."
+   ],
+   "tip": "Krewetki rozmrażaj w lodówce przez noc albo w misce zimnej wody przez 15 minut i dokładnie osusz — wtedy nie rozwodnią sosu.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2025,
+    "what": "Seafood boil, czyli krewetki, kiełbasa i ziemniaki w pikantnym maśle czosnkowym wyłożone na środek stołu, to jeden z kulinarnych hitów TikToka 2025 r.; u nas w wersji na dwie osoby."
+   }
+  },
+  {
+   "id": "pizza-z-chleba-i-jajek-na-patelni",
+   "name": "Pizza z chleba i jajek na patelni",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "wege",
+    "jajka",
+    "szybkie",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 160,
+     "amount": "4 kromki (ok. 160 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 80,
+     "amount": "80 g, starty",
+     "optional": false
+    },
+    {
+     "id": "koncentrat",
+     "qty": 30,
+     "amount": "2 łyżki (ok. 30 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 30,
+     "amount": "¼ cebuli",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano",
+    "woda"
+   ],
+   "steps": [
+    "Roztrzep jajka z solą i pieprzem. Koncentrat wymieszaj z 2 łyżkami wody i szczyptą oregano — to sos.",
+    "Na dużej patelni rozgrzej łyżkę oleju i wlej jajka.",
+    "Od razu połóż na jajkach kromki chleba ciasno obok siebie i lekko dociśnij. Smaż na średnim ogniu 2–3 minuty, aż jajka się zetną.",
+    "Odwróć całość szeroką łopatką albo za pomocą talerza, tak żeby jajka były na wierzchu.",
+    "Posmaruj jajka sosem, rozłóż plasterki pomidora i cebulę, posyp serem.",
+    "Przykryj patelnię i smaż na małym ogniu 4–5 minut, aż ser się roztopi, a spód będzie chrupiący. Pokrój jak pizzę."
+   ],
+   "tip": "Na małej patelni zrób dwie porcje po kolei; czerstwy chleb nadaje się tu nawet lepiej niż świeży.",
+   "trend": {
+    "src": "Instagram",
+    "year": 2026,
+    "what": "Kromki chleba położone na roztrzepanych jajkach, odwrócone i zapieczone z sosem i serem pod przykrywką; w 2026 r. jeden z popularnych przepisów na Instagramie."
+   }
+  },
+  {
+   "id": "kurczak-marry-me-z-makaronem",
+   "name": "Kurczak „marry me” w kremowym sosie pomidorowym z makaronem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "mieso",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "kurczak",
+    "makaron",
+    "kremowy sos"
+   ],
+   "ingredients": [
+    {
+     "id": "filet_drobiowy",
+     "qty": 300,
+     "amount": "300 g",
+     "optional": false
+    },
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g, np. penne",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 150,
+     "amount": "150 ml śmietanki 30% albo 18%",
+     "optional": false
+    },
+    {
+     "id": "koncentrat",
+     "qty": 40,
+     "amount": "2 czubate łyżki (ok. 40 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 50,
+     "amount": "50 g, drobno starty",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 80,
+     "amount": "garść (ok. 80 g)",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "oregano",
+    "chili",
+    "woda"
+   ],
+   "steps": [
+    "Nastaw osoloną wodę na makaron. Kurczaka przekrój na cienkie kotlety i oprósz solą, pieprzem i papryką.",
+    "Na patelni rozgrzej łyżkę oleju i smaż kurczaka po 4–5 minut z każdej strony, aż będzie złocisty i upieczony w środku. Odłóż na talerz.",
+    "Ugotuj makaron według opakowania, odlewając pół szklanki wody z gotowania.",
+    "Na tę samą patelnię wrzuć posiekany czosnek i koncentrat, smaż minutę. Dodaj oregano i szczyptę chili.",
+    "Wlej śmietankę i 100 ml wody z makaronu, gotuj 3 minuty, a potem wmieszaj ser (i szpinak), aż sos będzie gładki.",
+    "Włóż kurczaka z powrotem do sosu na 2 minuty, dodaj makaron i wymieszaj. Kurczaka pokrój dopiero na talerzu."
+   ],
+   "tip": "Jeśli sos za bardzo zgęstnieje, dolej łyżkę wody z gotowania makaronu.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Kurczak w kremowym sosie z pomidorami i serem, którego nazwa wzięła się z żartu, że po takim obiedzie pada pytanie o rękę; wciąż popularny na TikToku w 2026 r."
+   }
+  },
+  {
+   "id": "grzanki-z-karmelizowana-cebula-i-serem",
+   "name": "Grzanki z karmelizowaną cebulą i serem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "wege",
+    "grzanki",
+    "cebula",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "4 kromki (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 300,
+     "amount": "3 cebule (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 100,
+     "amount": "100 g, w plastrach albo starty",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 20,
+     "amount": "1 łyżka (20 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "cukier",
+    "ocet",
+    "majeranek",
+    "woda"
+   ],
+   "steps": [
+    "Pokrój cebulę w cienkie półplasterki.",
+    "Na patelni rozgrzej łyżkę oleju z masłem, wrzuć cebulę i szczyptę soli. Duś na małym ogniu pod przykryciem 5 minut, aż zmięknie.",
+    "Zdejmij przykrywkę, dodaj łyżeczkę cukru i smaż 12–15 minut, często mieszając, aż cebula będzie złotobrązowa. Gdy zacznie przywierać, dolej łyżkę wody.",
+    "Dodaj kilka kropli octu, szczyptę majeranku i pieprz, wymieszaj i przełóż cebulę do miseczki.",
+    "Na tej samej patelni podpiecz kromki chleba z jednej strony, odwróć je i nałóż cebulę oraz ser.",
+    "Przykryj patelnię i podgrzewaj na małym ogniu 3–4 minuty, aż ser się roztopi, a spód będzie chrupiący."
+   ],
+   "tip": "Zrób od razu podwójną porcję cebuli: w słoiku w lodówce postoi 3 dni i przyda się do kanapek, makaronu albo burgerów.",
+   "trend": {
+    "src": "Instagram",
+    "year": 2026,
+    "what": "Grzanka z cebulą duszoną do słodkości i roztopionym serem to w 2026 r. jeden z chętnie powtarzanych przepisów na Instagramie; smakuje jak zupa cebulowa w wersji kanapki."
+   }
+  },
+  {
+   "id": "slona-deska-na-kolacje",
+   "name": "Słona deska na kolację z jajkami, serem i ogórkami kiszonymi",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "wege",
+    "szybkie",
+    "przekąski",
+    "bez smażenia"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 100,
+     "amount": "100 g, w kostce",
+     "optional": false
+    },
+    {
+     "id": "ogorki_kiszone",
+     "qty": 200,
+     "amount": "3 ogórki (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 160,
+     "amount": "4 kromki (ok. 160 g)",
+     "optional": false
+    },
+    {
+     "id": "twarog",
+     "qty": 125,
+     "amount": "½ kostki (125 g), na pastę",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor albo garść koktajlowych",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "musztarda",
+    "papryka mielona",
+    "woda"
+   ],
+   "steps": [
+    "Włóż jajka do garnka, zalej zimną wodą i zagotuj. Gotuj 9 minut od zawrzenia.",
+    "Przelej jajka zimną wodą i zostaw na 2 minuty, wtedy łatwiej się obiorą.",
+    "W tym czasie rozgnieć twaróg z łyżeczką musztardy, solą, pieprzem i papryką na pastę.",
+    "Pokrój ser w kostkę, ogórki w ćwiartki wzdłuż, a pomidora w cząstki.",
+    "Obierz jajka, przekrój na połówki i posyp szczyptą soli i papryki.",
+    "Ułóż wszystko na dużej desce albo talerzu razem z pieczywem i pastą — każdy składa sobie kanapki sam."
+   ],
+   "tip": "Na deskę pasują też resztki z lodówki: pół papryki, marchewka w słupkach albo ser z innych dań.",
+   "trend": {
+    "src": "TikTok",
+    "year": 2026,
+    "what": "Talerz słonych przekąsek zamiast gotowanej kolacji (znany jako „girl dinner”) wrócił w 2026 r. pod hasłem „savoury-maxxing”; u nas w wersji z jajkami i pastą twarogową."
+   }
   }
  ]
 }

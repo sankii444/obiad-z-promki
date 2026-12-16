@@ -185,6 +185,25 @@ def test_matcher():
         "Paluszki krabowe": "surimi",
         "Surimi w kształcie krewetek w oleju VICI": None,
         "Sałatka z paluszkami krabowymi": None,
+        # trendy z TikToka: bataty, ramen z masłem orzechowym
+        "Bataty": "bataty",
+        "Batat luz": "bataty",
+        "Słodkie ziemniaki": "bataty",
+        "Frytki z batatów mrożone": None,
+        "Chipsy z batatów": None,
+        "Masło orzechowe kremowe": "maslo_orzechowe",
+        "Masło orzechowe crunchy Lubella": "maslo_orzechowe",
+        "Krem z orzeszków ziemnych 100%": "maslo_orzechowe",
+        "Krem czekoladowo-orzechowy": None,
+        "Baton z masłem orzechowym": None,
+        "Zupy błyskawiczne Vifon": "makaron_instant",
+        "Zupa błyskawiczna o smaku kurczaka Ko-Lee": "makaron_instant",
+        "Zupka chińska łagodna": "makaron_instant",
+        "Makaron instant Oyakata": "makaron_instant",
+        "Zupa barszcz czerwony instant Winiary": None,
+        "Gorący kubek zupa błyskawiczna pomidorowa": None,
+        "Zupa pomidorowa z makaronem": None,
+        "Danie kurczak klasyczny Oyakata": None,
     }
     for name, want in cases.items():
         assert M.match(name)[0] == want, (name, M.match(name))

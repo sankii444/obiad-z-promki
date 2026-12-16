@@ -285,6 +285,27 @@ Kalmary z airfryera z kuskusem i sosem jogurtowym | obiad, kolacja | sprzęt: ai
 Krewetki w maśle czosnkowym z mikrofalówki, z pieczywem | kolacja | szybkie | sprzęt: mikrofalówka
 Ryż z krewetkami i groszkiem z mikrofalówki | obiad, kolacja | sprzęt: mikrofalówka
 Kuskus z owocami morza i pomidorami z mikrofalówki | obiad, kolacja | szybkie | sprzęt: mikrofalówka i wrzątek z czajnika
+---
+Tacos z serka wiejskiego z jajkiem sadzonym i pomidorem (trend z TikToka: serek wiejski wymieszany z jajkiem i zapieczony na cienkie placki jak tortille, na nich jajko sadzone i pomidor) | sniadanie, kolacja | wege | sprzęt: piekarnik lub airfryer (placki) i kuchenka (jajka)
+Batat zapiekany z serem i kiełbasą (trend z TikToka „teacher's lunch”: miękki batat przekrojony wzdłuż, na nim plastry sera żółtego i podsmażona kiełbasa) | obiad, kolacja | sprzęt: mikrofalówka (batat ok. 8–10 minut) lub piekarnik
+Zupa lazania z mięsem mielonym (trend z TikToka: lazania jako zupa — mięso mielone, passata, łamany makaron, na wierzch łyżka twarogu z mozzarellą) | obiad | sprzęt: kuchenka
+Kremowa zupa pomidorowa z tortellini i szpinakiem (trend z TikToka: zupa z tortellini) | obiad | wege | sprzęt: kuchenka
+Białe chili z kurczakiem, fasolą i kukurydzą, z pieczywem (trend z TikToka „white chicken chili”: biała fasola, kurczak, kremowe od serka topionego) | obiad | sprzęt: kuchenka
+Ramen z masłem orzechowym i jajkiem (trend z TikToka: makaron z zupek chińskich w sosie z masła orzechowego, sosu sojowego, czosnku i chili) | obiad, kolacja | wege | szybkie | sprzęt: kuchenka (jajko), makaron z wrzątku z czajnika
+Smash burger tacos (trend z TikToka: cienki placek mięsa mielonego rozgnieciony na tortilli na patelni, plaster sera, ogórki kiszone, sos burgerowy z majonezu i ketchupu) | obiad, kolacja | sprzęt: kuchenka
+---
+Gęsta sałatka z fasoli i ciecierzycy z fetą (trend z TikToka „dense bean salad”: dużo fasoli i ciecierzycy, warzywa w drobnej kostce, feta, winegret; mało liści) | obiad, kolacja | wege | sprzęt: bez gotowania
+Pieczone steki z kapusty z ziemniakami i sosem czosnkowym (trend „cabbage-core”: grube plastry kapusty pieczone do zrumienienia brzegów, z czosnkiem i serem) | obiad | wege | sprzęt: piekarnik lub airfryer
+Chrupiące gniecione ziemniaki z boczkiem, serem i sosem czosnkowym (trend z TikToka „smashed potatoes”: ugotowane ziemniaki rozgniecione i zapieczone na chrupko) | obiad, kolacja | sprzęt: kuchenka (gotowanie ziemniaków) i piekarnik lub airfryer
+Kurczak z fetą i ostrym miodem, z ryżem (trend z TikToka „hot honey feta chicken”: kurczak pieczony z kostką fety i pomidorami, polany miodem z chili) | obiad | sprzęt: kuchenka (ryż) i piekarnik lub airfryer
+Makaron z pieczoną fetą i pomidorami (trend z TikToka „baked feta pasta”: cała kostka fety pieczona z pomidorami i czosnkiem, rozgnieciona i wymieszana z makaronem) | obiad, kolacja | wege | sprzęt: kuchenka (makaron) i piekarnik lub airfryer
+Jajka sadzone na peście z fetą, na grzankach (trend z TikToka „pesto eggs”: jajka smażone na łyżce pesto zamiast tłuszczu) | sniadanie, kolacja | wege | szybkie | sprzęt: kuchenka
+Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym (trend z TikToka: seafood boil w ostrych przyprawach w stylu cajun) | obiad | sprzęt: kuchenka
+---
+Pizza z chleba i jajek na patelni (trend z Instagrama „egg bread pan pizza”: kromki chleba na patelni zalane roztrzepanymi jajkami, na wierzch ser i pomidor, pod przykryciem) | sniadanie, kolacja | wege | szybkie | sprzęt: kuchenka
+Kurczak „marry me” w kremowym sosie pomidorowym z makaronem (trend z TikToka: kurczak w sosie śmietanowym z pomidorami i serem; zamiast suszonych pomidorów koncentrat) | obiad | sprzęt: kuchenka
+Grzanki z karmelizowaną cebulą i serem (trend z Instagrama „caramelised onion toast”: cebula duszona do słodyczy, na pieczywie zapieczona z serem pod przykryciem) | kolacja | wege | sprzęt: kuchenka
+Słona deska na kolację: jajka, ser, ogórki kiszone i pieczywo (trend z TikToka: słony talerz przekąsek zamiast gotowania, tzw. „girl dinner”) | kolacja | wege | szybkie | sprzęt: kuchenka (jajka na twardo)
 """
 
 SCHEMA_HINT = """{

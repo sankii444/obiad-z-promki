@@ -14,7 +14,7 @@ import unicodedata
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REC = ROOT / "app" / "data" / "recipes.json"
-RECIPES_VERSION = 3  # jak RECIPES_VERSION w app/app.js (3: dieta „morze” — dania z owocami morza)
+RECIPES_VERSION = 4  # jak RECIPES_VERSION w app/app.js (3: dieta „morze”; 4: trend — dania z TikToka i Instagrama)
 ING = json.loads((ROOT / "app" / "data" / "ingredients.json").read_text(encoding="utf-8"))
 ITEMS = {i["id"]: i for i in ING["items"]}
 
@@ -27,6 +27,23 @@ ARTIFACT_RX = re.compile(r"na liście|z listy składników|spoza listy|nie ma na
 # opis ilości musi mówić, jaka to kasza — i zgadzać się ze składnikiem, bo od niego zależy promocja
 KASZA_RX = {"kasza_gryczana": r"gryczan", "kasza_jeczmienna": r"jęczmien|pęczak", "kasza_jaglana": r"jaglan",
             "kuskus": r"kuskus", "bulgur": r"bulgur"}
+# trend = danie z trendów w mediach społecznościowych: skąd (app.js TREND_FROM), z którego roku i jedno-dwa zdania
+# własnymi słowami, czym jest trend (aplikacja pokazuje to w opisie dania)
+TREND_SRC = {"TikTok", "Instagram", "TikTok i Instagram"}
+
+
+def check_trend(t):
+    if not isinstance(t, dict) or set(t) != {"src", "year", "what"}:
+        return [f"trend {t!r}"]
+    p = []
+    if t["src"] not in TREND_SRC:
+        p.append(f"trend: źródło {t['src']!r}")
+    if not isinstance(t["year"], int) or not 2020 <= t["year"] <= 2030:
+        p.append(f"trend: rok {t['year']!r}")
+    what = str(t["what"]).strip()
+    if not 40 <= len(what) <= 300 or not what.endswith("."):
+        p.append(f"trend: opis ({len(what)} znaków, musi kończyć się kropką)")
+    return p
 
 
 def check_equipment(r):
@@ -86,7 +103,9 @@ def check(recipes):
         if not (3 <= len(r.get("steps", [])) <= 10):
             p.append(f"kroków {len(r.get('steps', []))}")
         p += check_equipment(r)
-        texts = [*r.get("steps", []), r.get("tip", ""), *r.get("alt", {}).values()]
+        if "trend" in r:
+            p += check_trend(r["trend"])
+        texts = [*r.get("steps", []), r.get("tip", ""), *r.get("alt", {}).values(), r.get("trend", {}).get("what", "")]
         if any(ARTIFACT_RX.search(t or "") for t in texts):
             p.append("tekst o liście składników (notatka modelu)")
         if "emoji" in r:
@@ -151,7 +170,8 @@ def main():
     for rid, p in probs:
         print("PROBLEM", rid, "->", "; ".join(p))
     costs = sorted(cost(r) / 2 for r in recipes)
-    print(f"{len(recipes)} przepisów, problemów: {len(probs)}; koszt porcji (ceny bazowe): min {costs[0]:.2f} / mediana {costs[len(costs)//2]:.2f} / max {costs[-1]:.2f} zł")
+    print(f"{len(recipes)} przepisów (z trendów: {sum('trend' in r for r in recipes)}), problemów: {len(probs)}; "
+          f"koszt porcji (ceny bazowe): min {costs[0]:.2f} / mediana {costs[len(costs)//2]:.2f} / max {costs[-1]:.2f} zł")
 
 
 if __name__ == "__main__":

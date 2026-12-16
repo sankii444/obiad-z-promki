@@ -212,6 +212,13 @@ main { padding: 0 14px; }
 .note .i { width: 17px; height: 17px; margin-top: 1px; color: var(--muted); }
 .note.need { background: var(--warn-soft); }
 .note.need .i { color: var(--warn); }
+/* dania z trendów (TikTok, Instagram): znacznik w wierszu, notka w opisie, przełącznik w Przepisach */
+.note.trend { background: var(--brand-soft); }
+.note.trend .i { color: var(--link); }
+.meal-row .mm .tr { display: inline-flex; align-items: center; gap: 3px; color: var(--link); font-weight: 650; }
+.quick { margin: -4px 0 14px; }
+.quick .chip { font-weight: 600; }
+.quick .chip .i { width: 15px; height: 15px; }
 .cost-line { margin-top: 14px; }
 .meal-body > .muted.small { margin: 8px 0 0; }
 .meal-body .ing, .meal-body .steps li { background: var(--bg); box-shadow: none; }

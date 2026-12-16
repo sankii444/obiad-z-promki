@@ -94,7 +94,10 @@ class IngredientMatcher:
         for it in ingredients:
             kws = [(compile_kw(k), len(norm(k.replace("*", "")))) for k in it.get("kw", [])]
             nots = [compile_kw(k) for k in it.get("not", [])]
-            self.items.append((it, [k for k in kws if k[0]], [n for n in nots if n]))
+            # nazwy, które dla tego składnika są produktem, choć wyglądają jak gotowe danie (READY_MEALS):
+            # „Zupy błyskawiczne Vifon” to makaron instant
+            oks = [compile_kw(k) for k in it.get("ready_ok", [])]
+            self.items.append((it, [k for k in kws if k[0]], [n for n in nots if n], [o for o in oks if o]))
         self.stop = [rx for rx in map(compile_kw, READY_MEALS) if rx]
 
     def match(self, name: str) -> tuple[str | None, int]:
@@ -105,11 +108,12 @@ class IngredientMatcher:
         Słowa z nadzienia lub smaku (head_end) się nie liczą: "Uszka z kapustą" to nie kapusta.
         """
         text = norm(name)
-        if any(rx.search(text) for rx in self.stop):
-            return None, 0
+        ready = any(rx.search(text) for rx in self.stop)
         end = head_end(text)
         best, best_key = None, None
-        for it, kws, nots in self.items:
+        for it, kws, nots, oks in self.items:
+            if ready and not any(o.search(text) for o in oks):
+                continue
             hits = [(m.start(), -ln) for rx, ln in kws for m in [rx.search(text)] if m and m.start() < end]
             if not hits or any(n.search(text) for n in nots):
                 continue
@@ -121,4 +125,4 @@ class IngredientMatcher:
     def mentions_any(self, text: str) -> bool:
         """Czy tekst strony w ogóle wspomina któryś składnik (filtr stron przed modelem)."""
         t = norm(text)
-        return any(rx.search(t) for _, kws, _ in self.items for rx, _ in kws)
+        return any(rx.search(t) for _, kws, *_ in self.items for rx, _ in kws)

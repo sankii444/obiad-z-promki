@@ -26,7 +26,22 @@ const base = { start: "2026-12-15", today: "2026-12-15", servings: 2, maxTime: 6
 test("wersja API taka sama w engine.js, planner.js i danych przepisów", () => {
   assert.equal(API, 10);
   assert.equal(E.API, 10);
-  assert.equal(recipesData.version, 3);
+  assert.equal(recipesData.version, 4);
+  const app = readFileSync(new URL("../app/app.js", import.meta.url), "utf8");
+  assert.equal(Number(app.match(/const RECIPES_VERSION = (\d+);/)[1]), recipesData.version, "app.js czyta tę wersję przepisów");
+});
+
+test("dania z trendów (TikTok, Instagram): źródło, rok i opis; plan może je wybrać", () => {
+  const trends = recipes.filter((r) => r.trend);
+  assert.ok(trends.length >= 18, `trendów: ${trends.length}`);
+  for (const r of trends) {
+    assert.ok(["TikTok", "Instagram", "TikTok i Instagram"].includes(r.trend.src), r.id);
+    assert.ok(Number.isInteger(r.trend.year) && r.trend.what.length >= 40 && r.trend.what.endsWith("."), r.id);
+  }
+  // z pełnym sprzętem dania z trendów pasują do planu jak każde inne (bez dodatkowej premii w rankingu)
+  const plan = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment: ["kuchenka", "piekarnik", "mikrofalowka", "airfryer"] });
+  assert.equal(plan.slots.length, 21);
+  assert.ok(plan.slots.every((s) => s.recipe), "każdy posiłek ma danie");
 });
 
 test("sprzęt, dieta i filtry", () => {
