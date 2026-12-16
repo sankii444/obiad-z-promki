@@ -24,8 +24,8 @@ const rec = (id, items, o = {}) => ({
 const base = { start: "2026-12-15", today: "2026-12-15", servings: 2, maxTime: 60, seed: 1, stores: ["lidl", "biedronka"] };
 
 test("wersja API taka sama w engine.js, planner.js i danych przepisów", () => {
-  assert.equal(API, 8);
-  assert.equal(E.API, 8);
+  assert.equal(API, 9);
+  assert.equal(E.API, 9);
   assert.equal(recipesData.version, 2);
 });
 
@@ -172,6 +172,40 @@ test("dwa dania z soczewicy nie trafiają na ten sam dzień, gdy jest wybór", (
   const plan = planMeals(rs, ings, [], { ...base, days: 1, meals: ["obiad", "kolacja"] });
   const kinds = plan.slots.map((s) => dishKind(s.recipe).protein);
   assert.ok(!(kinds[0] === "straczki" && kinds[1] === "straczki"), plan.slots.map((s) => s.recipe.id).join(","));
+});
+
+test("promocja „przy zakupie 3 szt.”: plan kupuje tyle sztuk, ile zjedzą posiłki", () => {
+  const ings = [{ id: "j", name: "Jogurt", cat: "nabial", unit: "g", pack: { qty: 400, price: 4 } }];
+  const tri = offer({ ingredient: "j", name: "Jogurt Krasula", price: 0.8, price_per: "szt", package: "200 g", pack_qty: 200,
+    min_qty: 3, regular_price: 1.2, unit_price: 0.004, mechanic: "przy zakupie 3 szt." });
+  const plan = (grams) => planMeals(grams.map((g, i) => rec(`r${i}`, [["j", g]])), ings, [tri], { ...base, days: grams.length, meals: ["obiad"] });
+  // jeden posiłek ze 100 g: 1 sztuka po cenie regularnej (1,20 zł), a nie trzy w promocji (2,40 zł)
+  const one = plan([100]);
+  assert.equal(one.shopping.length, 1);
+  assert.ok(one.shopping[0].deal.offer.single);
+  assert.deepEqual([one.shopping[0].packs, one.shopping[0].pay, one.shopping[0].store], [1, 1.2, "lidl"]);
+  assert.equal(one.totals.till, 1.2);
+  assert.equal(one.totals.promoCount, 0);
+  assert.ok(Math.abs(one.totals.saved) < 1e-9);
+  assert.ok(one.slots[0].lines[0].deal.offer.single, "przepis pokazuje ten sam zakup co lista");
+  // dwa posiłki po 100 g: jedna sztuka na oba (drugi bierze resztę z lodówki)
+  const two = plan([100, 100]);
+  assert.deepEqual([two.shopping.length, two.shopping[0].packs, two.totals.till], [1, 1, 1.2]);
+  assert.equal(two.slots[1].lines[0].pantry, 100);
+  // trzy posiłki po 200 g: promocja się opłaca, zjesz wszystkie trzy
+  const three = plan([200, 200, 200]);
+  assert.equal(three.shopping.length, 1);
+  assert.ok(!three.shopping[0].deal.offer.single);
+  assert.deepEqual([three.shopping[0].packs, three.totals.promoCount], [3, 3]);
+  assert.ok(Math.abs(three.totals.till - 2.4) < 1e-9);
+  // trzy sztuki na pierwszy dzień i jedna na drugi, kupione na jednym wyjściu: cztery w cenie promocyjnej
+  const four = plan([600, 100]);
+  assert.equal(four.trips.length, 1);
+  assert.equal(four.shopping.length, 1);
+  assert.ok(!four.shopping[0].deal.offer.single);
+  assert.equal(four.shopping[0].packs, 4);
+  assert.ok(Math.abs(four.totals.till - 3.2) < 1e-9, String(four.totals.till));
+  assert.deepEqual(four.shopping[0].uses, ["2026-12-15|obiad", "2026-12-16|obiad"]);
 });
 
 test("sklep z małą oszczędnością wypada z planu", () => {

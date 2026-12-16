@@ -2,7 +2,7 @@
 // Czyste funkcje bez DOM — testy: node --test tests/engine.test.mjs
 
 /** Wersja zestawu plików (jak w planner.js i app.js): inna = telefon podał z pamięci stary plik. */
-export const API = 8;
+export const API = 9;
 
 export const STORES = {
   biedronka: { name: "Biedronka", color: "#E2231A" },
@@ -47,6 +47,7 @@ export function offersForDate(offers, date, { stores = null, withApps = true } =
 /**
  * Indeks: składnik -> sklep -> najlepsza oferta (najniższa cena jednostkowa), a w all wszystkie oferty tego sklepu
  * tańsze niż zwykle: przy małej ilości w przepisie mniejsze opakowanie bywa lepsze niż najtańszy kilogram (pickDeal).
+ * Promocja „przy zakupie N szt.” ma w all także zakup 1 sztuki po cenie regularnej z gazetki (singleOf).
  */
 export function indexOffers(offers, ingredients) {
   const idx = new Map();
@@ -60,11 +61,14 @@ export function indexOffers(offers, ingredients) {
     let byStore = idx.get(o.ingredient);
     if (!byStore) idx.set(o.ingredient, (byStore = new Map()));
     const d = { offer: o, unit };
+    const one = singleOf(o, ing);
+    if (one) [d.one, one.of] = [one, d]; // planer sięga po nią, gdy sztuki z promocji zostają nietknięte (withSingles)
+    const ds = one && one.unit < base * 0.98 ? [d, one] : [d];
     const cur = byStore.get(o.store);
-    if (!cur) byStore.set(o.store, { ...d, all: [d] });
+    if (!cur) byStore.set(o.store, { ...d, all: ds });
     else {
-      cur.all.push(d);
-      if (unit < cur.unit) Object.assign(cur, d);
+      cur.all.push(...ds);
+      if (unit < cur.unit) byStore.set(o.store, { ...d, all: cur.all });
     }
   }
   return idx;
@@ -94,6 +98,27 @@ export function purchase(qty, ing, o = null) {
   let packs = pack ? Math.max(1, Math.ceil(qty / pack - (piece ? 0.25 : 0.05))) : null;
   if (packs && o?.min_qty > 1) packs = Math.max(packs, o.min_qty); // "przy zakupie 3 szt."
   return { pack, packs, buy: packs ? packs * pack : qty, piece };
+}
+
+/**
+ * Ten sam produkt co promocja „przy zakupie N szt.”, ale 1 sztuka po cenie regularnej z gazetki: do jednego dania
+ * jeden jogurt za 1,03 zł bywa lepszy niż trzy za 2,37 zł (dla przepisu wybiera pickDeal, licząc resztki; planer
+ * dopiero po ułożeniu planu, gdy sztuki z promocji nie są potrzebne). To nie promocja: regularUnit daje zero
+ * oszczędności, a offer.single opisuje promocję („0,79 zł dopiero przy 3 szt.”).
+ */
+function singleOf(o, ing) {
+  if (!(o.min_qty > 1) || o.unit_price == null || !(o.price > 0) || !(o.regular_price > o.price)) return null;
+  const unit = o.unit_price * (o.regular_price / o.price);
+  // to samo opakowanie co w promocji (purchase), tylko bez warunku liczby sztuk
+  const pack = /^(kg|l)$/.test(o.price_per || "") ? o.pack_qty : o.pack_qty || packFromPrice(o) || (ing.loose ? 500 : ing.pack.qty);
+  return {
+    unit,
+    offer: {
+      ...o, id: `${o.id}~1`, price: o.regular_price, unit_price: unit, regular_price: null, discount: null, min_qty: 1,
+      mechanic: null, factor: null, requires: null, estimated: false, days: null, pack_qty: pack ?? null, promo: false,
+      single: { price: o.price, min_qty: o.min_qty, mechanic: o.mechanic || null, requires: o.requires || null },
+    },
+  };
 }
 
 /**
@@ -144,6 +169,7 @@ export function offerUnitPrice(o, ing) {
 export function regularUnit(deal, base) {
   const o = deal.offer;
   const unit = Math.min(deal.unit, base);
+  if (o.single) return unit; // 1 sztuka po cenie regularnej (singleOf): nic nie oszczędzasz
   if (o.unit_price != null && o.price > 0 && o.regular_price != null) {
     return Math.min(base, Math.max(unit, unit * (o.regular_price / o.price)));
   }
@@ -177,7 +203,7 @@ export function priceRecipe(recipe, ingredients, idx, { store = "mix", servings 
     total += cost;
     baseTotal += qty * regular;
     if (deal) {
-      promoCount++;
+      if (!deal.offer.single) promoCount++;
       usedStores.add(deal.offer.store);
     }
   }

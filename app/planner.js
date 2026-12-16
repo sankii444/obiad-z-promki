@@ -6,7 +6,7 @@
 import * as E from "./engine.js";
 
 /** Wersja zestawu plików: engine.js, planner.js, app.js, index.html i styles.css muszą mieć tę samą. */
-export const API = 8;
+export const API = 9;
 
 export const MEALS = ["sniadanie", "obiad", "kolacja"];
 export const MEAL_NAMES = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };
@@ -22,10 +22,13 @@ export const EQUIPMENT_NAMES = { kuchenka: "kuchenka", piekarnik: "piekarnik", m
  *   białko w kolejnych dniach — kary sumują się, więc piąty makaron w tygodniu przegrywa nawet z droższym daniem;
  *   sameDay: ta sama baza (poza pieczywem) albo białko tego samego dnia — prawie zakaz (dal i krem z soczewicy);
  * - quickBreakfast: śniadanie w dzień roboczy, kara za minutę ponad 15;
- * - sklep, w którym plan oszczędza mniej niż max(minStoreSaving, minStoreShare × koszt planu), wypada.
+ * - sklep, w którym plan oszczędza mniej niż max(minStoreSaving, minStoreShare × koszt planu), wypada;
+ * - spare: sztuki z promocji „przy zakupie N szt.”, których plan nie zje, są warte tyle × (1 − WASTE) ich ceny
+ *   (może zjesz je później, a może nie) — gdy to za mało, plan kupuje tylko potrzebne sztuki (withSingles).
  */
 export const PLAN = {
   leftover: 1.0, reuse: 0.85, cash: 0.15, similar: 3.5, base: 2.6, protein: 1.2, sameDay: 6, quickBreakfast: 0.12, minStoreSaving: 4, minStoreShare: 0.04,
+  spare: 0.5,
 };
 
 /** Jaka część resztek po planie to realna strata: mięso i pieczywo szybko się psują, kasza i puszki poczekają. */
@@ -144,7 +147,9 @@ function pickDeal(cands, qty, ing) {
 
 function pickFrom(idx, id, qty, ing) {
   const byStore = idx.get(id);
-  return byStore ? pickDeal([...byStore.values()].flatMap((e) => e.all || [e]), qty, ing) : null;
+  // bez sztuk po cenie regularnej (engine.js, singleOf): przy układaniu planu nie wiadomo, czy resztę promocji
+  // zjedzą kolejne posiłki — o tym decyduje withSingles, gdy plan jest gotowy
+  return byStore ? pickDeal([...byStore.values()].flatMap((e) => e.all || [e]).filter((d) => !d.offer.single), qty, ing) : null;
 }
 
 function addLot(pantry, id, lot) {
@@ -200,11 +205,15 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
     const fromPantry = qty - Math.max(0, left);
     let buy = null;
     if (left > 1e-9) {
-      const d = pickFrom(idx, item.id, left, ing);
+      // withSingles: zamiast promocji na N sztuk tyle, ile zjedzą ten i późniejsze posiłki (1 sztuka po cenie
+      // regularnej z gazetki albo zwykłe opakowanie, sg.one = null)
+      const sg = slotKey ? ctx.singles?.get(`${slotKey}|${item.id}`) : null;
+      const d = sg ? sg.one : pickFrom(idx, item.id, left, ing);
+      const target = sg ? Math.max(left, sg.qty) : left;
       const unit = d ? Math.min(d.unit, base) : base;
       const reg = d ? E.regularUnit(d, base) : base;
-      const p = E.purchase(left, ing, d?.offer || null);
-      const pay = payFor(p, ing, d, left, unit, base);
+      const p = E.purchase(target, ing, d?.offer || null);
+      const pay = payFor(p, ing, d, target, unit, base);
       const extra = Math.max(0, p.buy - left);
       const lotUnit = p.buy > 0 ? pay / p.buy : unit;
       lineCost += left * unit;
@@ -230,7 +239,7 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
       }
     }
     if (deal) {
-      promoCount++;
+      if (!deal.offer.single) promoCount++; // 1 sztuka po cenie regularnej (engine.js, singleOf) to nie promocja
       stores.add(deal.offer.store);
     }
     cost += lineCost;
@@ -334,7 +343,7 @@ function pick(s, pool, chosen, pantry, ctx, o) {
 function runPlan(recipes, ingredients, offers, o, slots, stores) {
   const cache = new Map();
   const ctx = {
-    ingredients, servings: o.servings, start: o.start,
+    ingredients, servings: o.servings, start: o.start, singles: o.singles || null,
     idxFor(date) {
       if (!cache.has(date)) cache.set(date, E.indexOffers(E.offersForDate(offers, date, { stores, withApps: o.withApps }), ingredients));
       return cache.get(date);
@@ -353,7 +362,8 @@ function runPlan(recipes, ingredients, offers, o, slots, stores) {
   const pantry = new Map();
   const out = [];
   for (const s of slots) {
-    const r = chosen.get(s.key) || pick(s, pools[s.meal], chosen, pantry, ctx, o);
+    // lock: dania gotowego planu, gdy withSingles liczy tylko inne zakupy
+    const r = o.lock?.get(s.key) || chosen.get(s.key) || pick(s, pools[s.meal], chosen, pantry, ctx, o);
     if (r) chosen.set(s.key, r);
     const priced = r ? priceSlot(r, s.date, ctx, pantry, true, s.key) : { lines: [], purchases: [] };
     out.push({ ...s, recipe: r || null, kept: fixedKeys.has(s.key), past: s.date < o.today, ...priced });
@@ -405,7 +415,60 @@ export function planMeals(recipes, ingredientsList, offers, opts) {
     stores = stores.filter((s) => s !== weak);
     res = runPlan(recipes, ingredients, offers, o, slots, stores);
   }
-  return summarize(res, o);
+  return summarize(withSingles(res, recipes, ingredients, offers, o, slots), o);
+}
+
+/**
+ * Promocja „przy zakupie N szt.” opłaca się, gdy zjesz te sztuki. Plan układamy z promocjami (jogurt z trójpaku
+ * często trafia do kolejnych śniadań), a gotowy plan sprawdzamy: ile z każdego takiego zakupu zjadły ten i późniejsze
+ * posiłki. Gdy sztuki ponad potrzebę zostają, liczymy te same dania jeszcze raz z zakupem tylko potrzebnych sztuk —
+ * po cenie regularnej z gazetki (engine.js, singleOf) albo w zwykłym opakowaniu — jeśli przy kasie wychodzi taniej
+ * niż promocja pomniejszona o wartość zbędnych sztuk (PLAN.spare). Wynik bierzemy tylko wtedy, gdy kwota spada.
+ */
+function withSingles(res, recipes, ingredients, offers, o, slots) {
+  const kept = new Map(); // zakup -> ile z niego zostało po planie (zepsute też, bo nikt ich nie zjadł)
+  for (const lots of res.pantry.values()) for (const lot of lots) kept.set(lot.purchase, (kept.get(lot.purchase) || 0) + lot.qty);
+  const promoStores = new Set(); // sklepy, do których i tak idziesz po promocje
+  const cands = [];
+  for (const s of res.slots) {
+    if (!s.recipe || s.past) continue;
+    for (const p of s.purchases) {
+      if (!p.deal) continue;
+      const alts = p.deal.offer.min_qty > 1 && p.packs ? cheaperThan(p, kept.get(p) || 0) : [];
+      if (alts.length) cands.push({ key: `${s.key}|${p.ing.id}`, alts });
+      else promoStores.add(p.deal.offer.store);
+    }
+  }
+  const singles = new Map();
+  for (const { key, alts } of cands) {
+    // sklep tylko po sztuki w cenie regularnej to zbędne wyjście, gdy po promocje idziesz do innych
+    const a = alts.find((x) => !x.one || !promoStores.size || promoStores.has(x.one.offer.store));
+    if (a) singles.set(key, a);
+  }
+  if (!singles.size) return res;
+  const lock = new Map(res.slots.filter((s) => s.recipe).map((s) => [s.key, s.recipe]));
+  const alt = runPlan(recipes, ingredients, offers, { ...o, lock, singles }, slots, res.stores);
+  const till = (r) => r.slots.reduce((t, s) => t + (s.recipe && !s.past ? s.till : 0), 0);
+  return till(alt) < till(res) - 0.005 ? alt : res;
+}
+
+/**
+ * Zamiast zakupu p (promocja na N sztuk, po planie zostało z niego leftAfter) tyle, ile zjadły posiłki: 1 sztuka
+ * po cenie regularnej (deal.one) albo zwykłe opakowanie (one = null). Tylko tańsze przy kasie niż promocja
+ * pomniejszona o wartość zbędnych sztuk; najpierw największy zysk. [{ one, qty, gain }]
+ */
+function cheaperThan(p, leftAfter) {
+  const ing = p.ing, base = E.basePrice(ing);
+  const need = Math.max(p.qty, p.buyQty - leftAfter); // ten posiłek i późniejsze z tego zakupu
+  const out = [];
+  for (const a of p.deal.one ? [p.deal.one, null] : [null]) {
+    const unit = a ? Math.min(a.unit, base) : base;
+    const q = E.purchase(need, ing, a?.offer || null);
+    const spare = Math.max(0, p.buyQty - q.buy) * unit * (1 - waste(ing)) * PLAN.spare;
+    const gain = p.pay - spare - payFor(q, ing, a, need, unit, base);
+    if (gain > 0.005) out.push({ one: a, qty: need, gain });
+  }
+  return out.sort((x, y) => y.gain - x.gain);
 }
 
 /**
@@ -434,21 +497,34 @@ function summarize(res, o) {
   }
   const tripDays = shoppingTrips(buys);
   for (const b of buys) b.src.trip = b.trip; // resztki: trwałość od prawdziwego dnia zakupu
-  // ten sam składnik z tej samej oferty na tym samym wyjściu to jedna pozycja
+  // ten sam składnik z tej samej oferty na tym samym wyjściu to jedna pozycja; sztuka bez promocji (withSingles)
+  // razem z promocją, z której pochodzi (engine.js: deal.one.of)
   const lines = new Map();
   for (const p of buys) {
-    const key = `${p.ing.id}|${p.deal?.offer.id || "-"}|${p.trip}`;
+    const one = !!p.deal?.offer.single;
+    const key = `${p.ing.id}|${(one ? p.deal.of || p.deal : p.deal)?.offer.id || "-"}|${p.trip}`;
     let l = lines.get(key);
     if (!l) {
-      l = { key, ing: p.ing, deal: p.deal, store: p.deal?.offer.store || null, trip: p.trip, pack: p.pack, piece: p.piece, packs: 0, buyQty: 0, qty: 0, pay: 0, uses: [] };
+      l = { key, ing: p.ing, deal: p.deal, store: p.deal?.offer.store || null, trip: p.trip, pack: p.pack, piece: p.piece, packs: 0, buyQty: 0, qty: 0, pay: 0, uses: [], onePacks: 0 };
       lines.set(key, l);
-    }
+    } else if (l.deal?.offer.single && !one) l.deal = p.deal;
+    if (one) l.onePacks += p.packs || 0;
     l.packs += p.packs || 0;
     l.buyQty += p.buyQty;
     l.qty += p.qty;
     l.pay += p.pay;
     if (!l.uses.includes(p.slot)) l.uses.push(p.slot);
     if (l.pack !== p.pack) l.pack = null; // różne opakowania tej samej oferty: pokażemy samą ilość
+  }
+  // „przy zakupie N szt.”: gdy na jednym wyjściu i tak bierzesz N sztuk (promocja i sztuki do innych posiłków),
+  // każda kosztuje tyle co w promocji — 3 śmietany za 4,77 zł zamiast 2 w promocji i 1 bez za 5,17 zł
+  for (const l of lines.values()) {
+    const multi = l.onePacks ? (l.deal.offer.single ? l.deal.of : l.deal) : null;
+    delete l.onePacks;
+    const o = multi?.offer;
+    if (!o || l.packs < o.min_qty || !l.pack || l.piece || o.price == null || /^(kg|l)$/.test(o.price_per || "")) continue;
+    l.deal = multi;
+    l.pay = l.packs * o.price;
   }
   const shopping = [...lines.values()].sort((a, b) =>
     byIso(a.trip, b.trip) || (a.store || "~").localeCompare(b.store || "~") || a.ing.cat.localeCompare(b.ing.cat) ||

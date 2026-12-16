@@ -215,6 +215,40 @@ test("duże opakowanie albo „przy zakupie 6 szt.” przegrywa, gdy przepis pot
   assert.ok(Math.abs(fil.pay - fil.line.cost) < 1e-9);
 });
 
+test("promocja „przy zakupie 3 szt.”: do małej ilości 1 sztuka po cenie regularnej, ale to nie promocja", () => {
+  const tri = offer({ store: "dino", ingredient: "jogurt_naturalny", name: "Jogurt naturalny Krasula", price: 0.79, price_per: "szt",
+    package: "200 g", pack_qty: 200, min_qty: 3, regular_price: 1.03, unit_price: 0.79 / 200, mechanic: "przy zakupie 3 szt.",
+    requires: "karta Moje Dino" });
+  const idx = indexOffers([tri], ING);
+  const all = idx.get("jogurt_naturalny").get("dino").all;
+  const one = all.find((d) => d.offer.single);
+  assert.equal(all.length, 2);
+  assert.equal(all[0].one, one, "promocja zna swój wariant 1 sztuki (planer)");
+  assert.equal(one.of, all[0], "a wariant swoją promocję (lista zakupów łączy je na jednym wyjściu)");
+  assert.deepEqual([one.offer.price, one.offer.min_qty, one.offer.regular_price, one.offer.requires], [1.03, 1, null, null]);
+  assert.deepEqual(one.offer.single, { price: 0.79, min_qty: 3, mechanic: "przy zakupie 3 szt.", requires: "karta Moje Dino" });
+  assert.notEqual(one.offer.id, tri.id);
+  const r = (qty) => ({ id: "t", servings: 2, ingredients: [{ id: "jogurt_naturalny", qty }] });
+  // 100 g: jeden jogurt za 1,03 zł zamiast trzech za 2,37 zł (resztki nabiału szybko się psują)
+  const p = priceRecipe(r(100), ING, idx);
+  assert.ok(p.lines[0].deal.offer.single);
+  assert.equal(p.promoCount, 0);
+  assert.ok(Math.abs(p.saved) < 1e-9, "cena regularna to żadna oszczędność");
+  assert.deepEqual(p.stores, ["dino"]);
+  const [s] = shoppingList(p);
+  assert.deepEqual([s.packs, s.pay, s.store], [1, 1.03, "dino"]);
+  // 400 g i 600 g: promocja (przy 400 g trzeci jogurt prawie za darmo)
+  for (const qty of [400, 600]) {
+    const pq = priceRecipe(r(qty), ING, idx);
+    assert.ok(!pq.lines[0].deal.offer.single, `${qty} g`);
+    assert.equal(pq.promoCount, 1);
+    assert.equal(shoppingList(pq)[0].packs, 3);
+  }
+  // bez ceny regularnej z gazetki albo bez warunku liczby sztuk nie ma wariantu 1 sztuki
+  assert.equal(indexOffers([{ ...tri, regular_price: null }], ING).get("jogurt_naturalny").get("dino").all.length, 1);
+  assert.equal(indexOffers([{ ...tri, min_qty: 1 }], ING).get("jogurt_naturalny").get("dino").all.length, 1);
+});
+
 test("validOn obsługuje wyliczone dni (tylko w środy)", () => {
   const o = { valid_from: "2026-12-02", valid_to: "2026-12-09", days: ["2026-12-02", "2026-12-09"] };
   assert.equal(validOn(o, "2026-12-02"), true);

@@ -695,11 +695,53 @@ Prośba: „Tak, odczytuj” (na pytanie, czy odczytywać z obrazków gazetek Di
 - Lekcja: `sed -i` w Git Bash zdjął CR z całego `config.json` (CRLF), a `grep -c $'\r'` w Git Bash CR nie widzi —
   końce linii sprawdzać i zmieniać Pythonem (bajty).
 
+## 2026-12-16 — zakup 1 sztuki zamiast promocji na N sztuk
+
+Prośba: „Tak, licz” (na pytanie, czy liczyć w planie zakup 1 sztuki po cenie regularnej, gdy promocja wymaga kilku).
+Dzienna aktualizacja o 9:30 przeszła już z warunkami Dino (32 z 32 stron, 98 ofert, 110 wywołań flash-lite
+razem z innymi sklepami, commit 5d7000f); wszystkie liczby niżej na tych ofertach (1750).
+
+- `engine.js` `singleOf`: dla oferty z `min_qty` > 1, ceną jednostkową i `regular_price` > ceny — ta sama oferta
+  po cenie regularnej, bez warunku (`id` z „~1”, `single` = cena i N promocji do opisu, to samo opakowanie).
+  `indexOffers` dokłada ją do `all` (gdy tańsza niż cena orientacyjna) i jako `deal.one` (z `one.of` z powrotem).
+  `regularUnit` = 0 oszczędności, `priceRecipe` i planer nie liczą jej jako promocji. Przepis liczony osobno
+  (Przepisy) wybiera ją w `pickDeal`: 171 z 466 wycen (233 przepisy × 2 dni), przy kasie średnio −1,59 zł, koszt dania
+  +0,09 zł (np. 1 karton mleka 3,29 zł zamiast 6 × 1,99 zł, brokuł 4,99 zł zamiast 2 × 3,90 zł).
+- Pierwsza próba — 1 sztuka jako zwykły kandydat także w planerze — wyszła gorzej: przy tych samych daniach kasa
+  +2,98 ± 0,14 zł na plan (1000 planów). Planer wybiera zachłannie, posiłek po posiłku: brał 1 jogurt do
+  pierwszej owsianki, a potem dokupował kolejne, zamiast zjeść trójpak. W planerze 1 sztuki więc nie ma przy
+  wyborze (`pickFrom` ją pomija).
+- `planner.js` `withSingles` (po odrzuceniu słabych sklepów): dla każdego zakupu z promocji na N sztuk liczy, ile
+  zjadły ten i późniejsze posiłki (to, co zostało w zapasie po planie, nie jest potrzebne). `cheaperThan`: 1 sztuka
+  po cenie regularnej albo zwykłe opakowanie w tej ilości, jeśli przy kasie taniej niż promocja minus wartość
+  zbędnych sztuk = ilość × cena × (1 − `WASTE`) × `PLAN.spare` (0,5: może zjesz później, może nie). Sztuka w sklepie,
+  do którego nie idziesz po żadną promocję, gdy po promocje idziesz do innych → tylko zwykłe opakowanie. Potem
+  te same dania (`lock`) liczy od nowa (`singles` w `priceSlot`: tyle, ile trzeba z późniejszymi posiłkami) i bierze
+  wynik tylko, gdy kwota przy kasie spada.
+- `summarize`: sztuka bez promocji i promocja tej samej oferty na jednym wyjściu to jedna pozycja; od N sztuk każda
+  po cenie promocyjnej (3 śmietany za 4,77 zł zamiast 2 w promocji i 1 bez za 5,17 zł). Bez tego 85 z 918 sztuk
+  trafiało na to samo wyjście co promocja.
+- 1000 planów, te same dania: kasa −1,31 ± 0,05 zł (105,63 → 104,32 zł), trwałe resztki −1,73 zł, psujące się
+  +0,12 zł (otwarte opakowanie zamiast zamkniętej sztuki), koszt dań +0,34 zł, promocji w planie −1,3, wyjścia bez
+  zmian. Nowa wersja od zera: dania te same co przed zmianą (200/200), 110 z 200 planów taniej, żaden drożej.
+  Promocja zostaje, gdy dodatkowa sztuka jest tania i poczeka (trzecie ciasto francuskie za 0,29 zł, druga puszka
+  kukurydzy za 0,99 zł, bulgur); znika przy nabiale, gdy plan nie zje reszty (jogurt, śmietana, mozzarella).
+- Aplikacja: znaczki „bez promocji” i „0,79 zł dopiero przy 3 szt.” na liście zakupów i w opisie dania (ramka
+  `.promo.single` szara zamiast zielonej), w tekście listy „(bez promocji, 0,79 zł dopiero przy 3 szt., do 22.12)”.
+  API 9 (engine, planner, app, `data-v`, `--api`, `sw.js` `ozp-v9`), bo silnik oddaje nowe pola, które czyta app.js.
+- Podgląd (plan z 16.12 na 7 dni): jogurt 3 × 200 g na niedzielę i wtorek, we wtorek brakujące 100 g z 1 sztuki
+  za 1,03 zł zamiast drugiego trójpaku; ciasto 3 × 300 g zostaje (piątek i poniedziałek zjadają 800 g), śmietana
+  2 × 200 ml cała zjedzona. Przepisy: łosoś z brokułem 20,27 zł przy kasie zamiast 23,08 zł. Konsola czysta.
+- Testy: node 27 (silnik: wariant 1 sztuki, 100/400/600 g; planer: 1, 2 i 3 posiłki, 4 sztuki na jednym wyjściu),
+  pytest 47, przepisy 0 problemów. Porównania liczyły tymczasowe skrypty spoza repozytorium (stara wersja z
+  `git show HEAD:app/...` obok nowej; plany starej wersji z daniami przypiętymi przez `fixed` rozdzielają efekt
+  zakupów od wyboru dań).
+
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
-- Planer: gdy promocja wymaga N sztuk, a przepis potrzebuje mniej (ciasto francuskie 3 × 300 g na jedną kolację),
-  porównać z zakupem 1 sztuki po cenie regularnej — Dino, Biedronka i Lidl ją podają.
+- Planer: opis dania, którego sztuka bez promocji trafiła na wyjście z promocją tej oferty, pokazuje cenę
+  1 sztuki (lista zakupów już liczy cenę promocyjną) — drobna różnica w koszcie dania.
 - Dino: strony bez oznaczonych produktów (ok. 10%) nie mają danych — można by je czytać modelem jak Biedronkę.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,

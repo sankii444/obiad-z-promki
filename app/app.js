@@ -7,7 +7,7 @@
 import * as E from "./engine.js";
 import * as P from "./planner.js";
 
-const API = 8;
+const API = 9;
 const RECIPES_VERSION = 2;
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -375,6 +375,11 @@ function offerPriceText(o) {
 }
 
 function offerConditions(o) {
+  // 1 sztuka po cenie regularnej zamiast promocji „przy zakupie N szt.” (engine.js, singleOf): dlaczego bez promocji
+  if (o.single) {
+    const per = o.price_per === "kg" ? "/kg" : o.price_per === "l" ? "/l" : "";
+    return [{ t: "bez promocji" }, { t: `${E.fmtPLN(o.single.price)}${per} dopiero przy ${o.single.min_qty} szt.` }];
+  }
   const c = [];
   // "-33%" czy "-15 zł" to już widać w cenie i znaczku rabatu; pokazujemy tylko warunki typu "1+1", "przy zakupie 2"
   const plain = /^[\s−–-]*\d+(?:[.,]\d+)?\s*(?:%|zł)\s*$/i.test(o.mechanic || "");
@@ -389,7 +394,7 @@ function offerConditions(o) {
 const condTags = (conds) => conds.map((c) => `<span class="tag ${c.app ? "app" : ""}">${c.app ? icon("key") : ""}${c.t}</span>`).join("");
 
 function promoBoxHTML(o) {
-  return `<div class="promo">${storeDot(o.store)}<span>${esc(o.name)}${o.brand && !o.name.includes(o.brand) ? " " + esc(o.brand) : ""}</span>
+  return `<div class="promo${o.single ? " single" : ""}">${storeDot(o.store)}<span>${esc(o.name)}${o.brand && !o.name.includes(o.brand) ? " " + esc(o.brand) : ""}</span>
     <span>${offerPriceText(o)}${o.regular_price ? ` <s>${E.fmtPLN(o.regular_price)}</s>` : ""}${o.discount ? ` <span class="tag hot">−${o.discount}%</span>` : ""}</span>
     ${condTags(offerConditions(o))}<span class="muted">${validText(o, true)}</span>
     ${o.url ? `<a class="link" href="${esc(o.url)}" target="_blank" rel="noopener">gazetka ↗</a>` : ""}</div>`;
@@ -583,7 +588,7 @@ function recipeShoppingText(it) {
       else if (!(l.ing.unit === "szt" && x.pack === 1)) line += ` (kup ${x.packs} × ${E.fmtQty(x.pack, l.ing.unit)})`;
       else if (x.packs > Math.ceil(l.qty - 0.05)) line += ` (kup ${x.packs} szt.)`;
     }
-    if (o) line += `\n   ↳ promocja: ${offerLine(o)}`;
+    if (o) line += `\n   ↳ ${o.single ? "" : "promocja: "}${offerLine(o)}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(line);
   }
@@ -598,7 +603,8 @@ function offerLine(o) {
   const price = o.price != null
     ? `${E.fmtPLN(o.price)}${o.price_per === "kg" ? "/kg" : o.price_per === "l" ? "/l" : o.package ? ` za ${o.package}` : ""}`
     : o.mechanic || "promocja";
-  const extra = [o.min_qty > 1 ? `przy zakupie ${o.min_qty} szt.` : "", E.requiresApp(o) ? o.requires : "", validText(o, true)].filter(Boolean);
+  const single = o.single ? `bez promocji, ${E.fmtPLN(o.single.price)}${o.price_per === "kg" ? "/kg" : o.price_per === "l" ? "/l" : ""} dopiero przy ${o.single.min_qty} szt.` : "";
+  const extra = [single, o.min_qty > 1 ? `przy zakupie ${o.min_qty} szt.` : "", E.requiresApp(o) ? o.requires : "", validText(o, true)].filter(Boolean);
   const brand = o.brand && !o.name.toLowerCase().includes(o.brand.toLowerCase()) ? ` ${o.brand}` : "";
   return `${o.name}${brand} — ${price} (${extra.join(", ")})`;
 }

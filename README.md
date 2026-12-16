@@ -47,7 +47,9 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    kasza i puszki 15%, mięso i ryby 25%, nabiał i warzywa 30%, pieczywo 50%), więc 6 litrów mleka do 100 ml sosu
    przegrywa ze zwykłym kartonem, a 30 jajek za cenę 15 wygrywa z dziesiątką. Gdy gazetka nie podaje gramatury,
    opakowanie liczymy z ceny i ceny jednostkowej (14,99 zł po 0,75 zł = 20 jaj), a „Mega Paka”, XXL, „porcja
-   rodzinna” i mięso pakowane próżniowo w cenie za kilogram to co najmniej 1 kg.
+   rodzinna” i mięso pakowane próżniowo w cenie za kilogram to co najmniej 1 kg. Promocja „przy zakupie N szt.”
+   z ceną regularną z gazetki ma też wariant 1 sztuki po tej cenie (`singleOf`): do 100 g jogurtu jeden kubek za
+   1,03 zł wygrywa z trzema za 2,37 zł. Taki zakup nie liczy się jako promocja ani oszczędność.
 6. **Plan** (`app/planner.js`): dzień po dniu wybiera danie na każdy posiłek spośród przepisów pasujących do
    ustawień (posiłek, dieta, sprzęt, czas) i prowadzi zapas: resztki z wcześniejszych zakupów (pół twarogu, druga
    puszka pomidorów) idą do kolejnych posiłków, dopóki są dobre (`KEEP_DAYS` po otwarciu: mięso 2 dni, ryby 1,
@@ -55,6 +57,13 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    zapas − nowe resztki (ważone tym, jak szybko się psują, `WASTE`) − gotówka przy kasie − kara za podobieństwo
    (ta sama baza: makaron, ryż, zupa…; to samo białko; podobna nazwa; najmocniej tego samego dnia) − długie śniadanie
    w dzień roboczy (wagi w `PLAN`). Sklep, który daje za małą oszczędność (poniżej 4 zł i 4% kosztu), wypada z planu.
+   Gotowy plan sprawdza zakupy „przy zakupie N szt.” (`withSingles`): gdy sztuki ponad potrzebę zostają nietknięte,
+   te same dania liczy jeszcze raz z zakupem tylko potrzebnych sztuk — po cenie regularnej z gazetki albo w zwykłym
+   opakowaniu — jeśli przy kasie wychodzi taniej niż promocja pomniejszona o wartość zbędnych sztuk (połowa ich
+   ceny × (1 − `WASTE`), `PLAN.spare`). Trzecie ciasto francuskie za 0,29 zł zostaje, trzy jogurty do jednej
+   owsianki już nie. Przy układaniu planu wariantu 1 sztuki nie ma: jogurt z trójpaku często idzie na kolejne
+   śniadania, a wybór 1 sztuki przy pierwszym posiłku podnosił kwotę o 3 zł na plan. Sztuki tej samej oferty na
+   jednym wyjściu to jedna pozycja: od N sztuk każda w cenie promocyjnej.
    Zakupy dzieli na wyjścia: każdy zakup ma okno od najwcześniejszego dnia (świeżość aż do ostatniego posiłku z tą
    resztą, początek promocji, dziś) do dnia posiłku, a wyjść jest najmniej, ile się da (świeża ryba na piątek =
    osobne wyjście w czwartek albo piątek).
@@ -63,7 +72,9 @@ W aplikacji są cztery zakładki. **Plan**: zielona karta z kwotą przy kasie za
 i dniami zakupów oraz przyciskami „Lista zakupów” i „Nowy plan”; pod nią dni z posiłkami — same nazwy dań, a po
 dotknięciu opis: czas, poziom, sprzęt (z zamiennikiem, gdy nie masz np. piekarnika), koszt, składniki z promocjami
 i dopiskiem „z zapasu”, kroki do odhaczania, wskazówka, „Inny przepis” i „Udostępnij”. Lista zakupów jest
-podzielona na wyjścia i sklepy, pozycje się odhacza, na dole „z szafki” i co zostanie po planie. Plan i odhaczone
+podzielona na wyjścia i sklepy, pozycje się odhacza, na dole „z szafki” i co zostanie po planie. Zakup 1 sztuki
+zamiast promocji ma szare znaczki „bez promocji” i „0,79 zł dopiero przy 3 szt.” (w opisie dania szara ramka
+zamiast zielonej). Plan i odhaczone
 pozycje zostają w telefonie (`localStorage` `ozp-plan-v1`): zmiana sklepów, porcji czy aplikacji tylko przelicza
 ceny, inna zmiana ustawień zachowuje pasujące dania, a plan, który się skończył, losuje się od nowa. **Przepisy**:
 ranking na wybrany dzień z wyszukiwarką (po nazwie, składnikach, posiłku, diecie i sprzęcie, z odmianą końcówek),
