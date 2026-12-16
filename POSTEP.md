@@ -757,6 +757,7 @@ razem z innymi sklepami, commit 5d7000f); wszystkie liczby niżej na tych oferta
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
 - Silnik: „1+1 gratis”, „drugi 50% taniej” `E.purchase` liczy jak „od N sztuk”: 3 sztuki przy „1+1 gratis” to
   1,5 ceny regularnej, a w sklepie 2 (czwarta gratis) — zaokrąglać do pełnych par albo resztę po cenie regularnej.
+  Na razie bez skutków: 1000 planów z 16.12 miało 1262 pozycje takich promocji, wszystkie w pełnych parach/zestawach.
 - Dino: strony bez oznaczonych produktów (ok. 10%) nie mają danych — można by je czytać modelem jak Biedronkę.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
