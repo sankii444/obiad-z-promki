@@ -864,6 +864,37 @@ Prośba: „wyszukuj trendy jedzeniowe na TikToku lub Instagramie i je dodawaj�
   w nawiasie; potem poprawka skryptem z polem `trend`, `check_recipes.py --merge`, test planów
   (scratchpad `trendy/plany_trendy.mjs`, `trendy/ceny_trendy.mjs`).
 
+## 2026-12-16 (noc) — nowe trendy co 2 tygodnie
+
+- **Zadanie cykliczne** w aplikacji Claude (Zaplanowane): `obiad-z-promki-trendy`.
+  - Kiedy: 1. i 15. dnia miesiąca o 14:00; pierwsze uruchomienie 1.01.2027. Cron nie umie „co 14 dni”, więc
+    odstęp wynosi 13–17 dni.
+  - Tryb Auto.
+  - Działa, gdy aplikacja Claude jest otwarta. Spóźnione uruchomienie rusza po jej włączeniu (do 7 dni).
+  - Szuka trendów przez wyszukiwarkę i artykuły, dopisuje od 0 do 6 dań, a gdy kontrole przejdą, robi commit
+    i push. Raport po polsku i powiadomienie.
+  - Użytkownik zgodził się na to 16.12 („co 2 tygodnie”).
+- **Procedura** `tools/TRENDY.md`: zasady (źródła, uczciwy rok, co pasuje, bez deserów i napojów, bez
+  duplikatów, 0–6 dań, tylko dane, bez zmiany wersji) i kroki od `git status` do sprawdzenia na żywo. Jest też
+  wycofanie zmian, gdy kontrola nie przejdzie: codzienna aktualizacja ofert commituje `offers.json` z tego samego
+  katalogu, więc pół roboty nie może zostać w plikach.
+- **Rejestr** `tools/trendy_rejestr.md`: 18 dodanych dań i odrzuceni kandydaci z 16.12 (desery, napoje, odżywka
+  białkowa, nie-dania), a także odłożone (serek z dynią, pizza z serka wiejskiego, onion boil).
+- **Narzędzia** zamiast skryptów ze scratchpada:
+  - `tools/dopasuj_oferty.py <id...> [--write]` dopasowuje dzisiejsze oferty do nowych składników na miejscu.
+    Zapisuje tylko zmiany z tymi składnikami; inne różnice wypisuje. Dziś inne różnice to 3 oferty, które
+    pipeline liczył z tekstu ceny jednostkowej z gazetki, a tego tekstu nie ma w zapisanej ofercie. Format zapisu
+    jest bajt w bajt jak w `pipeline/run.py`.
+  - `tools/trendy_statystyki.mjs [N] [--ids a,b]`: plany hurtem z udziałem dań z trendów, puste posiłki,
+    posiłki≠lista, a do tego koszt każdego dania z trendów dziś i jego miejsce wśród dań tego posiłku.
+- **Wspólny kod**: `pipeline/offers.py` ma `ingredient_fields()` (składnik, cena za jednostkę, cena bazowa,
+  ilość w opakowaniu) i `is_promo()`. Używają ich `build_offer` i `dopasuj_oferty.py`, więc dopasowanie na miejscu
+  liczy się tak samo jak codzienne.
+- `check_recipes.py --merge` ostrzega („UWAGA”) przed literami spoza alfabetu łacińskiego w id nowych szkiców:
+  cyrylickie „е” w szkicu zamieniłoby „bialе-chili” na „bial-chili”.
+- Testy: pytest 47, node 33, check_recipes 278 / 0 problemów; `trendy_statystyki.mjs 350`: 0 pustych,
+  0 rozbieżności, 5,4% posiłków z trendów.
+
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.

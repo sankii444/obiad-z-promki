@@ -280,23 +280,10 @@ def offer_id(store: str, name: str, price, vf: dt.date) -> str:
     return f"{store}-{h}"
 
 
-def build_offer(raw: dict, *, store: str, leaflet, page, matcher, ingredients: dict) -> dict | None:
-    if raw.get("is_food") is False:
-        return None
-    name = (raw.get("name") or "").strip()
-    if not name:
-        return None
-    brand = (raw.get("brand") or "").strip() or None
-    full = f"{name} {brand}" if brand and norm(brand) not in norm(name) else name
-    price, reg, estimated = effective_price(raw)
-    mech = mechanic(raw.get("mechanic"))
-    min_qty = max(int(num(raw.get("min_qty")) or 1), mech["min_qty"] or 1)
-    days = explicit_days(raw.get("day_text"), leaflet.valid_from)
-    if days:
-        vf, vt = days[0], days[-1]
-    else:
-        vf, vt = resolve_dates(raw.get("day_text"), leaflet.valid_from, leaflet.valid_to)
-    ing_id, strength = matcher.match(full)
+def ingredient_fields(raw: dict, full: str, price, matcher, ingredients: dict):
+    """Składnik oferty i pola od niego zależne: (id, cena za jednostkę składnika, cena bazowa za jednostkę,
+    ilość w opakowaniu). Wspólne dla build_offer i tools/dopasuj_oferty.py (dopasowanie na miejscu)."""
+    ing_id, _ = matcher.match(full)
     upr = base = None
     if ing_id:
         base = ingredients[ing_id]["pack"]["price"] / ingredients[ing_id]["pack"]["qty"]
@@ -318,14 +305,38 @@ def build_offer(raw: dict, *, store: str, leaflet, page, matcher, ingredients: d
                 pack_qty = round(q / ing["piece"], 2) if ing.get("piece") else 1
             elif u == "szt" and ing["unit"] == "g" and ing.get("piece"):
                 pack_qty = q * ing["piece"]
+    return ing_id, upr, base, pack_qty
+
+
+def is_promo(discount, mech: dict, upr, base) -> bool:
+    """Czy to w ogóle promocja: gazetka Żabki "spożywcza" pokazuje też zwykłe ceny bez rabatu."""
+    return bool(discount or mech["factor"] or mech["second_for"] is not None or mech["minus"]
+                or (upr is not None and base and upr < 0.98 * base))
+
+
+def build_offer(raw: dict, *, store: str, leaflet, page, matcher, ingredients: dict) -> dict | None:
+    if raw.get("is_food") is False:
+        return None
+    name = (raw.get("name") or "").strip()
+    if not name:
+        return None
+    brand = (raw.get("brand") or "").strip() or None
+    full = f"{name} {brand}" if brand and norm(brand) not in norm(name) else name
+    price, reg, estimated = effective_price(raw)
+    mech = mechanic(raw.get("mechanic"))
+    min_qty = max(int(num(raw.get("min_qty")) or 1), mech["min_qty"] or 1)
+    days = explicit_days(raw.get("day_text"), leaflet.valid_from)
+    if days:
+        vf, vt = days[0], days[-1]
+    else:
+        vf, vt = resolve_dates(raw.get("day_text"), leaflet.valid_from, leaflet.valid_to)
+    ing_id, upr, base, pack_qty = ingredient_fields(raw, full, price, matcher, ingredients)
     discount = None
     if price and reg and reg > price:
         discount = round(100 * (1 - price / reg))
     elif mech["factor"] and not price:
         discount = round(100 * (1 - mech["factor"]))
-    # Czy to w ogóle promocja: gazetka Żabki "spożywcza" pokazuje też zwykłe ceny bez rabatu.
-    promo = bool(discount or mech["factor"] or mech["second_for"] is not None or mech["minus"]
-                 or (upr is not None and base and upr < 0.98 * base))
+    promo = is_promo(discount, mech, upr, base)
     return {
         "id": offer_id(store, full, price, vf),
         "store": store,

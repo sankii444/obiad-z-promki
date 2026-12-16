@@ -175,6 +175,18 @@ Podgląd aplikacji na komputerze:
 i otwórz http://127.0.0.1:8765. Na telefonie w tej samej sieci Wi-Fi działa podgląd po adresie IP komputera,
 ale instalacja jako aplikacja i tryb offline wymagają HTTPS (np. GitHub Pages).
 
+### Nowe dania z trendów
+
+Co około 2 tygodnie (1. i 15. dnia miesiąca o 14:00) zadanie w aplikacji Claude na tym komputerze szuka nowych
+trendów jedzeniowych z TikToka i Instagrama. Korzysta z wyszukiwarki i artykułów, a nie z samych serwisów.
+Dopisuje od 0 do 6 dań według procedury `tools/TRENDY.md` i publikuje je, gdy przejdą testy. Rozpatrzone
+trendy, dodane i odrzucone, są w `tools/trendy_rejestr.md`.
+
+```powershell
+.venv\Scripts\python tools\dopasuj_oferty.py bataty          # nowy składnik: dopasuj dzisiejsze oferty (podgląd; --write zapisuje)
+node tools\trendy_statystyki.mjs 700                        # dania z trendów w planach i ich dzisiejszy koszt
+```
+
 ## Testy
 
 ```powershell

@@ -141,9 +141,13 @@ def merge():
     added = 0
     for f in sorted((ROOT / "tools" / "drafts").glob("batch_*.json")):
         for r in json.loads(f.read_text(encoding="utf-8"))["recipes"]:
-            r["id"] = slug(r.get("id") or r["name"])
+            raw = r.get("id") or r["name"]
+            r["id"] = slug(raw)
             if r["id"] in seen:
                 continue
+            lost = sorted({c for c in raw if c.isalpha() and not slug(c)})
+            if lost:  # np. cyrylickie „е” w szkicu: slug by je zgubił („bialе-chili” -> „bial-chili”)
+                print(f"UWAGA {f.name}: w id {raw!r} są litery spoza alfabetu łacińskiego {lost} — popraw szkic")
             seen.add(r["id"])
             for x in r["ingredients"]:
                 x.setdefault("optional", False)
