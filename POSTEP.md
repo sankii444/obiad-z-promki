@@ -810,6 +810,12 @@ przepisy na obiad i kolację, „Owoce morza” w ustawieniach diety (obiady i k
   z surimi, wrap, krewetki w maśle, kuskus z mieszanką) i notka o 9 zwykłych. Konsola czysta.
 - Testy: node 32 (dieta „morze” na prawdziwych danych, mały wybór dań, mrożonki w zamrażarce, para krewetek na
   kilka dań, zakup na zapas przed końcem promocji), pytest 47, przepisy 260 / 0 problemów.
+- Na żywo (640ec3d, ok. 40 s po wysłaniu): `data-v` 10, `ozp-v10`, przepisy w wersji 3, „Owoce morza” w diecie;
+  plan na 3 dni: obiady i kolacje z krewetkami i paluszkami, zwykłe śniadania, 154,53 zł w Netto. Wtedy wyszło,
+  że dwa nowe dania mają w nazwie „z airfryera”, choć piekarnik jest zamiennikiem — przy samym piekarniku plan
+  pokazywał „Krewetki z airfryera”. Nowe nazwy (083412c, id bez zmian): „Krewetki czosnkowe z papryką
+  i bagietką”, „Pieczone kalmary z kuskusem i sosem jogurtowym”. Nazwa dania nie mówi o sprzęcie, który ma
+  zamiennik.
 
 ## Do zrobienia / pomysły
 
