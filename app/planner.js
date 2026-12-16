@@ -206,13 +206,14 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
     let buy = null;
     if (left > 1e-9) {
       // withSingles: zamiast promocji na N sztuk tyle, ile zjedzą ten i późniejsze posiłki (1 sztuka po cenie
-      // regularnej z gazetki albo zwykłe opakowanie, sg.one = null)
+      // regularnej z gazetki albo zwykłe opakowanie, sg.one = null); sg.addon: dokupka do tej promocji kupowanej
+      // na tym samym wyjściu, w jej cenie i bez warunku N sztuk
       const sg = slotKey ? ctx.singles?.get(`${slotKey}|${item.id}`) : null;
       const d = sg ? sg.one : pickFrom(idx, item.id, left, ing);
       const target = sg ? Math.max(left, sg.qty) : left;
       const unit = d ? Math.min(d.unit, base) : base;
       const reg = d ? E.regularUnit(d, base) : base;
-      const p = E.purchase(target, ing, d?.offer || null);
+      const p = E.purchase(target, ing, sg?.addon || d?.offer || null);
       const pay = payFor(p, ing, d, target, unit, base);
       const extra = Math.max(0, p.buy - left);
       const lotUnit = p.buy > 0 ? pay / p.buy : unit;
@@ -222,7 +223,7 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
       newLeft += extra * lotUnit * w;
       extraPay += extra * lotUnit;
       if (d) deal = d;
-      buy = { qty: left, pack: p.pack, packs: p.packs, piece: p.piece, buyQty: p.buy, pay, deal: d, extra };
+      buy = { qty: left, pack: p.pack, packs: p.packs, piece: p.piece, buyQty: p.buy, pay, deal: d, extra, addon: !!sg?.addon };
       if (commit) {
         const keep = keepDays(ing), sealedKeep = sealedDays(ing);
         const buyOn = buyDate(ctx.start, d?.offer, date, keep);
@@ -449,7 +450,51 @@ function withSingles(res, recipes, ingredients, offers, o, slots) {
   const lock = new Map(res.slots.filter((s) => s.recipe).map((s) => [s.key, s.recipe]));
   const alt = runPlan(recipes, ingredients, offers, { ...o, lock, singles }, slots, res.stores);
   const till = (r) => r.slots.reduce((t, s) => t + (s.recipe && !s.past ? s.till : 0), 0);
-  return till(alt) < till(res) - 0.005 ? alt : res;
+  if (!(till(alt) < till(res) - 0.005)) return res;
+  // sztuka na tym samym wyjściu co zakup tej promocji „przy zakupie N szt.”: razem i tak co najmniej N sztuk, więc
+  // dokupka w cenie promocji (przepis pokazuje promocję, a summarize łączy oba zakupy w jedną pozycję listy)
+  const add = twins(alt, o);
+  if (!add.size) return alt;
+  const more = new Map(singles);
+  for (const [key, a] of add) more.set(key, { ...singles.get(key), ...a });
+  const alt2 = runPlan(recipes, ingredients, offers, { ...o, lock, singles: more }, slots, res.stores);
+  return twins(alt2, o, true) && till(alt2) < till(alt) - 0.005 ? alt2 : alt;
+}
+
+/**
+ * Sztuki bez promocji (withSingles) kupione na tym samym wyjściu co ta sama promocja „przy zakupie N szt.”:
+ * klucz posiłek|składnik → { one: promocja, addon: jej oferta bez warunku N sztuk, w tym samym opakowaniu }.
+ * Cenę promocji od N sztuk wzwyż zakłada też E.purchase. Przy „1+1 gratis”, „drugi 50% taniej” (PER_GROUP)
+ * promocja obejmuje pełne pary i zestawy, więc trzecia sztuka zostaje osobną pozycją po cenie regularnej.
+ * Z check: czy każda dokupka nadal trafia na wyjście z zakupem promocji (inaczej jej cena nie obowiązuje).
+ */
+const PER_GROUP = /gratis|drug|grosz/i;
+function twins(r, o, check = false) {
+  const buys = [];
+  for (const s of r.slots) {
+    if (!s.recipe || s.past) continue;
+    for (const p of s.purchases) {
+      const lo = maxIso(p.need, o.today);
+      buys.push({ p, lo, hi: p.latest < lo ? lo : p.latest });
+    }
+  }
+  shoppingTrips(buys);
+  const multi = new Map(); // oferta|wyjście → zakup promocji (co najmniej N sztuk)
+  for (const { p, trip } of buys) {
+    if (p.deal && !p.deal.offer.single && !p.addon && p.deal.offer.min_qty > 1 && p.packs >= p.deal.offer.min_qty) {
+      multi.set(`${p.deal.offer.id}|${trip}`, p);
+    }
+  }
+  if (check) return buys.every(({ p, trip }) => !p.addon || multi.has(`${p.deal.offer.id}|${trip}`));
+  const out = new Map();
+  for (const { p, trip } of buys) {
+    const d = p.deal?.offer.single ? p.deal.of : null;
+    const t = d && multi.get(`${d.offer.id}|${trip}`);
+    if (!t || !t.pack || t.piece || d.offer.price == null || /^(kg|l)$/.test(d.offer.price_per || "") ||
+      PER_GROUP.test(d.offer.mechanic || "")) continue;
+    out.set(`${p.slot}|${p.ing.id}`, { one: d, addon: { ...d.offer, min_qty: 1, pack_qty: t.pack } });
+  }
+  return out;
 }
 
 /**
@@ -497,34 +542,21 @@ function summarize(res, o) {
   }
   const tripDays = shoppingTrips(buys);
   for (const b of buys) b.src.trip = b.trip; // resztki: trwałość od prawdziwego dnia zakupu
-  // ten sam składnik z tej samej oferty na tym samym wyjściu to jedna pozycja; sztuka bez promocji (withSingles)
-  // razem z promocją, z której pochodzi (engine.js: deal.one.of)
+  // ten sam składnik z tej samej oferty na tym samym wyjściu to jedna pozycja (także promocja i dokupka do niej)
   const lines = new Map();
   for (const p of buys) {
-    const one = !!p.deal?.offer.single;
-    const key = `${p.ing.id}|${(one ? p.deal.of || p.deal : p.deal)?.offer.id || "-"}|${p.trip}`;
+    const key = `${p.ing.id}|${p.deal?.offer.id || "-"}|${p.trip}`;
     let l = lines.get(key);
     if (!l) {
-      l = { key, ing: p.ing, deal: p.deal, store: p.deal?.offer.store || null, trip: p.trip, pack: p.pack, piece: p.piece, packs: 0, buyQty: 0, qty: 0, pay: 0, uses: [], onePacks: 0 };
+      l = { key, ing: p.ing, deal: p.deal, store: p.deal?.offer.store || null, trip: p.trip, pack: p.pack, piece: p.piece, packs: 0, buyQty: 0, qty: 0, pay: 0, uses: [] };
       lines.set(key, l);
-    } else if (l.deal?.offer.single && !one) l.deal = p.deal;
-    if (one) l.onePacks += p.packs || 0;
+    }
     l.packs += p.packs || 0;
     l.buyQty += p.buyQty;
     l.qty += p.qty;
     l.pay += p.pay;
     if (!l.uses.includes(p.slot)) l.uses.push(p.slot);
     if (l.pack !== p.pack) l.pack = null; // różne opakowania tej samej oferty: pokażemy samą ilość
-  }
-  // „przy zakupie N szt.”: gdy na jednym wyjściu i tak bierzesz N sztuk (promocja i sztuki do innych posiłków),
-  // każda kosztuje tyle co w promocji — 3 śmietany za 4,77 zł zamiast 2 w promocji i 1 bez za 5,17 zł
-  for (const l of lines.values()) {
-    const multi = l.onePacks ? (l.deal.offer.single ? l.deal.of : l.deal) : null;
-    delete l.onePacks;
-    const o = multi?.offer;
-    if (!o || l.packs < o.min_qty || !l.pack || l.piece || o.price == null || /^(kg|l)$/.test(o.price_per || "")) continue;
-    l.deal = multi;
-    l.pay = l.packs * o.price;
   }
   const shopping = [...lines.values()].sort((a, b) =>
     byIso(a.trip, b.trip) || (a.store || "~").localeCompare(b.store || "~") || a.ing.cat.localeCompare(b.ing.cat) ||

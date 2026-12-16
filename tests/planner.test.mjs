@@ -206,6 +206,25 @@ test("promocja „przy zakupie 3 szt.”: plan kupuje tyle sztuk, ile zjedzą po
   assert.equal(four.shopping[0].packs, 4);
   assert.ok(Math.abs(four.totals.till - 3.2) < 1e-9, String(four.totals.till));
   assert.deepEqual(four.shopping[0].uses, ["2026-12-15|obiad", "2026-12-16|obiad"]);
+  // przepis drugiego dnia pokazuje to samo co lista: promocję (dokupka 1 sztuki po 0,80 zł), nie cenę regularną
+  const line = four.slots[1].lines[0];
+  assert.ok(line.deal && !line.deal.offer.single && line.buy.addon);
+  assert.deepEqual([line.buy.packs, line.buy.pay], [1, 0.8]);
+  assert.ok(Math.abs(line.cost - 0.4) < 1e-9, String(line.cost));
+  assert.deepEqual([four.slots[1].promoCount, four.totals.promoCount], [1, 2]);
+  assert.ok(Math.abs(four.slots.reduce((t, s) => t + s.till, 0) - four.totals.till) < 1e-9, "posiłki i lista: ta sama kwota");
+});
+
+test("„drugi 50% taniej” obejmuje pary: trzecia sztuka na tym samym wyjściu kosztuje cenę regularną", () => {
+  const ings = [{ id: "j", name: "Jogurt", cat: "nabial", unit: "g", pack: { qty: 400, price: 4 } }];
+  const pair = offer({ ingredient: "j", name: "Jogurt Krasula", price: 0.9, price_per: "szt", package: "200 g", pack_qty: 200,
+    min_qty: 2, regular_price: 1.2, unit_price: 0.0045, mechanic: "drugi 50% taniej", factor: 0.75 });
+  const plan = planMeals([rec("r0", [["j", 400]]), rec("r1", [["j", 100]])], ings, [pair], { ...base, days: 2, meals: ["obiad"] });
+  // przy kasie: 1,20 + 0,60 za parę i 1,20 za trzecią sztukę, a nie 3 × 0,90 zł
+  assert.equal(plan.trips.length, 1);
+  assert.deepEqual(plan.shopping.map((l) => [l.packs, !!l.deal.offer.single]).sort(), [[1, true], [2, false]]);
+  assert.ok(Math.abs(plan.totals.till - 3) < 1e-9, String(plan.totals.till));
+  assert.ok(plan.slots[1].lines[0].deal.offer.single && !plan.slots[1].lines[0].buy.addon);
 });
 
 test("sklep z małą oszczędnością wypada z planu", () => {

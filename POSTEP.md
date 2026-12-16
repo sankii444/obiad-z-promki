@@ -718,11 +718,20 @@ razem z innymi sklepami, commit 5d7000f); wszystkie liczby niżej na tych oferta
   do którego nie idziesz po żadną promocję, gdy po promocje idziesz do innych → tylko zwykłe opakowanie. Potem
   te same dania (`lock`) liczy od nowa (`singles` w `priceSlot`: tyle, ile trzeba z późniejszymi posiłkami) i bierze
   wynik tylko, gdy kwota przy kasie spada.
-- `summarize`: sztuka bez promocji i promocja tej samej oferty na jednym wyjściu to jedna pozycja; od N sztuk każda
-  po cenie promocyjnej (3 śmietany za 4,77 zł zamiast 2 w promocji i 1 bez za 5,17 zł). Bez tego 85 z 918 sztuk
-  trafiało na to samo wyjście co promocja.
-- 1000 planów, te same dania: kasa −1,31 ± 0,05 zł (105,63 → 104,32 zł), trwałe resztki −1,73 zł, psujące się
-  +0,12 zł (otwarte opakowanie zamiast zamkniętej sztuki), koszt dań +0,34 zł, promocji w planie −1,3, wyjścia bez
+- Dokupka (`twins`): 85 z 918 sztuk bez promocji trafiało na to samo wyjście co zakup tej samej promocji (np. 2
+  śmietany w promocji w poniedziałek i 1 bez na wtorek, kupowane razem). Wtedy i tak bierzesz co najmniej N sztuk,
+  więc `withSingles` liczy plan trzeci raz z dokupką w cenie promocji (`sg.addon`: oferta bez warunku N sztuk,
+  w tym samym opakowaniu) i bierze go, gdy każda dokupka nadal jest na wyjściu z promocją. Lista łączy oba zakupy
+  w jedną pozycję (3 śmietany za 4,77 zł zamiast 3,18 + 1,99 zł), a przepis pokazuje promocję. Pierwsza wersja
+  (fd63d82) łączyła pozycje dopiero na liście, więc opis dania mówił „bez promocji”, a lista „w promocji”.
+- Tylko „przy zakupie N szt.” (cena od N sztuk wzwyż, jak w `E.purchase`). „1+1 gratis”, „drugi 50% taniej”,
+  „drugi za 1 zł”, „2+1 za grosz” (`PER_GROUP`) obejmują pełne pary i zestawy: trzecia mozzarella przy „drugi za
+  1 zł” kosztuje 2,99 zł, więc zostaje osobną pozycją (2 za 4,00 zł + 1 za 2,99 zł = tyle co w sklepie), a nie
+  3 × 2,00 zł, jak liczyło łączenie z fd63d82.
+- 1000 planów: 78 dokupek, 7 sztuk przy promocjach na pary osobno; w każdym planie przepisy zgadzają się z listą,
+  posiłki sumują się do kwoty przy kasie i żadna pozycja promocji nie ma mniej niż N sztuk; plan liczy się ok. 49 ms.
+- 1000 planów, te same dania: kasa −1,30 ± 0,05 zł (105,63 → 104,33 zł), trwałe resztki −1,73 zł, psujące się
+  +0,10 zł (otwarte opakowanie zamiast zamkniętej sztuki), koszt dań +0,32 zł, promocji w planie −1,2, wyjścia bez
   zmian. Nowa wersja od zera: dania te same co przed zmianą (200/200), 110 z 200 planów taniej, żaden drożej.
   Promocja zostaje, gdy dodatkowa sztuka jest tania i poczeka (trzecie ciasto francuskie za 0,29 zł, druga puszka
   kukurydzy za 0,99 zł, bulgur); znika przy nabiale, gdy plan nie zje reszty (jogurt, śmietana, mozzarella).
@@ -732,7 +741,13 @@ razem z innymi sklepami, commit 5d7000f); wszystkie liczby niżej na tych oferta
 - Podgląd (plan z 16.12 na 7 dni): jogurt 3 × 200 g na niedzielę i wtorek, we wtorek brakujące 100 g z 1 sztuki
   za 1,03 zł zamiast drugiego trójpaku; ciasto 3 × 300 g zostaje (piątek i poniedziałek zjadają 800 g), śmietana
   2 × 200 ml cała zjedzona. Przepisy: łosoś z brokułem 20,27 zł przy kasie zamiast 23,08 zł. Konsola czysta.
-- Testy: node 27 (silnik: wariant 1 sztuki, 100/400/600 g; planer: 1, 2 i 3 posiłki, 4 sztuki na jednym wyjściu),
+  Plan z dokupką (ziarno 9): „Śmietana 3 × 200 ml · na: pon obiad, wt obiad · 1,59 zł · przy zakupie 2 szt. ·
+  4,77 zł”; wtorkowa zapiekanka: 120 ml z zapasu i reszta z dokupki, zielona ramka „−20% przy zakupie 2 szt.”.
+  Na żywo (fd63d82, ok. 20 s po wysłaniu): `data-v` 9, `ozp-v9`, na liście mozzarella, jogurt i śmietana
+  „bez promocji”. W panelu przeglądarki Claude service worker na github.io się nie rejestruje (każdy plik, także
+  planner.js, ten sam błąd „unknown error when fetching the script”); lokalnie działa — to ograniczenie panelu.
+- Testy: node 28 (silnik: wariant 1 sztuki, 100/400/600 g; planer: 1, 2 i 3 posiłki, dokupka na tym samym wyjściu,
+  „drugi 50% taniej” z trzecią sztuką osobno),
   pytest 47, przepisy 0 problemów. Porównania liczyły tymczasowe skrypty spoza repozytorium (stara wersja z
   `git show HEAD:app/...` obok nowej; plany starej wersji z daniami przypiętymi przez `fixed` rozdzielają efekt
   zakupów od wyboru dań).
@@ -740,8 +755,8 @@ razem z innymi sklepami, commit 5d7000f); wszystkie liczby niżej na tych oferta
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
-- Planer: opis dania, którego sztuka bez promocji trafiła na wyjście z promocją tej oferty, pokazuje cenę
-  1 sztuki (lista zakupów już liczy cenę promocyjną) — drobna różnica w koszcie dania.
+- Silnik: „1+1 gratis”, „drugi 50% taniej” `E.purchase` liczy jak „od N sztuk”: 3 sztuki przy „1+1 gratis” to
+  1,5 ceny regularnej, a w sklepie 2 (czwarta gratis) — zaokrąglać do pełnych par albo resztę po cenie regularnej.
 - Dino: strony bez oznaczonych produktów (ok. 10%) nie mają danych — można by je czytać modelem jak Biedronkę.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,

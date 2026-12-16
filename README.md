@@ -62,8 +62,10 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    opakowaniu — jeśli przy kasie wychodzi taniej niż promocja pomniejszona o wartość zbędnych sztuk (połowa ich
    ceny × (1 − `WASTE`), `PLAN.spare`). Trzecie ciasto francuskie za 0,29 zł zostaje, trzy jogurty do jednej
    owsianki już nie. Przy układaniu planu wariantu 1 sztuki nie ma: jogurt z trójpaku często idzie na kolejne
-   śniadania, a wybór 1 sztuki przy pierwszym posiłku podnosił kwotę o 3 zł na plan. Sztuki tej samej oferty na
-   jednym wyjściu to jedna pozycja: od N sztuk każda w cenie promocyjnej.
+   śniadania, a wybór 1 sztuki przy pierwszym posiłku podnosił kwotę o 3 zł na plan. Sztuka kupowana na tym samym
+   wyjściu co ta promocja to dokupka w cenie promocji (`twins`: razem i tak co najmniej N sztuk, jedna pozycja
+   listy, przepis pokazuje promocję) — ale nie przy „1+1 gratis” czy „drugi 50% taniej” (`PER_GROUP`), które
+   obejmują pełne pary i zestawy: tam trzecia sztuka zostaje osobno po cenie regularnej.
    Zakupy dzieli na wyjścia: każdy zakup ma okno od najwcześniejszego dnia (świeżość aż do ostatniego posiłku z tą
    resztą, początek promocji, dziś) do dnia posiłku, a wyjść jest najmniej, ile się da (świeża ryba na piątek =
    osobne wyjście w czwartek albo piątek).
