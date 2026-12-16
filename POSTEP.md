@@ -817,6 +817,53 @@ przepisy na obiad i kolację, „Owoce morza” w ustawieniach diety (obiady i k
   i bagietką”, „Pieczone kalmary z kuskusem i sosem jogurtowym”. Nazwa dania nie mówi o sprzęcie, który ma
   zamiennik.
 
+## 2026-12-16 (późny wieczór) — dania z trendów TikToka i Instagrama
+
+Prośba: „wyszukuj trendy jedzeniowe na TikToku lub Instagramie i je dodawaj”. Commit d3d65d7.
+
+- **Skąd trendy.** Bez czytania TikToka i Instagrama wprost (logowanie, ochrona przed botami): wyszukiwarka
+  i artykuły z zestawieniami z 2026 r. — Canadian Grocer (05.02 i 28.05.2026), tracker buzzabout.ai (wzrosty
+  wyszukiwań do 09.10.2026), YPulse 20.10.2026 (prognoza Whole Foods na 2027), Chowhound, Kitchen Divas (święta
+  2026), Curly Tales 01.07.2026 (Instagram), AOL („cabbage-core”), Wikipedia „TikTok food trends” (seafood boil
+  2025). Desery, napoje i dania restauracyjne pominięte; zostały dania na obiad, kolację lub śniadanie.
+- **18 przepisów** (szkice batch 39–41 przez OmniRoute `auto`, potem pełna poprawka ręczna skryptem
+  scratchpad `trendy/popraw_trendy.py`, który nadpisuje szkice): tacos z serka wiejskiego, batat z serem
+  i kiełbasą (mikrofalówka pierwsza, piekarnik/airfryer w `alt`), zupa lazania, kremowa zupa z tortellini,
+  białe chili z kurczakiem, ramen z masłem orzechowym, smash burger tacos, gęsta sałatka z fasoli
+  i ciecierzycy, steki z kapusty, chrupiące gniecione ziemniaki, kurczak z fetą i ostrym miodem, makaron
+  z pieczoną fetą, jajka na peście, seafood boil (dieta „morze”, 200 g krewetek jak w innych daniach), pizza
+  z chleba i jajek, kurczak „marry me”, grzanki z karmelizowaną cebulą, słona deska na kolację.
+  Błędy szkiców: nieistniejący składnik „pomidor”, cyrylickie „е” w id białego chili (slug by je zgubił),
+  ½ cytryny jako 1 szt., ramen z jajkami gotowanymi po makaronie, tacos z serka na 2 placki dla dwóch osób.
+- **Pole `trend`** = `{src, year, what}`; `src` to „TikTok”, „Instagram” albo „TikTok i Instagram”, `what` —
+  jedno-dwa zdania własnymi słowami (bez cytatów), także co zmieniliśmy (np. zamiast awokado jajko).
+  Uczciwie z rokiem: baked feta pasta i pesto eggs to hity z 2021 r., które wróciły w zestawieniach 2026 r.
+  (tak napisane w `what`), seafood boil ma rok 2025. `check_recipes.py` sprawdza pole (`check_trend`),
+  `RECIPES_VERSION` 4 (app.js, check_recipes.py, test w planner.test.mjs czyta stałą z app.js).
+- **Składniki** (85): `bataty` (luzem, sztuka 300 g), `maslo_orzechowe`, `makaron_instant` (70 g = kostka).
+  Nowe pole `ready_ok` w `IngredientMatcher`: „Zupy błyskawiczne Vifon” i „Krem z orzeszków ziemnych” omijają
+  filtr gotowych dań (READY_MEALS: „zupa”, „krem z”) tylko dla tego składnika. offers.json dopasowany na
+  miejscu (scratchpad `dopasuj_trendy.py`): 2 oferty Biedronki (Vifon 4+2 gratis, krem z orzeszków Go Vege).
+- **Aplikacja**: ikona `trend`, znacznik „trend” w `.mm` wierszy planu i przepisów (`trendTag`), notka
+  `.note.trend` na początku opisu („Trend z TikToka (2026): …”), przełącznik `#recQuick` pod wyszukiwarką
+  (`state.trendOnly`, łączy się z wyszukiwaniem i filtrami; nagłówek „Trendy z TikToka i Instagrama”),
+  wyszukiwarka zna słowa „trend”, „tiktok”, „instagram”, akapit w Info. API bez zmian (10), sw.js bez zmian
+  (sieć najpierw).
+- **Plan bez premii za trend** (najpierw koszt): 1225 planów (wszystkie diety, sprzęty, posiłki) — 5,0%
+  posiłków z trendów przy 6,5% udziału w bazie, 341 planów z co najmniej jednym; najczęściej gniecione ziemniaki
+  i batat, 8 droższych (np. kurczak z fetą 6,85 zł/porcja, miejsce 181/210 obiadów) nie trafiło do żadnego planu —
+  są w Przepisach pod przyciskiem. 0 pustych posiłków, posiłki = lista.
+- **Testy**: node 33/33 (nowy test danych z trendów + plan 7 dni z pełnym sprzętem), pytest 47 (przypadki
+  dopasowania batatów, masła orzechowego, zupek), check_recipes 278 / 0 problemów.
+- **Podgląd** (375 px, jasny i ciemny motyw): przełącznik, znaczniki, notka, „makaron” + Trendy = 4, „tiktok” =
+  16, „instagram” = 5, bez błędów w konsoli. **Na żywo** (d3d65d7): recipes v4, 278/18, przełącznik i notki
+  działają; nowy plan pokazał „trend” przy gniecionych ziemniakach.
+- Zakładka na żywo w panelu przeglądarki miała zapisany plan z testu diety „Owoce morza” (same krewetki,
+  154,53 zł, choć dieta już „Wszystko” — zapisane dania wciąż pasowały do filtrów); wylosowany od nowa: 49,76 zł.
+- **Kolejne trendy**: nowa seria w DISHES `tools/draft_recipes.py` (od batch 42), w linii dania opis trendu
+  w nawiasie; potem poprawka skryptem z polem `trend`, `check_recipes.py --merge`, test planów
+  (scratchpad `trendy/plany_trendy.mjs`, `trendy/ceny_trendy.mjs`).
+
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.

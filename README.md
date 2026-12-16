@@ -2,7 +2,7 @@
 
 Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Aldi, Netto, Dino,
 Żabka, Kaufland, Stokrotka, Auchan) i układa z nich **plan tanich posiłków na 1–7 dni**: śniadania, obiady
-i kolacje do 60 minut z bazy 260 przepisów, z wybraną dietą (wege, mięsne albo owoce morza) i sprzętem, który masz (kuchenka,
+i kolacje do 60 minut z bazy 278 przepisów (w tym 18 dań z trendów TikToka i Instagrama), z wybraną dietą (wege, mięsne albo owoce morza) i sprzętem, który masz (kuchenka,
 piekarnik, mikrofalówka, airfryer). Pokazuje koszt porcji, ile oszczędzasz dzięki promocjom, gdzie kupić składniki,
 warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”) i jedną listę zakupów na cały plan.
 
@@ -34,7 +34,7 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    z 30 dni (`pipeline/conditions.py`). Tylko strony z produktami do przepisów (ok. 30 na tydzień), najwyżej
    `stores.dino.conditions_max_calls` nowych odczytów na uruchomienie; bez odpowiedzi oferta zostaje z samą ceną.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
-   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 82 składników z `app/data/ingredients.json`
+   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 85 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
 5. **Ranking przepisów** (`app/engine.js`, zakładka Przepisy): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
@@ -95,6 +95,9 @@ ceny, inna zmiana ustawień zachowuje pasujące dania, a plan, który się skoń
 ranking na wybrany dzień z wyszukiwarką (po nazwie, składnikach, posiłku, diecie i sprzęcie, z odmianą końcówek),
 z tym samym opisem po rozwinięciu; link `#p/<id>` otwiera tu przepis. **Promocje**: oferty z wybranych sklepów
 z linkiem „N przepisów”. **Info**: źródła i daty gazetek, przycisk „Zainstaluj aplikację” na Androidzie.
+Dania z trendów (pole `trend` w przepisie) mają w wierszu znacznik „trend”, a w opisie notkę, skąd jest trend i na
+czym polega; przycisk „Trendy z TikToka i Instagrama” pod wyszukiwarką Przepisów pokazuje tylko je (razem
+z wpisanym słowem: „makaron” + Trendy = makarony z trendów). Plan traktuje je jak każde inne danie (bez premii).
 Ustawienia (przycisk w nagłówku): posiłki, liczba dni (1–7) od dziś albo od jutra, dieta, sprzęt, maks. czas, porcje,
 aplikacje sklepów i sklepy. Bez zdjęć i emoji. Skróty z ikony aplikacji: „Lista zakupów” i „Promocje”. Aplikacja
 zostawiona otwarta w tle po powrocie sama przechodzi na nowy dzień i co pół godziny pobiera świeże dane. Na laptopie
@@ -181,20 +184,23 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
 
 ## Dane
 
-- `app/data/ingredients.json` — 82 składniki (kasza w pięciu rodzajach: gryczana, jęczmienna z pęczakiem, jaglana,
+- `app/data/ingredients.json` — 85 składników (kasza w pięciu rodzajach: gryczana, jęczmienna z pęczakiem, jaglana,
   kuskus, bulgur — promocja na jedną nie trafia do przepisu z inną; owoce morza: krewetki, mrożona mieszanka,
   kalmary i paluszki surimi z `sea: true`, mrożone z `frozen: true` — na liście przy rybach, ale planer liczy ich
   trwałość i straty jak mrożonek): kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
   w dyskoncie (`pack`), waga sztuki (`piece`; bez promocji kupujesz całe sztuki), `loose` = sprzedawane na wagę
   (mięso, ryby, ziemniaki: kupujesz tyle, ile trzeba), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna
-  końcówka) i wykluczenia `not`.
-- `app/data/recipes.json` — 260 przepisów (maks. 60 min, 2 porcje bazowo; 36 śniadań, 197 obiadów, 130 kolacji;
-  dieta `wege` 107, `mieso` 94, `ryba` 30, `morze` 29 — dieta „morze” wtedy i tylko wtedy, gdy danie ma owoce morza):
+  końcówka) i wykluczenia `not`. `ready_ok` = nazwy, które dla tego składnika są produktem, choć wyglądają jak
+  gotowe danie („Zupy błyskawiczne Vifon” to makaron instant, „Krem z orzeszków ziemnych” to masło orzechowe).
+- `app/data/recipes.json` — 278 przepisów (maks. 60 min, 2 porcje bazowo; 39 śniadań, 210 obiadów, 141 kolacji;
+  dieta `wege` 117, `mieso` 101, `ryba` 30, `morze` 30 — dieta „morze” wtedy i tylko wtedy, gdy danie ma owoce morza;
+  18 z polem `trend` = `{src: "TikTok" | "Instagram" | "TikTok i Instagram", year, what}` — `what` to jedno-dwa
+  zdania własnymi słowami, czym jest trend i co zmieniliśmy):
   składniki z ilościami w jednostce bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka,
   sprzęt `equipment` = lista grup, w grupie zamienniki (`[["kuchenka"], ["piekarnik", "airfryer"]]` = kuchenka
   i piekarnik albo airfryer; `[]` = bez gotowania, czajnik i garnek są zawsze). Kroki opisują pierwszy sprzęt
   z grupy, a `alt` mówi, jak zrobić to w zamienniku. Szkice przygotował model (`tools/draft_recipes.py`),
-  sprawdza je `tools/check_recipes.py` (czasy, ilości, dieta, posiłki, sprzęt, znane składniki).
+  sprawdza je `tools/check_recipes.py` (czasy, ilości, dieta, posiłki, sprzęt, znane składniki, pole `trend`).
 - `app/data/offers.json` — wynik pipeline'u: status sklepów i gazetek + oferty (`price`, `regular_price`,
   `unit_price` za jednostkę składnika, `pack_qty`, `min_qty`, `requires`, `valid_from`/`valid_to`/`days`,
   `promo`, link do strony gazetki).
