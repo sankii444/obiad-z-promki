@@ -2,7 +2,7 @@
 
 Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Aldi, Netto, Dino,
 Żabka, Kaufland, Stokrotka, Auchan) i układa z nich **plan tanich posiłków na 1–7 dni**: śniadania, obiady
-i kolacje do 60 minut z bazy 233 przepisów, z wybraną dietą (wege albo mięsne) i sprzętem, który masz (kuchenka,
+i kolacje do 60 minut z bazy 260 przepisów, z wybraną dietą (wege, mięsne albo owoce morza) i sprzętem, który masz (kuchenka,
 piekarnik, mikrofalówka, airfryer). Pokazuje koszt porcji, ile oszczędzasz dzięki promocjom, gdzie kupić składniki,
 warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”) i jedną listę zakupów na cały plan.
 
@@ -34,7 +34,7 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    z 30 dni (`pipeline/conditions.py`). Tylko strony z produktami do przepisów (ok. 30 na tydzień), najwyżej
    `stores.dino.conditions_max_calls` nowych odczytów na uruchomienie; bez odpowiedzi oferta zostaje z samą ceną.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
-   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 79 składników z `app/data/ingredients.json`
+   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 82 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
 5. **Ranking przepisów** (`app/engine.js`, zakładka Przepisy): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
@@ -66,6 +66,18 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    wyjściu co ta promocja to dokupka w cenie promocji (`twins`: razem i tak co najmniej N sztuk, jedna pozycja
    listy, przepis pokazuje promocję) — ale nie przy „1+1 gratis” czy „drugi 50% taniej” (`PER_GROUP`), które
    obejmują pełne pary i zestawy: tam trzecia sztuka zostaje osobno po cenie regularnej.
+   Wcześniej ten sam gotowy plan sprawdza odwrotny przypadek (`withBulk`, zakupy na zapas): składnik kupowany kilka
+   razy, a w dniu pierwszego zakupu jest promocja, za którą wszystkie te zakupy wyszłyby taniej — na kilka opakowań
+   („drugi 60% taniej” na krewetki, makaron „przy zakupie 2 szt.”), która przy jednym daniu przegrywa (resztki,
+   gotówka dziś), albo taka, która kończy się przed kolejnym daniem (krewetki do zamrażarki we wtorek zamiast paczki
+   po cenie regularnej w piątek). Te same dania liczy jeszcze raz z pierwszym zakupem w promocji na potrzeby
+   kolejnych posiłków (trwałość pilnuje zapas, pary w pełnych parach) i bierze wynik, gdy kwota przy kasie spada;
+   promocja z nowego sklepu musi dać tyle, ile każdy sklep w planie. Na 600 planach: 164 taniej (średnio o 4 zł,
+   najwięcej o 23 zł), żaden drożej, te same dania.
+   Dieta „Owoce morza” dotyczy obiadów i kolacji (`dietFor`; śniadania jak przy „Wszystko”). Gdy dań z owocami
+   morza na wybrany sprzęt i czas zabraknie (tylko mikrofalówka, tylko airfryer), planer bierze zwykłe danie
+   zamiast powtórki albo pustego miejsca, a karta planu to mówi. Zapisane takie danie zostaje przy „Inny przepis”
+   na innym posiłku; po przełączeniu diety na „Owoce morza” dania z owocami morza mają pierwszeństwo.
    Zakupy dzieli na wyjścia: każdy zakup ma okno od najwcześniejszego dnia (świeżość aż do ostatniego posiłku z tą
    resztą, początek promocji, dziś) do dnia posiłku, a wyjść jest najmniej, ile się da (świeża ryba na piątek =
    osobne wyjście w czwartek albo piątek).
@@ -74,7 +86,8 @@ W aplikacji są cztery zakładki. **Plan**: zielona karta z kwotą przy kasie za
 i dniami zakupów oraz przyciskami „Lista zakupów” i „Nowy plan”; pod nią dni z posiłkami — same nazwy dań, a po
 dotknięciu opis: czas, poziom, sprzęt (z zamiennikiem, gdy nie masz np. piekarnika), koszt, składniki z promocjami
 i dopiskiem „z zapasu”, kroki do odhaczania, wskazówka, „Inny przepis” i „Udostępnij”. Lista zakupów jest
-podzielona na wyjścia i sklepy, pozycje się odhacza, na dole „z szafki” i co zostanie po planie. Zakup 1 sztuki
+podzielona na wyjścia i sklepy, pozycje się odhacza, na dole „z szafki” i co zostanie po planie; „na: …” przy
+pozycji to wszystkie posiłki, które z niej jedzą (także resztę z zapasu, np. krewetki z zamrażarki). Zakup 1 sztuki
 zamiast promocji ma szare znaczki „bez promocji” i „0,79 zł dopiero przy 3 szt.” (w opisie dania szara ramka
 zamiast zielonej). Plan i odhaczone
 pozycje zostają w telefonie (`localStorage` `ozp-plan-v1`): zmiana sklepów, porcji czy aplikacji tylko przelicza
@@ -168,12 +181,15 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
 
 ## Dane
 
-- `app/data/ingredients.json` — 79 składników (kasza w pięciu rodzajach: gryczana, jęczmienna z pęczakiem, jaglana,
-  kuskus, bulgur — promocja na jedną nie trafia do przepisu z inną): kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
+- `app/data/ingredients.json` — 82 składniki (kasza w pięciu rodzajach: gryczana, jęczmienna z pęczakiem, jaglana,
+  kuskus, bulgur — promocja na jedną nie trafia do przepisu z inną; owoce morza: krewetki, mrożona mieszanka,
+  kalmary i paluszki surimi z `sea: true`, mrożone z `frozen: true` — na liście przy rybach, ale planer liczy ich
+  trwałość i straty jak mrożonek): kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
   w dyskoncie (`pack`), waga sztuki (`piece`; bez promocji kupujesz całe sztuki), `loose` = sprzedawane na wagę
   (mięso, ryby, ziemniaki: kupujesz tyle, ile trzeba), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna
   końcówka) i wykluczenia `not`.
-- `app/data/recipes.json` — 233 przepisy (maks. 60 min, 2 porcje bazowo; 35 śniadań, 178 obiadów, 107 kolacji):
+- `app/data/recipes.json` — 260 przepisów (maks. 60 min, 2 porcje bazowo; 36 śniadań, 197 obiadów, 130 kolacji;
+  dieta `wege` 107, `mieso` 94, `ryba` 30, `morze` 29 — dieta „morze” wtedy i tylko wtedy, gdy danie ma owoce morza):
   składniki z ilościami w jednostce bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka,
   sprzęt `equipment` = lista grup, w grupie zamienniki (`[["kuchenka"], ["piekarnik", "airfryer"]]` = kuchenka
   i piekarnik albo airfryer; `[]` = bez gotowania, czajnik i garnek są zawsze). Kroki opisują pierwszy sprzęt

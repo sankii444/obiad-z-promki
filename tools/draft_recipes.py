@@ -256,6 +256,35 @@ Fasolka w sosie pomidorowym z kiełbasą z mikrofalówki, z pieczywem | obiad | 
 Zupa pomidorowa z ciecierzycą z mikrofalówki, z pieczywem | obiad, kolacja | wege | sprzęt: mikrofalówka
 Kuskus z tuńczykiem, papryką i kukurydzą | obiad, kolacja | szybkie | sprzęt: tylko czajnik (wrzątek)
 Kuskus z fetą, ogórkiem i pomidorami | obiad, kolacja | wege | szybkie | sprzęt: tylko czajnik (wrzątek)
+---
+Ryż smażony z krewetkami, jajkiem i groszkiem | obiad, kolacja | sprzęt: kuchenka
+Curry z krewetkami na mleku kokosowym z ryżem | obiad | sprzęt: kuchenka
+Krewetki smażone z czosnkiem i masłem, z bagietką | kolacja | szybkie | sprzęt: kuchenka
+Spaghetti z owocami morza w sosie pomidorowym | obiad, kolacja | sprzęt: kuchenka
+Makaron z owocami morza w sosie śmietanowym z czosnkiem | obiad | sprzęt: kuchenka
+Risotto z owocami morza | obiad | sprzęt: kuchenka
+Paella z owocami morza i kurczakiem | obiad | sprzęt: kuchenka
+Kalmary smażone z czosnkiem i cytryną, z ryżem i sałatą | obiad, kolacja | sprzęt: kuchenka
+Kalmary w sosie pomidorowym z makaronem | obiad | sprzęt: kuchenka
+Makaron stir-fry z krewetkami, mrożonymi warzywami i sosem sojowym | obiad, kolacja | sprzęt: kuchenka
+Tortille z krewetkami, sałatą i sosem czosnkowym | kolacja | szybkie | sprzęt: kuchenka (patelnia)
+Sałatka z paluszkami krabowymi, kukurydzą, jajkiem i ryżem | kolacja | sprzęt: kuchenka (ryż i jajka)
+Makaron z paluszkami krabowymi i groszkiem w sosie śmietanowym | obiad, kolacja | sprzęt: kuchenka
+Zupa pomidorowa z owocami morza, z pieczywem | obiad, kolacja | sprzęt: kuchenka
+Kuskus z krewetkami, cukinią i papryką | obiad, kolacja | szybkie | sprzęt: kuchenka (patelnia) i wrzątek z czajnika
+Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym | obiad, kolacja | szybkie | sprzęt: kuchenka
+Zapiekanka makaronowa z owocami morza i serem | obiad | sprzęt: kuchenka i piekarnik lub airfryer
+Krewetki pieczone z czosnkiem i papryką, z ryżem | obiad, kolacja | sprzęt: piekarnik lub airfryer, ryż na kuchence
+Omlet z krewetkami i szpinakiem, z pieczywem | kolacja | szybkie | sprzęt: kuchenka (patelnia)
+Kanapki z pastą z paluszków krabowych i jajka | śniadanie, kolacja | szybkie | sprzęt: kuchenka (jajka na twardo)
+---
+Kuskus z paluszkami surimi, ogórkiem i kukurydzą | obiad, kolacja | szybkie | sprzęt: tylko czajnik (wrzątek)
+Wrap z paluszkami surimi, sałatą i sosem jogurtowym | kolacja | szybkie | sprzęt: bez gotowania
+Krewetki z airfryera z czosnkiem i papryką, z bagietką | kolacja | szybkie | sprzęt: airfryer lub piekarnik
+Kalmary z airfryera z kuskusem i sosem jogurtowym | obiad, kolacja | sprzęt: airfryer lub piekarnik, kuskus z wrzątku z czajnika
+Krewetki w maśle czosnkowym z mikrofalówki, z pieczywem | kolacja | szybkie | sprzęt: mikrofalówka
+Ryż z krewetkami i groszkiem z mikrofalówki | obiad, kolacja | sprzęt: mikrofalówka
+Kuskus z owocami morza i pomidorami z mikrofalówki | obiad, kolacja | szybkie | sprzęt: mikrofalówka i wrzątek z czajnika
 """
 
 SCHEMA_HINT = """{
@@ -264,7 +293,7 @@ SCHEMA_HINT = """{
    "id": "slug-bez-polskich-znakow",
    "name": "Nazwa dania",
    "meal": lista z "sniadanie", "obiad", "kolacja" (np. ["sniadanie"] albo ["obiad","kolacja"]),
-   "diet": "mieso" | "ryba" | "wege",
+   "diet": "mieso" | "ryba" | "morze" | "wege" („morze”, gdy danie ma krewetki, owoce_morza, kalmary albo surimi),
    "time": łączny czas w minutach (liczba całkowita, max 60, realistycznie),
    "servings": 2,
    "level": "łatwe" | "średnie",

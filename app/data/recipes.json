@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "recipes": [
   {
    "id": "spaghetti-bolognese",
@@ -3362,7 +3362,7 @@
     "obiad",
     "kolacja"
    ],
-   "diet": "ryba",
+   "diet": "morze",
    "time": 25,
    "servings": 2,
    "level": "łatwe",
@@ -3396,7 +3396,7 @@
     },
     {
      "id": "cytryna",
-     "qty": 1,
+     "qty": 0.5,
      "amount": "½ cytryny",
      "optional": true
     }
@@ -12009,7 +12009,7 @@
    "meal": [
     "obiad"
    ],
-   "diet": "ryba",
+   "diet": "morze",
    "time": 30,
    "servings": 2,
    "level": "łatwe",
@@ -15296,6 +15296,2006 @@
     "Odsącz tuńczyka, dodaj go do sosu z oregano i pieprzem. Wymieszaj i podgrzewaj bez przykrycia 1 minutę."
    ],
    "tip": "Jeśli sos jest zbyt gęsty, wmieszaj łyżkę wody od gotowania makaronu."
+  },
+  {
+   "id": "ryz-smazony-z-krewetkami-jajkiem-i-groszkiem",
+   "name": "Ryż smażony z krewetkami, jajkiem i groszkiem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "ryż",
+    "krewetki",
+    "azjatyckie",
+    "jednogarnkowe",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu (suchy)",
+     "optional": false
+    },
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 2,
+     "amount": "2 jajka",
+     "optional": false
+    },
+    {
+     "id": "groszek",
+     "qty": 100,
+     "amount": "100 g mrożonego groszku",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki czosnku (ok. 15 g)",
+     "optional": false
+    },
+    {
+     "id": "sos_sojowy",
+     "qty": 30,
+     "amount": "2 łyżki sosu sojowego (30 ml)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "pieprz",
+    "sól",
+    "woda"
+   ],
+   "steps": [
+    "Ryż przepłucz i ugotuj w osolonym wrzątku do miękkości przez około 12 minut, a następnie odcedź.",
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Czosnek drobno posiekaj.",
+    "Na dużej patelni rozgrzej 1 łyżkę oleju, wrzuć krewetki oraz posiekany czosnek i smaż na mocnym ogniu przez 3 minuty (gotowane, różowe krewetki wystarczy 1 minutę), po czym zdejmij je na talerz.",
+    "Na tę samą patelnię wbij jajka i energicznie mieszaj przez 1 minutę, tworząc ściętą jajecznicę.",
+    "Dorzuć mrożony groszek oraz ugotowany ryż, smaż całość na dużym ogniu przez 3 minuty, ciągle mieszając.",
+    "Dodaj podsmażone krewetki, wlej sos sojowy, dopraw pieprzem i smaż wszystko razem jeszcze przez 2 minuty."
+   ],
+   "tip": "Danie wychodzi najlepiej z ugotowanego wcześniej, zimnego ryżu z poprzedniego dnia – ziarna będą sypkie i nie skleją się podczas smażenia."
+  },
+  {
+   "id": "curry-z-krewetkami-na-mleku-kokosowym-z-ryzem",
+   "name": "Curry z krewetkami na mleku kokosowym z ryżem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "curry",
+    "krewetki",
+    "mleko kokosowe",
+    "ryż",
+    "orientalne"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "mleko_kokosowe",
+     "qty": 250,
+     "amount": "250 ml mleczka kokosowego",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 150,
+     "amount": "1 mniejsza papryka (ok. 150 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "curry",
+    "kurkuma",
+    "chili",
+    "sól",
+    "woda"
+   ],
+   "steps": [
+    "W garnku ugotuj ryż w lekko osolonej wodzie zgodnie z instrukcją przez 12-14 minut.",
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Cebulę pokrój w kostkę, paprykę w cienkie paski, a czosnek posiekaj.",
+    "Na głębokiej patelni rozgrzej łyżkę oleju, wrzuć cebulę i paprykę, po czym smaż przez 4 minuty.",
+    "Dodaj czosnek, 1 czubatą łyżeczkę przyprawy curry, pół łyżeczki kurkumy oraz szczyptę chili i smaż przez 1 minutę, aż przyprawy uwolnią aromat.",
+    "Wlej mleczko kokosowe, dopraw połową łyżeczki soli i gotuj na średnim ogniu przez 4 minuty.",
+    "Do gotującego się sosu wrzuć krewetki i trzymaj na małym ogniu przez 3 minuty, aż zróżowieją (gotowane krewetki wystarczy podgrzać 1 minutę).",
+    "Podawaj gorące curry z ugotowanym ryżem."
+   ],
+   "tip": "Nie gotuj krewetek zbyt długo w gorącym sosie – 3 minuty w zupełności wystarczą, w przeciwnym razie staną się gumowate."
+  },
+  {
+   "id": "krewetki-smazone-z-czosnkiem-i-maslem-z-bagietka",
+   "name": "Krewetki smażone z czosnkiem i masłem, z bagietką",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "krewetki",
+    "szybkie",
+    "bagietka",
+    "czosnek",
+    "tapas"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 40,
+     "amount": "40 g masła",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 20,
+     "amount": "4 ząbki czosnku (ok. 20 g)",
+     "optional": false
+    },
+    {
+     "id": "bagietka",
+     "qty": 1,
+     "amount": "1 bagietka (ok. 250 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "natka/koperek suszony"
+   ],
+   "steps": [
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Czosnek pokrój w bardzo cienkie plasterki.",
+    "Bagietkę pokrój na kromki pod skosem.",
+    "Na patelni rozgrzej 1 łyżkę oliwy i 20 g masła, wrzuć czosnek i smaż na małym ogniu przez 1 minutę, uważając, by go nie przypalić.",
+    "Zwiększ ogień, dorzuć krewetki i smaż po 1,5 minuty z każdej strony.",
+    "Dodaj resztę masła (20 g), sok wyciśnięty z połowy cytryny, szczyptę soli, pieprzu, papryki mielonej oraz suszonej natki, wymieszaj i zdejmij z ognia po 1 minucie.",
+    "Na osobnej suchej patelni podgrzej kromki bagietki przez 2 minuty na chrupko i serwuj z krewetkami zanurzonymi w maślanym sosie."
+   ],
+   "tip": "Połączenie oliwy z masłem zabezpiecza masło przed szybkim przypaleniem na patelni, a chrupiąca bagietka idealnie zbierze cały maślano-czosnkowy sos."
+  },
+  {
+   "id": "spaghetti-z-owocami-morza-w-sosie-pomidorowym",
+   "name": "Spaghetti z owocami morza w sosie pomidorowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "spaghetti",
+    "owoce morza",
+    "pomidory",
+    "włoskie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g makaronu spaghetti",
+     "optional": false
+    },
+    {
+     "id": "owoce_morza",
+     "qty": 200,
+     "amount": "200 g mrożonej mieszanki owoców morza (pół paczki)",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 puszka pomidorów krojonych (400 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki czosnku (ok. 15 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "pół cebuli (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "oregano",
+    "sól",
+    "pieprz",
+    "cukier",
+    "woda"
+   ],
+   "steps": [
+    "W dużym garnku zagotuj osoloną wodę i ugotuj makaron spaghetti al dente (około 8-9 minut).",
+    "W międzyczasie posiekaj cebulę i czosnek w drobną kostkę. Owoce morza rozmroź w sitku pod zimną wodą (ok. 5 minut) i dobrze odsącz.",
+    "Na patelni rozgrzej 1 łyżkę oliwy, wrzuć cebulę z czosnkiem i smaż przez 3 minuty.",
+    "Wlej pomidory z puszki, dodaj pół łyżeczki oregano, szczyptę soli, pieprzu oraz pół łyżeczki cukru. Gotuj sos na średnim ogniu przez 7 minut.",
+    "Do zredukowanego sosu wrzuć owoce morza i gotuj całość przez 3 minuty.",
+    "Ugotowany makaron przełóż bezpośrednio na patelnię z sosem i mieszaj przez 1 minutę, by makaron oblepił się sosem."
+   ],
+   "tip": "Mieszankę owoców morza rozmroź na sitku przed smażeniem – wylanie z nich wody zapobiega rozwodnieniu aromatycznego sosu pomidorowego."
+  },
+  {
+   "id": "makaron-z-owocami-morza-w-sosie-smietanowym-z-czosnkiem",
+   "name": "Makaron z owocami morza w sosie śmietanowym z czosnkiem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "owoce morza",
+    "sos śmietanowy",
+    "czosnek",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g makaronu (np. tagliatelle lub penne)",
+     "optional": false
+    },
+    {
+     "id": "owoce_morza",
+     "qty": 200,
+     "amount": "200 g mrożonej mieszanki owoców morza (pół paczki)",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 150,
+     "amount": "150 ml śmietany 18% lub 30%",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki czosnku (ok. 15 g)",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 20,
+     "amount": "1 czubata łyżka masła (ok. 20 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "natka/koperek suszony",
+    "woda"
+   ],
+   "steps": [
+    "Wstaw garnek z osoloną wodą i ugotuj makaron według instrukcji na opakowaniu (około 8-10 minut).",
+    "Czosnek posiekaj drobno. Owoce morza rozmroź w sitku pod zimną wodą (ok. 5 minut), odsącz i osusz ręcznikiem kuchennym.",
+    "Na patelni rozgrzej masło z odrobiną oleju, dodaj czosnek i smaż przez 1 minutę.",
+    "Dodaj owoce morza i smaż na dość mocnym ogniu przez 2 minuty.",
+    "Zmniejsz płomień, wlej śmietanę, dodaj suszoną natkę, sól oraz świeżo mielony pieprz. Gotuj na małym ogniu przez 3 minuty, aż sos lekko zgęstnieje.",
+    "Odcedzony makaron wrzuć na patelnię, wymieszaj dokładnie z sosem i trzymaj na ogniu jeszcze przez 1 minutę przed podaniem."
+   ],
+   "tip": "Jeśli używasz śmietany 18%, zahartuj ją wcześniej dwiema łyżkami gorącej wody z gotującego się makaronu, aby sos się nie zwarzył."
+  },
+  {
+   "id": "risotto-z-owocami-morza",
+   "name": "Risotto z owocami morza",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "morze",
+   "time": 35,
+   "servings": 2,
+   "level": "średnie",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "risotto",
+    "ryż",
+    "owoce morza",
+    "kremowe",
+    "włoskie"
+   ],
+   "ingredients": [
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu (najlepiej do risotto, np. arborio)",
+     "optional": false
+    },
+    {
+     "id": "owoce_morza",
+     "qty": 200,
+     "amount": "200 g mrożonej mieszanki owoców morza (pół paczki)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 30,
+     "amount": "30 g masła",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 40,
+     "amount": "40 g sera żółtego (startego)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "kostka rosołowa",
+    "oliwa",
+    "sól",
+    "pieprz",
+    "woda"
+   ],
+   "steps": [
+    "W garnku rozpuść 1 kostkę rosołową w 700 ml wrzącej wody i trzymaj bulion na minimalnym ogniu.",
+    "Cebulę i czosnek posiekaj w bardzo drobną kostkę. Owoce morza rozmroź w sitku pod zimną wodą (ok. 5 minut) i dobrze odsącz.",
+    "W głębokiej patelni rozgrzej 1 łyżkę oliwy i 10 g masła, wrzuć cebulę i smaż przez 3 minuty do zeszklenia.",
+    "Dodaj suchy ryż i czosnek, smaż ciągle mieszając przez 2 minuty, aż ziarna ryżu staną się lekko przezroczyste.",
+    "Wlewaj gorący bulion partiami (po jednej chochli), mieszając regularnie i czekając, aż płyn wchłonie się przed dolaniem kolejnej porcji (łącznie około 18 minut).",
+    "Na 4 minuty przed końcem gotowania ryżu dodaj odsączone owoce morza i wymieszaj z risotto.",
+    "Wyłącz ogień, dodaj pozostałe 20 g zimnego masła oraz starty ser żółty, energicznie wymieszaj i odstaw pod przykryciem na 2 minuty przed podaniem."
+   ],
+   "tip": "Sekretem kremowego risotto jest częste mieszanie, które uwalnia skrobię z ryżu, oraz dodanie zimnego masła i sera na sam koniec po zdjęciu z ognia."
+  },
+  {
+   "id": "paella-z-owocami-morza-i-kurczakiem",
+   "name": "Paella z owocami morza i kurczakiem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "morze",
+   "time": 40,
+   "servings": 2,
+   "level": "średnie",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "paella",
+    "kurczak",
+    "owoce morza",
+    "hiszpańskie",
+    "jednogarnkowe"
+   ],
+   "ingredients": [
+    {
+     "id": "filet_drobiowy",
+     "qty": 200,
+     "amount": "200 g filetu z piersi kurczaka",
+     "optional": false
+    },
+    {
+     "id": "owoce_morza",
+     "qty": 200,
+     "amount": "200 g mrożonej mieszanki owoców morza (pół paczki)",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 150,
+     "amount": "1 mniejsza papryka (ok. 150 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "groszek",
+     "qty": 80,
+     "amount": "80 g mrożonego groszku",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "kurkuma",
+    "papryka mielona",
+    "kostka rosołowa",
+    "sól",
+    "pieprz",
+    "woda"
+   ],
+   "steps": [
+    "W garnku rozpuść 1 kostkę rosołową w 500 ml wrzącej wody.",
+    "Kurczaka pokrój w 2-centymetrową kostkę, paprykę w paski, a cebulę i czosnek drobno posiekaj. Owoce morza rozmroź w sitku pod zimną wodą (ok. 5 minut) i dobrze odsącz.",
+    "Na dużej patelni rozgrzej 2 łyżki oliwy, wrzuć kurczaka i smaż przez 4 minuty, aż lekko się zrumieni, po czym zdejmij go na talerz.",
+    "Na ten sam tłuszcz wrzuć cebulę oraz paprykę i smaż przez 3 minuty. Dodaj posiekany czosnek, 1 łyżeczkę kurkumy oraz 1 łyżeczkę papryki mielonej i smaż przez 1 minutę.",
+    "Wsyp suchy ryż, wymieszaj go z warzywami i smaż przez 1 minutę.",
+    "Wlej gorący bulion, ułóż z powrotem podsmażonego kurczaka, dodaj groszek, dopraw solą oraz pieprzem, wymieszaj raz, zmniejsz ogień do minimum i gotuj pod przykryciem przez 12 minut (nie mieszaj).",
+    "Na wierzchu ułóż owoce morza, przykryj i gotuj na małym ogniu przez kolejne 5 minut, aż ryż wchłonie płyn i zmięknie, a na spodzie utworzy się chrupiąca skórka."
+   ],
+   "tip": "W przeciwieństwie do risotto, paelli nie mieszamy po zalaniu bulionem – dzięki temu na dnie patelni powstanie tradycyjna, chrupiąca warstwa ryżu (tzw. socarrat)."
+  },
+  {
+   "id": "kalmary-smazone-z-czosnkiem-i-cytryna-z-ryzem-i-salata",
+   "name": "Kalmary smażone z czosnkiem i cytryną, z ryżem i sałatą",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "kalmary",
+    "ryż",
+    "owoce morza",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "kalmary",
+     "qty": 400,
+     "amount": "400 g mrożonych kalmarów (krążki lub tuby)",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "salata",
+     "qty": 1,
+     "amount": "1 sałata",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki czosnku (ok. 15 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 1,
+     "amount": "1 cytryna",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "woda"
+   ],
+   "steps": [
+    "Ryż przepłucz, zalej 300 ml osolonej wody i gotuj pod przykryciem na małym ogniu 15 minut.",
+    "W tym czasie kalmary rozmroź w sitku pod zimną wodą (ok. 10 minut), dokładnie osusz, a tuby pokrój w krążki. Czosnek posiekaj.",
+    "Na patelni rozgrzej 2 łyżki oleju, dodaj czosnek i smaż 30 sekund.",
+    "Dodaj kalmary, dopraw solą, pieprzem i papryką mieloną i smaż 3–4 minuty na mocnym ogniu.",
+    "Skrop kalmary sokiem z połowy cytryny. Sałatę porwij i wymieszaj z sokiem z drugiej połowy, łyżką oleju i szczyptą soli.",
+    "Podawaj kalmary z ryżem i sałatą."
+   ],
+   "tip": "Nie smaż kalmarów dłużej niż 4 minuty, bo staną się gumowate."
+  },
+  {
+   "id": "kalmary-w-sosie-pomidorowym-z-makaronem",
+   "name": "Kalmary w sosie pomidorowym z makaronem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "morze",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "kalmary",
+    "sos pomidorowy"
+   ],
+   "ingredients": [
+    {
+     "id": "kalmary",
+     "qty": 400,
+     "amount": "400 g mrożonych kalmarów (krążki lub tuby)",
+     "optional": false
+    },
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g makaronu",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 puszka pomidorów krojonych (400 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "koncentrat",
+     "qty": 30,
+     "amount": "2 łyżki koncentratu pomidorowego (30 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano",
+    "chili",
+    "cukier",
+    "woda"
+   ],
+   "steps": [
+    "Kalmary rozmroź w sitku pod zimną wodą (ok. 10 minut), osusz, a tuby pokrój w krążki. Cebulę oraz czosnek posiekaj.",
+    "Makaron ugotuj w osolonej wodzie zgodnie z instrukcją, zwykle 8–12 minut.",
+    "Na patelni rozgrzej łyżkę oleju, zeszklij cebulę przez 4 minuty i dodaj czosnek na 30 sekund.",
+    "Dodaj koncentrat i pomidory, dopraw oregano, chili, solą i pieprzem, gotuj 8 minut.",
+    "Dodaj kalmary i gotuj w sosie 3–4 minuty (dłużej staną się gumowate).",
+    "Wymieszaj sos z odcedzonym makaronem i podawaj."
+   ],
+   "tip": "Jeśli sos jest zbyt kwaśny, dodaj szczyptę cukru."
+  },
+  {
+   "id": "makaron-stir-fry-z-krewetkami-warzywami-i-sosem-sojowym",
+   "name": "Makaron stir-fry z krewetkami, mrożonymi warzywami i sosem sojowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "stir-fry",
+    "krewetki",
+    "mrożonki"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g makaronu (np. spaghetti albo nitki)",
+     "optional": false
+    },
+    {
+     "id": "warzywa_mrozone",
+     "qty": 450,
+     "amount": "1 opakowanie mrożonej mieszanki warzyw (450 g), najlepiej chińskiej",
+     "optional": false
+    },
+    {
+     "id": "sos_sojowy",
+     "qty": 60,
+     "amount": "4 łyżki sosu sojowego (60 ml)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "pieprz",
+    "chili",
+    "woda"
+   ],
+   "steps": [
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Czosnek drobno posiekaj.",
+    "Makaron ugotuj według instrukcji, zwykle 8–12 minut, i odcedź.",
+    "Na dużej patelni rozgrzej łyżkę oleju, dodaj czosnek oraz warzywa i smaż 7–8 minut.",
+    "Dodaj krewetki, dopraw chili i pieprzem, smaż 4–5 minut, aż będą różowe i gorące.",
+    "Dodaj makaron oraz sos sojowy i smaż, mieszając, jeszcze 2–3 minuty.",
+    "Podawaj od razu."
+   ],
+   "tip": "Nie rozmrażaj warzyw przed smażeniem, dzięki temu danie przygotujesz szybciej i będzie mniej wodniste."
+  },
+  {
+   "id": "tortille-z-krewetkami-salata-i-sosem-czosnkowym",
+   "name": "Tortille z krewetkami, sałatą i sosem czosnkowym",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "tortilla",
+    "krewetki",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "tortilla",
+     "qty": 4,
+     "amount": "4 tortille pszenne",
+     "optional": false
+    },
+    {
+     "id": "salata",
+     "qty": 1,
+     "amount": "1 sałata",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 150,
+     "amount": "150 g jogurtu naturalnego",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona"
+   ],
+   "steps": [
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Czosnek przeciśnij lub drobno posiekaj.",
+    "Jogurt wymieszaj z połową czosnku, sokiem z cytryny, solą i pieprzem.",
+    "Na patelni rozgrzej łyżkę oleju, dodaj resztę czosnku i smaż 30 sekund.",
+    "Dodaj krewetki, dopraw papryką i smaż 4–5 minut.",
+    "Tortille podgrzej na suchej patelni po 30 sekund z każdej strony.",
+    "Na tortillach ułóż porwaną sałatę i krewetki, polej sosem, zwiń i podawaj."
+   ],
+   "tip": "Tortille podgrzewaj krótko: przesuszone pękają przy zwijaniu."
+  },
+  {
+   "id": "salatka-z-paluszkami-krabowymi-kukurydza-jajkiem-i-ryzem",
+   "name": "Sałatka z paluszkami krabowymi, kukurydzą, jajkiem i ryżem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "sałatka",
+    "surimi",
+    "ryż",
+    "meal-prep"
+   ],
+   "ingredients": [
+    {
+     "id": "surimi",
+     "qty": 250,
+     "amount": "250 g paluszków surimi (1 opakowanie)",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 200,
+     "amount": "200 g kukurydzy z puszki",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 80,
+     "amount": "4 łyżki majonezu (80 ml)",
+     "optional": false
+    },
+    {
+     "id": "ogorki_kiszone",
+     "qty": 150,
+     "amount": "150 g ogórków kiszonych (2–3 sztuki)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "musztarda",
+    "woda"
+   ],
+   "steps": [
+    "Ryż przepłucz i gotuj w osolonej wodzie 15–18 minut, następnie wystudź.",
+    "Jajka ugotuj na twardo przez 9–10 minut, ostudź i obierz.",
+    "Surimi oraz ogórki pokrój w kostkę, a kukurydzę odsącz.",
+    "Jajka posiekaj i przełóż do dużej miski razem z ryżem, surimi, kukurydzą i ogórkami.",
+    "Majonez wymieszaj z łyżeczką musztardy, pieprzem i odrobiną soli.",
+    "Połącz sałatkę z sosem i schłodź przez co najmniej 10 minut."
+   ],
+   "tip": "Sałatkę możesz przygotować wieczorem; przechowuj ją pod przykryciem w lodówce maksymalnie 2 dni."
+  },
+  {
+   "id": "makaron-z-paluszkami-krabowymi-i-groszkiem-w-sosie-smietanowym",
+   "name": "Makaron z paluszkami krabowymi i groszkiem w sosie śmietanowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "makaron",
+    "surimi",
+    "sos śmietanowy"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g makaronu (np. penne)",
+     "optional": false
+    },
+    {
+     "id": "surimi",
+     "qty": 250,
+     "amount": "250 g paluszków surimi (1 opakowanie)",
+     "optional": false
+    },
+    {
+     "id": "groszek",
+     "qty": 200,
+     "amount": "200 g mrożonego groszku",
+     "optional": false
+    },
+    {
+     "id": "smietana",
+     "qty": 200,
+     "amount": "200 ml śmietany 18%",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano",
+    "woda"
+   ],
+   "steps": [
+    "Makaron ugotuj w osolonej wodzie zgodnie z instrukcją, zwykle 8–12 minut.",
+    "Cebulę i czosnek posiekaj, a surimi pokrój w plasterki.",
+    "Na patelni rozgrzej łyżkę oleju, zeszklij cebulę przez 4 minuty i dodaj czosnek na 30 sekund.",
+    "Dodaj groszek oraz 3 łyżki wody i gotuj 5 minut.",
+    "Wlej śmietanę, dopraw solą, pieprzem i oregano, podgrzewaj 3 minuty.",
+    "Dodaj surimi oraz odcedzony makaron, wymieszaj i podgrzewaj 2 minuty."
+   ],
+   "tip": "Zachowaj pół szklanki wody z gotowania makaronu i dodaj ją do sosu, jeśli wyjdzie zbyt gęsty."
+  },
+  {
+   "id": "zupa-pomidorowa-z-owocami-morza-z-pieczywem",
+   "name": "Zupa pomidorowa z owocami morza, z pieczywem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "zupa",
+    "owoce morza",
+    "pomidorowa"
+   ],
+   "ingredients": [
+    {
+     "id": "owoce_morza",
+     "qty": 200,
+     "amount": "200 g mrożonej mieszanki owoców morza (pół paczki)",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 puszka pomidorów krojonych (400 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "marchew",
+     "qty": 90,
+     "amount": "1 marchew (ok. 90 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "bagietka",
+     "qty": 1,
+     "amount": "1 bagietka",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "kostka rosołowa",
+    "oregano",
+    "chili",
+    "woda"
+   ],
+   "steps": [
+    "Owoce morza rozmroź w sitku pod zimną wodą (ok. 5 minut) i dobrze odsącz. Cebulę, marchew oraz czosnek posiekaj.",
+    "W garnku rozgrzej łyżkę oleju, zeszklij cebulę i marchew przez 5 minut.",
+    "Dodaj czosnek, pomidory, 500 ml wody, kostkę rosołową, pół łyżeczki oregano i szczyptę chili.",
+    "Doprowadź zupę do wrzenia i gotuj 12 minut.",
+    "Dodaj owoce morza i gotuj 5 minut.",
+    "Dopraw solą oraz pieprzem i podawaj z pokrojoną bagietką."
+   ],
+   "tip": "Zupę możesz zagęścić, rozgniatając część marchewki i pomidorów łyżką; pieczywo najlepiej podgrzać na suchej patelni."
+  },
+  {
+   "id": "kuskus-z-krewetkami-cukinia-i-papryka",
+   "name": "Kuskus z krewetkami, cukinią i papryką",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "szybkie",
+    "patelnia",
+    "krewetki",
+    "kuskus",
+    "jednogarnkowe"
+   ],
+   "ingredients": [
+    {
+     "id": "kuskus",
+     "qty": 150,
+     "amount": "150 g kuskusu",
+     "optional": false
+    },
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "cukinia",
+     "qty": 200,
+     "amount": "ok. 2/3 cukinii (200 g)",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 150,
+     "amount": "ok. 3/4 papryki (150 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki czosnku (ok. 15 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "oregano",
+    "woda"
+   ],
+   "steps": [
+    "Kuskus wsyp do miski, dodaj szczyptę soli, łyżeczkę oregano, zalej 200 ml wrzątku z czajnika, przykryj talerzykiem i odstaw na 5 minut.",
+    "Cukinię i paprykę pokrój w drobną kostkę, a czosnek w cienkie plasterki. Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym.",
+    "Na patelni rozgrzej 2 łyżki oliwy. Wrzuć cukinię i paprykę, smaż na średnim ogniu przez 5 minut, aż lekko zmiękną.",
+    "Dodaj na patelnię czosnek oraz krewetki, dopraw solą, pieprzem i łyżeczką papryki mielonej. Smaż całość przez 3–4 minuty, regularnie mieszając.",
+    "Spulchnij kuskus widelcem, przełóż bezpośrednio na patelnię z warzywami i krewetkami, skrop sokiem z połowy cytryny i wymieszaj. Trzymaj na małym ogniu jeszcze przez 1 minutę."
+   ],
+   "tip": "Kuskus nie wymaga gotowania: wystarczy wrzątek z czajnika, więc na kuchence zostaje tylko jedna patelnia."
+  },
+  {
+   "id": "gnocchi-z-krewetkami-i-szpinakiem-w-sosie-maslanym",
+   "name": "Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "szybkie",
+    "gnocchi",
+    "krewetki",
+    "szpinak",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "kopytka_gnocchi",
+     "qty": 500,
+     "amount": "1 opakowanie gnocchi (500 g)",
+     "optional": false
+    },
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 150,
+     "amount": "150 g szpinaku (świeżego lub mrożonego)",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 40,
+     "amount": "2 czubate łyżki masła (40 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki czosnku (ok. 15 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "woda"
+   ],
+   "steps": [
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Czosnek drobno posiekaj.",
+    "W garnku zagotuj osoloną wodę, wrzuć gnocchi i gotuj 2–3 minuty od wypłynięcia, po czym odcedź, zachowując 3 łyżki wody z gotowania.",
+    "Na dużej patelni rozgrzej łyżkę oliwy i 20 g masła. Wrzuć krewetki oraz czosnek, dopraw szczyptą soli, pieprzu i papryki mielonej. Smaż przez 3 minuty.",
+    "Zdejmij krewetki na talerzyk, a na patelnię wrzuć szpinak i pozostałe 20 g masła. Smaż 2–3 minuty, aż szpinak zwiędnie lub się rozmrozi.",
+    "Wlej na patelnię odlaną wodę z gnocchi, sok z cytryny, dodaj odcedzone gnocchi oraz usmażone krewetki. Całość energicznie mieszaj na małym ogniu przez 1–2 minuty, aż masło z wodą stworzy gładki sos."
+   ],
+   "tip": "Gnocchi z paczki nie musisz gotować w garnku – możesz od razu podsmażyć je na chrupko na maśle i oliwie bezpośrednio na patelni, co zaoszczędzi mycia garnka."
+  },
+  {
+   "id": "zapiekanka-makaronowa-z-owocami-morza-i-serem",
+   "name": "Zapiekanka makaronowa z owocami morza i serem",
+   "meal": [
+    "obiad"
+   ],
+   "diet": "morze",
+   "time": 40,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ],
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: piecz zapiekankę w foremce w 180°C przez 10–12 minut, aż ser mocno się stopi i zrumieni."
+   },
+   "tags": [
+    "zapiekanka",
+    "makaron",
+    "owoce morza",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "makaron",
+     "qty": 200,
+     "amount": "200 g makaronu (np. rurki penne lub świderki)",
+     "optional": false
+    },
+    {
+     "id": "owoce_morza",
+     "qty": 200,
+     "amount": "200 g mrożonej mieszanki owoców morza (pół paczki)",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 puszka pomidorów krojonych (400 g)",
+     "optional": false
+    },
+    {
+     "id": "ser_zolty",
+     "qty": 100,
+     "amount": "100 g sera żółtego",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 15,
+     "amount": "3 ząbki czosnku (ok. 15 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 100,
+     "amount": "1 mała cebula (ok. 100 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "oregano",
+    "papryka mielona",
+    "cukier",
+    "woda"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C. Makaron ugotuj w osolonym wrzątku al dente (minutę krócej, niż podaje opakowanie) i odcedź.",
+    "Owoce morza rozmroź w sitku pod zimną wodą (ok. 5 minut) i dobrze odsącz. Cebulę pokrój w kostkę, czosnek posiekaj. Na patelni rozgrzej łyżkę oleju, podsmaż cebulę przez 3 minuty, po czym dodaj czosnek i smaż jeszcze 1 minutę.",
+    "Na patelnię wrzuć owoce morza i smaż przez 2 minuty na mocnym ogniu.",
+    "Wlej pomidory z puszki, dopraw solą, pieprzem, łyżeczką oregano, papryką mieloną oraz szczyptą cukru. Gotuj sos na średnim ogniu przez 4 minuty.",
+    "Wymieszaj odcedzony makaron z sosem i przełóż całość do naczynia żaroodpornego.",
+    "Wierzch zapiekanki posyp startym serem żółtym.",
+    "Wstaw do piekarnika i piecz w 200°C przez 15 minut, aż ser ładnie się stopi i zrumieni."
+   ],
+   "tip": "Mieszanka owoców morza puszcza dużo wody – po rozmrożeniu dobrze ją odciśnij na sitku, dzięki czemu sos pomidorowy zachowa gęstość i głęboki smak."
+  },
+  {
+   "id": "krewetki-pieczone-z-czosnkiem-i-papryka-z-ryzem",
+   "name": "Krewetki pieczone z czosnkiem i papryką, z ryżem",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ],
+    [
+     "kuchenka"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: piecz krewetki z warzywami w foremce w 190°C przez 8–10 minut, potrząsając w połowie czasu."
+   },
+   "tags": [
+    "krewetki",
+    "ryż",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu (np. basmati lub parboiled)",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 200,
+     "amount": "1 duża papryka (200 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 20,
+     "amount": "4 ząbki czosnku (ok. 20 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "oliwa",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "oregano",
+    "woda"
+   ],
+   "steps": [
+    "W garnku zagotuj 300 ml wody ze szczyptą soli, wsyp przepłukany ryż, przykryj pokrywką i gotuj na małym ogniu przez 12–14 minut do miękkości i wchłonięcia płynu.",
+    "Rozgrzej piekarnik do 200°C (termoobieg).",
+    "Paprykę pokrój w paski, a czosnek w cienkie plasterki. Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym.",
+    "W naczyniu do pieczenia wymieszaj krewetki, paprykę oraz czosnek z 2 łyżkami oliwy, 1 łyżeczką papryki mielonej, 1 łyżeczką oregano, solą i pieprzem.",
+    "Wstaw naczynie do nagrzanego piekarnika i piecz przez 12–14 minut, aż krewetki będą różowe i jędrne, a papryka zmięknie.",
+    "Upieczone krewetki z warzywami skrop sokiem z cytryny i podawaj z ugotowanym na sypko ryżem polanym powstałym aromatycznym sosem."
+   ],
+   "tip": "Powstały na dnie naczynia aromatyczny sos z oliwy, czosnku i soków z pieczenia wymieszaj bezpośrednio z ryżem na talerzu – ryż wchłonie cały smak."
+  },
+  {
+   "id": "omlet-z-krewetkami-i-szpinakiem",
+   "name": "Omlet z krewetkami i szpinakiem, z pieczywem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "omlet",
+    "krewetki",
+    "szpinak",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 duże jajka",
+     "optional": false
+    },
+    {
+     "id": "krewetki",
+     "qty": 150,
+     "amount": "150 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 100,
+     "amount": "100 g szpinaku (świeżego lub mrożonego)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "4 kromki chleba (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 15,
+     "amount": "1 łyżka masła (15 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Jajka wbij do miski, dodaj szczyptę soli, pieprzu i roztrzep widelcem do połączenia.",
+    "Czosnek drobno posiekaj. Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym.",
+    "Na patelni rozgrzej łyżkę oleju i masło. Wrzuć czosnek oraz krewetki, podsmażaj na średnim ogniu przez 2 minuty.",
+    "Dorzuć na patelnię szpinak i smaż 1–2 minuty, aż zwiędnie lub się rozmrozi.",
+    "Zalej zawartość patelni roztrzepanymi jajkami, równomiernie rozprowadzając masę.",
+    "Zmniejsz ogień na mały, przykryj patelnię pokrywką i smaż przez 4–5 minut, aż masa jajeczna z wierzchu się zetnie.",
+    "Omlet złóż na pół lub pokrój na porcje i podawaj z kromkami świeżego chleba."
+   ],
+   "tip": "Smażenie pod przykryciem na małym ogniu sprawia, że omlet z krewetkami ścina się równomiernie i jest puszysty bez konieczności ryzykownego przewracania."
+  },
+  {
+   "id": "kanapki-z-pasta-z-paluszkow-krabowych-i-jajka",
+   "name": "Kanapki z pastą z paluszków krabowych i jajka",
+   "meal": [
+    "sniadanie",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "szybkie",
+    "pasta",
+    "surimi",
+    "jajka",
+    "kanapki"
+   ],
+   "ingredients": [
+    {
+     "id": "surimi",
+     "qty": 150,
+     "amount": "150 g paluszków surimi (ok. 8 sztuk)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "majonez",
+     "qty": 40,
+     "amount": "2 łyżki majonezu (40 ml)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 200,
+     "amount": "4-6 kromek chleba (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 120,
+     "amount": "ok. 1/2 ogórka świeżego (120 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "musztarda",
+    "sól",
+    "pieprz",
+    "woda"
+   ],
+   "steps": [
+    "Jajka włóż do garnka, zalej zimną wodą ze szczyptą soli, doprowadź do wrzenia i gotuj na twardo przez 8 minut od zagotowania.",
+    "Po ugotowaniu zalej jajka zimną wodą, ostudź, obierz ze skorupek i drobno posiekaj lub zgnieć widelcem w misce.",
+    "Paluszki krabowe surimi wyjmij z folijek i pokrój w drobną kostkę.",
+    "Do miski z jajkami i surimi dodaj 2 łyżki majonezu, 1 łyżeczkę musztardy, sporą szczyptę soli oraz świeżo mielonego pieprzu. Całość dokładnie wymieszaj widelcem na zwartą pastę.",
+    "Ogórka umyj i pokrój w cienkie plasterki.",
+    "Pastę rozsmaruj grubo na kromkach chleba, a na wierzchu ułóż plasterki świeżego ogórka."
+   ],
+   "tip": "Pastę możesz zrobić wieczorem: w zamkniętym pojemniku w lodówce wytrzyma do rana."
+  },
+  {
+   "id": "kuskus-z-paluszkami-surimi-ogorkiem-i-kukurydza",
+   "name": "Kuskus z paluszkami surimi, ogórkiem i kukurydzą",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "kuskus",
+    "surimi",
+    "bez gotowania"
+   ],
+   "ingredients": [
+    {
+     "id": "kuskus",
+     "qty": 150,
+     "amount": "150 g kuskusu",
+     "optional": false
+    },
+    {
+     "id": "surimi",
+     "qty": 250,
+     "amount": "250 g paluszków surimi (1 opakowanie)",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 200,
+     "amount": "ok. ¾ ogórka (200 g)",
+     "optional": false
+    },
+    {
+     "id": "kukurydza",
+     "qty": 150,
+     "amount": "150 g kukurydzy z puszki (po odsączeniu)",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 100,
+     "amount": "100 g jogurtu naturalnego",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "woda",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Wsyp kuskus do miski, dodaj szczyptę soli, zalej 200 ml wrzątku z czajnika, przykryj i odstaw na 5 minut.",
+    "Pokrój surimi i ogórka w kostkę, a kukurydzę odsącz.",
+    "Wymieszaj jogurt z sokiem z cytryny, pieprzem i szczyptą soli.",
+    "Rozdziel kuskus widelcem, dodaj surimi, ogórka i kukurydzę, a następnie wymieszaj z sosem."
+   ],
+   "tip": "Sałatka wytrzyma w lodówce do następnego dnia, więc nada się na wynos na uczelnię."
+  },
+  {
+   "id": "wrap-z-paluszkami-surimi-salata-i-sosem-jogurtowym",
+   "name": "Wrap z paluszkami surimi, sałatą i sosem jogurtowym",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [],
+   "tags": [
+    "wrap",
+    "surimi",
+    "bez gotowania"
+   ],
+   "ingredients": [
+    {
+     "id": "tortilla",
+     "qty": 4,
+     "amount": "4 tortille pszenne",
+     "optional": false
+    },
+    {
+     "id": "surimi",
+     "qty": 250,
+     "amount": "250 g paluszków surimi (1 opakowanie)",
+     "optional": false
+    },
+    {
+     "id": "salata",
+     "qty": 1,
+     "amount": "1 mała sałata",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 150,
+     "amount": "150 g jogurtu naturalnego",
+     "optional": false
+    },
+    {
+     "id": "ogorek",
+     "qty": 150,
+     "amount": "½ ogórka (150 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "musztarda"
+   ],
+   "steps": [
+    "Pokrój surimi i ogórka w cienkie paski, a sałatę porwij na mniejsze kawałki.",
+    "Wymieszaj jogurt z łyżeczką musztardy, odrobiną soku z cytryny, solą i pieprzem.",
+    "Posmaruj tortille sosem, zostawiając wolne brzegi.",
+    "Nałóż sałatę, ogórka i surimi, po czym zawiń ciasno, podwijając dół."
+   ],
+   "tip": "Zawiń wrapy w papier lub folię, żeby łatwo zabrać je na uczelnię."
+  },
+  {
+   "id": "krewetki-z-airfryera-z-czosnkiem-i-papryka-z-bagietka",
+   "name": "Krewetki z airfryera z czosnkiem i papryką, z bagietką",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "airfryer",
+     "piekarnik"
+    ]
+   ],
+   "alt": {
+    "piekarnik": "Ułóż krewetki na blasze i piecz w 220°C przez 8–10 minut, mieszając w połowie."
+   },
+   "tags": [
+    "airfryer",
+    "krewetki",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "bagietka",
+     "qty": 1,
+     "amount": "1 bagietka",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "chili"
+   ],
+   "steps": [
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Wymieszaj je z łyżką oleju, przeciśniętym czosnkiem, ½ łyżeczki papryki mielonej, szczyptą chili, solą i pieprzem.",
+    "Rozgrzej airfryer do 200°C.",
+    "Ułóż krewetki w koszu i piecz 7–9 minut, potrząsając koszem w połowie; gotowe krewetki powinny być nieprzezroczyste.",
+    "W tym czasie pokrój bagietkę i podawaj ją z krewetkami oraz sokiem z cytryny."
+   ],
+   "tip": "Dobrze osuszone krewetki lepiej się przypieką; gotowane (różowe) krewetki wystarczą 3–4 minuty."
+  },
+  {
+   "id": "kalmary-z-airfryera-z-kuskusem-i-sosem-jogurtowym",
+   "name": "Kalmary z airfryera z kuskusem i sosem jogurtowym",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "airfryer",
+     "piekarnik"
+    ]
+   ],
+   "alt": {
+    "piekarnik": "Ułóż kalmary na blasze i piecz w 220°C przez 10–12 minut, obracając w połowie."
+   },
+   "tags": [
+    "airfryer",
+    "kalmary",
+    "kuskus"
+   ],
+   "ingredients": [
+    {
+     "id": "kalmary",
+     "qty": 300,
+     "amount": "300 g mrożonych krążków kalmarów",
+     "optional": false
+    },
+    {
+     "id": "kuskus",
+     "qty": 150,
+     "amount": "150 g kuskusu",
+     "optional": false
+    },
+    {
+     "id": "jogurt_naturalny",
+     "qty": 150,
+     "amount": "150 g jogurtu naturalnego",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "woda",
+    "sól",
+    "pieprz",
+    "mąka",
+    "papryka mielona",
+    "olej",
+    "czosnek suszony"
+   ],
+   "steps": [
+    "Wsyp kuskus do miski, dodaj szczyptę soli, zalej 200 ml wrzątku z czajnika, przykryj i odstaw na 5 minut.",
+    "Kalmary rozmroź w sitku pod zimną wodą (ok. 10 minut) i dokładnie osusz. Oprósz je łyżką mąki, solą, pieprzem i szczyptą papryki mielonej.",
+    "Skrop kalmary odrobiną oleju i wymieszaj.",
+    "Piecz w airfryerze w 200°C przez 8–10 minut, potrząsając koszem w połowie.",
+    "Wymieszaj jogurt z sokiem z cytryny, czosnkiem suszonym i szczyptą soli.",
+    "Rozdziel kuskus widelcem i podaj z kalmarami oraz sosem."
+   ],
+   "tip": "Nie piecz kalmarów zbyt długo, bo mogą stać się twarde."
+  },
+  {
+   "id": "krewetki-w-masle-czosnkowym-z-mikrofalowki-z-pieczywem",
+   "name": "Krewetki w maśle czosnkowym z mikrofalówki, z pieczywem",
+   "meal": [
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "mikrofalówka",
+    "krewetki",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "maslo",
+     "qty": 30,
+     "amount": "30 g",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 10,
+     "amount": "2 ząbki czosnku (ok. 10 g)",
+     "optional": false
+    },
+    {
+     "id": "chleb",
+     "qty": 250,
+     "amount": "4–5 kromek chleba (ok. 250 g)",
+     "optional": false
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz",
+    "natka/koperek suszony"
+   ],
+   "steps": [
+    "Krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym. Czosnek drobno posiekaj.",
+    "W dużej misce do mikrofalówki rozpuść masło przez 30–40 sekund przy mocy 800 W.",
+    "Dodaj czosnek i krewetki, wymieszaj, przykryj miskę talerzykiem i podgrzewaj 2 minuty przy 800 W.",
+    "Ostrożnie zdejmij przykrycie, zamieszaj i podgrzewaj kolejne 1–2 minuty, aż krewetki będą różowe i nieprzezroczyste (gotowane krewetki wystarczy podgrzać 1 minutę).",
+    "Dopraw solą, pieprzem, suszoną natką i sokiem z cytryny; podawaj z pieczywem do maczania w maśle."
+   ],
+   "tip": "Użyj dużej miski i zdejmuj przykrycie ostrożnie, bo para będzie gorąca."
+  },
+  {
+   "id": "ryz-z-krewetkami-i-groszkiem-z-mikrofalowki",
+   "name": "Ryż z krewetkami i groszkiem z mikrofalówki",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "mikrofalówka",
+    "ryż",
+    "krewetki"
+   ],
+   "ingredients": [
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu",
+     "optional": false
+    },
+    {
+     "id": "krewetki",
+     "qty": 200,
+     "amount": "200 g krewetek",
+     "optional": false
+    },
+    {
+     "id": "groszek",
+     "qty": 150,
+     "amount": "150 g mrożonego groszku",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 ząbek czosnku",
+     "optional": true
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "woda",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "olej"
+   ],
+   "steps": [
+    "Przepłucz ryż i włóż do dużej miski do mikrofalówki; dodaj 350 ml wody i szczyptę soli.",
+    "Przykryj miskę talerzykiem i podgrzewaj 10 minut przy mocy 800 W.",
+    "Ostrożnie zdejmij przykrycie, zamieszaj ryż i podgrzewaj kolejne 8–10 minut (jeśli ryż jest twardy, dolej 2–3 łyżki wody). W tym czasie: krewetki rozmroź w sitku pod zimną wodą (ok. 5 minut), obierz z pancerzy, jeśli je mają, i osusz ręcznikiem papierowym.",
+    "Dodaj groszek, krewetki, posiekany czosnek i łyżeczkę oleju; wymieszaj.",
+    "Przykryj i podgrzewaj 3–4 minuty przy 800 W, mieszając po 2 minutach, aż krewetki będą nieprzezroczyste.",
+    "Odstaw na 2 minuty, dopraw pieprzem, papryką i sokiem z cytryny, a następnie wymieszaj."
+   ],
+   "tip": "Czas gotowania ryżu zależy od jego rodzaju; dolej trochę wody i dogotuj, jeśli ziarna są jeszcze twarde."
+  },
+  {
+   "id": "kuskus-z-owocami-morza-i-pomidorami-z-mikrofalowki",
+   "name": "Kuskus z owocami morza i pomidorami z mikrofalówki",
+   "meal": [
+    "obiad",
+    "kolacja"
+   ],
+   "diet": "morze",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "mikrofalówka",
+    "kuskus",
+    "owoce morza",
+    "szybkie"
+   ],
+   "ingredients": [
+    {
+     "id": "kuskus",
+     "qty": 150,
+     "amount": "150 g kuskusu",
+     "optional": false
+    },
+    {
+     "id": "owoce_morza",
+     "qty": 200,
+     "amount": "200 g mrożonej mieszanki owoców morza (pół paczki)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 250,
+     "amount": "2 pomidory (ok. 250 g)",
+     "optional": false
+    },
+    {
+     "id": "czosnek",
+     "qty": 5,
+     "amount": "1 ząbek czosnku",
+     "optional": true
+    },
+    {
+     "id": "cytryna",
+     "qty": 0.5,
+     "amount": "½ cytryny",
+     "optional": true
+    }
+   ],
+   "pantry": [
+    "woda",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "oliwa"
+   ],
+   "steps": [
+    "Wsyp kuskus do miski, dodaj szczyptę soli, zalej 200 ml wrzątku z czajnika, przykryj i odstaw na 5 minut.",
+    "Owoce morza rozmroź w sitku pod zimną wodą (ok. 5 minut) i dobrze odsącz. Pomidory pokrój w kostkę i włóż do dużej miski do mikrofalówki razem z owocami morza, posiekanym czosnkiem, łyżeczką oliwy, solą i pieprzem.",
+    "Przykryj miskę talerzykiem i podgrzewaj 4 minuty przy mocy 800 W.",
+    "Ostrożnie zdejmij przykrycie, zamieszaj i podgrzewaj kolejne 3–4 minuty, aż owoce morza będą dokładnie gorące.",
+    "Rozdziel kuskus widelcem, dodaj zawartość miski i wymieszaj.",
+    "Dopraw papryką i sokiem z cytryny, po czym podawaj od razu."
+   ],
+   "tip": "Owoce morza dobrze odsącz po rozmrożeniu, inaczej kuskus wyjdzie wodnisty."
   }
  ]
 }

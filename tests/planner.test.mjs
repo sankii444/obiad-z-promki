@@ -24,9 +24,9 @@ const rec = (id, items, o = {}) => ({
 const base = { start: "2026-12-15", today: "2026-12-15", servings: 2, maxTime: 60, seed: 1, stores: ["lidl", "biedronka"] };
 
 test("wersja API taka sama w engine.js, planner.js i danych przepisów", () => {
-  assert.equal(API, 9);
-  assert.equal(E.API, 9);
-  assert.equal(recipesData.version, 2);
+  assert.equal(API, 10);
+  assert.equal(E.API, 10);
+  assert.equal(recipesData.version, 3);
 });
 
 test("sprzęt, dieta i filtry", () => {
@@ -37,6 +37,9 @@ test("sprzęt, dieta i filtry", () => {
   assert.ok(canCook(rec("z", [], { equipment: [] }), []), "bez gotowania = bez sprzętu");
   assert.ok(canCook({ ...r, equipment: undefined }, ["kuchenka"]), "brak pola = kuchenka");
   assert.ok(dietOk(r, "") && dietOk(r, "mieso") && !dietOk(r, "wege"), "ryba liczy się jako mięsne");
+  const m = rec("m", [["krewetki", 200]], { diet: "morze" });
+  assert.ok(dietOk(m, "morze") && dietOk(m, "mieso") && dietOk(m, "") && !dietOk(m, "wege"), "owoce morza są też mięsne");
+  assert.ok(!dietOk(r, "morze") && !dietOk(rec("w", []), "morze"), "„Owoce morza” to tylko dania z owocami morza");
   assert.ok(fits(r, { meals: ["kolacja"], diet: "mieso", equipment: ["kuchenka", "piekarnik"], maxTime: 20 }));
   assert.ok(!fits(r, { meals: ["sniadanie"] }));
   assert.ok(!fits(r, { maxTime: 15 }));
@@ -100,6 +103,58 @@ test("dieta, sprzęt i czas na prawdziwych przepisach", () => {
   assert.ok(none.slots.every((s) => s.recipe && s.recipe.equipment.length === 0), "bez sprzętu: tylko bez gotowania");
   const quick = planMeals(recipes, ingList, offers, { ...base, days: 3, meals: MEALS, maxTime: 20, equipment: ["kuchenka"] });
   assert.ok(quick.slots.every((s) => s.recipe.time <= 20));
+  // „Owoce morza”: obiady i kolacje z owocami morza, bez powtórek przez tydzień; śniadania jak przy „Wszystko”
+  const morze = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, diet: "morze", equipment: ["kuchenka", "piekarnik"] });
+  const main = morze.slots.filter((s) => s.meal !== "sniadanie");
+  assert.ok(main.every((s) => s.recipe?.diet === "morze"), "obiady i kolacje z owocami morza");
+  assert.equal(new Set(main.map((s) => s.recipe.id)).size, main.length, "14 różnych dań z owocami morza");
+  const br = morze.slots.filter((s) => s.meal === "sniadanie");
+  assert.ok(br.every((s) => s.recipe) && br.some((s) => s.recipe.diet !== "morze"), "śniadania bez zmian");
+});
+
+test("„Owoce morza” przy małym wyborze: zwykłe danie zamiast pustego miejsca, „Inny” nie przestawia reszty", () => {
+  const mw = { equipment: [["mikrofalowka"]] };
+  const rs = [
+    rec("s1", [["krewetki", 200]], { diet: "morze", ...mw }),
+    rec("r1", [["makaron", 100]], mw), rec("r2", [["ryz", 100]], mw), rec("r3", [["kuskus", 100]], mw), rec("r4", [["makaron", 120]], mw),
+  ];
+  const o = { ...base, days: 3, meals: ["obiad"], diet: "morze", equipment: ["mikrofalowka"] };
+  const ids = (p) => p.slots.map((s) => s.recipe?.id);
+  const plan = planMeals(rs, ingList, [], o);
+  assert.ok(ids(plan).every(Boolean), "bez pustych miejsc");
+  assert.equal(ids(plan).filter((x) => x === "s1").length, 1, "jedyne danie z owocami morza raz");
+  const fixed = Object.fromEntries(plan.slots.map((s) => [s.key, s.recipe.id]));
+  assert.deepEqual(ids(planMeals(rs, ingList, [], { ...o, fixed })), ids(plan), "zapisany plan zostaje");
+  // „Inny” na daniu z owocami morza: zwykłe danie w tym miejscu, inne posiłki bez zmian
+  const k = plan.slots.find((s) => s.recipe.id === "s1").key;
+  const swapped = planMeals(rs, ingList, [], { ...o, fixed: { ...fixed, [k]: undefined }, skip: { [k]: ["s1"] } });
+  for (const s of swapped.slots) {
+    if (s.key === k) assert.ok(s.recipe.id !== "s1" && s.recipe.diet !== "morze", "w tym miejscu zwykłe danie");
+    else assert.equal(s.recipe.id, fixed[s.key], `${s.key} bez zmian`);
+  }
+  // zmiana diety z „Wszystko” na „Owoce morza”: danie z owocami morza wchodzi w jedno miejsce, reszta zostaje
+  const regular = { "2026-12-15|obiad": "r1", "2026-12-16|obiad": "r2", "2026-12-17|obiad": "r3" };
+  const sw = ids(planMeals(rs, ingList, [], { ...o, fixed: regular }));
+  assert.equal(sw.filter((x) => x === "s1").length, 1);
+  assert.equal(sw.filter((x, i) => x === Object.values(regular)[i]).length, 2);
+});
+
+test("mrożone owoce morza czekają w zamrażarce: pół paczki dziś, druga połowa za kilka dni", () => {
+  const ing = Object.fromEntries(ingList.map((i) => [i.id, i]));
+  for (const id of ["krewetki", "owoce_morza", "kalmary"]) assert.equal(keepDays(ing[id]), keepDays(ing.groszek), id);
+  assert.equal(keepDays(ing.surimi), 3, "paluszki surimi z lodówki");
+  assert.equal(keepDays(ing.ryba_biala), 1, "świeża ryba bez zmian");
+  const rs = [
+    rec("s1", [["owoce_morza", 200]], { diet: "morze" }), rec("s2", [["owoce_morza", 200]], { diet: "morze" }),
+    rec("f1", [["makaron", 100]]), rec("f2", [["ryz", 100]]), rec("f3", [["kuskus", 100]]),
+  ];
+  const fixed = { "2026-12-15|obiad": "s1", "2026-12-19|obiad": "s2" };
+  const plan = planMeals(rs, ingList, [], { ...base, days: 5, meals: ["obiad"], fixed });
+  assert.equal(plan.trips.length, 1, "jedno wyjście do sklepu");
+  const line = plan.shopping.filter((l) => l.ing.id === "owoce_morza");
+  assert.equal(line.length, 1);
+  assert.equal(line[0].packs, 1, "jedna paczka 400 g na dwa dania");
+  assert.equal(plan.slots.find((s) => s.recipe.id === "s2").lines[0].pantry, 200, "druga połowa z zamrażarki");
 });
 
 test("resztki z jednego posiłku idą do następnego, a lista zakupów ma jedno opakowanie", () => {
@@ -206,13 +261,46 @@ test("promocja „przy zakupie 3 szt.”: plan kupuje tyle sztuk, ile zjedzą po
   assert.equal(four.shopping[0].packs, 4);
   assert.ok(Math.abs(four.totals.till - 3.2) < 1e-9, String(four.totals.till));
   assert.deepEqual(four.shopping[0].uses, ["2026-12-15|obiad", "2026-12-16|obiad"]);
-  // przepis drugiego dnia pokazuje to samo co lista: promocję (dokupka 1 sztuki po 0,80 zł), nie cenę regularną
+  // przepis drugiego dnia pokazuje to samo co lista: czwartą sztukę z promocji (withBulk: cztery sztuki jednym
+  // zakupem, drugi dzień bierze ją z lodówki), nie cenę regularną
   const line = four.slots[1].lines[0];
-  assert.ok(line.deal && !line.deal.offer.single && line.buy.addon);
-  assert.deepEqual([line.buy.packs, line.buy.pay], [1, 0.8]);
+  assert.ok(line.deal && !line.deal.offer.single && !line.buy);
+  assert.equal(line.pantry, 100);
   assert.ok(Math.abs(line.cost - 0.4) < 1e-9, String(line.cost));
   assert.deepEqual([four.slots[1].promoCount, four.totals.promoCount], [1, 2]);
   assert.ok(Math.abs(four.slots.reduce((t, s) => t + s.till, 0) - four.totals.till) < 1e-9, "posiłki i lista: ta sama kwota");
+});
+
+test("„drugi 60% taniej” na krewetki: na kilka dań jedna para z promocji, na jedno danie zwykła paczka", () => {
+  const pair = offer({ store: "biedronka", ingredient: "krewetki", name: "Krewetki białe", price: 27.99, price_per: "opak",
+    package: "450 g", pack_qty: 450, min_qty: 2, regular_price: 39.99, factor: 0.7, unit_price: 27.99 / 450, mechanic: "drugi 60% taniej" });
+  const rs = [1, 2, 3, 4].map((i) => rec(`k${i}`, [["krewetki", 200]], { diet: "morze" }));
+  const plan = (days) => planMeals(rs, ingList, [pair], { ...base, days, meals: ["obiad"], diet: "morze" });
+  const one = plan(1);
+  assert.deepEqual(one.shopping.map((l) => [l.store, l.packs, l.pay]), [[null, 1, 19.99]], "jedno danie: zwykła paczka 225 g");
+  const four = plan(4); // 800 g krewetek: para z promocji (900 g, 55,98 zł) zamiast 4 paczek po 19,99 zł
+  assert.equal(four.shopping.length, 1);
+  assert.deepEqual([four.shopping[0].store, four.shopping[0].packs], ["biedronka", 2]);
+  assert.ok(Math.abs(four.totals.till - 55.98) < 1e-9, String(four.totals.till));
+  assert.equal(four.shopping[0].uses.length, 4, "lista: na wszystkie cztery obiady");
+  assert.ok(four.slots.slice(1).every((s) => s.lines[0].pantry === 200 && s.lines[0].deal), "reszta z zamrażarki, z ceną promocji");
+  assert.ok(Math.abs(four.slots.reduce((t, s) => t + s.till, 0) - four.totals.till) < 1e-9, "posiłki i lista: ta sama kwota");
+});
+
+test("promocja kończy się przed kolejnym daniem: krewetki na zapas do zamrażarki, nie po cenie regularnej", () => {
+  const promo = offer({ store: "biedronka", ingredient: "krewetki", name: "Krewetki koktajlowe", price: 9.99, price_per: "opak",
+    package: "250 g", pack_qty: 250, regular_price: 19.99, unit_price: 9.99 / 250, valid_to: "2026-12-16" });
+  const rs = [rec("k1", [["krewetki", 200]], { diet: "morze" }), rec("k2", [["krewetki", 200]], { diet: "morze" }),
+    rec("m1", [["ryz", 100]]), rec("m2", [["ryz", 100]])];
+  const fixed = { "2026-12-15|obiad": "k1", "2026-12-16|obiad": "m1", "2026-12-17|obiad": "m2", "2026-12-18|obiad": "k2" };
+  const plan = planMeals(rs, ingList, [promo], { ...base, days: 4, meals: ["obiad"], fixed });
+  assert.deepEqual(plan.slots.map((s) => s.recipe.id), ["k1", "m1", "m2", "k2"]);
+  // promocja do środy: 2 paczki po 9,99 zł we wtorek, a nie 1 we wtorek i w piątek paczka 225 g za 19,99 zł
+  const shrimp = plan.shopping.filter((l) => l.ing.id === "krewetki");
+  assert.deepEqual(shrimp.map((l) => [l.store, l.packs, l.pay]), [["biedronka", 2, 19.98]]);
+  assert.deepEqual(shrimp[0].uses, ["2026-12-15|obiad", "2026-12-18|obiad"]);
+  assert.equal(plan.slots[3].lines[0].pantry, 200, "piątek: z zamrażarki");
+  assert.ok(Math.abs(plan.slots.reduce((t, s) => t + s.till, 0) - plan.totals.till) < 1e-9, "posiłki i lista: ta sama kwota");
 });
 
 test("„drugi 50% taniej” obejmuje pary: trzecia sztuka na tym samym wyjściu kosztuje cenę regularną", () => {

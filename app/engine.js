@@ -2,7 +2,7 @@
 // Czyste funkcje bez DOM — testy: node --test tests/engine.test.mjs
 
 /** Wersja zestawu plików (jak w planner.js i app.js): inna = telefon podał z pamięci stary plik. */
-export const API = 9;
+export const API = 10;
 
 export const STORES = {
   biedronka: { name: "Biedronka", color: "#E2231A" },
@@ -136,7 +136,8 @@ export const LEFTOVER_WASTE = {
  */
 export function pickDeal(cands, qty, ing) {
   const base = basePrice(ing);
-  const w = LEFTOVER_WASTE[ing.cat] ?? 0.3;
+  // mrożone owoce morza (frozen) są na liście przy rybach, ale otwarta paczka poczeka w zamrażarce jak mrożonki
+  const w = LEFTOVER_WASTE[ing.frozen ? "mrozonki" : ing.cat] ?? 0.3;
   const eff = (unit, o) => qty * unit + Math.max(0, purchase(qty, ing, o).buy - qty) * unit * w;
   let best = null;
   let bestEff = eff(base, null);
@@ -373,7 +374,7 @@ function rankDay(recipes, ingredients, offers, opts, date, penalty) {
 
 /**
  * Ranking pomysłów na dany dzień.
- * opts: { date, stores, meal: "obiad"|"kolacja"|null, maxTime, diet: null|"wege"|"mieso"|"ryba",
+ * opts: { date, stores, meal: "obiad"|"kolacja"|null, maxTime, diet: null|"wege"|"mieso"|"ryba"|"morze" (dokładnie ta dieta),
  *         servings, withApps, onlyPromo, seed, rotate (domyślnie true) }
  * Z rotacją liczy po kolei dni od poniedziałku: każdy dzień widzi to samo, co pokazały poprzednie dni
  * tygodnia (przy tych samych filtrach), więc wynik jest powtarzalny i nie wymaga pamięci w telefonie.

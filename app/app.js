@@ -7,8 +7,8 @@
 import * as E from "./engine.js";
 import * as P from "./planner.js";
 
-const API = 9;
-const RECIPES_VERSION = 2;
+const API = 10;
+const RECIPES_VERSION = 3;
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -63,8 +63,8 @@ const MEAL_LABEL = { sniadanie: "Śniadanie", obiad: "Obiad", kolacja: "Kolacja"
 const EQUIP = ["kuchenka", "piekarnik", "mikrofalowka", "airfryer"];
 const EQUIP_NAME = { kuchenka: "kuchenka", piekarnik: "piekarnik", mikrofalowka: "mikrofalówka", airfryer: "airfryer" };
 const EQUIP_GEN = { kuchenka: "kuchenki", piekarnik: "piekarnika", mikrofalowka: "mikrofalówki", airfryer: "airfryera" };
-const DIET = { mieso: "mięsne", wege: "wege", ryba: "ryba" };
-const DIET_FILTER = { wege: "wege", mieso: "mięsne" };
+const DIET = { mieso: "mięsne", wege: "wege", ryba: "ryba", morze: "owoce morza" };
+const DIET_FILTER = { wege: "wege", mieso: "mięsne", morze: "owoce morza" };
 const slotShort = (key) => { const [d, m] = key.split("|"); return `${WD[wday(d)]} ${MEAL_NAME[m]}`; };
 
 // Ikony interfejsu: obrys w kolorze tekstu.
@@ -126,7 +126,7 @@ function readPrefs() {
   if (Number.isInteger(p.days)) out.days = Math.min(7, Math.max(1, p.days));
   if (p.from === 0 || p.from === 1) out.from = p.from;
   if ([20, 30, 45, 60].includes(p.maxTime)) out.maxTime = p.maxTime;
-  out.diet = p.diet === "wege" ? "wege" : p.diet === "mieso" || p.diet === "ryba" ? "mieso" : "";
+  out.diet = p.diet === "wege" || p.diet === "morze" ? p.diet : p.diet === "mieso" || p.diet === "ryba" ? "mieso" : "";
   if (Array.isArray(p.equip)) out.equip = EQUIP.filter((x) => p.equip.includes(x));
   if (Number.isInteger(p.servings)) out.servings = Math.min(MAX_SERVINGS, Math.max(1, p.servings));
   if (typeof p.withApps === "boolean") out.withApps = p.withApps;
@@ -194,7 +194,7 @@ async function heal(box) {
   if (last !== null && navigator.onLine && Date.now() - last > 60000) {
     try {
       sessionStorage.setItem(k, String(Date.now()));
-      const files = ["./", "index.html", "styles.css", "app.js", "engine.js", "planner.js", "data/recipes.json"];
+      const files = ["./", "index.html", "styles.css", "app.js", "engine.js", "planner.js", "data/recipes.json", "data/ingredients.json"];
       await Promise.all(files.map((f) => fetch(f, { cache: "reload" }).catch(() => {})));
       if (window.caches) for (const key of await caches.keys()) await caches.delete(key);
     } catch { /* i tak przeładowujemy */ }
@@ -293,6 +293,9 @@ function planHeroHTML(p) {
   if (state.diet) meta.push(esc(DIET_FILTER[state.diet]));
   meta.push(`${icon("pot")}${state.equip.length ? state.equip.map((x) => EQUIP_NAME[x]).join(", ") : "bez gotowania"}`);
   const trips = p.trips.map((x) => dayShort(x.date));
+  // „Owoce morza”: planer bierze zwykłe danie, gdy dań z owocami morza na ten sprzęt i czas jest za mało
+  const main = state.diet === "morze" ? p.slots.filter((s) => s.recipe && !s.past && s.meal !== "sniadanie") : [];
+  const plain = main.filter((s) => s.recipe.diet !== "morze").length;
   return `<article class="hero plan-hero">
     <div class="hero-top"><div class="kicker">Twój plan · ${rangeText(p)}${running ? " · trwa" : ""}</div>
       <button class="hero-edit" id="editPlan" aria-label="Zmień plan: dni, posiłki, dieta, sprzęt">${icon("sliders")}Zmień</button></div>
@@ -303,6 +306,7 @@ function planHeroHTML(p) {
     <div class="price-line tight">${p.stores.length ? p.stores.map(storePill).join("") : `<span class="pill warn">ceny regularne</span>`}
       <span class="muted">${running ? "zostało: " : ""}${posilki(t.meals)} · ${E.fmtPLN(t.perServing)} / porcja</span></div>
     ${trips.length ? `<p class="trips">${icon("basket")}${trips.length > 1 ? `${wyjscia(trips.length)} na zakupy: ` : "Zakupy: "}${trips.join(", ")}</p>` : ""}
+    ${plain ? `<p class="trips">${icon("bulb")}Na Twój sprzęt i czas jest za mało dań z owocami morza: w ${plain} z ${main.length} obiadów i kolacji są zwykłe dania.</p>` : ""}
     <div class="actions">
       <button class="btn primary" id="openList">${icon("list")}Lista zakupów</button>
       <button class="btn ghost" id="newPlan" title="Wylosuj inne dania">${icon("shuffle")}Nowy plan</button>
@@ -842,7 +846,7 @@ function renderInfo() {
   $("#info").innerHTML = `
     <div class="info-card"><h3>Jak to działa?</h3>
       <p>Codziennie pobieramy aktualne gazetki sklepów, odczytujemy z nich ceny produktów spożywczych i dopasowujemy je do ${state.data.recipes.length} szybkich przepisów (maks. 60 minut): śniadań, obiadów i kolacji.</p>
-      <p>W ustawieniach planu wybierz, na ile dni (od 1 do 7) i które posiłki planujesz, dietę i sprzęt, który masz (kuchenka, piekarnik, mikrofalówka, airfryer). Plan dobiera dania z promocji tak, żeby resztki z jednego posiłku poszły do następnego, i liczy jedną listę zakupów — świeże rzeczy na później, żeby się nie zepsuły.</p>
+      <p>W ustawieniach planu wybierz, na ile dni (od 1 do 7) i które posiłki planujesz, dietę i sprzęt, który masz (kuchenka, piekarnik, mikrofalówka, airfryer). Dieta „Owoce morza” daje obiady i kolacje z krewetkami, kalmarami, mrożoną mieszanką albo paluszkami surimi (przydaje się, gdy są w promocji), a śniadania zostają zwykłe. Plan dobiera dania z promocji tak, żeby resztki z jednego posiłku poszły do następnego, i liczy jedną listę zakupów — świeże rzeczy na później, żeby się nie zepsuły.</p>
       <p>Dotknij nazwy dania, żeby zobaczyć składniki, ceny i przepis. „Inny przepis” wymienia jedno danie, „Nowy plan” losuje cały plan od nowa.</p></div>
     <div class="info-card"><h3>Źródła promocji</h3><p class="muted" style="font-size:13px">Ostatnia aktualizacja: ${esc(when)}</p>${rows}</div>
     <div class="info-card"><h3>Dobrze wiedzieć</h3><ul>

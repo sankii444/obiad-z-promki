@@ -14,6 +14,7 @@ import unicodedata
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REC = ROOT / "app" / "data" / "recipes.json"
+RECIPES_VERSION = 3  # jak RECIPES_VERSION w app/app.js (3: dieta „morze” — dania z owocami morza)
 ING = json.loads((ROOT / "app" / "data" / "ingredients.json").read_text(encoding="utf-8"))
 ITEMS = {i["id"]: i for i in ING["items"]}
 
@@ -72,8 +73,14 @@ def check(recipes):
             p.append(f"czas {r.get('time')}")
         if r.get("servings") != 2:
             p.append(f"porcje {r.get('servings')}")
-        if r.get("diet") not in ("mieso", "ryba", "wege"):
+        if r.get("diet") not in ("mieso", "ryba", "morze", "wege"):
             p.append(f"dieta {r.get('diet')}")
+        # „morze” = danie z owocami morza (filtr „Owoce morza”): wtedy i tylko wtedy, gdy ma taki składnik
+        sea = [x["id"] for x in r.get("ingredients", []) if not x.get("optional") and ITEMS.get(x.get("id"), {}).get("sea")]
+        if sea and r.get("diet") != "morze":
+            p.append(f"owoce morza ({', '.join(sea)}), a dieta {r.get('diet')}")
+        if r.get("diet") == "morze" and not sea:
+            p.append("dieta morze bez owoców morza")
         if not set(r.get("meal", [])) <= MEALS or not r.get("meal") or len(set(r["meal"])) != len(r["meal"]):
             p.append(f"posiłek {r.get('meal')}")
         if not (3 <= len(r.get("steps", [])) <= 10):
@@ -127,7 +134,7 @@ def merge():
                 r.pop("alt", None)
             out.append(r)
             added += 1
-    REC.write_text(json.dumps({"version": 2, "recipes": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    REC.write_text(json.dumps({"version": RECIPES_VERSION, "recipes": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"dopisano {added} nowych przepisów, razem {len(out)} -> {REC}")
 
 

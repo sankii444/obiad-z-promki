@@ -6,7 +6,7 @@
 import * as E from "./engine.js";
 
 /** Wersja zestawu plików: engine.js, planner.js, app.js, index.html i styles.css muszą mieć tę samą. */
-export const API = 9;
+export const API = 10;
 
 export const MEALS = ["sniadanie", "obiad", "kolacja"];
 export const MEAL_NAMES = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };
@@ -28,24 +28,30 @@ export const EQUIPMENT_NAMES = { kuchenka: "kuchenka", piekarnik: "piekarnik", m
  */
 export const PLAN = {
   leftover: 1.0, reuse: 0.85, cash: 0.15, similar: 3.5, base: 2.6, protein: 1.2, sameDay: 6, quickBreakfast: 0.12, minStoreSaving: 4, minStoreShare: 0.04,
-  spare: 0.5,
+  spare: 0.5, bulkGain: 1, bulkTries: 4,
 };
 
 /** Jaka część resztek po planie to realna strata: mięso i pieczywo szybko się psują, kasza i puszki poczekają. */
 export const WASTE = { mieso: 0.55, ryby: 0.7, nabial: 0.45, pieczywo: 0.6, warzywa: 0.35, puszki: 0.08, zboza: 0.05, mrozonki: 0.05, dodatki: 0.1 };
-const waste = (ing) => WASTE[ing.cat] ?? 0.4;
+// mrożone owoce morza (frozen w ingredients.json) są na liście przy rybach, ale psują się jak mrożonki: otwarta paczka
+// poczeka w zamrażarce (to samo w engine.js, LEFTOVER_WASTE)
+const kindOf = (ing) => (ing.frozen ? "mrozonki" : ing.cat);
+const waste = (ing) => WASTE[kindOf(ing)] ?? 0.4;
 
 /** Ile dni da się zjeść resztki po zakupie: otwarte opakowanie (KEEP) i całe, nieotwarte (SEALED). */
 export const KEEP_DAYS = { mieso: 2, ryby: 1, nabial: 4, pieczywo: 3, warzywa: 5, puszki: 4, zboza: 60, mrozonki: 60, dodatki: 30 };
 const KEEP_ING = {
   jajka: 21, ser_zolty: 10, maslo: 21, ser_topiony: 10, feta: 5, makrela: 4, sledz: 4, kielbasa: 7, parowki: 5, boczek: 7, szynka: 5,
   ziemniaki: 14, cebula: 21, czosnek: 30, marchew: 14, jablka: 14, kapusta: 10, buraki: 10, cytryna: 14, ogorki_kiszone: 10,
-  kapusta_kiszona: 7, tortilla: 14, koncentrat: 7, mleko_kokosowe: 3, pesto: 7, majonez: 30, dzem: 21,
+  kapusta_kiszona: 7, tortilla: 14, koncentrat: 7, mleko_kokosowe: 3, pesto: 7, majonez: 30, dzem: 21, surimi: 3,
 };
 const SEALED_DAYS = { mieso: 4, ryby: 2, nabial: 10, pieczywo: 3, warzywa: 7, puszki: 365, zboza: 365, mrozonki: 365, dodatki: 180 };
-const SEALED_ING = { szynka: 10, kielbasa: 14, parowki: 14, boczek: 14, ser_zolty: 30, feta: 30, mozzarella: 14, jogurt_naturalny: 14, smietana: 14, maslo: 45 };
-export const keepDays = (ing) => KEEP_ING[ing.id] ?? KEEP_DAYS[ing.cat] ?? 3;
-const sealedDays = (ing) => Math.max(keepDays(ing), SEALED_ING[ing.id] ?? SEALED_DAYS[ing.cat] ?? 3);
+const SEALED_ING = {
+  szynka: 10, kielbasa: 14, parowki: 14, boczek: 14, ser_zolty: 30, feta: 30, mozzarella: 14, jogurt_naturalny: 14, smietana: 14, maslo: 45,
+  surimi: 21,
+};
+export const keepDays = (ing) => KEEP_ING[ing.id] ?? KEEP_DAYS[kindOf(ing)] ?? 3;
+const sealedDays = (ing) => Math.max(keepDays(ing), SEALED_ING[ing.id] ?? SEALED_DAYS[kindOf(ing)] ?? 3);
 
 // ------------------------------------------------------------------ filtry
 /** Czy przepis zrobisz swoim sprzętem: z każdej grupy equipment masz coś (brak pola = kuchenka). */
@@ -53,10 +59,19 @@ export function canCook(r, have) {
   return (r.equipment ?? [["kuchenka"]]).every((g) => g.some((x) => have.includes(x)));
 }
 
-/** Dieta z filtrów: "wege" albo "mieso" (mięso lub ryba); pusta = wszystko. */
+/**
+ * Dieta z filtrów: "wege", "mieso" (mięso, ryba albo owoce morza) albo "morze" (dania z owocami morza: krewetki,
+ * mieszanka, kalmary, surimi); pusta = wszystko.
+ */
 export function dietOk(r, diet) {
-  return !diet || (diet === "wege" ? r.diet === "wege" : r.diet !== "wege");
+  if (!diet) return true;
+  if (diet === "wege") return r.diet === "wege";
+  if (diet === "morze") return r.diet === "morze";
+  return r.diet !== "wege";
 }
+
+/** Dieta dla danego posiłku: „Owoce morza” dotyczy obiadów i kolacji, śniadania są wtedy jak przy „Wszystko”. */
+export const dietFor = (diet, meal) => (diet === "morze" && meal === "sniadanie" ? "" : diet);
 
 /** Czy przepis pasuje do filtrów { meals, diet, equipment, maxTime } (brak pola = bez ograniczeń). */
 export function fits(r, f) {
@@ -186,6 +201,7 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
       continue;
     }
     let left = qty, lineCost = 0, lineBase = 0, deal = null, from = null;
+    const srcs = []; // zakupy, z których resztek bierze ten posiłek (lista zakupów: „na: …”)
     for (const lot of pantry.get(item.id) || []) {
       if (left <= 1e-9) break;
       if (lot.qty <= 1e-9 || lot.expires < date) continue;
@@ -195,6 +211,7 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
       reuse += q * lot.unit * w;
       deal ||= lot.deal;
       from ||= lot.from;
+      srcs.push(lot.purchase);
       left -= q;
       if (commit) {
         lot.qty -= q;
@@ -245,7 +262,7 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
     }
     cost += lineCost;
     baseCost += lineBase;
-    lines.push({ item, ing, qty, cost: lineCost, baseCost: lineBase, deal, optional: false, pantry: fromPantry, from, buy });
+    lines.push({ item, ing, qty, cost: lineCost, baseCost: lineBase, deal, optional: false, pantry: fromPantry, from, srcs, buy });
   }
   return {
     lines, cost, baseCost, saved: Math.max(0, baseCost - cost), perServing: cost / ctx.servings, promoCount,
@@ -264,7 +281,8 @@ const BASE_GROUPS = [
 ];
 const PROTEIN_GROUPS = [
   ["kurczak", ["filet_drobiowy", "udka_kurczaka"]], ["mielone", ["mieso_mielone"]], ["wieprzowina", ["wieprzowina"]],
-  ["watrobka", ["watrobka"]], ["ryba", ["ryba_biala", "losos", "makrela", "makrela_puszka", "tunczyk", "sledz", "krewetki"]],
+  ["watrobka", ["watrobka"]], ["ryba", ["ryba_biala", "losos", "makrela", "makrela_puszka", "tunczyk", "sledz"]],
+  ["owoce_morza", ["krewetki", "owoce_morza", "kalmary", "surimi"]],
   ["wedliny", ["kielbasa", "parowki", "boczek", "szynka"]], ["straczki", ["soczewica", "ciecierzyca", "fasola", "tofu"]],
   ["jajka", ["jajka"]], ["twarog", ["twarog", "serek_wiejski"]],
 ];
@@ -313,11 +331,13 @@ function varietyPenalty(r, date, chosen) {
 
 // ------------------------------------------------------------------ wybór dań
 /** Najlepsze danie na posiłek s przy tym, co już jest w planie (chosen) i w zapasie. */
-function pick(s, pool, chosen, pantry, ctx, o) {
+function pick(s, pool, chosen, pantry, ctx, o, spare) {
   const used = new Set([...chosen.values()].map((r) => r.id));
   const skip = new Set(o.skip?.[s.key] || []);
   const near = (r) => [...chosen].some(([k, c]) => c.id === r.id && Math.abs(dayDiff(k.slice(0, 10), s.date)) <= 2);
   let cands = pool.filter((r) => !used.has(r.id) && !skip.has(r.id));
+  // „Owoce morza”: gdy zabraknie nowych dań z owocami morza (sprzęt, czas), zwykłe danie zamiast powtórki
+  if (!cands.length && spare) cands = spare.filter((r) => !used.has(r.id) && !skip.has(r.id));
   if (!cands.length) cands = pool.filter((r) => !skip.has(r.id) && !near(r)); // za mało przepisów: powtórka, ale nie w ciągu 2 dni
   if (!cands.length) cands = pool.filter((r) => !used.has(r.id)); // „Inny” obszedł wszystkie: od początku
   if (!cands.length) cands = pool.filter((r) => !near(r));
@@ -350,24 +370,37 @@ function runPlan(recipes, ingredients, offers, o, slots, stores) {
       return cache.get(date);
     },
   };
-  const filt = { diet: o.diet, equipment: o.equipment, maxTime: o.maxTime };
-  const pools = Object.fromEntries(MEALS.map((m) => [m, recipes.filter((r) => r.meal.includes(m) && fits(r, filt))]));
+  const filt = (meal) => ({ diet: dietFor(o.diet, meal), equipment: o.equipment, maxTime: o.maxTime });
+  const pools = Object.fromEntries(MEALS.map((m) => [m, recipes.filter((r) => r.meal.includes(m) && fits(r, filt(m)))]));
+  // „Owoce morza”: zwykłe dania na posiłki, dla których zabraknie dań z owocami morza (np. tylko mikrofalówka)
+  const spares = Object.fromEntries(MEALS.map((m) => [m, dietFor(o.diet, m) === "morze"
+    ? recipes.filter((r) => r.meal.includes(m) && r.diet !== "morze" && fits(r, { ...filt(m), diet: "" })) : null]));
   const byId = new Map(recipes.map((r) => [r.id, r]));
   // dania zapisane w planie (także te z „Inny”) zostają, jeśli dalej pasują do filtrów (minione zawsze)
   const chosen = new Map();
+  const spareFixed = new Map();
   for (const s of slots) {
     const r = byId.get(o.fixed?.[s.key]);
-    if (r && r.meal.includes(s.meal) && (s.date < o.today || fits(r, filt))) chosen.set(s.key, r);
+    if (!r || !r.meal.includes(s.meal)) continue;
+    if (s.date < o.today || fits(r, filt(s.meal))) chosen.set(s.key, r);
+    else if (spares[s.meal]?.includes(r)) spareFixed.set(s.key, r);
   }
   const fixedKeys = new Set(chosen.keys());
+  // zapisane zwykłe danie przy „Owoce morza” zostaje, gdy nie ma dla niego nowego dania z owocami morza; danie
+  // odrzucone przez „Inny” gdzie indziej nie wraca na miejsce innego posiłku
+  const released = new Set(Object.values(o.skip || {}).flat());
+  const seaLeft = (s) => pools[s.meal].some((r) => !released.has(r.id) && ![...chosen.values()].includes(r));
   const pantry = new Map();
   const out = [];
   for (const s of slots) {
     // lock: dania gotowego planu, gdy withSingles liczy tylko inne zakupy
-    const r = o.lock?.get(s.key) || chosen.get(s.key) || pick(s, pools[s.meal], chosen, pantry, ctx, o);
+    let r = o.lock?.get(s.key) || chosen.get(s.key);
+    const keepSpare = !r && spareFixed.has(s.key) && !seaLeft(s);
+    if (keepSpare) r = spareFixed.get(s.key);
+    r ||= pick(s, pools[s.meal], chosen, pantry, ctx, o, spares[s.meal]);
     if (r) chosen.set(s.key, r);
     const priced = r ? priceSlot(r, s.date, ctx, pantry, true, s.key) : { lines: [], purchases: [] };
-    out.push({ ...s, recipe: r || null, kept: fixedKeys.has(s.key), past: s.date < o.today, ...priced });
+    out.push({ ...s, recipe: r || null, kept: fixedKeys.has(s.key) || keepSpare, past: s.date < o.today, ...priced });
   }
   return { slots: out, stores, pantry, pools };
 }
@@ -416,7 +449,78 @@ export function planMeals(recipes, ingredientsList, offers, opts) {
     stores = stores.filter((s) => s !== weak);
     res = runPlan(recipes, ingredients, offers, o, slots, stores);
   }
-  return summarize(withSingles(res, recipes, ingredients, offers, o, slots), o);
+  const bulk = withBulk(res, recipes, ingredients, offers, o, slots);
+  return summarize(withSingles(bulk.res, recipes, ingredients, offers, { ...o, singles: bulk.singles }, slots), o);
+}
+
+const planTill = (r) => r.slots.reduce((t, s) => t + (s.recipe && !s.past ? s.till : 0), 0);
+const dealStores = (r) => new Set(r.slots.flatMap((s) => (s.recipe && !s.past ? s.lines : []))
+  .filter((l) => l.deal && !l.optional).map((l) => l.deal.offer.store));
+
+/**
+ * Zakupy na zapas — odwrotnie niż withSingles. Danie po daniu planer nie widzi dwóch rzeczy: promocji na kilka
+ * opakowań („drugi 60% taniej”, „przy zakupie 2 szt.”), która przy jednym daniu przegrywa ze zwykłym opakowaniem
+ * (resztki i gotówka dziś, pickDeal), choć resztę zjadłyby kolejne dania (krewetki na tydzień z owocami morza,
+ * makaron na kilka obiadów), i promocji, która kończy się przed kolejnym daniem z tym składnikiem (krewetki
+ * z zamrażarki w poniedziałek po cenie z niedzieli). Gotowy plan sprawdzamy: składnik kupowany kilka razy, a w dniu
+ * pierwszego zakupu jest promocja, za którą wszystkie te zakupy wyszłyby taniej. Liczymy te same dania jeszcze raz
+ * z pierwszym zakupem w tej promocji na potrzeby kolejnych posiłków (trwałość pilnuje zapas planu) i bierzemy wynik,
+ * gdy kwota przy kasie spada — z nowego sklepu co najmniej o tyle, ile musi dać sklep w planie (minStoreSaving,
+ * minStoreShare). Zwraca plan i zakupy do zachowania przy withSingles (klucz posiłek|składnik, jak ctx.singles).
+ */
+function withBulk(res, recipes, ingredients, offers, o, slots) {
+  const buys = new Map(); // składnik -> zakupy w kolejności posiłków
+  for (const s of res.slots) {
+    if (!s.recipe || s.past) continue;
+    for (const p of s.purchases) buys.set(p.ing.id, [...(buys.get(p.ing.id) || []), p]);
+  }
+  const kept = new Map(); // zakup -> ile z niego zostało po planie
+  for (const lots of res.pantry.values()) for (const lot of lots) kept.set(lot.purchase, (kept.get(lot.purchase) || 0) + lot.qty);
+  const idx = new Map();
+  const idxFor = (date) => {
+    if (!idx.has(date)) idx.set(date, E.indexOffers(E.offersForDate(offers, date, { stores: o.stores, withApps: o.withApps }), ingredients));
+    return idx.get(date);
+  };
+  const cost = res.slots.reduce((t, s) => t + (s.recipe && !s.past ? s.cost : 0), 0);
+  const newStore = Math.max(PLAN.minStoreSaving, PLAN.minStoreShare * cost); // jak przy odrzucaniu sklepów w planMeals
+  const have = dealStores(res);
+  const cands = [];
+  for (const [id, ps] of buys) {
+    if (ps.length < 2) continue;
+    const first = ps[0], ing = first.ing, base = E.basePrice(ing);
+    // ile zjedzą posiłki z tych zakupów, także te, które biorą resztki z zapasu
+    const need = Math.max(ps.reduce((t, p) => t + p.qty, 0), ps.reduce((t, p) => t + p.buyQty - (kept.get(p) || 0), 0));
+    const paid = ps.reduce((t, p) => t + p.pay, 0);
+    let best = null;
+    for (const d of [...(idxFor(first.date).get(id)?.values() || [])].flatMap((e) => e.all || [e])) {
+      if (d.offer.single) continue;
+      let qty = need, q = E.purchase(need, ing, d.offer);
+      // „drugi 60% taniej”, „1+1 gratis”: cena promocji tylko za pełne pary i zestawy
+      if (q.pack && q.packs % d.offer.min_qty && PER_GROUP.test(d.offer.mechanic || "")) {
+        qty = Math.ceil(q.packs / d.offer.min_qty) * d.offer.min_qty * q.pack;
+        q = E.purchase(qty, ing, d.offer);
+      }
+      const gain = paid - payFor(q, ing, d, qty, Math.min(d.unit, base), base);
+      // nowy sklep musi dać tyle, ile każdy sklep w planie — inaczej szkoda na niego próby
+      if (gain <= (have.has(d.offer.store) ? PLAN.bulkGain : newStore)) continue;
+      if (!best || gain > best.gain) best = { key: `${first.slot}|${id}`, d, qty, gain };
+    }
+    if (best) cands.push(best);
+  }
+  let out = res;
+  const singles = new Map(o.singles || []);
+  if (!cands.length) return { res, singles };
+  const lock = new Map(res.slots.filter((s) => s.recipe).map((s) => [s.key, s.recipe]));
+  for (const c of cands.sort((a, b) => b.gain - a.gain).slice(0, PLAN.bulkTries)) {
+    const more = new Map(singles).set(c.key, { one: c.d, qty: c.qty });
+    const alt = runPlan(recipes, ingredients, offers, { ...o, lock, singles: more }, slots, res.stores);
+    const min = dealStores(out).has(c.d.offer.store) ? 0.005 : newStore;
+    if (planTill(alt) < planTill(out) - min) {
+      out = alt;
+      singles.set(c.key, more.get(c.key));
+    }
+  }
+  return { res: out, singles };
 }
 
 /**
@@ -440,13 +544,17 @@ function withSingles(res, recipes, ingredients, offers, o, slots) {
       else promoStores.add(p.deal.offer.store);
     }
   }
-  const singles = new Map();
+  const singles = new Map(o.singles || []); // zakupy z withBulk zostają
+  let added = 0;
   for (const { key, alts } of cands) {
     // sklep tylko po sztuki w cenie regularnej to zbędne wyjście, gdy po promocje idziesz do innych
     const a = alts.find((x) => !x.one || !promoStores.size || promoStores.has(x.one.offer.store));
-    if (a) singles.set(key, a);
+    if (a) {
+      singles.set(key, a);
+      added++;
+    }
   }
-  if (!singles.size) return res;
+  if (!added) return res;
   const lock = new Map(res.slots.filter((s) => s.recipe).map((s) => [s.key, s.recipe]));
   const alt = runPlan(recipes, ingredients, offers, { ...o, lock, singles }, slots, res.stores);
   const till = (r) => r.slots.reduce((t, s) => t + (s.recipe && !s.past ? s.till : 0), 0);
@@ -544,6 +652,7 @@ function summarize(res, o) {
   for (const b of buys) b.src.trip = b.trip; // resztki: trwałość od prawdziwego dnia zakupu
   // ten sam składnik z tej samej oferty na tym samym wyjściu to jedna pozycja (także promocja i dokupka do niej)
   const lines = new Map();
+  const lineOf = new Map(); // zakup -> pozycja listy
   for (const p of buys) {
     const key = `${p.ing.id}|${p.deal?.offer.id || "-"}|${p.trip}`;
     let l = lines.get(key);
@@ -557,7 +666,19 @@ function summarize(res, o) {
     l.pay += p.pay;
     if (!l.uses.includes(p.slot)) l.uses.push(p.slot);
     if (l.pack !== p.pack) l.pack = null; // różne opakowania tej samej oferty: pokażemy samą ilość
+    lineOf.set(p.src, l);
   }
+  // „na: …” to też posiłki, które zjedzą resztę zakupu z zapasu (krewetki z zamrażarki na kilka obiadów)
+  const order = new Map(res.slots.map((s, i) => [s.key, i]));
+  for (const s of future) {
+    for (const ln of s.lines) {
+      for (const src of ln.srcs || []) {
+        const l = lineOf.get(src);
+        if (l && !l.uses.includes(s.key)) l.uses.push(s.key);
+      }
+    }
+  }
+  for (const l of lines.values()) l.uses.sort((a, b) => order.get(a) - order.get(b));
   const shopping = [...lines.values()].sort((a, b) =>
     byIso(a.trip, b.trip) || (a.store || "~").localeCompare(b.store || "~") || a.ing.cat.localeCompare(b.ing.cat) ||
     a.ing.name.localeCompare(b.ing.name, "pl"));
@@ -580,7 +701,9 @@ function summarize(res, o) {
   return {
     start: o.start, end, today: o.today, servings: o.servings, slots: res.slots, days, shopping, trips, totals,
     pantryItems: [...new Set(future.flatMap((s) => s.recipe.pantry || []))],
-    stores: [...new Set(shopping.map((l) => l.store).filter(Boolean))], allowedStores: res.stores,
+    stores: [...new Set(shopping.map((l) => l.store).filter(Boolean))],
+    // sklepy planu; withBulk może wrócić do sklepu odrzuconego wcześniej za małą oszczędność
+    allowedStores: [...new Set([...res.stores, ...shopping.map((l) => l.store).filter(Boolean)])],
     leftovers: leftoversAfter(res.pantry, o, end),
     poolSizes: Object.fromEntries(Object.entries(res.pools).map(([m, p]) => [m, p.length])),
   };

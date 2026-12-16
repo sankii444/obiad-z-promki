@@ -167,6 +167,24 @@ def test_matcher():
         "Kaszka mleczna dla dzieci": None,
         "Sałatka z kuskusem": None,
         "Danie jarzynowa z cielęciną i kaszą jęczmienną Bobovita": None,
+        # owoce morza (filtr „Owoce morza”)
+        "Krewetki białe, surowe, w pancerzu, mrożone": "krewetki",
+        "Krewetki gotowane w pancerzach bez głowy Norso": "krewetki",
+        "Krewetki w oleju o smaku czosnku i chili": None,
+        "Makaron z krewetkami": None,
+        "Owoce morza mrożone Frosta": "owoce_morza",
+        "Mieszanka owoców morza": "owoce_morza",
+        "Koktajl z owoców morza": "owoce_morza",
+        "Frutti di mare mrożone": "owoce_morza",
+        "Praliny Frutti di Mare Vobro": None,
+        "Risotto z owocami morza": None,
+        "Kalmary krążki mrożone": "kalmary",
+        "Krążki z kalmarów w panierce": None,
+        "Tuby kalmarów": "kalmary",
+        "Paluszki surimi Graal": "surimi",
+        "Paluszki krabowe": "surimi",
+        "Surimi w kształcie krewetek w oleju VICI": None,
+        "Sałatka z paluszkami krabowymi": None,
     }
     for name, want in cases.items():
         assert M.match(name)[0] == want, (name, M.match(name))

@@ -752,6 +752,65 @@ razem z innymi sklepami, commit 5d7000f); wszystkie liczby niżej na tych oferta
   `git show HEAD:app/...` obok nowej; plany starej wersji z daniami przypiętymi przez `fixed` rozdzielają efekt
   zakupów od wyboru dań).
 
+## 2026-12-16 (wieczór) — dieta „Owoce morza” i zakupy na zapas
+
+Prośba: „dodaj jeszcze filtr owocy morza bo czasami w biedronce -50%”, plan zatwierdzony („tak”): nowe składniki,
+przepisy na obiad i kolację, „Owoce morza” w ustawieniach diety (obiady i kolacje z owocami morza, śniadania zwykłe).
+
+- Składniki (82): `owoce_morza` (mrożona mieszanka, 400 g / 19,99 zł), `kalmary` (krążki albo tuby, 400 g /
+  21,99 zł), `surimi` (paluszki, 250 g / 6,99 zł). `sea: true` przy nich i przy krewetkach, `frozen: true` przy
+  mrożonych (krewetki, mieszanka, kalmary): kategoria zostaje „ryby”, ale trwałość i straty liczą się jak mrożonek
+  (`kindOf` w planerze, `pickDeal` w silniku), więc otwarta paczka czeka w zamrażarce na kolejne danie. Surimi:
+  3 dni po otwarciu, 21 w zamkniętym opakowaniu. Wykluczenia: praliny „Owoce morza”, risotto, paella, gotowe
+  sałatki, kalmary w panierce, surimi w oleju, „Makaron z krewetkami” (gotowe danie; to jedyna zmiana w dzisiejszych
+  ofertach po ponownym dopasowaniu — wcześniej trafiał do makaronu). 17 nowych przypadków w `tests/test_offers.py`.
+- Przepisy: 27 nowych (20 na kuchenkę i piekarnik, 7 na mikrofalówkę, airfryer i bez gotowania) i 2 dotychczasowe
+  z krewetkami przeniesione z `ryba` na `morze` → 29 dań `morze`, razem 260 przepisów. Szkice z modelu
+  (`tools/draft_recipes.py`, partie 35–38) poprawione ręcznie: krewetki i mieszanka po 200 g (reszta paczki do
+  zamrażarki), rozmrażanie w pierwszym kroku, sprzęt (kuskus i wrap bez gotowania, airfryer z piekarnikiem jako
+  zamiennikiem), czasy, przyprawy spoza szafki, ½ cytryny = 0,5. `check_recipes.py`: dieta `morze` wtedy i tylko
+  wtedy, gdy danie ma owoce morza (nie opcjonalnie); `RECIPES_VERSION` 3 w `app.js`, w pliku i w `check_recipes.py`.
+- Planer: `dietFor` — przy „morze” śniadania jak przy „Wszystko”; `dietOk` — „morze” tylko dania `morze`, „mięsne”
+  jak dotąd wszystko poza wege (czyli też owoce morza); osobna grupa białka `owoce_morza` (kara za to samo białko).
+  Za mało dań z owocami morza na wybrany sprzęt i czas (tylko mikrofalówka albo tylko airfryer: przed nowymi
+  przepisami 549 z 1680 obiadów i kolacji zostawało pustych) → `pick` bierze zwykłe danie z zapasowej puli
+  (`spares`), a karta planu pisze „w 9 z 14 obiadów i kolacji są zwykłe dania”. Zapisane zwykłe danie zostaje
+  w planie tylko wtedy, gdy pula nie ma już nieużytego dania z owocami morza (`keepSpare`), więc po przełączeniu
+  diety na „Owoce morza” dania z owocami morza wchodzą na pierwsze miejsca.
+- 280 planów na dietę (sprzęt, czas, dni, posiłki różne): „morze” — 1449 z 1680 obiadów i kolacji z owocami morza
+  (86%), reszta to zwykłe dania przy samej mikrofalówce albo samym airfryerze, 0 pustych, 0 powtórek, mediana
+  kwoty przy kasie na porcję 10,26 zł („Wszystko” 4,47 zł). Owoce morza przy „Wszystko” w 2,6% obiadów i kolacji,
+  przy „mięsne” w 12,1% (paluszki surimi też w śniadaniach), przy „wege” 0%.
+- `withBulk` — zakupy na zapas, odwrotność `withSingles`, przed nim. Planer wybiera danie po daniu, więc nie
+  widział promocji „drugi 60% taniej” na krewetki w Biedronce (jedna para na 4 obiady 55,98 zł zamiast 4 paczek
+  po 19,99 zł) ani końca promocji przed kolejnym daniem (piątkowe krewetki po cenie regularnej, choć we wtorek
+  były w promocji, a poczekałyby w zamrażarce). Gotowy plan sprawdza każdy składnik kupowany kilka razy: czy
+  w dniu pierwszego zakupu jakaś promocja pokryje wszystkie te zakupy taniej (`need` = ile zjedzą posiłki, także
+  z resztek; pary w pełnych parach). Najlepsze (`PLAN.bulkTries` = 4) liczy jeszcze raz z tymi samymi daniami
+  (`lock`, `singles` z ilością na kolejne posiłki) i bierze wynik, gdy kwota przy kasie spada; promocja z nowego
+  sklepu musi dać tyle, ile każdy sklep w planie (max(4 zł, 4% kosztu)), a próby, które tego progu nie przejdą,
+  odpadają przed liczeniem.
+- 600 planów (z krokiem i bez, `PLAN.bulkTries` 0): 164 taniej (średnio o 4,02 zł, najwięcej o 23,18 zł), żaden
+  drożej, wszędzie te same dania, posiłki sumują się do kwoty przy kasie, pary w pełnych parach, nowy sklep w 15;
+  3,5 → 3,6 ms na plan. Najwięcej dają chleb, krewetki, ser żółty, tuńczyk i makaron. Wcześniejsze wersje: tylko
+  promocje na kilka sztuk i próg 4 zł — 153 taniej; każda promocja i próg 4 zł — 167 taniej, ale nowy sklep
+  w 38 planach (dodatkowe wyjście za kilka złotych, czego zwykłe odrzucanie sklepów nie przepuszcza).
+  Przeliczone `dokupki` (2000 planów: 33 dokupki, przepisy zgodne z listą, nic poniżej N sztuk) i `pary` (1000
+  planów, 1274 promocje na pary, wszystkie w pełnych parach). Plan 7 dni z owocami morza, 5 ziaren: krewetki na
+  cały tydzień jednym zakupem (Netto 6–7 × 250 g albo Biedronka 4 × 450 g bez Netto), 314–335 zł przy kasie.
+- Lista zakupów: „na: …” wymienia też posiłki, które jedzą resztę zakupu z zapasu (`srcs` w `priceSlot`, `uses`
+  w `summarize`), np. „Krewetki 5 × 250 g · na: śr obiad, pt kolacja, sob obiad +3”. „Pominięte sklepy” nie
+  pokazują sklepu, do którego plan wrócił przez zakup na zapas (`allowedStores` = sklepy planu + sklepy z listy).
+- Aplikacja: „Owoce morza” w Ustawieniach (Dieta) i w filtrze zakładki Przepisy, opis w Info, notka na karcie planu
+  w stylu wiersza z wyjściami (beżowa ramka na zielonej karcie była nieczytelna). API 10 (engine, planner, app,
+  `data-v`, `--api`, `sw.js` `ozp-v10`); przy różnicy wersji aplikacja dociąga też `data/ingredients.json`.
+- Podgląd (375 px): przycisk „Owoce morza” mieści się w rzędzie diety (4 przyciski, 315 px). Plan 7 dni od 16.12
+  (kuchenka, piekarnik, mikrofalówka): 14 obiadów i kolacji z owocami morza, zwykłe śniadania, 330,17 zł, sam
+  Netto. Sama mikrofalówka: 221,65 zł, Biedronka, Dino i Netto, 5 dań z owocami morza (ryż z krewetkami, kuskus
+  z surimi, wrap, krewetki w maśle, kuskus z mieszanką) i notka o 9 zwykłych. Konsola czysta.
+- Testy: node 32 (dieta „morze” na prawdziwych danych, mały wybór dań, mrożonki w zamrażarce, para krewetek na
+  kilka dań, zakup na zapas przed końcem promocji), pytest 47, przepisy 260 / 0 problemów.
+
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
