@@ -15,7 +15,7 @@
     "lidl": {"enabled": true},
     "aldi": {"enabled": true},
     "netto": {"enabled": true, "dealer_id": "acc54D"},
-    "dino": {"enabled": true},
+    "dino": {"enabled": true, "conditions_max_calls": 40},
     "zabka": {"enabled": true},
     "kaufland": {"enabled": true, "links": []},
     "stokrotka": {"enabled": true},

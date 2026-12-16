@@ -659,11 +659,48 @@ Prośba: „Tak, rozdziel kasze” (na pytanie, czy rozdzielić kaszę, żeby pr
 - Poprawione przy sprawdzaniu: znaczek „przy zakupie 3 szt.” pokazywał się dwa razy, gdy gazetka podała ten warunek
   jako mechanikę promocji (np. bułka XXL w Żabce). Teraz raz — w podglądzie 0 powtórzeń na 284 ofertach.
 
+## 2026-12-16 (noc) — warunki promocji Dino z obrazów stron
+
+Prośba: „Tak, odczytuj” (na pytanie, czy odczytywać z obrazków gazetek Dino warunki „przy zakupie N sztuk”).
+
+- Dane Dino (hotspoty w `__NUXT_DATA__`) mają tylko nazwę i cenę. „PRZY ZAKUPIE 3 SZTUK”, „Cena przy zakupie 1 szt.”,
+  „Cena przed obniżką” i „Najniższa cena z 30 dni” są wyłącznie na obrazie strony.
+- `pipeline/conditions.py` (nowy): po zwykłym odczycie gazetek (ten ma pierwszeństwo w dziennym limicie modelu)
+  `read_all` bierze strony Dino z co najmniej jednym produktem do przepisów, od tych z największą liczbą, i pyta
+  model o warunki cen produktów z listy (`VisionLLM.read_conditions`, pytanie `CONDITIONS_PROMPT`, wersja `w3`
+  osobno od `PROMPT_VERSION`, pamięć `cache/llm` po obrazie + liście produktów). Strony z pamięci nic nie kosztują;
+  nowych odczytów najwyżej `stores.dino.conditions_max_calls` = 40 na uruchomienie, reszta następnym razem.
+  Błąd modelu = oferta zostaje z samą ceną. W `--cache-only` tylko odpowiedzi z pamięci.
+- `apply`: „przy zakupie N” → `min_qty` N i mechanika „przy zakupie N szt.” (cena z danych to już cena za sztukę
+  przy warunku; też „1+1 gratis”, gdy cena to połowa). Cena regularna: cena 1 sztuki → cena przed obniżką (jak
+  Biedronka i Lidl) → najniższa z 30 dni, ale dopiero od 5% różnicy (bez „−1%”). Odrzucane: N > 12, cena
+  regularna ponad 3× wyższa, „przy zakupie 3” z ceną 1 sztuki równą cenie promocyjnej, `found: false`.
+- Sprawdzone okiem na obrazach: gazetka 51 str. 65 (masło 3 szt., Rama 2, mleko UHT 12, Kasia 2, papier 2, jaja
+  2 opak. — 6/6 z ceną 1 szt. i z 30 dni) i str. 28 (Goldmak 2, Lubella 3, Abak −20% — 4/4); wcześniej gazetka 50
+  str. 32 (fasola, bułka tarta, kasza po 3 szt.) i str. 27 („1+1 gratis” 4,19 zł przy 8,39 zł za 1 szt.).
+- Gazetka 51/2026: 31 stron, 31 wywołań gemini-3.1-flash-lite, ok. 2 min; uzupełnione 97 ofert. Dino 327 ofert:
+  48 z „przy zakupie N” (N: 2×23, 3×15, 4×7, 5×2, 12×1; do przepisów 23 z 56), 96 z ceną regularną (rabaty
+  10–58%, mediana 22%), promocji 98 zamiast 36.
+- 200 planów (5 ustawień × 20 ziaren × start 16.12 i 17.12), te same oferty bez warunków i z warunkami: kasa
+  99,75 → 99,76 zł, koszt dań 76,38 → 75,55 zł, psujące się resztki 10,00 → 8,48 zł, trwałe 13,36 → 15,73 zł,
+  wyjścia 2,55 → 1,92. Pozycji z Dino w listach 2977 → 1698 (445 z warunkiem). Mleko UHT za 2,45 zł (dopiero
+  przy 12 szt.) było w 210 listach jak cena za 1 l — teraz w żadnej; śmietana „przy 2 szt.” kupowana po 2.
+- Znalezione przy okazji: „Pasztet wieprzowy Podlaski Drosed” pasował do sera żółtego (słowo „podlaski”) i trafiał
+  do list zakupów zamiast sera — teraz `pasztet*` w wykluczeniach sera. „Pierogownica plastikowa” pasowała do
+  pierogów; ona, papier i rękaw do pieczenia są teraz niespożywcze (po odczycie miały −50/−33/−23% i wskoczyłyby
+  na górę listy promocji). Info w aplikacji mówi, że warunki Dino czyta model.
+- Testy: pytest 47 (`test_conditions.py` 10, `test_llm.py` +2, przypadki pasztetu i akcesoriów), node 25.
+  Podgląd: karta „Masło ekstra 82% Polskie 3,99 zł, ~~5,99~~, −33%, przy zakupie 3 szt.”, lista zakupów planu na
+  7 dni: ciasto francuskie 3 × 300 g i jogurt 3 × 200 g „przy zakupie 3 szt.”, śmietana 2 × 200 ml; konsola czysta.
+- Lekcja: `sed -i` w Git Bash zdjął CR z całego `config.json` (CRLF), a `grep -c $'\r'` w Git Bash CR nie widzi —
+  końce linii sprawdzać i zmieniać Pythonem (bajty).
+
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
-- Dino: warunki „przy zakupie N sztuk” są tylko na obrazkach stron, a strony bez oznaczonych produktów (ok. 15%)
-  nie mają danych — jedno i drugie można by doczytać modelem.
+- Planer: gdy promocja wymaga N sztuk, a przepis potrzebuje mniej (ciasto francuskie 3 × 300 g na jedną kolację),
+  porównać z zakupem 1 sztuki po cenie regularnej — Dino, Biedronka i Lidl ją podają.
+- Dino: strony bez oznaczonych produktów (ok. 10%) nie mają danych — można by je czytać modelem jak Biedronkę.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).

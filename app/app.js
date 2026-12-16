@@ -840,7 +840,7 @@ function renderInfo() {
       <p>Dotknij nazwy dania, żeby zobaczyć składniki, ceny i przepis. „Inny przepis” wymienia jedno danie, „Nowy plan” losuje cały plan od nowa.</p></div>
     <div class="info-card"><h3>Źródła promocji</h3><p class="muted" style="font-size:13px">Ostatnia aktualizacja: ${esc(when)}</p>${rows}</div>
     <div class="info-card"><h3>Dobrze wiedzieć</h3><ul>
-      <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach. Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
+      <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach (warunki promocji Dino, np. „przy zakupie 3 szt.”, też odczytuje model). Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
       <li>Część promocji wymaga aplikacji sklepu lub zakupu kilku sztuk — oznaczamy to przy cenie. Możesz je wyłączyć w filtrach.</li>
       <li>Ceny regularne składników są orientacyjne (dyskonty, grudzień 2026). Przyprawy, olej, mąkę i sól traktujemy jak zapas z szafki. Czajnik, garnek i patelnię zakładamy w każdym planie.</li>
       <li>Ceny mogą się różnić w zależności od regionu i sklepu. Aplikacja nie jest powiązana z żadną siecią handlową.</li></ul></div>

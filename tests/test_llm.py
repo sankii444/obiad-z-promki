@@ -108,3 +108,48 @@ def test_rest_grows_each_time(tmp_path, monkeypatch):
 def test_single_model_setting_still_works(tmp_path):
     v = L.VisionLLM({"base_url": "http://x/v1", "model": "auto"}, tmp_path)
     assert v.models == ["auto"]
+
+
+# ------------------------------------------------------------------ warunki cen z obrazu strony (Dino)
+
+PRODUCTS = ["Kasza jęczmienna 2,5 kg — 3,89 zł", "Fasola piękny Jaś 500 g — 4,99 zł", "Bułka tarta 500 g — 2,95 zł"]
+
+
+def test_read_conditions_maps_answers_by_number_and_remembers_them(tmp_path, monkeypatch):
+    calls = []
+    reply = '```json\n{"products": [{"n": 3, "found": true, "min_qty": 3}, {"n": "1", "found": true, "min_qty": 3, ' \
+            '"single_price": 4.79}, {"n": 7, "min_qty": 2}]}\n```'
+
+    def post(url, json, headers, timeout):
+        calls.append(json["messages"][0]["content"][0]["text"])
+        return ok(reply)
+
+    monkeypatch.setattr(L.requests, "post", post)
+    v = make(tmp_path, ["a"])
+    assert not v.has_conditions(b"img", "Dino", PRODUCTS)
+    out = v.read_conditions(b"img", "Dino", PRODUCTS)
+    assert out[0]["single_price"] == 4.79 and out[1] is None and out[2]["min_qty"] == 3  # numer 7 spoza listy pominięty
+    assert "1. Kasza jęczmienna 2,5 kg — 3,89 zł\n2. Fasola" in calls[0] and "sieci Dino" in calls[0]
+    assert v.has_conditions(b"img", "Dino", PRODUCTS)
+    assert v.read_conditions(b"img", "Dino", PRODUCTS) == out and len(calls) == 1  # drugi raz z pamięci
+    assert not v.has_conditions(b"img", "Dino", PRODUCTS[:2])  # inna lista produktów strony = nowe pytanie
+
+
+def test_read_conditions_asks_again_only_after_an_unreadable_reply(tmp_path, monkeypatch):
+    replies = iter([ok("nie wiem"), ok('{"products": [{"found": true, "min_qty": 2}, {"found": false}, {"min_qty": 1}]}')])
+    monkeypatch.setattr(L.requests, "post", lambda url, json, headers, timeout: next(replies))
+    out = make(tmp_path, ["a"]).read_conditions(b"img", "Dino", PRODUCTS)
+    assert [r["min_qty"] if r and "min_qty" in r else None for r in out] == [2, None, 1]  # bez numerów: po kolei
+
+    calls = []
+
+    def down(url, json, headers, timeout):
+        calls.append(1)
+        return Resp(429, text="quota")
+
+    monkeypatch.setattr(L.requests, "post", down)
+    v = make(tmp_path / "b", ["a"])
+    with pytest.raises(L.LLMError):
+        v.read_conditions(b"img", "Dino", PRODUCTS)
+    assert len(calls) == L.MAX_FAILS  # żaden model nie odpowiada: jedna seria pytań, potem model odpoczywa
+    assert not v.has_conditions(b"img", "Dino", PRODUCTS)

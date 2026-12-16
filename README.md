@@ -29,8 +29,12 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    `config.json` → `llm.models` są próbowane po kolei: darmowe limity potrafią się skończyć w trakcie odczytu
    (np. ok. 20 zapytań dziennie do gemini-3.8-flash), więc model, który dwa razy z rzędu zawiedzie, odpoczywa
    (1, 2, 4, 8 i najwyżej 15 minut — limit na minutę mija szybko, dzienny nie), a strony czyta następny.
+   Dino podaje produkty i ceny wprost, ale warunki są tylko na obrazie strony: po zwykłym odczycie model dostaje
+   stronę z listą jej produktów i zwraca „przy zakupie N szt.”, cenę 1 sztuki, cenę przed obniżką i najniższą cenę
+   z 30 dni (`pipeline/conditions.py`). Tylko strony z produktami do przepisów (ok. 30 na tydzień), najwyżej
+   `stores.dino.conditions_max_calls` nowych odczytów na uruchomienie; bez odpowiedzi oferta zostaje z samą ceną.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
-   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 71 składników z `app/data/ingredients.json`
+   10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 79 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
 5. **Ranking przepisów** (`app/engine.js`, zakładka Przepisy): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
@@ -84,7 +88,7 @@ minutę). Przy niezgodnej zmianie podbij wszystkie naraz, razem z `VERSION` w `s
 | Żabka | automatycznie | gazetka.zabka.pl (Publitas), tekst + obrazy stron |
 | Netto | automatycznie, bez modelu | API Tjek (te same dane co netto.pl/gazetka-netto): gotowe oferty z ceną, ceną sprzed obniżki, gramaturą i warunkami; katalogi NonFood, wina, alkohole i zabawki pomijamy |
 | Aldi | automatycznie, bez modelu | kafelki produktów z aldi.pl/oferty.html (cena, cena regularna, gramatura, „przy zakupie 2 szt.”, „co druga sztuka”); daty z nagłówków zakładek; zdjęć nie pobieramy |
-| Dino | automatycznie, bez modelu | marketdino.pl/gazetki: oznaczone produkty na stronach gazetki (nazwa z gramaturą i cena promocyjna); bez ceny sprzed obniżki, więc oszczędność liczymy od ceny orientacyjnej; strony bez oznaczeń pomijamy |
+| Dino | automatycznie, model tylko do warunków | marketdino.pl/gazetki: oznaczone produkty na stronach gazetki (nazwa z gramaturą i cena promocyjna); „przy zakupie N szt.”, cenę 1 sztuki i cenę przed obniżką model doczytuje z obrazu strony (tylko strony z produktami do przepisów); strony bez oznaczeń pomijamy |
 | Kaufland | półautomatycznie | strona chroniona przed robotami → wklej link `leaflets.kaufland.com/...` do `config.json` (`stores.kaufland.links`) albo wrzuć PDF do `inbox/kaufland/` |
 | Stokrotka | ręcznie | pliki gazetek wyłączone dla robotów w robots.txt → pobierz PDF ze stokrotka.pl do `inbox/stokrotka/` |
 | Auchan | ręcznie | gazetki tylko przez prywatne API → PDF/zdjęcia stron do `inbox/auchan/` |
@@ -172,6 +176,7 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
 - Ceny regularne składników to szacunek (dyskonty, grudzień 2026); koszt dania liczony za zużytą ilość, a osobno
   pokazujemy, ile zapłacisz przy kasie za całe opakowania.
 - Plan nie zakłada mrożenia: mięso z dwupaku, którego nie zjesz w 2 dni, liczy jako resztkę do zjedzenia od razu.
-- Dino: dane gazetki mają tylko nazwę i cenę, a warunek „przy zakupie 3 sztuk” jest wyłącznie na obrazku strony,
-  więc cena z Dino bywa ceną przy zakupie kilku sztuk — warunek widać po kliknięciu „gazetka”.
+- Dino: warunki („przy zakupie 3 szt.”) i cenę przed obniżką czyta model z obrazu strony, tylko na stronach
+  z produktami do przepisów. Gdy odczyt się nie uda (np. skończy się darmowy limit), oferta ma samą cenę do
+  następnej aktualizacji. Strony bez oznaczonych produktów (ok. 10%) pomijamy.
 - Gazetki mogą różnić się regionalnie. Aplikacja nie jest powiązana z żadną siecią handlową.

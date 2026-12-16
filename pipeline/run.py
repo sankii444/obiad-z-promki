@@ -18,6 +18,7 @@ import sys
 import time
 import traceback
 
+from . import conditions
 from .llm import LLMError, VisionLLM
 from .net import Net, thumb
 from .offers import build_offer, parse_range
@@ -132,7 +133,7 @@ def main(argv=None):
     # ------------------------------------------------------------ 2. wybór stron i odczyt
     tasks, results = [], {}
     for lf in leaflets:
-        if lf.direct:  # Netto, Aldi: sklep podaje oferty wprost, model niepotrzebny
+        if lf.direct:  # Netto, Aldi, Dino: sklep podaje oferty wprost (warunki Dino doczytuje conditions.read_all)
             for p in lf.pages:
                 results[(lf.id, p.number)] = {"offers": p.offers or []}
             log(f"{lf.title}: {sum(len(p.offers or []) for p in lf.pages)} ofert wprost ze strony sklepu")
@@ -170,6 +171,15 @@ def main(argv=None):
                 log(f"  odczytano {done}/{len(tasks)} stron (wywołań modelu: {llm.calls})")
     if skipped:
         log(f"  pominięto {skipped} stron bez zapisanego odczytu (--cache-only)")
+
+    # Warunki cen ("przy zakupie 3 szt.") z obrazów stron sklepów, których dane ich nie mają (Dino). Po zwykłym
+    # odczycie gazetek: ten ma pierwszeństwo w dziennym limicie modelu, a strony bez warunków zostają z samą ceną.
+    cond = conditions.read_all(leaflets, cfg["stores"], matcher, llm, lambda p: load_jpeg(p, net), STORE_NAMES,
+                               workers=cfg["llm"].get("concurrency", 3), log=log)
+    for store, st in cond.items():
+        log(f"{STORE_NAMES[store]}: warunki z obrazów - {st['read']} z {st['pages']} stron z produktami do przepisów,"
+            f" uzupełnione oferty: {st['changed']}" + (f", błędy: {st['errors']}" if st["errors"] else "")
+            + (f", odłożone na następną aktualizację: {st['left']}" if st["left"] else ""))
     if llm.calls or any(llm.failed.values()):
         log(f"  modele: {llm.usage()}")
 

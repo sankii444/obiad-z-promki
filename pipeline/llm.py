@@ -54,6 +54,21 @@ Pomocniczo: tekst odczytany automatycznie z tej strony (może być niepełny i p
 {hint}
 >>>"""
 
+CONDITIONS_VERSION = "w3"  # zmiana pytania o warunki = nowa wersja (osobno od PROMPT_VERSION, żeby nie czytać gazetek od nowa)
+CONDITIONS_PROMPT = """Na obrazie jest strona gazetki sieci {store}. Dane sklepu podają te produkty z tej strony i ich duże ceny z gazetki:
+{products}
+Znajdź każdy z nich na obrazie i odczytaj warunki tej ceny. Zwróć wyłącznie JSON bez komentarzy:
+{{"products": [{{
+ "n": numer produktu z listy,
+ "found": true, jeśli widzisz ten produkt z tą ceną na obrazie, inaczej false,
+ "min_qty": ile sztuk trzeba kupić, żeby płacić podaną cenę za sztukę: 3 przy "PRZY ZAKUPIE 3 SZTUK" albo "cena za szt. przy zakupie 3 szt.", 2 przy "1+1 gratis", jeśli podana cena to cena sztuki w takim zestawie; 1, gdy podana cena obowiązuje już przy jednej sztuce,
+ "single_price": cena za sztukę przy zakupie 1 sztuki, jeśli wydrukowano ją osobno (np. "Cena przy zakupie 1 szt. – 4,79 zł"), inaczej null,
+ "before_price": cena przed obniżką, jeśli wydrukowano ją przy produkcie (np. "Cena przed obniżką: 3,85 zł"), inaczej null,
+ "lowest_30d": najniższa cena z 30 dni przed obniżką, jeśli wydrukowano ją przy produkcie, inaczej null,
+ "other": inny warunek tej ceny dosłownie z gazetki (np. "1+1 gratis", "drugi produkt -50%", "-20%"), inaczej null
+}}]}}
+Ceny zapisane jak "4⁷⁹" lub "4,79" to 4.79. Nie zgaduj: czego nie widać, to null. Odpowiedz dla każdego numeru z listy."""
+
 TRIAGE_PROMPT = """Na obrazach są kolejne strony gazetki sieci {store}, ponumerowane w kolejności od 1 do {n}.
 Wskaż strony, na których są promocje produktów spożywczych przydatnych do ugotowania obiadu lub kolacji:
 mięso, wędliny, ryby, jajka, nabiał (ser, mleko, śmietana, masło, twaróg, jogurt), warzywa, owoce, makaron, ryż, kasze,
@@ -196,6 +211,47 @@ class VisionLLM:
             except (LLMError, ValueError) as e:
                 last = e
         raise LLMError(f"nie udało się odczytać strony: {last}")
+
+    @staticmethod
+    def _listing(products: list[str]) -> str:
+        return "\n".join(f"{i}. {p}" for i, p in enumerate(products, 1))
+
+    def _cond_key(self, jpeg: bytes, store: str, products: list[str]) -> str:
+        listing = self._listing(products).encode()
+        return f"{CONDITIONS_VERSION}|{hashlib.sha1(jpeg).hexdigest()}|{store}|{hashlib.sha1(listing).hexdigest()}"
+
+    def has_conditions(self, jpeg: bytes, store: str, products: list[str]) -> bool:
+        """Czy warunki tej strony są już w pamięci (odczyt nie zużyje wywołania modelu)."""
+        return self.cached("cond", self._cond_key(jpeg, store, products)) is not None
+
+    def read_conditions(self, jpeg: bytes, store: str, products: list[str]) -> list[dict | None]:
+        """Warunki cen produktów, które sklep podał bez nich (Dino): element i dotyczy products[i] (None = brak odpowiedzi)."""
+        key = self._cond_key(jpeg, store, products)
+        hit = self.cached("cond", key)
+        if hit is not None:
+            return hit["products"]
+        text = CONDITIONS_PROMPT.format(store=store, products=self._listing(products))
+        last = None
+        for _ in range(2):
+            # LLMError z _chat = żaden model nie odpowiedział: drugi raz nie pytamy, ponawiamy tylko nieczytelną odpowiedź
+            reply = self._chat([{"type": "text", "text": text}, self._img_part(jpeg)], max_tokens=8000)
+            try:
+                data = self.parse_json(reply)
+                rows = data.get("products") if isinstance(data, dict) else None
+                if not isinstance(rows, list):
+                    raise LLMError("brak listy products")
+                out = [None] * len(products)
+                for row in rows:
+                    n = row.get("n") if isinstance(row, dict) else None
+                    if isinstance(n, (int, str)) and str(n).strip().isdigit() and 1 <= int(n) <= len(products):
+                        out[int(n) - 1] = row
+                if not any(out) and len(rows) == len(products):  # bez numerów, ale w kolejności z listy
+                    out = [r if isinstance(r, dict) else None for r in rows]
+                self._store("cond", key, {"products": out})
+                return out
+            except (LLMError, ValueError) as e:
+                last = e
+        raise LLMError(f"nie udało się odczytać warunków: {last}")
 
     def triage(self, thumbs: list[bytes], store: str) -> list[int]:
         """Zwraca numery (1..n) stron z produktami do gotowania. Jedno wywołanie na paczkę miniatur."""

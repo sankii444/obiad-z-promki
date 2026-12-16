@@ -51,7 +51,7 @@ NON_FOOD = [
     "pomadk*", "blyszczyk*", "krem* do rak", "krem* do twarzy", "do wlosow", "pielegnac*", "kosmety*", "do golenia",
     "maszynk*", "poinsecj*", "storczyk*", "lampk*", "nivea", "old spice", "dove", "head shoulders", "gillette",
     "palmolive", "colgate", "foxy", "bobini", "skrzypovita", "ziaja", "garnier", "rexona", "fanabe", "sentio", "bi es",
-    "barber*",
+    "barber*", "pierogownic*", "papier do pieczenia", "rekaw* do pieczenia",
 ]
 
 

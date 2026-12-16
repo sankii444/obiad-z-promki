@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "note": "Ceny bazowe (pack) to orientacyjne ceny regularne w dyskontach w grudniu 2026. Aplikacja używa ich, gdy składnik nie jest akurat w promocji. Słowa kluczowe (kw) dopasowuje się do znormalizowanej nazwy z gazetki: małe litery, bez polskich znaków; * na końcu słowa = dowolna końcówka. not = wykluczenia. loose = sprzedawane na wagę (kupujesz tyle, ile potrzeba); piece = waga jednej sztuki warzywa w gramach (bez loose kupujesz całe sztuki).",
   "categories": {
     "mieso": {"name": "Mięso i wędliny"},
@@ -76,7 +76,7 @@
      "not": ["pitny", "owocow*", "truskaw*", "czekolad*", "granola"]},
     {"id": "ser_zolty", "name": "Ser żółty", "cat": "nabial", "unit": "g", "pack": {"qty": 250, "price": 7.99},
      "kw": ["ser zolty", "ser gouda", "gouda", "edam", "ser edam", "edamski", "maasdam", "ser maasdam", "ser edamski", "ser podlaski", "podlaski", "ser salami", "mazdamer", "radamer", "ementaler", "tylzycki", "ser tylzycki", "morski", "ser morski", "ser w plastrach", "ser plastry", "ser tarty", "ser zolty tarty", "cheddar", "ser królewski", "ser krolewski", "ser zlocisty", "ser hollender", "masdamer"],
-     "not": ["topion*", "plesni*", "feta", "mozzarell*", "twarog*", "kozi", "halloumi", "parmezan", "grana", "serek", "chips*", "krakers*", "pizza", "zapiekank*"]},
+     "not": ["topion*", "plesni*", "feta", "mozzarell*", "twarog*", "kozi", "halloumi", "parmezan", "grana", "serek", "chips*", "krakers*", "pizza", "zapiekank*", "pasztet*"]},
     {"id": "ser_topiony", "name": "Ser topiony", "cat": "nabial", "unit": "g", "pack": {"qty": 100, "price": 2.99},
      "kw": ["ser topiony", "ser* topion*", "serek topion*"],
      "not": ["chips*", "krakers*", "przekask*", "pieczywo"]},

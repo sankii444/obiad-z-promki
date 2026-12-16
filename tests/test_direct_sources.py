@@ -313,7 +313,8 @@ def test_dino_payload_fallback():
 def test_non_food_filter():
     for name in ["Mydło w kostce Palmolive", "Płyn do naczyń Ludwik", "Płyn uniwersalny morski Liff", "Karma dla kota Whiskas",
                  "Kiełbasa dla psów Bobik", "Zestaw Winter Dreams Nivea", "Zestaw Head & Shoulders + Old Spice", "Poinsecja",
-                 "Pomadki do ust Nivea", "Produkty do włosów Skrzypovita", "Zabawka klocki Rastar mix", "Serwetki"]:
+                 "Pomadki do ust Nivea", "Produkty do włosów Skrzypovita", "Zabawka klocki Rastar mix", "Serwetki",
+                 "Pierogownica plastikowa 9cm", "Papier do pieczenia w arkuszach Liff 38x42cm", "Rękaw do pieczenia Stella 5m"]:
         assert looks_non_food(name), name
     for name in ["Warzywa na patelnię Hortex", "Ocet balsamiczny", "Krem do smarowania orzechowy", "Jogurt naturalny w kubku",
                  "Przyprawa uniwersalna Kucharek", "Świeży filet z kurczaka", "Piwo Żubr", "Ozdoby cukrowe do ciast"]:
@@ -326,6 +327,8 @@ def test_matcher_exclusions_found_in_new_stores():
         "Kwas chlebowy": None,
         "Piwo Warka radler cytryna 0% puszka": None,
         "Pasztet drobiowy pomidor Profi": None,
+        "Pasztet wieprzowy Podlaski Drosed": None,  # "podlaski" to też ser, ale pasztet nie jest serem żółtym
+        "Ser Podlaski Mlekpol": "ser_zolty",
         "Bagietka czosnkowa": None,
         "Filety mintaj b/s Superfish": "ryba_biala",
         "Łosoś atlantycki filet ze skórą SuperFish": "losos",
