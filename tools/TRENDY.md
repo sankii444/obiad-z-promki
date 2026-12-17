@@ -67,8 +67,15 @@ i odrzucone) są w `tools/trendy_rejestr.md` — przeczytaj go przed szukaniem i
      jajka, gluten, orzechy, soja), np. `"contains": ["gluten", "jajka"]` dla makaronu jajecznego. Przy
      wątpliwości dopisz grupę: lepiej pominąć danie, niż podsunąć komuś alergen. Składnik bez żadnej grupy
      (warzywa, owoce) nie ma pola `contains`. Nie zmieniaj `version` pliku.
+   - Dopisz `"kcal"` i `"protein"` (kalorie i gramy białka) zaraz po `pack`: na 100 g/ml, a przy `"unit": "szt"`
+     na 1 sztukę, w takiej postaci, w jakiej przepisy podają ilość (suche ziarno, puszka po odsączeniu, mięso
+     z kością). Weź wartości z tabel wartości odżywczych i porównaj z podobnym składnikiem z pliku. Bez nich
+     `check_recipes.py` i testy zgłoszą błąd, bo aplikacja liczy z nich kalorie i „Dużo białka”. Gdy w domu
+     zwykle jest inna ilość niż 1 opakowanie (np. warzywo na wagę), dopisz `"home"` (np. 500), na potrzeby
+     „Mam w domu”.
    - Dopisz przypadki do `tests/test_offers.py::test_matcher`: co ma się dopasować i co nie (gotowe dania,
-     przekąski, słodycze z tą nazwą).
+     przekąski, słodycze z tą nazwą). Wykluczenie z `not` może mieć wyjątki po „!”: `"wieprzow* !wedz*"` wyklucza
+     „Boczek wieprzowy”, ale nie „Boczek wieprzowy wędzony”.
    - Uruchom `.venv/Scripts/python.exe -m pytest -q`.
    - Potem `.venv/Scripts/python.exe -X utf8 tools/dopasuj_oferty.py <id> [<id>...]` (podgląd) i to samo
      z `--write` (zapis). Dzisiejsze promocje dopasują się do nowego składnika bez czekania na jutro.

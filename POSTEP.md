@@ -955,6 +955,48 @@ Prośba: „Tak, dodaj” (śniadania do luki z poprzedniej sekcji).
 - **Podgląd**: tydzień bez glutenu i nabiału = 7 różnych śniadań, bez notki o powtórkach; opis jaglanki z notką
   „Albo: W mikrofalówce…”, bez błędów w konsoli.
 
+## 2026-12-17 (wieczór) — kalorie, „Dużo białka”, „Mam w domu” i boczek
+
+Prośby: „dodaj mam w domu oraz kalorie”, potem „Tak, dokończ” (ten wpis, TRENDY.md i boczek z Dino).
+
+- **Dane** (`ingredients.json` v3, API 12): `kcal` i `protein` dla 85 składników na 100 g/ml albo na sztukę,
+  w postaci z przepisów (udka z kością, puszki po odsączeniu, suche ziarno). Drugie zdanie modelu (OmniRoute)
+  poprawiło tylko udka: 140 → 130 kcal i 12,5 → 12 g (USDA, ok. 27% kości). `home` przy 13 składnikach (kurczak
+  500 g, 4 bułki…), `pantry_nutrition` dla 8 rzeczy z szafki. Fasola w śniadaniu z parówkami 400 → 240 g (kroki
+  mówią „odsącz”, inne przepisy liczą fasolę po odsączeniu).
+- **Kalorie** (`engine.js` `nutrition`, `pantryGrams`): ilość z szafki z kroków („2 łyżki oleju”, „1–2 łyżeczki
+  miodu”, „60 g mąki”) w 106 miejscach, typowa (`usual`) w 191. Na porcję: śniadania 278–710 kcal (mediana 467),
+  obiady 364–1085 (608), kolacje 253–1085 (541).
+- **„Dużo białka”** (`highProtein`): co najmniej 25 g na porcję i 22% kalorii z białka = 89 z 287 (10 śniadań,
+  71 obiadów, 36 kolacji, 11 wege). Sam próg w gramach wpuszczał carbonarę, bolognese i tortellini.
+- **„Mam w domu”** (planer, opcja `home`): premia `homeItem` 2 / `home` 0,3 / `homeFirst` 5. Bez premii kurczak
+  z domu trafiał do 1 z 40 planów, kasza gryczana do żadnego; z premią każdy zaznaczony składnik, zwykle
+  pierwszego dnia (kasza gryczana: 3 ze 120 niezużyte). Kasa za 3 / 7 dni (40 planów, 3 posiłki, kuchenka,
+  piekarnik, mikrofalówka): bez domu 68,42 / 152,39 zł; ryż, makaron, jajka 58,85 / 148,41; kurczak
+  61,81 / 149,75; ziemniaki, cebula, marchew 60,88 / 142,60; 12 rzeczy 50,04 / 123,73. Premia za danie podnosi
+  trochę kasę przy samych tanich zbożach (7 dni z ryżem, makaronem i jajkami: 137,00 bez premii, 145,77 z nią),
+  ale wtedy rzeczy z domu w ogóle się zużywają, a kasa i tak jest niższa niż bez „Mam w domu”. Hurtem 280 planów
+  z losowymi 1–12 składnikami (56 zaczętych wczoraj): 0 błędów ilości i sum, 0 pustych miejsc, do planu idzie 46%
+  zaznaczonych, kasa −4,4%; powtórki tylko przy wege z samą mikrofalówką albo airfryerem na 7 dni (6 → 8, za mało
+  dań, zmienia się tylko kolejność wyboru).
+- **Interfejs**: wiersz „Mam w domu” w ustawieniach (12 szybkich + „Inne składniki”, „Wyczyść”; zmiana układa
+  plan od dziś od nowa, „Przywróć domyślne” jej nie czyści), „z domu” w wierszu dania i przy składniku („masz”
+  zamiast ceny), „Z domu: …” na karcie planu, sekcja „Z domu — nie kupujesz” na liście i w kopiowanym tekście;
+  kalorie w wierszach, w opisie i pod dniem („ok. 1740 kcal na osobę”); przycisk „Dużo białka” (hantle; pierwsza
+  ikona wyglądała w 15 px jak „↔”); opis w Info.
+- **Boczek**: do „Boczek wędzony” trafiał surowy boczek — Dino „z kością, ze skórą, schłodzony” 11,49 zł/kg,
+  Biedronka „bez kości i skóry… próżniowo” 9,99 zł/kg i „gotowy do pieczenia”, Lidl „do pieczenia” i „Boczek, XXL”
+  9,99 zł/kg — oraz „Boczek lub łopatka w słoju”. Zaniżało to koszt dań z boczkiem, a na liście zakupów stał
+  surowy boczek z kością. Nowe wykluczenia `not` jak przy szynce (z kością, bez kości, do pieczenia, XXL, Rzeźnik,
+  w słoju…) i wyjątki po „!” (`textnorm.compile_not`): `"wieprzow* !wedz* !parzon*"`. Zostały wędzone, parzone,
+  „surowy wędzony” (wędzony do smażenia) i góralski. Dzisiejsze oferty przepięte `dopasuj_oferty.py boczek
+  --write` (7 zmian). TRENDY.md: nowy składnik potrzebuje `kcal`/`protein` (i `home`, gdy trzeba), opis „!”.
+- **Testy**: node 43 (kalorie i białko w danych, łyżki i łyżeczki z kroków, „Dużo białka”, „Mam w domu”: lista
+  zakupów, typowa ilość, minione posiłki, zepsuty kurczak), pytest 47 (boczek w `test_matcher`), check_recipes
+  287 / 0 (składnik bez `kcal`/`protein` to teraz błąd), `trendy_statystyki.mjs 140`: 0 pustych, 0 rozbieżności.
+- **Podgląd** (375 px, jasny i ciemny): ryż i jajka z domu → „Ryż smażony z jajkiem” pierwszego dnia, oba poza
+  listą zakupów; „Dużo białka” = 89 przepisów; bez błędów w konsoli. Na żywo od commitu 928d359.
+
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
@@ -965,13 +1007,15 @@ Prośba: „Tak, dodaj” (śniadania do luki z poprzedniej sekcji).
   1,5 ceny regularnej, a w sklepie 2 (czwarta gratis) — zaokrąglać do pełnych par albo resztę po cenie regularnej.
   Na razie bez skutków: 1000 planów z 16.12 miało 1262 pozycje takich promocji, wszystkie w pełnych parach/zestawach.
 - Dino: strony bez oznaczonych produktów (ok. 10%) nie mają danych — można by je czytać modelem jak Biedronkę.
+- „Mam w domu”: własna ilość zamiast typowej (np. pół paczki ryżu) i odhaczanie, co z domu już zużyte.
 - Kaufland: wklejać link do aktualnej gazetki co tydzień (`stores.kaufland.links`).
 - Składniki do rozważenia: karp (sezonowo), indyk, mandarynki/gruszki (od 2026-12-11 są już m.in. schab,
   śledź, wątróbka, tofu, buraki, jabłka i banany).
 
 ## Znane drobiazgi
 
-- Boczek surowy (Rzeźnik) liczy się jako „boczek” — przepisy z boczkiem działają z oboma.
+- Surowy boczek od 17.12 nie liczy się jako „boczek” (wędzony). Surowy bez żadnego znaku w nazwie (sam „Boczek”
+  na wagę) nadal może się dopasować — zdradza go tylko cena za kilogram.
 - Model czasem podaje cenę bez opakowania → brak ceny jednostkowej → oferta widoczna w Promocjach, ale nie
   wpływa na koszt przepisów.
 - Mięso w cenie za kilogram bez „Mega Paka”, XXL, „porcja rodzinna” ani „próżniowo” w nazwie liczymy na wagę

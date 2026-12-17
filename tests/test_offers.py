@@ -131,6 +131,17 @@ def test_matcher():
         "Szynka wieprzowa, XXL Rzeźnik": None,
         "Szynka wieprzowa bez kości": None,
         "Szynka klasyczna Pikok": "szynka",
+        # boczek wędzony tak, surowy boczek (z kością, do pieczenia, na wagę) i mięso w słoju nie (gazetki z 17.12.2026)
+        "Boczek wędzony Stół Sołtysa": "boczek",
+        "Boczek surowy wędzony": "boczek",  # surowy wędzony = wędzony do smażenia
+        "Boczek parzony Krakus": "boczek",
+        "Boczek wieprzowy wędzony parzony": "boczek",
+        "Boczek wieprzowy z kością, ze skórą, schłodzony": None,
+        "Boczek wieprzowy bez kości i skóry pakowany próżniowo Kraina Mięs": None,
+        "Boczek wieprzowy": None,
+        "Boczek do pieczenia": None,
+        "Boczek, XXL": None,
+        "Boczek lub łopatka w słoju Kraina Wędlin": None,
         "Tortilla pszenna 6 szt.": "tortilla",
         # nadzienie, smak i przeznaczenie po przyimku to nie produkt (pomyłki z gazetek z 10.12.2026)
         "Uszka z kapustą i grzybami": None,

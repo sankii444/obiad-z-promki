@@ -49,7 +49,7 @@
      "not": ["sucha", "kabanos*", "chips*", "pasztet*", "karma", "dla psa"]},
     {"id": "boczek", "name": "Boczek wędzony", "cat": "mieso", "contains": ["wieprzowina"], "unit": "g", "pack": {"qty": 200, "price": 7.99}, "kcal": 430, "protein": 13,
      "kw": ["boczek", "boczku", "boczek wedzony", "boczek parzony", "boczus*"],
-     "not": ["chips*", "smak", "smaku"]},
+     "not": ["chips*", "smak", "smaku", "wieprzow* !wedz* !parzon*", "swiezy", "schlodzon*", "z koscia", "ze skora", "bez kosci", "do pieczenia", "marynat*", "grill* !wedz*", "xxl", "rzeznik", "w sloju", "sloik*", "konserw*"]},
     {"id": "parowki", "name": "Parówki", "cat": "mieso", "contains": ["wieprzowina"], "unit": "g", "pack": {"qty": 400, "price": 9.99}, "kcal": 250, "protein": 11,
      "kw": ["parowk*", "serdelk*", "frankfurter*"],
      "not": ["karma", "dla psa", "w ciescie"]},

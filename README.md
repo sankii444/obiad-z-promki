@@ -237,7 +237,8 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
   trwałość i straty jak mrożonek): kategoria, jednostka (g/ml/szt), orientacyjna cena regularna
   w dyskoncie (`pack`), waga sztuki (`piece`; bez promocji kupujesz całe sztuki), `loose` = sprzedawane na wagę
   (mięso, ryby, ziemniaki: kupujesz tyle, ile trzeba), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna
-  końcówka) i wykluczenia `not`. `ready_ok` = nazwy, które dla tego składnika są produktem, choć wyglądają jak
+  końcówka) i wykluczenia `not` (słowa po „!” to wyjątki: `"wieprzow* !wedz* !parzon*"` przy boczku wyklucza
+  surowy „Boczek wieprzowy”, ale nie „Boczek wieprzowy wędzony”). `ready_ok` = nazwy, które dla tego składnika są produktem, choć wyglądają jak
   gotowe danie („Zupy błyskawiczne Vifon” to makaron instant, „Krem z orzeszków ziemnych” to masło orzechowe).
   `contains` = grupy „Nie jem” (definicje w `contains` na górze pliku: nazwa, dopełniacz do „bez …”, rzeczy
   z szafki z tej grupy). Przy wątpliwości składnik należy do grupy: pierogi i tortellini to gluten, jajka i nabiał,

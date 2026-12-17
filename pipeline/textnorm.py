@@ -31,6 +31,16 @@ def compile_kw(kw: str) -> re.Pattern | None:
     return re.compile(r"(?<![a-z0-9])" + r"\s+".join(parts) + r"(?![a-z0-9])")
 
 
+def compile_not(kw: str) -> tuple[re.Pattern, list[re.Pattern]] | None:
+    """Wykluczenie z `not`: 'wieprzow* !wedz* !parzon*' wyklucza nazwę ze słowem „wieprzowy”, chyba że jest w niej
+    też „wędzony” albo „parzony” (słowa z „!” to wyjątki: „Boczek wieprzowy” to surowy boczek, „Boczek wieprzowy
+    wędzony” to boczek wędzony)."""
+    toks = kw.split()
+    rx = compile_kw(" ".join(t for t in toks if not t.startswith("!")))
+    unless = [u for u in (compile_kw(t[1:]) for t in toks if t.startswith("!")) if u]
+    return (rx, unless) if rx else None
+
+
 # Gotowe dania i przekąski: to nie są składniki do gotowania, nawet jeśli w nazwie jest "ziemniak" czy "szynka".
 READY_MEALS = [
     "po zboju", "zupa", "zupy", "krem z", "salatka", "kanapka", "kanapki", "hot dog", "hotdog", "burger*",
@@ -93,7 +103,7 @@ class IngredientMatcher:
         self.items = []
         for it in ingredients:
             kws = [(compile_kw(k), len(norm(k.replace("*", "")))) for k in it.get("kw", [])]
-            nots = [compile_kw(k) for k in it.get("not", [])]
+            nots = [compile_not(k) for k in it.get("not", [])]
             # nazwy, które dla tego składnika są produktem, choć wyglądają jak gotowe danie (READY_MEALS):
             # „Zupy błyskawiczne Vifon” to makaron instant
             oks = [compile_kw(k) for k in it.get("ready_ok", [])]
@@ -115,7 +125,7 @@ class IngredientMatcher:
             if ready and not any(o.search(text) for o in oks):
                 continue
             hits = [(m.start(), -ln) for rx, ln in kws for m in [rx.search(text)] if m and m.start() < end]
-            if not hits or any(n.search(text) for n in nots):
+            if not hits or any(rx.search(text) and not any(u.search(text) for u in unless) for rx, unless in nots):
                 continue
             key = min(hits)
             if best_key is None or key < best_key:
