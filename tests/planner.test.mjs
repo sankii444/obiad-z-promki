@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import * as E from "../app/engine.js";
 import {
   API, PLAN, planMeals, planSlots, canCook, dietOk, fits, equipmentText, equipmentNotes, dishKind, keepDays, MEALS, noEat, noEatIn, eats,
+  homeQty,
 } from "../app/planner.js";
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../app/data/${f}`, import.meta.url)));
@@ -25,10 +26,10 @@ const rec = (id, items, o = {}) => ({
 const base = { start: "2026-12-15", today: "2026-12-15", servings: 2, maxTime: 60, seed: 1, stores: ["lidl", "biedronka"] };
 
 test("wersja API taka sama w engine.js, planner.js, app.js, index.html i styles.css; wersje danych jak w app.js", () => {
-  assert.equal(API, 11);
-  assert.equal(E.API, 11);
+  assert.equal(API, 12);
+  assert.equal(E.API, 12);
   assert.equal(recipesData.version, 4);
-  assert.equal(ingData.version, 2);
+  assert.equal(ingData.version, 3);
   const file = (f) => readFileSync(new URL(`../app/${f}`, import.meta.url), "utf8");
   const app = file("app.js");
   assert.equal(Number(app.match(/const API = (\d+);/)[1]), API, "app.js");
@@ -36,6 +37,7 @@ test("wersja API taka sama w engine.js, planner.js, app.js, index.html i styles.
   assert.equal(Number(file("styles.css").match(/--api: (\d+);/)[1]), API, "styles.css");
   assert.equal(Number(app.match(/const RECIPES_VERSION = (\d+);/)[1]), recipesData.version, "app.js czyta tę wersję przepisów");
   assert.equal(Number(app.match(/const INGREDIENTS_VERSION = (\d+);/)[1]), ingData.version, "app.js czyta tę wersję składników");
+  assert.equal(file("sw.js").match(/const VERSION = "ozp-v(\d+)";/)[1], String(API), "sw.js: nowa pamięć podręczna z nową wersją");
 });
 
 test("„Nie jem”: grupy składników w danych", () => {
@@ -282,6 +284,66 @@ test("mrożone owoce morza czekają w zamrażarce: pół paczki dziś, druga po�
   assert.equal(line.length, 1);
   assert.equal(line[0].packs, 1, "jedna paczka 400 g na dwa dania");
   assert.equal(plan.slots.find((s) => s.recipe.id === "s2").lines[0].pantry, 200, "druga połowa z zamrażarki");
+});
+
+test("„Mam w domu”: plan najpierw zużywa to, co masz, i nie dopisuje tego do listy zakupów", () => {
+  const ings = [
+    { id: "ryz", name: "Ryż", cat: "zboza", unit: "g", pack: { qty: 1000, price: 7 } },
+    { id: "makaron", name: "Makaron", cat: "zboza", unit: "g", pack: { qty: 500, price: 4 } },
+    { id: "cebula", name: "Cebula", cat: "warzywa", unit: "g", pack: { qty: 1000, price: 4 } },
+  ];
+  // makaron w promocji: bez „Mam w domu” wygrywa makaron, z ryżem w domu — ryż
+  const deals = [offer({ ingredient: "makaron", price: 2, regular_price: 4, unit_price: 0.004, package: "500 g", pack_qty: 500 })];
+  const rs = [rec("ryz-z-cebula", [["ryz", 200], ["cebula", 100]]), rec("makaron-z-cebula", [["makaron", 200], ["cebula", 100]])];
+  const o = { ...base, days: 1, meals: ["obiad"] };
+  assert.equal(planMeals(rs, ings, deals, o).slots[0].recipe.id, "makaron-z-cebula");
+  const p = planMeals(rs, ings, deals, { ...o, home: ["ryz"] });
+  const s = p.slots[0];
+  assert.equal(s.recipe.id, "ryz-z-cebula");
+  const ryz = s.lines.find((l) => l.ing.id === "ryz");
+  assert.equal(ryz.home, 200);
+  assert.equal(ryz.pantry, 0, "z domu to nie resztki z zakupów planu");
+  assert.equal(ryz.cost, 0, "ryż z domu jest już zapłacony");
+  assert.ok(Math.abs(s.cost - 0.4) < 1e-9, "koszt dania = sama cebula");
+  assert.equal(s.saved, 0, "zapas z domu to nie oszczędność z promocji");
+  assert.deepEqual(p.shopping.map((l) => l.ing.id), ["cebula"]);
+  assert.deepEqual(p.home.map((x) => [x.ing.id, x.qty, x.have]), [["ryz", 200, 1000]]);
+  assert.equal(p.leftovers.length, 1, "reszta ryżu z domu to nie „Zostanie po planie”");
+  assert.equal(p.leftovers[0].ing.id, "cebula");
+  // nieznany składnik pomijamy
+  assert.deepEqual(planMeals(rs, ings, deals, { ...o, home: ["nie-ma-takiego"] }).home, []);
+});
+
+test("„Mam w domu”: typowa ilość, potem plan dokupuje; minione posiłki i zepsute zapasy się nie liczą", () => {
+  assert.equal(homeQty({ pack: { qty: 10 } }), 10, "bez home: 1 opakowanie");
+  assert.equal(homeQty({ pack: { qty: 1000 }, home: 500 }), 500);
+  for (const i of ingList) assert.ok(homeQty(i) > 0 && homeQty(i) <= Math.max(i.pack.qty, 4), i.id);
+  const ings = [{ id: "jajka", name: "Jajka", cat: "nabial", unit: "szt", pack: { qty: 10, price: 13 } }];
+  const rs = ["a", "b", "c"].map((id) => rec(id, [["jajka", 4]]));
+  // 3 dania po 4 jajka: 10 z domu, 2 trzeba dokupić (1 opakowanie)
+  const p = planMeals(rs, ings, [], { ...base, days: 3, meals: ["obiad"], home: ["jajka"] });
+  assert.deepEqual(p.slots.map((s) => s.lines[0].home), [4, 4, 2]);
+  assert.equal(p.home[0].qty, 10);
+  assert.equal(p.shopping.length, 1);
+  assert.equal(p.shopping[0].packs, 1);
+  assert.deepEqual(p.shopping[0].uses, ["2026-12-17|obiad"]);
+  // plan trwa od wczoraj: wczorajszy obiad już zjedzony (całe opakowanie, bez resztek), z domu bierze dopiero dzisiejszy
+  const p2 = planMeals([rec("dziesiec", [["jajka", 10]]), rec("cztery", [["jajka", 4]])], ings, [], {
+    ...base, start: "2026-12-14", days: 2, meals: ["obiad"], home: ["jajka"],
+    fixed: { "2026-12-14|obiad": "dziesiec", "2026-12-15|obiad": "cztery" },
+  });
+  assert.ok(p2.slots[0].past);
+  assert.equal(p2.slots[0].lines[0].home, 0);
+  assert.equal(p2.slots[1].lines[0].home, 4);
+  assert.equal(p2.home[0].qty, 4);
+  // kurczak z domu poleży 2 dni: na obiad za 3 dni trzeba kupić świeży
+  const meat = [{ id: "kurczak", name: "Kurczak", cat: "mieso", unit: "g", pack: { qty: 500, price: 12 } }];
+  assert.equal(keepDays(meat[0]), 2);
+  const p3 = planMeals([rec("k", [["kurczak", 300]])], meat, [], {
+    ...base, days: 4, meals: ["obiad"], home: ["kurczak"], fixed: { "2026-12-18|obiad": "k" },
+  });
+  const late = p3.slots.find((s) => s.date === "2026-12-18");
+  assert.equal(late.lines[0].home, 0, "kurczak z domu zepsułby się do czwartku");
 });
 
 test("resztki z jednego posiłku idą do następnego, a lista zakupów ma jedno opakowanie", () => {

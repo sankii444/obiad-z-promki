@@ -1,6 +1,6 @@
 /* Kolory są w zmiennych. Zestaw „Bazylia” (wybrany 2026-12-11): jasny w :root, ciemny w media query niżej. */
 :root {
-  --api: 11; /* wersja plików, jak w app.js, engine.js, planner.js i <body data-v> */
+  --api: 12; /* wersja plików, jak w app.js, engine.js, planner.js i <body data-v> */
   /* Bazylia: zieleń bazylii, krem, żółtko */
   --bg: #f3f0e8; --surface: #ffffff; --surface-2: #ece8de; --ink: #16211b; --muted: #5f6b64; --line: #e2ddd1;
   --brand: #1e5a44; --brand-ink: #ffffff; --brand-soft: #dceae1; --link: #1e6b4e;
@@ -129,6 +129,9 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 .chip.no .i { width: 13px; height: 13px; }
 .chip.no.on { background: var(--danger-soft); color: var(--danger); }
 .chip.no.via { opacity: 0.6; }
+/* „Mam w domu”: zaznaczone na zielono, z ptaszkiem */
+.chip.have .i { width: 13px; height: 13px; }
+.chip.have.on { background: var(--save-soft); color: var(--save); }
 .more-ing summary { cursor: pointer; width: fit-content; font-size: 14px; font-weight: 600; color: var(--link); }
 .more-ing summary small { color: var(--muted); font-weight: 500; }
 .ing-groups { display: grid; gap: 10px; margin-top: 10px; }
@@ -195,6 +198,9 @@ main { padding: 0 14px; }
 .pday h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 4px 10px; font-size: 17px; font-weight: 700; }
 .pday h3 small { font-family: var(--font); font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pday.past { opacity: 0.55; }
+/* kalorie dnia na osobę pod nagłówkiem dnia */
+.pday-kcal { display: flex; align-items: center; gap: 5px; margin: -6px 4px 9px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pday-kcal .i { width: 14px; height: 14px; }
 .meal { margin-bottom: 8px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-sm); scroll-margin-top: calc(env(safe-area-inset-top) + 80px); }
 #view-recipes .meal { scroll-margin-top: calc(env(safe-area-inset-top) + 156px); } /* pod nagłówkiem i paskiem dni */
 .meal-row {
@@ -237,6 +243,9 @@ main { padding: 0 14px; }
 .btn.fav[aria-pressed="true"] .i { color: var(--danger); }
 .note.noeat { background: var(--danger-soft); }
 .note.noeat .i { color: var(--danger); }
+/* „Dużo białka”: znacznik w opisie dania i gramy białka w wierszu (filtr w Przepisach) */
+.hp { font-weight: 650; color: var(--save); }
+.facts .hp { padding: 1px 7px; border-radius: 99px; background: var(--save-soft); font-size: 12px; }
 .cost-line { margin-top: 14px; }
 .meal-body > .muted.small { margin: 8px 0 0; }
 .meal-body .ing, .meal-body .steps li { background: var(--bg); box-shadow: none; }
@@ -291,6 +300,7 @@ main { padding: 0 14px; }
 .tag.hot { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 .tag.app { background: var(--warn-soft); color: var(--warn); }
 .tag.stock { background: var(--save-soft); color: var(--save); font-weight: 600; }
+.tag.home { background: var(--brand-soft); color: var(--link); font-weight: 600; }
 .storedot { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ink); }
 .storedot i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .storedot .i { width: 15px; height: 15px; }
@@ -386,6 +396,8 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .ing.opt { opacity: 0.75; }
 .pantry { display: flex; flex-wrap: wrap; gap: 6px; }
 .pantry span { font-size: 13px; padding: 5px 11px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.pantry.home span { display: inline-flex; align-items: center; gap: 5px; background: var(--brand-soft); color: var(--link); font-weight: 600; box-shadow: none; }
+.pantry.home .i { width: 14px; height: 14px; }
 .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 8px; }
 .steps li { counter-increment: s; position: relative; padding: 13px 14px 13px 52px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-sm); cursor: pointer; }
 .steps li::before {

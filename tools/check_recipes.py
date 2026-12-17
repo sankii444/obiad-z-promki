@@ -115,6 +115,9 @@ def check(recipes):
             if not it:
                 p.append(f"nieznany składnik {x.get('id')}")
                 continue
+            # kalorie i białko na porcję (aplikacja, engine.js nutrition) liczymy z każdego składnika
+            if not all(isinstance(it.get(k), (int, float)) for k in ("kcal", "protein")):
+                p.append(f"{x['id']}: składnik bez kcal i protein w ingredients.json")
             lo, hi = LIMITS[it["unit"]]
             q = x.get("qty")
             if not isinstance(q, (int, float)) or not (lo <= q <= hi):

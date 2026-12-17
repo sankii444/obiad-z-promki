@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
-<body data-v="11">
+<body data-v="12">
   <noscript><p class="noscript">Obiad z Promki potrzebuje włączonego JavaScriptu w przeglądarce.</p></noscript>
   <header class="top">
     <div class="brand">
@@ -66,6 +66,15 @@
         <div id="noEatIngs" class="ing-groups" role="group" aria-label="Pojedyncze składniki, których nie jesz"></div>
       </details>
       <small class="f-hint">Plan i przepisy pomijają dania z zaznaczonymi składnikami (masło, mąka i bułka tarta z szafki też się liczą). Przy alergii czytaj etykiety: przyprawy, kostki rosołowe i sosy też mogą mieć alergeny.</small>
+    </div>
+    <div class="f-row">
+      <div class="f-head"><span class="f-label" id="lblHome">Mam w domu</span><button type="button" class="link" id="homeClear" hidden>Wyczyść</button></div>
+      <div class="chips" id="homeChips" role="group" aria-labelledby="lblHome"></div>
+      <details class="more-ing">
+        <summary>Inne składniki <small id="homeIngN"></small></summary>
+        <div id="homeIngs" class="ing-groups" role="group" aria-label="Inne składniki, które masz w domu"></div>
+      </details>
+      <small class="f-hint">Plan najpierw zużywa to, co masz, i nie dopisuje tego do listy zakupów. Zakładamy typową ilość (np. 1 kg ryżu, 10 jajek, 500 g kurczaka) — na liście zobaczysz, ile wziąć z domu.</small>
     </div>
     <div class="f-row">
       <span class="f-label" id="lblEquip">Sprzęt w kuchni</span>
@@ -122,6 +131,7 @@
         <div class="chips quick" id="recQuick">
           <button type="button" class="chip" data-quick="fav" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg>Ulubione<small id="favN"></small></button>
           <button type="button" class="chip" data-quick="trend" aria-pressed="false" title="Trendy z TikToka i Instagrama"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5 9 11l4 4 7.5-7.5"/><path d="M15 7.5h5v5"/></svg>Trendy<span class="sr"> z TikToka i Instagrama</span></button>
+          <button type="button" class="chip" data-quick="protein" aria-pressed="false" title="Co najmniej 25 g białka na porcję"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M2 12h1.5M20.5 12H22"/><rect x="6" y="6" width="3" height="12" rx="1"/><rect x="15" y="6" width="3" height="12" rx="1"/><rect x="3.5" y="8.5" width="2.5" height="7" rx="1"/><rect x="18" y="8.5" width="2.5" height="7" rx="1"/></svg>Dużo białka</button>
         </div>
       </div>
       <div id="recNote"></div>

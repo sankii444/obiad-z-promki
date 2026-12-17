@@ -2,7 +2,7 @@
 // Czyste funkcje bez DOM — testy: node --test tests/engine.test.mjs
 
 /** Wersja zestawu plików (jak w planner.js i app.js): inna = telefon podał z pamięci stary plik. */
-export const API = 11;
+export const API = 12;
 
 export const STORES = {
   biedronka: { name: "Biedronka", color: "#E2231A" },
@@ -426,6 +426,76 @@ export function shoppingList(plan) {
 export function checkoutCost(plan) {
   return shoppingList(plan).reduce((sum, s) => sum + s.pay, 0);
 }
+
+// ------------------------------------------------------------------ kalorie i białko
+const NUM_WORDS = { "pół": 0.5, "½": 0.5, dwie: 2, dwa: 2, trzy: 3, cztery: 4 };
+const num = (s) => parseFloat(s.replace(",", "."));
+const pantryRx = new Map();
+
+/**
+ * Ile gramów rzeczy z szafki (p z pantry_nutrition) podają kroki przepisu: „2 łyżki oliwy”, „łyżkę oleju”,
+ * „1–2 łyżeczki miodu” (średnio), „60 g mąki”, „szczypta cukru” (1 g). null = kroki nie podają ilości.
+ */
+export function pantryGrams(steps, p) {
+  let rx = pantryRx.get(p.gen);
+  if (!rx) {
+    rx = new RegExp(String.raw`(?<![\p{L}\d])(?:(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?|(pół|½|jedn\p{L}*|dwie|dwa|trzy|cztery))?\s*` +
+      String.raw`(łyżecz\p{L}*|łyż\p{L}*|g|ml|szczypt\p{L}*)\s+${p.gen}(?![\p{L}])`, "giu");
+    pantryRx.set(p.gen, rx);
+  }
+  let g = null;
+  for (const m of steps.matchAll(rx)) {
+    const n = m[1] ? (num(m[1]) + num(m[2] || m[1])) / 2 : NUM_WORDS[m[3]?.toLowerCase()] ?? 1;
+    const u = m[4].toLowerCase();
+    if (u === "g" || u === "ml") {
+      if (!m[1]) continue;
+      g += n;
+    } else if (u.startsWith("łyżecz")) g += n * p.tsp;
+    else if (u.startsWith("łyż")) g += n * p.spoon;
+    else g += n; // szczypta
+  }
+  return g;
+}
+
+const nutMemo = new WeakMap();
+
+/**
+ * Kalorie i białko na porcję (w przybliżeniu): składniki z kcal i protein z ingredients.json (na 100 g / 100 ml albo
+ * na sztukę) bez opcjonalnych, plus tłuszcz, mąka, cukier, miód, bułka tarta i ketchup z szafki (pantry_nutrition):
+ * tyle, ile podają kroki, a bez ilości typowo na porcję (usual). { kcal, protein } albo null, gdy brak danych.
+ */
+export function nutrition(r, ingredients, pantry = {}) {
+  if (nutMemo.has(r)) return nutMemo.get(r);
+  let kcal = 0, protein = 0, out = null;
+  if (r.ingredients.every((x) => x.optional || ingredients[x.id]?.kcal != null)) {
+    for (const x of r.ingredients) {
+      if (x.optional) continue;
+      const i = ingredients[x.id];
+      const f = i.unit === "szt" ? x.qty : x.qty / 100;
+      kcal += i.kcal * f;
+      protein += (i.protein || 0) * f;
+    }
+    const steps = r.steps.join(" ");
+    for (const w of r.pantry || []) {
+      const key = Object.keys(pantry).find((k) => w === k || w.startsWith(`${k} `));
+      if (!key) continue;
+      const p = pantry[key];
+      const g = pantryGrams(steps, p) ?? p.usual * r.servings;
+      kcal += (p.kcal * g) / 100;
+      protein += (p.protein * g) / 100;
+    }
+    out = { kcal: kcal / r.servings, protein: protein / r.servings };
+  }
+  nutMemo.set(r, out);
+  return out;
+}
+
+/**
+ * „Dużo białka” (filtr w Przepisach): co najmniej 25 g białka na porcję i co najmniej 22% kalorii z białka —
+ * kurczak z ryżem albo twarożek tak, carbonara i bolognese (dużo białka, ale jeszcze więcej kalorii) nie.
+ */
+export const HIGH_PROTEIN = { grams: 25, share: 0.22 };
+export const highProtein = (n) => Boolean(n && n.protein >= HIGH_PROTEIN.grams && (4 * n.protein) / n.kcal >= HIGH_PROTEIN.share);
 
 export function fmtPLN(v) {
   return (Math.round(v * 100) / 100).toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " zł";

@@ -6,7 +6,7 @@
 import * as E from "./engine.js";
 
 /** Wersja zestawu plików: engine.js, planner.js, app.js, index.html i styles.css muszą mieć tę samą. */
-export const API = 11;
+export const API = 12;
 
 export const MEALS = ["sniadanie", "obiad", "kolacja"];
 export const MEAL_NAMES = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };
@@ -27,11 +27,17 @@ export const EQUIPMENT_NAMES = { kuchenka: "kuchenka", piekarnik: "piekarnik", m
  *   (może zjesz je później, a może nie) — gdy to za mało, plan kupuje tylko potrzebne sztuki (withSingles);
  * - favorite: premia dla ulubionego dania (serduszko w aplikacji), trochę ponad losowość rankingu: przy 5 losowych
  *   ulubionych ich udział w planach rośnie z 3% do 8%, przy 15 z 6% do 23%, a kwota przy kasie o 0–5% (17.12);
- *   różnorodność i zakaz powtórek w planie działają jak zwykle.
+ *   różnorodność i zakaz powtórek w planie działają jak zwykle;
+ * - homeItem / home / homeFirst: „Mam w domu” — premia za składnik wzięty z domu (ułamek ilości do dania), za
+ *   złotówkę jego ceny regularnej i za pierwsze danie z tym składnikiem; zapas z domu kosztuje 0 zł, więc danie jest
+ *   też tańsze (perServing w rankingu). Bez premii plan sięgał po zapas, tylko gdy danie i tak wygrywało (kurczak
+ *   z domu w 1 planie na 40); z nimi każdy zaznaczony składnik trafia do planu, zwykle pierwszego dnia (kasza gryczana,
+ *   która jest w 7 daniach, nie trafiła do 3 z 40 planów 3-dniowych), a kwota przy kasie spada: 12 rzeczy z szafki
+ *   (ryż, makaron, jajka, ziemniaki…) 68 → 50 zł na 3 dni, 152 → 124 zł na tydzień (17.12).
  */
 export const PLAN = {
   leftover: 1.0, reuse: 0.85, cash: 0.15, similar: 3.5, base: 2.6, protein: 1.2, sameDay: 6, quickBreakfast: 0.12, minStoreSaving: 4, minStoreShare: 0.04,
-  spare: 0.5, bulkGain: 1, bulkTries: 4, favorite: 3,
+  spare: 0.5, bulkGain: 1, bulkTries: 4, favorite: 3, homeItem: 2, home: 0.3, homeFirst: 5,
 };
 
 /** Jaka część resztek po planie to realna strata: mięso i pieczywo szybko się psują, kasza i puszki poczekają. */
@@ -214,11 +220,34 @@ function addLot(pantry, id, lot) {
   pantry.set(id, lots);
 }
 
+/** Ile składnika zakładamy przy „Mam w domu”: typowa ilość (home w ingredients.json) albo 1 opakowanie. */
+export const homeQty = (ing) => ing.home ?? ing.pack.qty;
+
+/**
+ * Zapas planu na start: „Mam w domu” (o.home, id składników) — typowa ilość każdego składnika, od dziś (minione
+ * posiłki już zjedzone), bez ceny (już zapłacone), ważna tyle, ile otwarte opakowanie (keepDays: kurczak 2 dni,
+ * ryż 60). Na liście zakupów go nie ma; summarize mówi, ile z niego wziąć.
+ */
+function homePantry(o, ingredients) {
+  const pantry = new Map();
+  for (const id of o.home || []) {
+    const ing = ingredients[id];
+    if (!ing) continue;
+    const qty = homeQty(ing), keep = keepDays(ing);
+    addLot(pantry, id, {
+      ing, home: true, qty, have: qty, after: o.today, keep, expires: E.addDays(o.today, keep), value: E.basePrice(ing),
+      unit: 0, reg: 0, deal: null, from: null, purchase: null,
+    });
+  }
+  return pantry;
+}
+
 /**
  * Wycena posiłku w dniu date przy danym zapasie: najpierw resztki z wcześniejszych zakupów (jeszcze dobre), resztę
  * kupujesz w najlepszej promocji z dozwolonych sklepów ważnej tego dnia albo w cenie regularnej. commit = zapisz
  * zakupy i zużycie w zapasie. Zwraca linie składników, koszt dania (zużyte ilości), kwotę przy kasie (till),
- * wartość nowych resztek (newLeft ważone WASTE, extraPay w złotych), zużytego zapasu (reuse) oraz zakupy.
+ * wartość nowych resztek (newLeft ważone WASTE, extraPay w złotych), zużytego zapasu (reuse), zapasu z domu
+ * (homeUse w złotych ceny regularnej, homeItems = suma ułamków ilości z domu) oraz zakupy.
  */
 function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
   const idx = ctx.idxFor(date);
@@ -226,7 +255,7 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
   const lines = [];
   const purchases = [];
   const stores = new Set();
-  let cost = 0, baseCost = 0, till = 0, promoCount = 0, newLeft = 0, extraPay = 0, reuse = 0;
+  let cost = 0, baseCost = 0, till = 0, promoCount = 0, newLeft = 0, extraPay = 0, reuse = 0, homeUse = 0, homeItems = 0, homeFirst = 0;
   for (const item of r.ingredients) {
     const ing = ctx.ingredients[item.id];
     if (!ing) continue;
@@ -236,29 +265,38 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
     if (item.optional) {
       // opcjonalne pokazujemy z ceną, ale ich nie kupujemy i nie liczymy (jak priceRecipe)
       const d = pickFrom(idx, item.id, qty, ing);
-      lines.push({ item, ing, qty, cost: qty * (d ? Math.min(d.unit, base) : base), baseCost: qty * base, deal: d, optional: true, pantry: 0 });
+      lines.push({ item, ing, qty, cost: qty * (d ? Math.min(d.unit, base) : base), baseCost: qty * base, deal: d, optional: true, pantry: 0, home: 0 });
       continue;
     }
-    let left = qty, lineCost = 0, lineBase = 0, deal = null, from = null;
+    let left = qty, lineCost = 0, lineBase = 0, deal = null, from = null, home = 0;
     const srcs = []; // zakupy, z których resztek bierze ten posiłek (lista zakupów: „na: …”)
     for (const lot of pantry.get(item.id) || []) {
       if (left <= 1e-9) break;
-      if (lot.qty <= 1e-9 || lot.expires < date) continue;
+      if (lot.qty <= 1e-9 || lot.expires < date || (lot.home && date < lot.after)) continue;
       const q = Math.min(left, lot.qty);
+      left -= q;
+      if (lot.home) {
+        // z domu: już zapłacone (0 zł w koszcie dania i bez „oszczędności”), premia w pick
+        if (lot.qty >= lot.have - 1e-9) homeFirst++; // pierwsze danie z tym składnikiem z domu
+        home += q;
+        homeUse += q * lot.value;
+        if (commit) lot.qty -= q;
+        continue;
+      }
       lineCost += q * lot.unit;
       lineBase += q * lot.reg;
       reuse += q * lot.unit * w;
       deal ||= lot.deal;
       from ||= lot.from;
       srcs.push(lot.purchase);
-      left -= q;
       if (commit) {
         lot.qty -= q;
         // resztę zjesz w dniu date, więc ten zakup nie może być wcześniej niż date − trwałość
         lot.purchase.need = maxIso(lot.purchase.need, E.addDays(date, -lot.keep));
       }
     }
-    const fromPantry = qty - Math.max(0, left);
+    homeItems += home / qty;
+    const fromPantry = qty - Math.max(0, left) - home;
     let buy = null;
     if (left > 1e-9) {
       // withSingles: zamiast promocji na N sztuk tyle, ile zjedzą ten i późniejsze posiłki (1 sztuka po cenie
@@ -301,11 +339,11 @@ function priceSlot(r, date, ctx, pantry, commit, slotKey = null) {
     }
     cost += lineCost;
     baseCost += lineBase;
-    lines.push({ item, ing, qty, cost: lineCost, baseCost: lineBase, deal, optional: false, pantry: fromPantry, from, srcs, buy });
+    lines.push({ item, ing, qty, cost: lineCost, baseCost: lineBase, deal, optional: false, pantry: fromPantry, home, from, srcs, buy });
   }
   return {
     lines, cost, baseCost, saved: Math.max(0, baseCost - cost), perServing: cost / ctx.servings, promoCount,
-    stores: [...stores], till, newLeft, extraPay, reuse, purchases,
+    stores: [...stores], till, newLeft, extraPay, reuse, homeUse, homeItems, homeFirst, purchases,
   };
 }
 
@@ -393,6 +431,7 @@ function pick(s, pool, chosen, pantry, ctx, o, spare) {
       p.extraPay * PLAN.cash + p.reuse * PLAN.reuse - varietyPenalty(r, s.date, chosen);
     if (s.meal === "sniadanie" && workday(s.date)) score -= Math.max(0, r.time - 15) * PLAN.quickBreakfast;
     if (o.favorites?.has(r.id)) score += PLAN.favorite;
+    score += p.homeItems * PLAN.homeItem + p.homeUse * PLAN.home + p.homeFirst * PLAN.homeFirst;
     if (score > bestScore) {
       best = r;
       bestScore = score;
@@ -446,7 +485,7 @@ function runPlan(recipes, ingredients, offers, o, slots, stores) {
   // odrzucone przez „Inny” gdzie indziej nie wraca na miejsce innego posiłku
   const released = new Set(Object.values(o.skip || {}).flat());
   const seaLeft = (s) => pools[s.meal].some((r) => !released.has(r.id) && ![...chosen.values()].includes(r));
-  const pantry = new Map();
+  const pantry = homePantry(o, ingredients);
   const out = [];
   for (const s of slots) {
     // lock: dania gotowego planu, gdy withSingles liczy tylko inne zakupy
@@ -479,7 +518,7 @@ function storeSavings(slots) {
 /**
  * Plan posiłków. opts: { start: "RRRR-MM-DD", days: 1–7, meals: ["sniadanie", "obiad", "kolacja"],
  *   diet: ""|"wege"|"mieso"|"morze", equipment: ["kuchenka", …], maxTime, servings, stores, withApps,
- *   exclude: wynik noEat („Nie jem”), favorites: [id, …] (ulubione, PLAN.favorite),
+ *   exclude: wynik noEat („Nie jem”), favorites: [id, …] (ulubione, PLAN.favorite), home: [id, …] („Mam w domu”, homePantry),
  *   fixed: { "data|posiłek": idPrzepisu }, skip: { "data|posiłek": [id, …] }, seed, today }
  * Zapisane dania (fixed), które nie pasują już do filtrów — także do „Nie jem” — planer wybiera od nowa.
  * Dania wybiera po kolei, dzień po dniu, z zapasem resztek z wcześniejszych zakupów; potem odrzuca sklepy, które
@@ -495,6 +534,7 @@ export function planMeals(recipes, ingredientsList, offers, opts) {
     today: opts.today || opts.start,
     stores: opts.stores?.length ? opts.stores : Object.keys(E.STORES),
     favorites: new Set(opts.favorites || []),
+    home: [...new Set(opts.home || [])],
   };
   const slots = planSlots(o.start, o.days, o.meals);
   let stores = [...o.stores];
@@ -534,7 +574,7 @@ function withBulk(res, recipes, ingredients, offers, o, slots) {
     for (const p of s.purchases) buys.set(p.ing.id, [...(buys.get(p.ing.id) || []), p]);
   }
   const kept = new Map(); // zakup -> ile z niego zostało po planie
-  for (const lots of res.pantry.values()) for (const lot of lots) kept.set(lot.purchase, (kept.get(lot.purchase) || 0) + lot.qty);
+  for (const lots of res.pantry.values()) for (const lot of lots) if (lot.purchase) kept.set(lot.purchase, (kept.get(lot.purchase) || 0) + lot.qty);
   const idx = new Map();
   const idxFor = (date) => {
     if (!idx.has(date)) idx.set(date, E.indexOffers(E.offersForDate(offers, date, { stores: o.stores, withApps: o.withApps }), ingredients));
@@ -591,7 +631,7 @@ function withBulk(res, recipes, ingredients, offers, o, slots) {
  */
 function withSingles(res, recipes, ingredients, offers, o, slots) {
   const kept = new Map(); // zakup -> ile z niego zostało po planie (zepsute też, bo nikt ich nie zjadł)
-  for (const lots of res.pantry.values()) for (const lot of lots) kept.set(lot.purchase, (kept.get(lot.purchase) || 0) + lot.qty);
+  for (const lots of res.pantry.values()) for (const lot of lots) if (lot.purchase) kept.set(lot.purchase, (kept.get(lot.purchase) || 0) + lot.qty);
   const promoStores = new Set(); // sklepy, do których i tak idziesz po promocje
   const cands = [];
   for (const s of res.slots) {
@@ -760,6 +800,7 @@ function summarize(res, o) {
   return {
     start: o.start, end, today: o.today, servings: o.servings, slots: res.slots, days, shopping, trips, totals,
     pantryItems: [...new Set(future.flatMap((s) => s.recipe.pantry || []))],
+    home: homeUsage(res.pantry),
     stores: [...new Set(shopping.map((l) => l.store).filter(Boolean))],
     // sklepy planu; withBulk może wrócić do sklepu odrzuconego wcześniej za małą oszczędność
     allowedStores: [...new Set([...res.stores, ...shopping.map((l) => l.store).filter(Boolean)])],
@@ -768,12 +809,22 @@ function summarize(res, o) {
   };
 }
 
+/**
+ * „Mam w domu” po planie: [{ ing, qty, have }] — qty = ile plan bierze z domu (0 = żadne danie go nie użyło,
+ * np. kurczak przy diecie wege albo po 2 dniach), have = ile zakładaliśmy (homeQty). Kolejność jak w o.home.
+ */
+function homeUsage(pantry) {
+  const out = [];
+  for (const lots of pantry.values()) for (const lot of lots) if (lot.home) out.push({ ing: lot.ing, qty: lot.have - lot.qty, have: lot.have });
+  return out;
+}
+
 /** Co zostanie po planie z zakupów od dziś: [{ ing, qty, value, keeps }], keeps = poczeka na kolejne dni. */
 function leftoversAfter(pantry, o, end) {
   const out = [];
   for (const lots of pantry.values()) {
     for (const lot of lots) {
-      if (lot.qty <= 1e-6 || !lot.from || lot.from.slice(0, 10) < o.today) continue;
+      if (lot.home || lot.qty <= 1e-6 || !lot.from || lot.from.slice(0, 10) < o.today) continue;
       const exp = lot.purchase.trip ? E.addDays(lot.purchase.trip, lot.keep) : lot.expires;
       const keeps = exp > E.addDays(end, 2);
       const prev = out.find((x) => x.ing === lot.ing && x.keeps === keeps);

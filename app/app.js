@@ -7,9 +7,9 @@
 import * as E from "./engine.js";
 import * as P from "./planner.js";
 
-const API = 11;
+const API = 12;
 const RECIPES_VERSION = 4;
-const INGREDIENTS_VERSION = 2; // 2: grupy „Nie jem” (contains)
+const INGREDIENTS_VERSION = 3; // 2: grupy „Nie jem” (contains); 3: kalorie i białko, ilość „w domu”, szafka (pantry_nutrition)
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -99,6 +99,9 @@ const ICONS = {
   calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',
   heart: '<path d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/>',
+  home: '<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v9.5h12V10M10 19.5v-5h4v5"/>',
+  flame: '<path d="M12 20.5c-3.5 0-6-2.4-6-5.7 0-3.5 2.6-5.1 3.4-8.3 2.6 1.4 3.2 3.6 3.1 5.3 1-.6 1.6-1.6 1.8-2.8 1.8 1.4 3.7 3.6 3.7 6 0 3.1-2.5 5.5-6 5.5z"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
 };
 const icon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
@@ -144,6 +147,7 @@ function readPrefs() {
   const strs = (a) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === "string"))] : []);
   out.noEat = strs(p.noEat);
   out.noEatIng = strs(p.noEatIng);
+  out.home = strs(p.home); // „Mam w domu”: też poza DEFAULTS, z własnym „Wyczyść”
   return out;
 }
 
@@ -156,16 +160,22 @@ const state = {
   ...readPrefs(), tab: "plan", date: todayIso(), data: null, loadedAt: 0,
   result: null, resultKey: "", plan: null, planKey: "", ps: null, // ps = zapisany plan (localStorage)
   query: "", queryIng: null, showAll: false, focus: null, focusItem: null,
-  quick: "", // Przepisy: "trend" = tylko dania z trendów (TikTok, Instagram), "fav" = ulubione
+  quick: "", // Przepisy: "trend" = tylko dania z trendów (TikTok, Instagram), "fav" = ulubione, "protein" = dużo białka
   fav: readFav(), favExtra: new Map(), // ulubione; favExtra = ulubione spoza filtrów, wycenione osobno
   open: new Set(), done: new Map(), // rozwinięte wiersze i odhaczone kroki przepisów
 };
 let installEvt = null; // Android/Chrome: zdarzenie „można zainstalować”, przycisk w zakładce Info
 
 function savePrefs() {
-  const { stores, meals, days, from, maxTime, diet, equip, servings, withApps, noEat, noEatIng } = state;
-  saveJSON(PREF_KEY, { stores, meals, days, from, maxTime, diet, equip, servings, withApps, noEat, noEatIng, known: Object.keys(E.STORES) });
+  const { stores, meals, days, from, maxTime, diet, equip, servings, withApps, noEat, noEatIng, home } = state;
+  saveJSON(PREF_KEY, { stores, meals, days, from, maxTime, diet, equip, servings, withApps, noEat, noEatIng, home, known: Object.keys(E.STORES) });
 }
+
+// ------------------------------------------------------------------ kalorie i białko
+/** Kalorie i białko na porcję (engine.js, nutrition): { kcal, protein } albo null. */
+const nut = (r) => E.nutrition(r, state.data.ing, state.data.pantryNut);
+const kcalText = (kcal) => `${Math.round(kcal / 10) * 10} kcal`;
+const proteinText = (n) => `${Math.round(n.protein)} g białka`;
 
 // ------------------------------------------------------------------ „Nie jem” i ulubione
 let exMemo = { key: null, ex: null };
@@ -215,13 +225,16 @@ async function loadData() {
     get("data/offers.json").catch(() => ({ offers: [], stores: {}, generated_at: null })),
   ]);
   const ingMap = Object.fromEntries(ing.items.map((i) => [i.id, i]));
+  const pantryNut = ing.pantry_nutrition || {};
+  // stary engine.js z pamięci telefonu nie ma nutrition: versionOk i tak przeładuje stronę
+  const strong = (r) => typeof E.nutrition === "function" && E.highProtein(E.nutrition(r, ingMap, pantryNut));
   return {
     version: rec.version || 1, ingVersion: ing.version || 1, recipes: rec.recipes, ingredients: ing.items, cats: ing.categories,
-    contains: ing.contains || {}, ing: ingMap, file: off, offers: off.offers || [],
+    contains: ing.contains || {}, ing: ingMap, pantryNut, file: off, offers: off.offers || [],
     // tekst do wyszukiwarki: nazwa, składniki, tagi, posiłek, dieta i sprzęt bez polskich znaków (szukamy od początku słowa)
     hay: new Map(rec.recipes.map((r) => [r.id, ` ${fold([r.name, ...r.ingredients.map((x) => ingMap[x.id]?.name || x.id),
       ...(r.tags || []), ...r.meal.map((m) => MEAL_NAME[m] || m), DIET[r.diet] || "", ...(r.equipment || []).flat().map((x) => EQUIP_NAME[x] || x),
-      ...(r.trend ? ["trend", "trendy", "viral", r.trend.src] : []),
+      ...(r.trend ? ["trend", "trendy", "viral", r.trend.src] : []), ...(strong(r) ? ["dużo białka", "białkowe", "proteinowe", "high protein"] : []),
     ].join(" ")).replace(/[^a-z0-9]+/g, " ")}`])),
   };
 }
@@ -282,16 +295,30 @@ function ensurePlan() {
 
 // „Nie jem” zmienia plan bez nowego startu (planSig): minione posiłki zostają, a przyszłe dania z wykluczonymi
 // składnikami planer wybiera od nowa. Ulubione nie są w kluczu — zapisane dania zostają, premia działa przy losowaniu.
+// „Mam w domu” jest w kluczu (zapas zmienia ceny i listę zakupów), a dania od dziś wybiera od nowa homeChanged.
 const planKeyNow = () => JSON.stringify([state.ps.start, state.ps.seed, state.ps.slots, state.ps.skip, state.days, state.meals, state.diet,
-  state.equip, state.maxTime, state.servings, selectedStores(), state.withApps, state.noEat, state.noEatIng, todayIso(), state.loadedAt]);
+  state.equip, state.maxTime, state.servings, selectedStores(), state.withApps, state.noEat, state.noEatIng, state.home, todayIso(), state.loadedAt]);
 
 function runPlanner() {
   const ps = state.ps;
   return P.planMeals(state.data.recipes, state.data.ingredients, state.data.offers, {
     start: ps.start, today: todayIso(), days: state.days, meals: state.meals, diet: state.diet, equipment: state.equip,
     maxTime: state.maxTime, servings: state.servings, stores: selectedStores(), withApps: state.withApps,
-    exclude: exclusion(), favorites: [...state.fav], fixed: ps.slots, skip: ps.skip, seed: ps.seed,
+    exclude: exclusion(), favorites: [...state.fav], home: state.home.filter((id) => state.data.ing[id]),
+    fixed: ps.slots, skip: ps.skip, seed: ps.seed,
   });
+}
+
+/**
+ * „Mam w domu” się zmieniło: dania od dziś planer wybiera od nowa (minione zostają), z tym samym losowaniem —
+ * plan zmienia się tam, gdzie danie z tego, co masz, wygrywa. „Inny” odrzucone dania dalej pomija.
+ */
+function homeChanged() {
+  if (state.ps) {
+    for (const k of Object.keys(state.ps.slots)) if (k.slice(0, 10) >= todayIso()) delete state.ps.slots[k];
+    state.planKey = "";
+  }
+  changed();
 }
 
 /** Liczy plan, gdy zmieniło się coś, od czego zależy; wybrane dania zapisuje, więc kolejne liczenie tylko je wycenia. */
@@ -356,6 +383,7 @@ function planHeroHTML(p) {
     const ids = p.slots.filter((s) => s.recipe && !s.past && s.meal === m).map((s) => s.recipe.id);
     return ids.length > new Set(ids).size;
   });
+  const home = homeUse(p);
   return `<article class="hero plan-hero">
     <div class="hero-top"><div class="kicker">Twój plan · ${rangeText(p)}${running ? " · trwa" : ""}</div>
       <button class="hero-edit" id="editPlan" aria-label="Zmień plan: dni, posiłki, dieta, sprzęt">${icon("sliders")}Zmień</button></div>
@@ -366,6 +394,8 @@ function planHeroHTML(p) {
     <div class="price-line tight">${p.stores.length ? p.stores.map(storePill).join("") : `<span class="pill warn">ceny regularne</span>`}
       <span class="muted">${running ? "zostało: " : ""}${posilki(t.meals)} · ${E.fmtPLN(t.perServing)} / porcja</span></div>
     ${trips.length ? `<p class="trips">${icon("basket")}${trips.length > 1 ? `${wyjscia(trips.length)} na zakupy: ` : "Zakupy: "}${trips.join(", ")}</p>` : ""}
+    ${home.used.length ? `<p class="trips">${icon("home")}Z domu: ${esc(home.used.map((x) => shortName(x.ing).toLowerCase()).join(", "))}</p>` : ""}
+    ${home.unused.length ? `<p class="trips">${icon("bulb")}${esc(homeUnusedText(home.unused))}</p>` : ""}
     ${plain ? `<p class="trips">${icon("bulb")}Na Twój sprzęt i czas jest za mało dań z owocami morza: w ${plain} z ${main.length} obiadów i kolacji są zwykłe dania.</p>` : ""}
     ${repeats.length ? `<p class="trips">${icon("bulb")}Za mało różnych ${repeats.map((m) => MEAL_GEN_PL[m]).join(" i ")} na te ustawienia${noEatOn() ? ` (${esc(noEatText())})` : ""}, więc część się powtarza.</p>` : ""}
     <div class="actions">
@@ -388,7 +418,10 @@ function slotHTML(s) {
   }
   const r = s.recipe;
   const stock = s.lines.some((l) => !l.optional && l.pantry > 0);
-  const meta = [`${r.time} min`, s.promoCount ? promocje(s.promoCount) : "ceny regularne"];
+  const fromHome = s.lines.some((l) => !l.optional && l.home > 0);
+  const n = nut(r);
+  const meta = [`${r.time} min`, n ? kcalText(n.kcal) : "", s.promoCount ? promocje(s.promoCount) : "ceny regularne"];
+  if (fromHome) meta.push(`${icon("home")}z domu`);
   if (stock) meta.push(`${icon("box")}z zapasu`);
   if (state.fav.has(r.id)) meta.push(favTag());
   if (r.trend) meta.push(trendTag());
@@ -398,11 +431,22 @@ function slotHTML(s) {
 function dayHTML(d) {
   const filled = d.slots.filter((s) => s.recipe);
   const cost = filled.reduce((t, s) => t + s.cost, 0);
+  // kalorie dnia na osobę (porcja każdego dania), gdy wszystkie dania mają dane
+  const ns = filled.map((s) => nut(s.recipe));
+  const kcal = ns.every(Boolean) ? ns.reduce((t, n) => t + n.kcal, 0) : 0;
   return `<section class="pday ${d.past ? "past" : ""}">
     <h3><span>${dayTitle(d.date)}</span><small>${d.past ? "minęło" : filled.length ? `${posilki(filled.length)} · ${E.fmtPLN(cost)}` : ""}</small></h3>
+    ${!d.past && kcal ? `<p class="pday-kcal">${icon("flame")}ok. ${kcalText(kcal)} na osobę${filled.length < d.slots.length ? ` (${posilki(filled.length)})` : ""}</p>` : ""}
     ${d.slots.map(slotHTML).join("")}
   </section>`;
 }
+
+/** „Mam w domu” w gotowym planie: { used: [{ ing, qty, have }], unused: [ing] } (planner.js, home). */
+function homeUse(p) {
+  const xs = (p.home || []).filter((x) => state.data.ing[x.ing.id]);
+  return { used: xs.filter((x) => x.qty > 1e-6), unused: xs.filter((x) => x.qty <= 1e-6).map((x) => x.ing) };
+}
+const homeUnusedText = (ings) => `Nie trafiło do planu: ${ings.map((i) => shortName(i).toLowerCase()).join(", ")} — brak pasujących dań przy tych ustawieniach albo lepiej wypadły promocje.`;
 
 function renderPlan() {
   computePlan();
@@ -475,9 +519,12 @@ function ingHTML(l, sameAmount, skip = false) {
     const all = l.pantry >= l.qty - 1e-6;
     stock = `<span class="tag stock">${icon("box")}${all ? "z zapasu" : `${E.fmtQty(l.pantry, l.ing.unit)} z zapasu`}${l.from ? ` (${slotShort(l.from)})` : ""}</span>`;
   }
+  // „Mam w domu”: już zapłacone, więc 0 zł w koszcie dania
+  const homeAll = !l.optional && l.home > 0 && l.home >= l.qty - 1e-6;
+  if (!l.optional && l.home > 0) stock += `<span class="tag home">${icon("home")}${homeAll ? "z domu" : `${E.fmtQty(l.home, l.ing.unit)} z domu`}</span>`;
   return `<div class="ing ${l.optional ? "opt" : ""}">
     <div><div class="n">${esc(l.ing.name)}${l.optional ? ` <span class="muted">(opcjonalnie${skip ? " — pomiń, jest w „Nie jem”" : ""})</span>` : ""}</div><div class="a">${amount} ${stock}</div></div>
-    <div class="c">${E.fmtPLN(l.cost)}${o && l.baseCost - l.cost > 0.01 ? `<s>${E.fmtPLN(l.baseCost)}</s>` : ""}</div>
+    <div class="c">${homeAll ? `<span class="muted">masz</span>` : E.fmtPLN(l.cost)}${o && l.baseCost - l.cost > 0.01 ? `<s>${E.fmtPLN(l.baseCost)}</s>` : ""}</div>
     ${o ? promoBoxHTML(o) : ""}
   </div>`;
 }
@@ -494,10 +541,12 @@ function recipeBodyHTML(r, lines, o) {
   const fav = state.fav.has(r.id);
   const checkout = o.checkout != null && o.checkout > o.cost + 0.5
     ? `<p class="muted small">Przy kasie zapłacisz ok. <b>${E.fmtPLN(o.checkout)}</b> za całe opakowania; resztę wykorzystasz w kolejnych posiłkach.</p>` : "";
+  const n = nut(r);
   return `
     <div class="facts">
       <span>${icon("clock")}${r.time} min</span><span>${icon("level")}${esc(r.level || "łatwe")}</span><span>${esc(DIET[r.diet] || "")}</span>
       <span>${icon("pot")}${esc(P.equipmentText(r))}</span><span>${icon("people")}${porcje(o.servings)}</span>
+      ${n ? `<span title="Wartości przybliżone, z tabel dla składników i typowej ilości oleju">${icon("flame")}ok. ${kcalText(n.kcal)} · ${proteinText(n)} na porcję${E.highProtein(n) ? ` <b class="hp">dużo białka</b>` : ""}</span>` : ""}
     </div>
     ${badNames.length ? `<div class="note noeat">${icon("close")}<span><b>Masz to w „Nie jem”:</b> ${esc(badNames.join(", "))}.</span></div>` : ""}
     ${r.trend ? `<div class="note trend">${icon("trend")}<span><b>Trend ${TREND_FROM[r.trend.src] || ""} (${r.trend.year}):</b> ${esc(r.trend.what)}</span></div>` : ""}
@@ -627,9 +676,12 @@ function filtersChanged() {
 
 function recRowHTML(it) {
   const r = it.recipe;
+  const n = nut(r);
+  // przy „Dużo białka” najpierw białko, potem kalorie
+  const nutMeta = !n ? [] : state.quick === "protein" ? [`<b class="hp">${proteinText(n)}</b>`, kcalText(n.kcal)] : [kcalText(n.kcal)];
   return rowHTML(`rec:${r.id}`, {
     type: r.meal.map((m) => MEAL_NAME[m]).join(" · "), name: r.name,
-    meta: [`${r.time} min`, esc(DIET[r.diet] || ""), it.promoCount ? promocje(it.promoCount) : "", state.fav.has(r.id) ? favTag() : "",
+    meta: [`${r.time} min`, ...nutMeta, esc(DIET[r.diet] || ""), it.promoCount ? promocje(it.promoCount) : "", state.fav.has(r.id) ? favTag() : "",
       r.trend ? trendTag() : "", it.noEat ? "masz to w „Nie jem”" : it.outside ? "poza Twoimi filtrami" : ""],
     cost: E.fmtPLN(it.perServing), costSub: "/ porcja",
   });
@@ -645,6 +697,7 @@ function renderRecipes() {
   if (state.queryIng) list = list.filter((x) => x.recipe.ingredients.some((i) => i.id === state.queryIng && !i.optional));
   else if (q) list = list.filter((x) => matchesQuery(x.recipe, q));
   if (state.quick === "trend") list = list.filter((x) => x.recipe.trend);
+  if (state.quick === "protein") list = list.filter((x) => E.highProtein(nut(x.recipe)));
   pressed("#recQuick [data-quick]", (b) => b.dataset.quick === state.quick);
   const favN = state.data.recipes.filter((r) => state.fav.has(r.id)).length;
   $("#favN").textContent = favN ? String(favN) : "";
@@ -663,7 +716,7 @@ function renderRecipes() {
   }
   const searching = Boolean(q || state.queryIng || state.quick);
   $("#listTitle").textContent = q || state.queryIng ? "Wyniki wyszukiwania" : state.quick === "trend" ? "Trendy z TikToka i Instagrama"
-    : favMode ? "Ulubione przepisy" : `Przepisy na ${dayShort(state.date)}`;
+    : state.quick === "protein" ? "Dużo białka" : favMode ? "Ulubione przepisy" : `Przepisy na ${dayShort(state.date)}`;
   const withPromo = items.filter((x) => x.promoCount).length;
   $("#countInfo").textContent = searching ? (list.length ? przepisy(list.length) : "")
     : items.length ? (withPromo === items.length ? przepisy(items.length) : `${przepisy(items.length)} · ${withPromo} z promocjami`) : "";
@@ -680,7 +733,9 @@ function renderRecipes() {
       ? `<div class="empty"><b>Nie masz jeszcze ulubionych</b>Rozwiń przepis i dotknij „Do ulubionych”. Ulubione zostają na tym telefonie i częściej trafiają do planu.</div>`
       : state.quick === "trend" && !q && !state.queryIng
         ? `<div class="empty"><b>Żaden trend nie pasuje do Twoich filtrów</b>${loosen[0].toUpperCase()}${loosen.slice(1)}.</div>`
-        : `<div class="empty"><b>Nic nie znaleziono</b>Spróbuj innego słowa${filtersChanged() || noEatOn() ? ` albo ${loosen}` : ""}.</div>`;
+        : state.quick === "protein" && !q && !state.queryIng
+          ? `<div class="empty"><b>Żadne danie z dużą ilością białka nie pasuje do Twoich filtrów</b>${loosen[0].toUpperCase()}${loosen.slice(1)}.</div>`
+          : `<div class="empty"><b>Nic nie znaleziono</b>Spróbuj innego słowa${filtersChanged() || noEatOn() ? ` albo ${loosen}` : ""}.</div>`;
     return;
   }
   const shown = searching || state.showAll ? list : list.slice(0, 20);
@@ -805,6 +860,7 @@ function renderList() {
   const dropped = droppedStores(p);
   const soon = p.leftovers.filter((x) => !x.keeps && x.value >= 0.3);
   const later = p.leftovers.filter((x) => x.keeps && x.value >= 0.3);
+  const home = homeUse(p);
   $("#sheetBody").innerHTML = `
     <div class="sheet-top">
       <button class="close" id="closeSheet" aria-label="Zamknij">${icon("close")}</button>
@@ -820,6 +876,8 @@ function renderList() {
       ${dropped.length ? `<p class="muted small">Pominięte sklepy: ${dropped.map((s) => E.STORES[s].name).join(", ")} — oszczędność byłaby tam za mała, żeby iść do kolejnego sklepu.</p>` : ""}
     </div>
     ${p.trips.map(tripHTML).join("")}
+    ${home.used.length ? `<div class="sec-h"><span>Z domu — nie kupujesz</span><span>sprawdź, czy tyle masz</span></div><div class="pantry home">${home.used.map((x) => `<span>${icon("home")}${esc(leftText([x]))}</span>`).join("")}</div>` : ""}
+    ${home.unused.length ? `<p class="muted small">${esc(homeUnusedText(home.unused))}</p>` : ""}
     ${p.pantryItems.length ? `<div class="sec-h"><span>Z szafki — sprawdź, czy masz</span></div><div class="pantry">${p.pantryItems.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
     ${soon.length || later.length ? `<div class="sec-h"><span>Zostanie po planie</span></div><div class="info-card left">
       ${soon.length ? `<p><b>Zjedz w kilka dni:</b> ${esc(leftText(soon))}</p>` : ""}
@@ -843,6 +901,8 @@ function planShoppingText() {
       }
     }
   });
+  const home = homeUse(p);
+  if (home.used.length) txt += `\nZ domu (nie kupujesz): ${leftText(home.used)}\n`;
   if (p.pantryItems.length) txt += `\nZ szafki (sprawdź): ${p.pantryItems.join(", ")}\n`;
   txt += "\nJadłospis:\n";
   for (const d of p.days) {
@@ -959,12 +1019,15 @@ function renderInfo() {
       <p>Dotknij nazwy dania, żeby zobaczyć składniki, ceny i przepis. „Inny przepis” wymienia jedno danie, „Nowy plan” losuje cały plan od nowa.</p>
       <p>Dania oznaczone „trend” to nasze wersje przepisów popularnych na TikToku i Instagramie, przerobione na składniki z polskich dyskontów; w opisie dania jest krótko, na czym polega trend. Wszystkie znajdziesz w zakładce Przepisy pod przyciskiem „Trendy”.</p>
       <p>Przepis, który Ci smakował, dodaj do ulubionych (przycisk „Do ulubionych” pod przepisem). Ulubione zostają na tym telefonie, w zakładce Przepisy są pod przyciskiem „Ulubione”, a plan wybiera je trochę częściej.</p>
-      <p>Czego nie jesz, zaznacz w ustawieniach planu w „Nie jem”: całe grupy (grzyby, ryby, owoce morza, wieprzowina, nabiał, jajka, gluten, orzechy, soja) albo pojedyncze składniki. Plan i lista przepisów pomijają wtedy dania, które je zawierają; składnik opcjonalny możesz po prostu pominąć. Przy alergii zawsze czytaj etykiety — przyprawy, kostki rosołowe, sosy i gotowe produkty mogą mieć alergeny, których nie widać w nazwie.</p></div>
+      <p>Czego nie jesz, zaznacz w ustawieniach planu w „Nie jem”: całe grupy (grzyby, ryby, owoce morza, wieprzowina, nabiał, jajka, gluten, orzechy, soja) albo pojedyncze składniki. Plan i lista przepisów pomijają wtedy dania, które je zawierają; składnik opcjonalny możesz po prostu pominąć. Przy alergii zawsze czytaj etykiety — przyprawy, kostki rosołowe, sosy i gotowe produkty mogą mieć alergeny, których nie widać w nazwie.</p>
+      <p>Co już masz, zaznacz w „Mam w domu” (ryż, makaron, jajka, kurczak…). Plan najpierw dobiera dania z tych rzeczy — świeże, jak mięso czy mleko, na pierwsze dni — i nie dopisuje ich do listy zakupów. Zakładamy typową ilość (np. 1 kg ryżu, 10 jajek, 500 g kurczaka); na liście zakupów zobaczysz, ile wziąć z domu, a gdy zabraknie, plan dokupi resztę.</p>
+      <p>Przy każdym daniu podajemy kalorie i białko na porcję, a w planie także kalorie na cały dzień. W zakładce Przepisy przycisk „Dużo białka” pokazuje dania z co najmniej ${E.HIGH_PROTEIN.grams} g białka na porcję, w których białko daje co najmniej ${Math.round(E.HIGH_PROTEIN.share * 100)}% kalorii — przydaje się, gdy trenujesz.</p></div>
     <div class="info-card"><h3>Źródła promocji</h3><p class="muted" style="font-size:13px">Ostatnia aktualizacja: ${esc(when)}</p>${rows}</div>
     <div class="info-card"><h3>Dobrze wiedzieć</h3><ul>
       <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach (warunki promocji Dino, np. „przy zakupie 3 szt.”, też odczytuje model). Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
       <li>Część promocji wymaga aplikacji sklepu lub zakupu kilku sztuk — oznaczamy to przy cenie. Możesz je wyłączyć w filtrach.</li>
       <li>Ceny regularne składników są orientacyjne (dyskonty, grudzień 2026). Przyprawy, olej, mąkę i sól traktujemy jak zapas z szafki. Czajnik, garnek i patelnię zakładamy w każdym planie.</li>
+      <li>Kalorie i białko są przybliżone: liczymy je z tabel wartości odżywczych dla składników (bez dodatków opcjonalnych) i z oleju, mąki czy miodu z szafki — tyle, ile podaje przepis, a gdy nie podaje, typową ilość (np. ok. 7 g oleju na porcję). Konkretne produkty mogą się różnić, więc przy diecie sprawdzaj etykiety.</li>
       <li>Ceny mogą się różnić w zależności od regionu i sklepu. Aplikacja nie jest powiązana z żadną siecią handlową.</li></ul></div>
     ${standalone() ? "" : `<div class="info-card"><h3>Na telefonie jak aplikacja</h3>
       ${installEvt ? `<p><button class="btn primary" id="installApp">${icon("download")}Zainstaluj aplikację</button></p>` : ""}
@@ -1019,6 +1082,24 @@ function renderNoEat() {
   const n = state.noEatIng.filter((id) => state.data.ing[id]).length;
   $("#noEatIngN").textContent = n ? `· ${n}` : "";
   show("#noEatClear", noEatOn());
+  renderHome();
+}
+
+// „Mam w domu”: najczęstsze rzeczy na wierzchu, pozostałe składniki pod „Inne składniki” według kategorii
+const HOME_QUICK = ["ryz", "makaron", "kasza_gryczana", "platki_owsiane", "ziemniaki", "cebula", "czosnek", "jajka", "mleko", "maslo", "ser_zolty", "pomidory_puszka"];
+function renderHome() {
+  const chip = (i) => {
+    const on = state.home.includes(i.id);
+    return `<button class="chip have ${on ? "on" : ""}" data-home="${esc(i.id)}" aria-pressed="${on}">${on ? icon("check") : ""}${esc(shortName(i))}</button>`;
+  };
+  $("#homeChips").innerHTML = HOME_QUICK.map((id) => state.data.ing[id]).filter(Boolean).map(chip).join("");
+  $("#homeIngs").innerHTML = Object.entries(state.data.cats).map(([cat, c]) => {
+    const xs = state.data.ingredients.filter((i) => i.cat === cat && !HOME_QUICK.includes(i.id));
+    return xs.length ? `<div class="ig"><span class="ig-h">${esc(c.name)}</span><div class="chips">${xs.map(chip).join("")}</div></div>` : "";
+  }).join("");
+  const more = state.home.filter((id) => state.data.ing[id] && !HOME_QUICK.includes(id)).length;
+  $("#homeIngN").textContent = more ? `· ${more}` : "";
+  show("#homeClear", state.home.length > 0);
 }
 
 function resetFilters() {
@@ -1174,6 +1255,23 @@ function bind() {
     changed();
     toast("Wyczyszczono „Nie jem”");
   });
+  // „Mam w domu”: plan od dziś wybiera dania od nowa (homeChanged), żeby najpierw zużyć to, co masz
+  const homeClick = (e) => {
+    const b = e.target.closest("[data-home]");
+    if (!b) return;
+    const id = b.dataset.home;
+    const on = !state.home.includes(id);
+    state.home = on ? [...state.home, id] : state.home.filter((x) => x !== id);
+    homeChanged();
+    toast(on ? `${shortName(state.data.ing[id])}: plan najpierw zużyje to, co masz` : `${shortName(state.data.ing[id])}: usunięto z „Mam w domu”`);
+  };
+  on("#homeChips", "click", homeClick);
+  on("#homeIngs", "click", homeClick);
+  on("#homeClear", "click", () => {
+    state.home = [];
+    homeChanged();
+    toast("Wyczyszczono „Mam w domu”");
+  });
   on("#filtersDone", "click", () => {
     $("#filters").hidden = true;
     $("#filtersBtn").setAttribute("aria-expanded", "false");
@@ -1189,7 +1287,7 @@ function bind() {
   on("#recQuick", "click", (e) => {
     const b = e.target.closest("[data-quick]");
     if (!b) return;
-    // „Trendy” albo „Ulubione” (jedno naraz); działa razem z wyszukiwarką: „makaron” + Trendy = makarony z trendów
+    // „Ulubione”, „Trendy” albo „Dużo białka” (jedno naraz); działa razem z wyszukiwarką: „makaron” + Trendy = makarony z trendów
     state.quick = state.quick === b.dataset.quick ? "" : b.dataset.quick;
     state.focus = null;
     renderRecipes();

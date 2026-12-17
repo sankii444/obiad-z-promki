@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   offersForDate, indexOffers, priceRecipe, suggest, shoppingList, checkoutCost, fmtPLN, fmtQty, validOn, notEnded,
-  addDays, weekStart, similarity, diversify, SCORE, purchase,
+  addDays, weekStart, similarity, diversify, SCORE, purchase, nutrition, pantryGrams, highProtein, HIGH_PROTEIN,
 } from "../app/engine.js";
 
-const ingList = JSON.parse(readFileSync(new URL("../app/data/ingredients.json", import.meta.url))).items;
+const ingData = JSON.parse(readFileSync(new URL("../app/data/ingredients.json", import.meta.url)));
+const ingList = ingData.items;
 const recipes = JSON.parse(readFileSync(new URL("../app/data/recipes.json", import.meta.url))).recipes;
 const ING = Object.fromEntries(ingList.map((i) => [i.id, i]));
 
@@ -263,4 +264,66 @@ test("notEnded chowa gazetki, które skończyły się przed danym dniem", () => 
   assert.equal(notEnded({ valid_from: "2026-12-07", valid_to: "2026-12-10" }, today), true); // kończy się dziś
   assert.equal(notEnded({ valid_from: "2026-12-12", valid_to: "2026-12-13" }, today), true); // dopiero się zacznie
   assert.equal(notEnded({ valid_from: "2026-12-08", valid_to: null }, today), true); // bez daty końca
+});
+
+test("kalorie i białko: dane dla każdego składnika i rzeczy z szafki", () => {
+  for (const i of ingList) {
+    assert.ok(Number.isFinite(i.kcal) && i.kcal > 0 && i.kcal <= 900, `${i.id}: kcal`);
+    assert.ok(Number.isFinite(i.protein) && i.protein >= 0 && i.protein <= 40, `${i.id}: białko`);
+    assert.ok(4 * i.protein <= i.kcal * 1.05, `${i.id}: białko daje więcej kalorii niż całość`);
+  }
+  for (const [k, p] of Object.entries(ingData.pantry_nutrition)) {
+    assert.ok(p.kcal > 0 && p.gen && p.spoon > 0 && p.tsp > 0 && p.usual > 0, k);
+    assert.ok(recipes.some((r) => (r.pantry || []).includes(k)), `${k}: jest w jakimś przepisie`);
+  }
+});
+
+test("ilość z szafki z kroków przepisu: łyżki, łyżeczki, gramy, zakresy", () => {
+  const olej = ingData.pantry_nutrition.olej, cukier = ingData.pantry_nutrition.cukier, maka = ingData.pantry_nutrition["mąka"];
+  assert.equal(pantryGrams("Rozgrzej łyżkę oleju na patelni.", olej), 10);
+  assert.equal(pantryGrams("Wlej 2 łyżki oleju, potem jeszcze łyżkę oleju.", olej), 30);
+  assert.equal(pantryGrams("Smaż na 1–2 łyżkach oleju.", olej), 15);
+  assert.equal(pantryGrams("Dodaj pół łyżeczki cukru i szczyptę cukru.", cukier), 3);
+  assert.equal(pantryGrams("Wsyp 60 g mąki i łyżkę mąki do podsypania.", maka), 70);
+  assert.equal(pantryGrams("Smaż na oleju.", olej), null, "bez ilości: typowa ilość z usual");
+  assert.equal(pantryGrams("Posyp 2 łyżkami bułki tartej.", olej), null, "inna rzecz z szafki");
+});
+
+test("kalorie i białko na porcję: składniki bez opcjonalnych, szafka z kroków albo typowa", () => {
+  const ing = {
+    ryz: { unit: "g", kcal: 350, protein: 7 }, jajka: { unit: "szt", kcal: 75, protein: 6 }, ser: { unit: "g", kcal: 350, protein: 25 },
+  };
+  const pantry = { olej: { kcal: 900, protein: 0, gen: "oleju", spoon: 10, tsp: 4, usual: 7 } };
+  const r = {
+    servings: 2, pantry: ["sól", "olej"], steps: ["Rozgrzej 2 łyżki oleju."],
+    ingredients: [{ id: "ryz", qty: 200 }, { id: "jajka", qty: 4 }, { id: "ser", qty: 100, optional: true }],
+  };
+  const n = nutrition(r, ing, pantry);
+  assert.ok(Math.abs(n.kcal - (700 + 300 + 180) / 2) < 1e-9);
+  assert.ok(Math.abs(n.protein - (14 + 24) / 2) < 1e-9);
+  assert.equal(nutrition(r, ing, pantry), n, "liczone raz na przepis");
+  const bez = nutrition({ ...r, steps: ["Smaż na oleju."] }, ing, pantry);
+  assert.ok(Math.abs(bez.kcal - (700 + 300 + 7 * 2 * 9) / 2) < 1e-9, "typowo 7 g oleju na porcję");
+  assert.equal(nutrition({ ...r, ingredients: [{ id: "nieznany", qty: 1 }] }, ing, pantry), null);
+  // wszystkie przepisy: dane są i mieszczą się w rozsądnych granicach
+  const ING2 = Object.fromEntries(ingList.map((i) => [i.id, i]));
+  for (const x of recipes) {
+    const v = nutrition(x, ING2, ingData.pantry_nutrition);
+    assert.ok(v, x.id);
+    assert.ok(v.kcal >= 200 && v.kcal <= 1300, `${x.id}: ${Math.round(v.kcal)} kcal na porcję`);
+    assert.ok(v.protein >= 5 && v.protein <= 80, `${x.id}: ${Math.round(v.protein)} g białka`);
+  }
+});
+
+test("„Dużo białka”: co najmniej 25 g na porcję i 22% kalorii z białka", () => {
+  assert.deepEqual(HIGH_PROTEIN, { grams: 25, share: 0.22 });
+  assert.equal(highProtein({ protein: 30, kcal: 500 }), true);
+  assert.equal(highProtein({ protein: 35, kcal: 850 }), false, "dużo białka, ale jeszcze więcej kalorii");
+  assert.equal(highProtein({ protein: 20, kcal: 250 }), false, "za mało gramów");
+  assert.equal(highProtein(null), false);
+  const ING2 = Object.fromEntries(ingList.map((i) => [i.id, i]));
+  const hp = recipes.filter((x) => highProtein(nutrition(x, ING2, ingData.pantry_nutrition)));
+  assert.ok(hp.length >= 40 && hp.length <= recipes.length / 2, `${hp.length} dań z dużą ilością białka`);
+  for (const m of ["sniadanie", "obiad", "kolacja"]) assert.ok(hp.some((x) => x.meal.includes(m)), m);
+  assert.ok(hp.some((x) => x.diet === "wege"), "są też dania wege");
 });
