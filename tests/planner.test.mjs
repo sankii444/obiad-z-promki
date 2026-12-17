@@ -3,11 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as E from "../app/engine.js";
 import {
-  API, planMeals, planSlots, canCook, dietOk, fits, equipmentText, equipmentNotes, dishKind, keepDays, MEALS,
+  API, PLAN, planMeals, planSlots, canCook, dietOk, fits, equipmentText, equipmentNotes, dishKind, keepDays, MEALS, noEat, noEatIn, eats,
 } from "../app/planner.js";
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../app/data/${f}`, import.meta.url)));
-const ingList = load("ingredients.json").items;
+const ingData = load("ingredients.json");
+const ingList = ingData.items;
 const recipesData = load("recipes.json");
 const recipes = recipesData.recipes;
 const offers = load("offers.json").offers;
@@ -23,12 +24,113 @@ const rec = (id, items, o = {}) => ({
 });
 const base = { start: "2026-12-15", today: "2026-12-15", servings: 2, maxTime: 60, seed: 1, stores: ["lidl", "biedronka"] };
 
-test("wersja API taka sama w engine.js, planner.js i danych przepisów", () => {
-  assert.equal(API, 10);
-  assert.equal(E.API, 10);
+test("wersja API taka sama w engine.js, planner.js, app.js, index.html i styles.css; wersje danych jak w app.js", () => {
+  assert.equal(API, 11);
+  assert.equal(E.API, 11);
   assert.equal(recipesData.version, 4);
-  const app = readFileSync(new URL("../app/app.js", import.meta.url), "utf8");
+  assert.equal(ingData.version, 2);
+  const file = (f) => readFileSync(new URL(`../app/${f}`, import.meta.url), "utf8");
+  const app = file("app.js");
+  assert.equal(Number(app.match(/const API = (\d+);/)[1]), API, "app.js");
+  assert.equal(Number(file("index.html").match(/<body data-v="(\d+)">/)[1]), API, "index.html");
+  assert.equal(Number(file("styles.css").match(/--api: (\d+);/)[1]), API, "styles.css");
   assert.equal(Number(app.match(/const RECIPES_VERSION = (\d+);/)[1]), recipesData.version, "app.js czyta tę wersję przepisów");
+  assert.equal(Number(app.match(/const INGREDIENTS_VERSION = (\d+);/)[1]), ingData.version, "app.js czyta tę wersję składników");
+});
+
+test("„Nie jem”: grupy składników w danych", () => {
+  const defs = ingData.contains;
+  for (const g of ["grzyby", "ryby", "owoce_morza", "wieprzowina", "nabial", "jajka", "gluten", "orzechy", "soja"]) {
+    assert.ok(defs[g]?.name && defs[g]?.gen, g);
+  }
+  for (const i of ingList) for (const g of i.contains || []) assert.ok(defs[g], `${i.id}: nieznana grupa ${g}`);
+  const has = (id, g) => Boolean(ingList.find((i) => i.id === id).contains?.includes(g));
+  for (const i of ingList.filter((x) => x.sea)) assert.ok(has(i.id, "owoce_morza"), `${i.id}: owoce morza`);
+  for (const i of ingList.filter((x) => x.cat === "ryby" && !x.sea)) assert.ok(has(i.id, "ryby"), `${i.id}: ryby`);
+  for (const [id, g] of [["pieczarki", "grzyby"], ["tunczyk", "ryby"], ["makrela_puszka", "ryby"], ["boczek", "wieprzowina"],
+    ["kielbasa", "wieprzowina"], ["maslo", "nabial"], ["ser_zolty", "nabial"], ["pesto", "nabial"], ["majonez", "jajka"],
+    ["chleb", "gluten"], ["makaron", "gluten"], ["platki_owsiane", "gluten"], ["sos_sojowy", "gluten"], ["maslo_orzechowe", "orzechy"]]) {
+    assert.ok(has(id, g), `${id} → ${g}`);
+  }
+  for (const [id, g] of [["tofu", "nabial"], ["ryz", "gluten"], ["kasza_gryczana", "gluten"], ["kasza_jaglana", "gluten"],
+    ["filet_drobiowy", "wieprzowina"], ["watrobka", "wieprzowina"]]) {
+    assert.ok(!has(id, g), `${id} nie należy do ${g}`);
+  }
+});
+
+test("„Nie jem”: składniki, rzeczy z szafki i opcjonalne", () => {
+  const ex = noEat(ingList, ingData.contains, ["gluten", "nabial"], ["cebula"]);
+  assert.ok(ex.ids.has("makaron") && ex.ids.has("mleko") && ex.ids.has("cebula") && !ex.ids.has("ryz"));
+  assert.deepEqual([...ex.pantry].sort(), ["bulka tarta", "maka", "maslo"]);
+  assert.ok(eats(rec("a", [["ryz", 100]]), ex));
+  assert.ok(!eats(rec("b", [["ryz", 100], ["makaron", 100]]), ex));
+  assert.ok(!eats(rec("c", [["ryz", 100]], { pantry: ["sól", "Mąka"] }), ex), "mąka z szafki to gluten");
+  assert.ok(!eats(rec("d", [["ryz", 100]], { pantry: ["mąka pszenna"] }), ex), "„mąka …” też");
+  assert.ok(eats(rec("e", [["ryz", 100]], { pantry: ["sól", "musztarda"] }), ex));
+  const opt = { ...rec("f", []), ingredients: [{ id: "ryz", qty: 100 }, { id: "ser_zolty", qty: 30, optional: true }] };
+  assert.ok(eats(opt, ex), "opcjonalny składnik z „Nie jem” można pominąć");
+  assert.deepEqual(noEatIn(rec("g", [["makaron", 1], ["cebula", 1], ["makaron", 2]], { pantry: ["masło", "sól"] }), ex),
+    { ings: ["makaron", "cebula"], pantry: ["masło"] });
+  assert.ok(fits(rec("h", [["ryz", 100]]), { exclude: ex }) && !fits(rec("i", [["mleko", 100]]), { exclude: ex }));
+  assert.ok(fits(rec("i", [["mleko", 100]]), {}) && eats(rec("i", [["mleko", 100]]), null), "bez „Nie jem” bez ograniczeń");
+  assert.equal(noEat(ingList, ingData.contains, ["nieznana"], []).ids.size, 0, "nieznana grupa nic nie wyklucza");
+});
+
+test("„Nie jem” w planie: bez wykluczonych składników, zapisane dania z nimi wybrane od nowa", () => {
+  const equipment = ["kuchenka", "piekarnik", "mikrofalowka"];
+  const ex = noEat(ingList, ingData.contains, ["grzyby", "wieprzowina", "jajka"], ["cebula"]);
+  const plan = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment, exclude: ex });
+  assert.equal(plan.slots.length, 21);
+  for (const s of plan.slots) assert.ok(s.recipe && eats(s.recipe, ex), `${s.key}: ${s.recipe?.id}`);
+  assert.ok(plan.shopping.every((l) => !ex.ids.has(l.ing.id)), "lista zakupów bez wykluczonych składników");
+  // zapisany plan, potem „Nie jem: gluten”: dania z glutenem wymienione, reszta zostaje
+  const free = planMeals(recipes, ingList, offers, { ...base, days: 3, meals: MEALS, equipment });
+  const fixed = Object.fromEntries(free.slots.map((s) => [s.key, s.recipe.id]));
+  const gf = noEat(ingList, ingData.contains, ["gluten"], []);
+  const again = planMeals(recipes, ingList, offers, { ...base, days: 3, meals: MEALS, equipment, exclude: gf, fixed });
+  let swapped = 0;
+  for (const s of again.slots) {
+    assert.ok(s.recipe && eats(s.recipe, gf), `${s.key}: ${s.recipe?.id}`);
+    if (eats(recipes.find((r) => r.id === fixed[s.key]), gf)) assert.equal(s.recipe.id, fixed[s.key], `${s.key}: pasujące danie zostaje`);
+    else swapped++;
+  }
+  assert.ok(swapped > 0, "któreś zapisane danie miało gluten");
+  // bez glutenu jest mało śniadań: tydzień ma śniadania (powtarzają się), a bez glutenu i nabiału śniadań brak
+  const week = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment, exclude: gf });
+  assert.ok(week.slots.every((s) => s.recipe && eats(s.recipe, gf)));
+  const ids = (p) => p.slots.map((s) => s.recipe.id);
+  assert.ok(new Set(ids(week)).size < ids(week).length, "bez glutenu śniadania się powtarzają");
+  // „Nie jem” wyczyszczone: zapisane powtórki wybrane od nowa, bo teraz jest z czego wybierać; reszta dań zostaje
+  const saved = Object.fromEntries(week.slots.map((s) => [s.key, s.recipe.id]));
+  const back = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment, fixed: saved });
+  assert.equal(new Set(ids(back)).size, ids(back).length, "bez powtórek po wyczyszczeniu „Nie jem”");
+  const firsts = new Set();
+  for (const s of week.slots) {
+    if (firsts.has(s.recipe.id)) continue;
+    firsts.add(s.recipe.id);
+    assert.equal(back.slots.find((x) => x.key === s.key).recipe.id, s.recipe.id, `${s.key}: pierwsze wystąpienie zostaje`);
+  }
+  const gfdf = noEat(ingList, ingData.contains, ["gluten", "nabial"], []);
+  const strict = planMeals(recipes, ingList, offers, { ...base, days: 3, meals: MEALS, equipment, exclude: gfdf });
+  assert.ok(strict.slots.every((s) => (s.meal === "sniadanie" ? !s.recipe : s.recipe && eats(s.recipe, gfdf))));
+});
+
+test("ulubione: premia w planie, ulubione dania trafiają do planu częściej", () => {
+  assert.ok(PLAN.favorite > 0);
+  const equipment = ["kuchenka", "piekarnik", "mikrofalowka"];
+  const pool = recipes.filter((r) => fits(r, { meals: MEALS, equipment, maxTime: 60 }));
+  const favorites = pool.filter((_, i) => i % 18 === 0).map((r) => r.id);
+  const count = (p) => p.slots.filter((s) => favorites.includes(s.recipe?.id)).length;
+  let without = 0, withFav = 0;
+  for (let seed = 1; seed <= 8; seed++) {
+    const o = { ...base, seed, days: 3, meals: MEALS, equipment };
+    without += count(planMeals(recipes, ingList, offers, o));
+    const p = planMeals(recipes, ingList, offers, { ...o, favorites });
+    withFav += count(p);
+    const ids = p.slots.map((s) => s.recipe.id);
+    assert.equal(new Set(ids).size, ids.length, "bez powtórek także z ulubionymi");
+  }
+  assert.ok(withFav >= without * 1.5 && withFav > without + 3, `ulubione w 8 planach: ${without} → ${withFav}`);
 });
 
 test("dania z trendów (TikTok, Instagram): źródło, rok i opis; plan może je wybrać", () => {

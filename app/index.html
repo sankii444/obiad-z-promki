@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
-<body data-v="10">
+<body data-v="11">
   <noscript><p class="noscript">Obiad z Promki potrzebuje włączonego JavaScriptu w przeglądarce.</p></noscript>
   <header class="top">
     <div class="brand">
@@ -57,6 +57,15 @@
       <div class="seg" id="dietSeg" role="group" aria-labelledby="lblDiet">
         <button data-v="">Wszystko</button><button data-v="mieso">Mięsne</button><button data-v="wege">Wege</button><button data-v="morze">Owoce morza</button>
       </div>
+    </div>
+    <div class="f-row">
+      <div class="f-head"><span class="f-label" id="lblNoEat">Nie jem</span><button type="button" class="link" id="noEatClear" hidden>Wyczyść</button></div>
+      <div class="chips" id="noEatChips" role="group" aria-labelledby="lblNoEat"></div>
+      <details class="more-ing">
+        <summary>Pojedyncze składniki <small id="noEatIngN"></small></summary>
+        <div id="noEatIngs" class="ing-groups" role="group" aria-label="Pojedyncze składniki, których nie jesz"></div>
+      </details>
+      <small class="f-hint">Plan i przepisy pomijają dania z zaznaczonymi składnikami (masło, mąka i bułka tarta z szafki też się liczą). Przy alergii czytaj etykiety: przyprawy, kostki rosołowe i sosy też mogą mieć alergeny.</small>
     </div>
     <div class="f-row">
       <span class="f-label" id="lblEquip">Sprzęt w kuchni</span>
@@ -111,7 +120,8 @@
           <input type="search" id="recipeSearch" placeholder="Szukaj: kurczak, makaron, owsianka…" aria-label="Szukaj przepisu" autocomplete="off" enterkeyhint="search">
         </label>
         <div class="chips quick" id="recQuick">
-          <button type="button" class="chip" data-quick="trend" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5 9 11l4 4 7.5-7.5"/><path d="M15 7.5h5v5"/></svg>Trendy z TikToka i Instagrama</button>
+          <button type="button" class="chip" data-quick="fav" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg>Ulubione<small id="favN"></small></button>
+          <button type="button" class="chip" data-quick="trend" aria-pressed="false" title="Trendy z TikToka i Instagrama"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5 9 11l4 4 7.5-7.5"/><path d="M15 7.5h5v5"/></svg>Trendy<span class="sr"> z TikToka i Instagrama</span></button>
         </div>
       </div>
       <div id="recNote"></div>

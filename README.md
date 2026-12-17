@@ -78,6 +78,12 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    morza na wybrany sprzęt i czas zabraknie (tylko mikrofalówka, tylko airfryer), planer bierze zwykłe danie
    zamiast powtórki albo pustego miejsca, a karta planu to mówi. Zapisane takie danie zostaje przy „Inny przepis”
    na innym posiłku; po przełączeniu diety na „Owoce morza” dania z owocami morza mają pierwszeństwo.
+   „Nie jem” (`noEat`, `eats`, opcja `exclude`): grupy z `contains` w `ingredients.json` i pojedyncze składniki;
+   danie odpada, gdy ma taki składnik nieopcjonalny albo rzecz z szafki z tej grupy (mąka i bułka tarta to gluten,
+   masło to nabiał). Zapisane dania, które przestały pasować, planer wybiera od nowa (minione zostają), a zapisaną
+   powtórkę — gdy teraz jest danie spoza planu (np. po wyczyszczeniu „Nie jem: gluten”). Ulubione (`favorites`)
+   dostają premię `PLAN.favorite` = 3: przy 15 ulubionych ich udział w planach rośnie z 6% do 23%, kwota przy kasie
+   prawie się nie zmienia, a różnorodność i zakaz powtórek działają jak zwykle.
    Zakupy dzieli na wyjścia: każdy zakup ma okno od najwcześniejszego dnia (świeżość aż do ostatniego posiłku z tą
    resztą, początek promocji, dziś) do dnia posiłku, a wyjść jest najmniej, ile się da (świeża ryba na piątek =
    osobne wyjście w czwartek albo piątek).
@@ -96,15 +102,25 @@ ranking na wybrany dzień z wyszukiwarką (po nazwie, składnikach, posiłku, di
 z tym samym opisem po rozwinięciu; link `#p/<id>` otwiera tu przepis. **Promocje**: oferty z wybranych sklepów
 z linkiem „N przepisów”. **Info**: źródła i daty gazetek, przycisk „Zainstaluj aplikację” na Androidzie.
 Dania z trendów (pole `trend` w przepisie) mają w wierszu znacznik „trend”, a w opisie notkę, skąd jest trend i na
-czym polega; przycisk „Trendy z TikToka i Instagrama” pod wyszukiwarką Przepisów pokazuje tylko je (razem
+czym polega; przycisk „Trendy” pod wyszukiwarką Przepisów pokazuje tylko je (razem
 z wpisanym słowem: „makaron” + Trendy = makarony z trendów). Plan traktuje je jak każde inne danie (bez premii).
-Ustawienia (przycisk w nagłówku): posiłki, liczba dni (1–7) od dziś albo od jutra, dieta, sprzęt, maks. czas, porcje,
-aplikacje sklepów i sklepy. Bez zdjęć i emoji. Skróty z ikony aplikacji: „Lista zakupów” i „Promocje”. Aplikacja
-zostawiona otwarta w tle po powrocie sama przechodzi na nowy dzień i co pół godziny pobiera świeże dane. Na laptopie
+Przycisk „Do ulubionych” w opisie dania zapisuje je w telefonie (`localStorage` `ozp-fav-v1`); ulubione mają
+w wierszu serduszko, przycisk „Ulubione” obok „Trendy” pokazuje wszystkie (także te spoza filtrów, z dopiskiem),
+a plan wybiera je częściej. Plan się przy tym nie przelicza: premia działa przy losowaniu nowych dań.
+Ustawienia (przycisk w nagłówku): posiłki, liczba dni (1–7) od dziś albo od jutra, dieta, „Nie jem” (grupy:
+grzyby, ryby, owoce morza, wieprzowina, nabiał, jajka, gluten, orzechy, soja, a pod „Pojedyncze składniki”
+wszystkie 85 składników), sprzęt, maks. czas, porcje, aplikacje sklepów i sklepy. „Przywróć domyślne” nie czyści
+„Nie jem” (to nie filtr, tylko ograniczenie, np. alergia), ma ono własny przycisk „Wyczyść”. Składnik opcjonalny
+z „Nie jem” zostaje w przepisie z dopiskiem „pomiń”, a danie spoza filtrów (link, ulubione) ma na górze opisu
+czerwoną ramkę „Masz to w »Nie jem«”. Gdy dań na któryś posiłek jest za mało (bez glutenu są 4 śniadania, bez
+glutenu i nabiału żadne), karta planu mówi, że część się powtarza, a puste miejsce ma radę, co zmienić.
+Bez zdjęć i emoji. Skróty z ikony aplikacji: „Lista zakupów” i „Promocje”. Aplikacja zostawiona otwarta w tle
+po powrocie sama przechodzi na nowy dzień i co pół godziny pobiera świeże dane. Na laptopie
 (od 900 px) dni planu, przepisy i promocje są w dwóch kolumnach.
 
 Wersja plików: `API` w `engine.js`, `planner.js` i `app.js`, `<body data-v>` w `index.html` i `--api`
-w `styles.css` muszą być równe (a `version` w `recipes.json` równe `RECIPES_VERSION` w `app.js`). Inaczej
+w `styles.css` muszą być równe (a `version` w `recipes.json` równe `RECIPES_VERSION` w `app.js`, `version`
+w `ingredients.json` równe `INGREDIENTS_VERSION`; 2 = grupy „Nie jem”). Inaczej
 aplikacja uzna, że telefon podał część plików z pamięci, wyczyści ją i wczyta stronę od nowa (najwyżej raz na
 minutę). Przy niezgodnej zmianie podbij wszystkie naraz, razem z `VERSION` w `sw.js`.
 
@@ -204,6 +220,10 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
   (mięso, ryby, ziemniaki: kupujesz tyle, ile trzeba), słowa kluczowe `kw` (bez polskich znaków, `*` = dowolna
   końcówka) i wykluczenia `not`. `ready_ok` = nazwy, które dla tego składnika są produktem, choć wyglądają jak
   gotowe danie („Zupy błyskawiczne Vifon” to makaron instant, „Krem z orzeszków ziemnych” to masło orzechowe).
+  `contains` = grupy „Nie jem” (definicje w `contains` na górze pliku: nazwa, dopełniacz do „bez …”, rzeczy
+  z szafki z tej grupy). Przy wątpliwości składnik należy do grupy: pierogi i tortellini to gluten, jajka i nabiał,
+  paluszki surimi to ryby, owoce morza, gluten i jajka, pesto to nabiał i orzechy, mięso mielone to wieprzowina.
+  Tofu to soja, nie nabiał; kasza gryczana, jaglana i ryż są bez glutenu, płatki owsiane liczymy jako gluten.
 - `app/data/recipes.json` — 278 przepisów (maks. 60 min, 2 porcje bazowo; 39 śniadań, 210 obiadów, 141 kolacji;
   dieta `wege` 117, `mieso` 101, `ryba` 30, `morze` 30 — dieta „morze” wtedy i tylko wtedy, gdy danie ma owoce morza;
   18 z polem `trend` = `{src: "TikTok" | "Instagram" | "TikTok i Instagram", year, what}` — `what` to jedno-dwa

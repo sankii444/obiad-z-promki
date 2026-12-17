@@ -895,6 +895,35 @@ Prośba: „wyszukuj trendy jedzeniowe na TikToku lub Instagramie i je dodawaj�
 - Testy: pytest 47, node 33, check_recipes 278 / 0 problemów; `trendy_statystyki.mjs 350`: 0 pustych,
   0 rozbieżności, 5,4% posiłków z trendów.
 
+## 2026-12-17 — ulubione i „Nie jem”
+
+- **Dane**: `ingredients.json` w wersji 2 (`INGREDIENTS_VERSION` w `app.js`, w `versionOk`). Na górze `contains`
+  = 9 grup (grzyby, ryby, owoce morza, wieprzowina, nabiał, jajka, gluten, orzechy, soja) z nazwą, dopełniaczem
+  („bez glutenu”) i rzeczami z szafki (mąka, bułka tarta = gluten; masło = nabiał). W składnikach pole `contains`
+  (47 z 85). Przy wątpliwości do grupy: pierogi i tortellini = gluten + jajka + nabiał, surimi = ryby + owoce morza
+  + gluten + jajka, pesto = nabiał + orzechy, mięso mielone, parówki, szynka = wieprzowina. Tofu = soja.
+- **Planer** (API 11): `noEat()` → `{ids, pantry}`, `noEatIn()`, `eats()`, `fits(..., {exclude})`. Danie odpada
+  przez składnik nieopcjonalny albo rzecz z szafki („mąka” łapie też „mąka …”). Opcja `favorites` i
+  `PLAN.favorite` = 3, skalibrowane skryptem (40 planów × wagi 0–4): przy 5 losowych ulubionych udział 3% → 8%,
+  przy 15: 6% → 23%, kwota przy kasie −2% do +5%; przy wadze 4 kwota rosła już o 9%.
+- **Powtórki zapisane z braku dań** (wyszło w podglądzie): plan z „Nie jem: gluten” na 7 dni ma 4 śniadania
+  powtarzane, a po wyczyszczeniu „Nie jem” zapisane powtórki zostawały. Teraz zapisaną powtórkę planer wybiera
+  od nowa, gdy w puli posiłku jest danie spoza planu (pierwsze wystąpienie i minione zostają).
+- **Aplikacja**: w ustawieniach wiersz „Nie jem” po diecie — grupy (czerwone z krzyżykiem), „Pojedyncze
+  składniki” (85 według kategorii; składnik z zaznaczonej grupy przygaszony, dotknięcie mówi, którą grupę
+  odznaczyć), „Wyczyść”. Poza `DEFAULTS`: „Przywróć domyślne” go nie czyści. Karta planu: „bez glutenu
+  i 1 składnika” oraz notka „Za mało różnych śniadań…”, gdy plan powtarza dania. Opis dania: „Do ulubionych” /
+  „W ulubionych”, przy opcjonalnym składniku z „Nie jem” „pomiń”, a przy daniu spoza filtrów czerwona ramka
+  „Masz to w »Nie jem«”. Przepisy: przycisk „Ulubione” z liczbą (obok „Trendy” — skrócone, żeby oba mieściły się
+  w jednej linii na 375 px), ulubione spoza filtrów na końcu z dopiskiem. Info: dwa akapity.
+- **Testy**: node 37 (wersje we wszystkich plikach, grupy w danych, wykluczenia, plan z wykluczeniami i zapisane
+  dania, powtórki po wyczyszczeniu, premia ulubionych), pytest 47, check_recipes 0 problemów,
+  `trendy_statystyki.mjs 350`: 0 pustych, 0 rozbieżności.
+- **Podgląd** (375 px, jasny i ciemny): gluten + cebula → plan bez nich, notka o powtórkach na 7 dni, toast
+  przy składniku z grupy, „Wyczyść”, ulubione z planu i spoza filtrów, pusty stan „Nie masz jeszcze ulubionych”.
+- **Luka w przepisach**: bez glutenu zostają 4 śniadania (większość śniadań to pieczywo i płatki owsiane), bez
+  glutenu i nabiału 0, bez nabiału 11, bez jajek 14. Obiadów i kolacji wystarcza (bez glutenu 71 i 26).
+
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.

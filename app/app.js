@@ -7,8 +7,9 @@
 import * as E from "./engine.js";
 import * as P from "./planner.js";
 
-const API = 10;
+const API = 11;
 const RECIPES_VERSION = 4;
+const INGREDIENTS_VERSION = 2; // 2: grupy „Nie jem” (contains)
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -60,6 +61,7 @@ const validText = (o, short = false) =>
 const MEALS = ["sniadanie", "obiad", "kolacja"];
 const MEAL_NAME = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };
 const MEAL_LABEL = { sniadanie: "Śniadanie", obiad: "Obiad", kolacja: "Kolacja" };
+const MEAL_GEN_PL = { sniadanie: "śniadań", obiad: "obiadów", kolacja: "kolacji" };
 const EQUIP = ["kuchenka", "piekarnik", "mikrofalowka", "airfryer"];
 const EQUIP_NAME = { kuchenka: "kuchenka", piekarnik: "piekarnik", mikrofalowka: "mikrofalówka", airfryer: "airfryer" };
 const EQUIP_GEN = { kuchenka: "kuchenki", piekarnik: "piekarnika", mikrofalowka: "mikrofalówki", airfryer: "airfryera" };
@@ -68,6 +70,7 @@ const DIET_FILTER = { wege: "wege", mieso: "mięsne", morze: "owoce morza" };
 // dania z trendów w mediach społecznościowych (recipes.json: trend = { src, year, what })
 const TREND_FROM = { TikTok: "z TikToka", Instagram: "z Instagrama", "TikTok i Instagram": "z TikToka i Instagrama" };
 const trendTag = () => `<b class="tr">${icon("trend")}trend</b>`;
+const favTag = () => `<b class="fv" title="W ulubionych">${icon("heart")}<span class="sr">w ulubionych</span></b>`;
 const slotShort = (key) => { const [d, m] = key.split("|"); return `${WD[wday(d)]} ${MEAL_NAME[m]}`; };
 
 // Ikony interfejsu: obrys w kolorze tekstu.
@@ -95,12 +98,14 @@ const ICONS = {
   pot: '<path d="M4.5 10.5h15v5a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z"/><path d="M2.5 10.5h19M9 7.5c0-1 .8-1.5.8-2.5M14.2 7.5c0-1 .8-1.5.8-2.5"/>',
   calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',
+  heart: '<path d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/>',
 };
 const icon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
 // ------------------------------------------------------------------ ustawienia
 const PREF_KEY = "ozp-prefs-v1";
 const PLAN_KEY = "ozp-plan-v1";
+const FAV_KEY = "ozp-fav-v1"; // ulubione przepisy: lista id
 // Sklepy z pierwszej wersji aplikacji: kto zapisał filtry wcześniej, dostaje później dodane sieci od razu zaznaczone.
 const FIRST_STORES = ["biedronka", "lidl", "kaufland", "stokrotka", "auchan", "zabka"];
 const MAX_SERVINGS = 8;
@@ -134,21 +139,62 @@ function readPrefs() {
   if (Array.isArray(p.equip)) out.equip = EQUIP.filter((x) => p.equip.includes(x));
   if (Number.isInteger(p.servings)) out.servings = Math.min(MAX_SERVINGS, Math.max(1, p.servings));
   if (typeof p.withApps === "boolean") out.withApps = p.withApps;
+  // „Nie jem” (grupy z ingredients.json i pojedyncze składniki) nie należy do DEFAULTS: „Przywróć domyślne”
+  // go nie czyści — to ograniczenie, nie filtr (np. alergia); ma własny przycisk „Wyczyść”
+  const strs = (a) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === "string"))] : []);
+  out.noEat = strs(p.noEat);
+  out.noEatIng = strs(p.noEatIng);
   return out;
+}
+
+function readFav() {
+  const a = loadJSON(FAV_KEY);
+  return new Set(Array.isArray(a) ? a.filter((x) => typeof x === "string") : []);
 }
 
 const state = {
   ...readPrefs(), tab: "plan", date: todayIso(), data: null, loadedAt: 0,
   result: null, resultKey: "", plan: null, planKey: "", ps: null, // ps = zapisany plan (localStorage)
   query: "", queryIng: null, showAll: false, focus: null, focusItem: null,
-  trendOnly: false, // Przepisy: tylko dania z trendów (TikTok, Instagram)
+  quick: "", // Przepisy: "trend" = tylko dania z trendów (TikTok, Instagram), "fav" = ulubione
+  fav: readFav(), favExtra: new Map(), // ulubione; favExtra = ulubione spoza filtrów, wycenione osobno
   open: new Set(), done: new Map(), // rozwinięte wiersze i odhaczone kroki przepisów
 };
 let installEvt = null; // Android/Chrome: zdarzenie „można zainstalować”, przycisk w zakładce Info
 
 function savePrefs() {
-  const { stores, meals, days, from, maxTime, diet, equip, servings, withApps } = state;
-  saveJSON(PREF_KEY, { stores, meals, days, from, maxTime, diet, equip, servings, withApps, known: Object.keys(E.STORES) });
+  const { stores, meals, days, from, maxTime, diet, equip, servings, withApps, noEat, noEatIng } = state;
+  saveJSON(PREF_KEY, { stores, meals, days, from, maxTime, diet, equip, servings, withApps, noEat, noEatIng, known: Object.keys(E.STORES) });
+}
+
+// ------------------------------------------------------------------ „Nie jem” i ulubione
+let exMemo = { key: null, ex: null };
+/** Wykluczenia z „Nie jem” (P.noEat): składniki i rzeczy z szafki; liczone raz na zmianę ustawień lub danych. */
+function exclusion() {
+  const key = JSON.stringify([state.noEat, state.noEatIng, state.loadedAt]);
+  if (exMemo.key !== key) exMemo = { key, ex: P.noEat(state.data.ingredients, state.data.contains, state.noEat, state.noEatIng) };
+  return exMemo.ex;
+}
+const noEatOn = () => state.noEat.length > 0 || state.noEatIng.length > 0;
+/** „bez glutenu, ryb i 2 składników”: grupy w dopełniaczu (gen w ingredients.json) i liczba pojedynczych składników. */
+function noEatText() {
+  const defs = state.data.contains;
+  const parts = Object.keys(defs).filter((g) => state.noEat.includes(g)).map((g) => defs[g].gen || defs[g].name.toLowerCase());
+  const n = state.noEatIng.filter((id) => state.data.ing[id]).length;
+  if (n) parts.push(n === 1 ? "1 składnika" : `${n} składników`);
+  if (!parts.length) return "";
+  return `bez ${parts.length > 1 ? `${parts.slice(0, -1).join(", ")} i ${parts[parts.length - 1]}` : parts[0]}`;
+}
+
+function toggleFav(id) {
+  const on = !state.fav.has(id);
+  if (on) state.fav.add(id);
+  else state.fav.delete(id);
+  saveJSON(FAV_KEY, [...state.fav]);
+  // plan się nie przelicza (zapisane dania zostają): premia działa przy losowaniu nowych dań
+  if (state.tab === "recipes") renderRecipes();
+  else if (state.tab === "plan") renderPlan();
+  toast(on ? "Dodano do ulubionych — częściej trafi do planu" : "Usunięto z ulubionych");
 }
 function toast(msg) {
   const t = $("#toast");
@@ -170,8 +216,8 @@ async function loadData() {
   ]);
   const ingMap = Object.fromEntries(ing.items.map((i) => [i.id, i]));
   return {
-    version: rec.version || 1, recipes: rec.recipes, ingredients: ing.items, cats: ing.categories,
-    ing: ingMap, file: off, offers: off.offers || [],
+    version: rec.version || 1, ingVersion: ing.version || 1, recipes: rec.recipes, ingredients: ing.items, cats: ing.categories,
+    contains: ing.contains || {}, ing: ingMap, file: off, offers: off.offers || [],
     // tekst do wyszukiwarki: nazwa, składniki, tagi, posiłek, dieta i sprzęt bez polskich znaków (szukamy od początku słowa)
     hay: new Map(rec.recipes.map((r) => [r.id, ` ${fold([r.name, ...r.ingredients.map((x) => ingMap[x.id]?.name || x.id),
       ...(r.tags || []), ...r.meal.map((m) => MEAL_NAME[m] || m), DIET[r.diet] || "", ...(r.equipment || []).flat().map((x) => EQUIP_NAME[x] || x),
@@ -189,7 +235,7 @@ async function versionOk() {
     css = getComputedStyle(document.documentElement).getPropertyValue("--api").trim();
   }
   return E.API === API && P.API === API && document.body.dataset.v === String(API) && css === String(API) &&
-    state.data.version === RECIPES_VERSION;
+    state.data.version === RECIPES_VERSION && state.data.ingVersion === INGREDIENTS_VERSION;
 }
 
 /** Część plików z pamięci telefonu jest starsza: pobieramy je od nowa i przeładowujemy (najwyżej raz na minutę). */
@@ -234,15 +280,17 @@ function ensurePlan() {
   state.ps = ps;
 }
 
+// „Nie jem” zmienia plan bez nowego startu (planSig): minione posiłki zostają, a przyszłe dania z wykluczonymi
+// składnikami planer wybiera od nowa. Ulubione nie są w kluczu — zapisane dania zostają, premia działa przy losowaniu.
 const planKeyNow = () => JSON.stringify([state.ps.start, state.ps.seed, state.ps.slots, state.ps.skip, state.days, state.meals, state.diet,
-  state.equip, state.maxTime, state.servings, selectedStores(), state.withApps, todayIso(), state.loadedAt]);
+  state.equip, state.maxTime, state.servings, selectedStores(), state.withApps, state.noEat, state.noEatIng, todayIso(), state.loadedAt]);
 
 function runPlanner() {
   const ps = state.ps;
   return P.planMeals(state.data.recipes, state.data.ingredients, state.data.offers, {
     start: ps.start, today: todayIso(), days: state.days, meals: state.meals, diet: state.diet, equipment: state.equip,
     maxTime: state.maxTime, servings: state.servings, stores: selectedStores(), withApps: state.withApps,
-    fixed: ps.slots, skip: ps.skip, seed: ps.seed,
+    exclude: exclusion(), favorites: [...state.fav], fixed: ps.slots, skip: ps.skip, seed: ps.seed,
   });
 }
 
@@ -297,11 +345,17 @@ function planHeroHTML(p) {
   const running = p.start < todayIso();
   const meta = [`${icon("people")}${porcje(state.servings)}`, `${icon("clock")}do ${state.maxTime} min`];
   if (state.diet) meta.push(esc(DIET_FILTER[state.diet]));
+  if (noEatOn()) meta.push(esc(noEatText()));
   meta.push(`${icon("pot")}${state.equip.length ? state.equip.map((x) => EQUIP_NAME[x]).join(", ") : "bez gotowania"}`);
   const trips = p.trips.map((x) => dayShort(x.date));
   // „Owoce morza”: planer bierze zwykłe danie, gdy dań z owocami morza na ten sprzęt i czas jest za mało
   const main = state.diet === "morze" ? p.slots.filter((s) => s.recipe && !s.past && s.meal !== "sniadanie") : [];
   const plain = main.filter((s) => s.recipe.diet !== "morze").length;
+  // za mało różnych dań na któryś posiłek (np. „Nie jem”: gluten i nabiał zostawiają mało śniadań): planer powtarza dania
+  const repeats = MEALS.filter((m) => {
+    const ids = p.slots.filter((s) => s.recipe && !s.past && s.meal === m).map((s) => s.recipe.id);
+    return ids.length > new Set(ids).size;
+  });
   return `<article class="hero plan-hero">
     <div class="hero-top"><div class="kicker">Twój plan · ${rangeText(p)}${running ? " · trwa" : ""}</div>
       <button class="hero-edit" id="editPlan" aria-label="Zmień plan: dni, posiłki, dieta, sprzęt">${icon("sliders")}Zmień</button></div>
@@ -313,6 +367,7 @@ function planHeroHTML(p) {
       <span class="muted">${running ? "zostało: " : ""}${posilki(t.meals)} · ${E.fmtPLN(t.perServing)} / porcja</span></div>
     ${trips.length ? `<p class="trips">${icon("basket")}${trips.length > 1 ? `${wyjscia(trips.length)} na zakupy: ` : "Zakupy: "}${trips.join(", ")}</p>` : ""}
     ${plain ? `<p class="trips">${icon("bulb")}Na Twój sprzęt i czas jest za mało dań z owocami morza: w ${plain} z ${main.length} obiadów i kolacji są zwykłe dania.</p>` : ""}
+    ${repeats.length ? `<p class="trips">${icon("bulb")}Za mało różnych ${repeats.map((m) => MEAL_GEN_PL[m]).join(" i ")} na te ustawienia${noEatOn() ? ` (${esc(noEatText())})` : ""}, więc część się powtarza.</p>` : ""}
     <div class="actions">
       <button class="btn primary" id="openList">${icon("list")}Lista zakupów</button>
       <button class="btn ghost" id="newPlan" title="Wylosuj inne dania">${icon("shuffle")}Nowy plan</button>
@@ -321,8 +376,8 @@ function planHeroHTML(p) {
 }
 
 function emptyAdvice() {
-  return !state.equip.length
-    ? "Bez zaznaczonego sprzętu zostają tylko dania bez gotowania. Zaznacz kuchenkę albo mikrofalówkę."
+  if (!state.equip.length) return "Bez zaznaczonego sprzętu zostają tylko dania bez gotowania. Zaznacz kuchenkę albo mikrofalówkę.";
+  return noEatOn() ? "Wydłuż maksymalny czas, zmień dietę, zaznacz więcej sprzętu albo odznacz coś w „Nie jem”."
     : "Wydłuż maksymalny czas, zmień dietę albo zaznacz więcej sprzętu.";
 }
 
@@ -335,6 +390,7 @@ function slotHTML(s) {
   const stock = s.lines.some((l) => !l.optional && l.pantry > 0);
   const meta = [`${r.time} min`, s.promoCount ? promocje(s.promoCount) : "ceny regularne"];
   if (stock) meta.push(`${icon("box")}z zapasu`);
+  if (state.fav.has(r.id)) meta.push(favTag());
   if (r.trend) meta.push(trendTag());
   return rowHTML(`plan:${s.key}`, { type: MEAL_LABEL[s.meal], name: r.name, meta, cost: E.fmtPLN(s.cost) });
 }
@@ -411,7 +467,7 @@ function promoBoxHTML(o) {
     ${o.url ? `<a class="link" href="${esc(o.url)}" target="_blank" rel="noopener">gazetka ↗</a>` : ""}</div>`;
 }
 
-function ingHTML(l, sameAmount) {
+function ingHTML(l, sameAmount, skip = false) {
   const o = l.deal?.offer;
   const amount = sameAmount && l.item.amount ? esc(l.item.amount) : E.fmtQty(l.qty, l.ing.unit);
   let stock = "";
@@ -420,7 +476,7 @@ function ingHTML(l, sameAmount) {
     stock = `<span class="tag stock">${icon("box")}${all ? "z zapasu" : `${E.fmtQty(l.pantry, l.ing.unit)} z zapasu`}${l.from ? ` (${slotShort(l.from)})` : ""}</span>`;
   }
   return `<div class="ing ${l.optional ? "opt" : ""}">
-    <div><div class="n">${esc(l.ing.name)}${l.optional ? ` <span class="muted">(opcjonalnie)</span>` : ""}</div><div class="a">${amount} ${stock}</div></div>
+    <div><div class="n">${esc(l.ing.name)}${l.optional ? ` <span class="muted">(opcjonalnie${skip ? " — pomiń, jest w „Nie jem”" : ""})</span>` : ""}</div><div class="a">${amount} ${stock}</div></div>
     <div class="c">${E.fmtPLN(l.cost)}${o && l.baseCost - l.cost > 0.01 ? `<s>${E.fmtPLN(l.baseCost)}</s>` : ""}</div>
     ${o ? promoBoxHTML(o) : ""}
   </div>`;
@@ -431,6 +487,11 @@ function recipeBodyHTML(r, lines, o) {
   const notes = P.equipmentNotes(r, state.equip);
   const done = state.done.get(r.id) || new Set();
   const sameAmount = o.servings === r.servings;
+  const ex = exclusion();
+  // danie spoza filtrów (link, ulubione) z czymś z „Nie jem”: ostrzeżenie na górze opisu
+  const bad = P.noEatIn(r, ex);
+  const badNames = [...bad.ings.map((id) => shortName(state.data.ing[id]).toLowerCase()), ...bad.pantry];
+  const fav = state.fav.has(r.id);
   const checkout = o.checkout != null && o.checkout > o.cost + 0.5
     ? `<p class="muted small">Przy kasie zapłacisz ok. <b>${E.fmtPLN(o.checkout)}</b> za całe opakowania; resztę wykorzystasz w kolejnych posiłkach.</p>` : "";
   return `
@@ -438,6 +499,7 @@ function recipeBodyHTML(r, lines, o) {
       <span>${icon("clock")}${r.time} min</span><span>${icon("level")}${esc(r.level || "łatwe")}</span><span>${esc(DIET[r.diet] || "")}</span>
       <span>${icon("pot")}${esc(P.equipmentText(r))}</span><span>${icon("people")}${porcje(o.servings)}</span>
     </div>
+    ${badNames.length ? `<div class="note noeat">${icon("close")}<span><b>Masz to w „Nie jem”:</b> ${esc(badNames.join(", "))}.</span></div>` : ""}
     ${r.trend ? `<div class="note trend">${icon("trend")}<span><b>Trend ${TREND_FROM[r.trend.src] || ""} (${r.trend.year}):</b> ${esc(r.trend.what)}</span></div>` : ""}
     ${notes.map((n) => `<div class="note ${n.needed ? "need" : ""}">${icon(n.needed ? "pot" : "bulb")}<span><b>${n.needed ? `Bez ${EQUIP_GEN[n.instead]}?` : "Albo:"}</b> ${esc(n.text)}</span></div>`).join("")}
     <div class="price-line cost-line">
@@ -447,12 +509,13 @@ function recipeBodyHTML(r, lines, o) {
     </div>
     ${checkout}
     <div class="sec-h"><span>Składniki</span><span>koszt zużytej ilości</span></div>
-    ${lines.map((l) => ingHTML(l, sameAmount)).join("")}
+    ${lines.map((l) => ingHTML(l, sameAmount, l.optional && ex.ids.has(l.ing.id))).join("")}
     ${r.pantry?.length ? `<div class="sec-h"><span>Z szafki (nie liczymy)</span></div><div class="pantry">${r.pantry.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
     <div class="sec-h"><span>Przygotowanie</span><span>dotknij krok = zrobione</span></div>
     <ol class="steps">${r.steps.map((s, i) => `<li data-step="${i}" data-rid="${esc(r.id)}" tabindex="0" class="${done.has(i) ? "done" : ""}">${esc(s)}</li>`).join("")}</ol>
     ${r.tip ? `<div class="tip">${icon("bulb")}<span>${esc(r.tip)}</span></div>` : ""}
     <div class="row-actions">
+      <button class="btn ghost fav" data-fav="${esc(r.id)}" aria-pressed="${fav}">${icon("heart")}${fav ? "W ulubionych" : "Do ulubionych"}</button>
       ${o.slotKey && !o.past ? `<button class="btn ghost" data-swap="${esc(o.slotKey)}">${icon("shuffle")}Inny przepis</button>` : ""}
       ${o.slotKey ? "" : `<button class="btn ghost" data-copy-recipe="${esc(r.id)}">${icon("list")}Lista zakupów</button>`}
       <button class="btn ghost" data-share="${esc(r.id)}">${icon("share")}Udostępnij</button>
@@ -460,7 +523,8 @@ function recipeBodyHTML(r, lines, o) {
 }
 
 function recItem(rid) {
-  return state.result?.items.find((x) => x.recipe.id === rid) || (state.focusItem?.recipe.id === rid ? state.focusItem : null);
+  return state.result?.items.find((x) => x.recipe.id === rid) || (state.focusItem?.recipe.id === rid ? state.focusItem : null) ||
+    state.favExtra.get(rid) || null;
 }
 
 function bodyFor(id) {
@@ -493,14 +557,39 @@ function toggleRow(row) {
 
 // ------------------------------------------------------------------ przepisy (ranking na wybrany dzień)
 function computeResult() {
-  const key = JSON.stringify([state.date, selectedStores(), state.meals, state.diet, state.equip, state.maxTime, state.servings, state.withApps, state.loadedAt]);
+  const key = JSON.stringify([state.date, selectedStores(), state.meals, state.diet, state.equip, state.maxTime, state.servings, state.withApps,
+    state.noEat, state.noEatIng, state.loadedAt]);
   if (state.result && state.resultKey === key) return;
-  const recipes = state.data.recipes.filter((r) => P.fits(r, { meals: state.meals, diet: state.diet, equipment: state.equip, maxTime: state.maxTime }));
+  const recipes = state.data.recipes.filter((r) => P.fits(r, {
+    meals: state.meals, diet: state.diet, equipment: state.equip, maxTime: state.maxTime, exclude: exclusion(),
+  }));
   state.result = E.suggest(recipes, state.data.ingredients, state.data.offers, {
     date: state.date, stores: selectedStores(), meal: null, maxTime: state.maxTime, diet: null,
     servings: state.servings, withApps: state.withApps, onlyPromo: false,
   });
   state.resultKey = key;
+  state.favExtra = new Map(); // ceny ulubionych spoza filtrów liczymy od nowa (inny dzień, sklepy, porcje)
+}
+
+/**
+ * Ulubione do filtra „Ulubione”: najpierw te z rankingu (pasują do filtrów), potem pozostałe — wycenione osobno,
+ * z dopiskiem, że nie pasują do filtrów albo mają coś z „Nie jem”.
+ */
+function favItems(items) {
+  const inList = items.filter((x) => state.fav.has(x.recipe.id));
+  const seen = new Set(inList.map((x) => x.recipe.id));
+  const ex = exclusion();
+  const extra = [];
+  for (const r of state.data.recipes) {
+    if (!state.fav.has(r.id) || seen.has(r.id)) continue;
+    let it = state.favExtra.get(r.id);
+    if (!it) {
+      it = { ...E.bestPlan(r, state.data.ing, state.result.idx, selectedStores(), state.servings).best, outside: true, noEat: !P.eats(r, ex) };
+      state.favExtra.set(r.id, it);
+    }
+    extra.push(it);
+  }
+  return [...inList, ...extra];
 }
 
 function renderDates() {
@@ -540,8 +629,8 @@ function recRowHTML(it) {
   const r = it.recipe;
   return rowHTML(`rec:${r.id}`, {
     type: r.meal.map((m) => MEAL_NAME[m]).join(" · "), name: r.name,
-    meta: [`${r.time} min`, esc(DIET[r.diet] || ""), it.promoCount ? promocje(it.promoCount) : "", r.trend ? trendTag() : "",
-      it.outside ? "poza Twoimi filtrami" : ""],
+    meta: [`${r.time} min`, esc(DIET[r.diet] || ""), it.promoCount ? promocje(it.promoCount) : "", state.fav.has(r.id) ? favTag() : "",
+      r.trend ? trendTag() : "", it.noEat ? "masz to w „Nie jem”" : it.outside ? "poza Twoimi filtrami" : ""],
     cost: E.fmtPLN(it.perServing), costSub: "/ porcja",
   });
 }
@@ -551,17 +640,20 @@ function renderRecipes() {
   const items = state.result.items;
   const q = fold(state.query.trim());
   state.focusItem = null;
-  let list = items;
-  if (state.queryIng) list = items.filter((x) => x.recipe.ingredients.some((i) => i.id === state.queryIng && !i.optional));
-  else if (q) list = items.filter((x) => matchesQuery(x.recipe, q));
-  if (state.trendOnly) list = list.filter((x) => x.recipe.trend);
-  $$("#recQuick [data-quick]").forEach((b) => { b.classList.toggle("on", state.trendOnly); b.setAttribute("aria-pressed", String(state.trendOnly)); });
+  const favMode = state.quick === "fav";
+  let list = favMode ? favItems(items) : items;
+  if (state.queryIng) list = list.filter((x) => x.recipe.ingredients.some((i) => i.id === state.queryIng && !i.optional));
+  else if (q) list = list.filter((x) => matchesQuery(x.recipe, q));
+  if (state.quick === "trend") list = list.filter((x) => x.recipe.trend);
+  pressed("#recQuick [data-quick]", (b) => b.dataset.quick === state.quick);
+  const favN = state.data.recipes.filter((r) => state.fav.has(r.id)).length;
+  $("#favN").textContent = favN ? String(favN) : "";
   if (state.focus) {
     // przepis z linku: na górze i rozwinięty, także gdy nie pasuje do filtrów
-    let it = items.find((x) => x.recipe.id === state.focus);
+    let it = list.find((x) => x.recipe.id === state.focus) || items.find((x) => x.recipe.id === state.focus);
     const r = state.data.recipes.find((x) => x.id === state.focus);
     if (!it && r) {
-      it = { ...E.bestPlan(r, state.data.ing, state.result.idx, selectedStores(), state.servings).best, outside: true };
+      it = { ...E.bestPlan(r, state.data.ing, state.result.idx, selectedStores(), state.servings).best, outside: true, noEat: !P.eats(r, exclusion()) };
       state.focusItem = it;
     }
     if (it) {
@@ -569,23 +661,26 @@ function renderRecipes() {
       state.open.add(`rec:${state.focus}`);
     }
   }
-  const searching = Boolean(q || state.queryIng || state.trendOnly);
-  $("#listTitle").textContent = q || state.queryIng ? "Wyniki wyszukiwania" : state.trendOnly ? "Trendy z TikToka i Instagrama"
-    : `Przepisy na ${dayShort(state.date)}`;
+  const searching = Boolean(q || state.queryIng || state.quick);
+  $("#listTitle").textContent = q || state.queryIng ? "Wyniki wyszukiwania" : state.quick === "trend" ? "Trendy z TikToka i Instagrama"
+    : favMode ? "Ulubione przepisy" : `Przepisy na ${dayShort(state.date)}`;
   const withPromo = items.filter((x) => x.promoCount).length;
   $("#countInfo").textContent = searching ? (list.length ? przepisy(list.length) : "")
     : items.length ? (withPromo === items.length ? przepisy(items.length) : `${przepisy(items.length)} · ${withPromo} z promocjami`) : "";
   $("#recNote").innerHTML = !items.length || searching || withPromo ? ""
     : `<div class="info-card"><p>${icon("search")} Na ${dayShort(state.date)} nie mamy jeszcze promocji z wybranych sklepów — koszt liczymy z cen regularnych.</p></div>`;
-  if (!items.length && !state.focusItem) {
+  if (!items.length && !state.focusItem && !(favMode && list.length)) {
     $("#list").innerHTML = `<div class="empty"><b>Brak przepisów dla tych filtrów</b>${esc(emptyAdvice())}
       <div><button class="btn ghost" id="resetFilters" style="margin-top:14px">Wyczyść filtry</button></div></div>`;
     return;
   }
   if (!list.length) {
-    $("#list").innerHTML = state.trendOnly && !q && !state.queryIng
-      ? `<div class="empty"><b>Żaden trend nie pasuje do Twoich filtrów</b>Poluzuj filtry (posiłki, dieta, sprzęt, czas).</div>`
-      : `<div class="empty"><b>Nic nie znaleziono</b>Spróbuj innego słowa${filtersChanged() ? " albo poluzuj filtry (posiłki, dieta, sprzęt, czas)" : ""}.</div>`;
+    const loosen = `poluzuj filtry (posiłki, dieta, sprzęt, czas${noEatOn() ? ", „Nie jem”" : ""})`;
+    $("#list").innerHTML = favMode && !favN
+      ? `<div class="empty"><b>Nie masz jeszcze ulubionych</b>Rozwiń przepis i dotknij „Do ulubionych”. Ulubione zostają na tym telefonie i częściej trafiają do planu.</div>`
+      : state.quick === "trend" && !q && !state.queryIng
+        ? `<div class="empty"><b>Żaden trend nie pasuje do Twoich filtrów</b>${loosen[0].toUpperCase()}${loosen.slice(1)}.</div>`
+        : `<div class="empty"><b>Nic nie znaleziono</b>Spróbuj innego słowa${filtersChanged() || noEatOn() ? ` albo ${loosen}` : ""}.</div>`;
     return;
   }
   const shown = searching || state.showAll ? list : list.slice(0, 20);
@@ -862,7 +957,9 @@ function renderInfo() {
       <p>Codziennie pobieramy aktualne gazetki sklepów, odczytujemy z nich ceny produktów spożywczych i dopasowujemy je do ${state.data.recipes.length} szybkich przepisów (maks. 60 minut): śniadań, obiadów i kolacji.</p>
       <p>W ustawieniach planu wybierz, na ile dni (od 1 do 7) i które posiłki planujesz, dietę i sprzęt, który masz (kuchenka, piekarnik, mikrofalówka, airfryer). Dieta „Owoce morza” daje obiady i kolacje z krewetkami, kalmarami, mrożoną mieszanką albo paluszkami surimi (przydaje się, gdy są w promocji), a śniadania zostają zwykłe. Plan dobiera dania z promocji tak, żeby resztki z jednego posiłku poszły do następnego, i liczy jedną listę zakupów — świeże rzeczy na później, żeby się nie zepsuły.</p>
       <p>Dotknij nazwy dania, żeby zobaczyć składniki, ceny i przepis. „Inny przepis” wymienia jedno danie, „Nowy plan” losuje cały plan od nowa.</p>
-      <p>Dania oznaczone „trend” to nasze wersje przepisów popularnych na TikToku i Instagramie, przerobione na składniki z polskich dyskontów; w opisie dania jest krótko, na czym polega trend. Wszystkie znajdziesz w zakładce Przepisy pod przyciskiem „Trendy z TikToka i Instagrama”.</p></div>
+      <p>Dania oznaczone „trend” to nasze wersje przepisów popularnych na TikToku i Instagramie, przerobione na składniki z polskich dyskontów; w opisie dania jest krótko, na czym polega trend. Wszystkie znajdziesz w zakładce Przepisy pod przyciskiem „Trendy”.</p>
+      <p>Przepis, który Ci smakował, dodaj do ulubionych (przycisk „Do ulubionych” pod przepisem). Ulubione zostają na tym telefonie, w zakładce Przepisy są pod przyciskiem „Ulubione”, a plan wybiera je trochę częściej.</p>
+      <p>Czego nie jesz, zaznacz w ustawieniach planu w „Nie jem”: całe grupy (grzyby, ryby, owoce morza, wieprzowina, nabiał, jajka, gluten, orzechy, soja) albo pojedyncze składniki. Plan i lista przepisów pomijają wtedy dania, które je zawierają; składnik opcjonalny możesz po prostu pominąć. Przy alergii zawsze czytaj etykiety — przyprawy, kostki rosołowe, sosy i gotowe produkty mogą mieć alergeny, których nie widać w nazwie.</p></div>
     <div class="info-card"><h3>Źródła promocji</h3><p class="muted" style="font-size:13px">Ostatnia aktualizacja: ${esc(when)}</p>${rows}</div>
     <div class="info-card"><h3>Dobrze wiedzieć</h3><ul>
       <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach (warunki promocji Dino, np. „przy zakupie 3 szt.”, też odczytuje model). Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
@@ -897,6 +994,31 @@ function renderFilters() {
   $("#appsToggle").checked = state.withApps;
   $("#filtersDot").hidden = !filtersChanged();
   show("#resetFiltersPanel", filtersChanged());
+  renderNoEat();
+}
+
+/** „Nie jem”: grupy (contains w ingredients.json), a pod „Pojedyncze składniki” wszystkie składniki według kategorii. */
+function renderNoEat() {
+  const defs = state.data.contains;
+  const chip = (attr, id, label, on, via = "") =>
+    `<button class="chip no ${on ? "on" : ""} ${via ? "via" : ""}" ${attr}="${esc(id)}" aria-pressed="${on}"${via ? ` aria-disabled="true" title="${esc(via)}"` : ""}>${on ? icon("close") : ""}${esc(label)}</button>`;
+  $("#noEatChips").innerHTML = Object.entries(defs).map(([id, g]) => chip("data-noeat", id, g.name, state.noEat.includes(id))).join("");
+  const ex = exclusion();
+  // składnik z zaznaczonej grupy jest wykluczony przez grupę: pokazujemy go jako zaznaczony, ale odznacza się grupę
+  $("#noEatIngs").innerHTML = Object.entries(state.data.cats).map(([cat, c]) => {
+    const xs = state.data.ingredients.filter((i) => i.cat === cat);
+    if (!xs.length) return "";
+    return `<div class="ig"><span class="ig-h">${esc(c.name)}</span><div class="chips">${xs.map((i) => {
+      const own = state.noEatIng.includes(i.id);
+      const groups = own ? [] : (i.contains || []).filter((g) => state.noEat.includes(g) && defs[g]).map((g) => defs[g].name);
+      const via = own || !ex.ids.has(i.id) || !groups.length ? ""
+        : `${shortName(i)}: ${groups.length > 1 ? `w grupach „${groups.join("”, „")}” — odznacz je wyżej` : `w grupie „${groups[0]}” — odznacz ją wyżej`}`;
+      return chip("data-noeat-ing", i.id, shortName(i), own || Boolean(via), via);
+    }).join("")}</div></div>`;
+  }).join("");
+  const n = state.noEatIng.filter((id) => state.data.ing[id]).length;
+  $("#noEatIngN").textContent = n ? `· ${n}` : "";
+  show("#noEatClear", noEatOn());
 }
 
 function resetFilters() {
@@ -1030,6 +1152,28 @@ function bind() {
     state.withApps = e.target.checked;
     changed();
   });
+  // „Nie jem”: grupa albo pojedynczy składnik; plan wybiera od nowa tylko dania, które teraz nie pasują
+  $("#noEatChips").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-noeat]");
+    if (!b) return;
+    const g = b.dataset.noeat;
+    state.noEat = state.noEat.includes(g) ? state.noEat.filter((x) => x !== g) : [...state.noEat, g];
+    changed();
+  });
+  $("#noEatIngs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-noeat-ing]");
+    if (!b) return;
+    if (b.getAttribute("aria-disabled") === "true") return toast(b.title);
+    const id = b.dataset.noeatIng;
+    state.noEatIng = state.noEatIng.includes(id) ? state.noEatIng.filter((x) => x !== id) : [...state.noEatIng, id];
+    changed();
+  });
+  on("#noEatClear", "click", () => {
+    state.noEat = [];
+    state.noEatIng = [];
+    changed();
+    toast("Wyczyszczono „Nie jem”");
+  });
   on("#filtersDone", "click", () => {
     $("#filters").hidden = true;
     $("#filtersBtn").setAttribute("aria-expanded", "false");
@@ -1043,8 +1187,10 @@ function bind() {
     renderRecipes();
   });
   on("#recQuick", "click", (e) => {
-    if (!e.target.closest("[data-quick]")) return;
-    state.trendOnly = !state.trendOnly; // działa razem z wyszukiwarką: „makaron” + Trendy = makarony z trendów
+    const b = e.target.closest("[data-quick]");
+    if (!b) return;
+    // „Trendy” albo „Ulubione” (jedno naraz); działa razem z wyszukiwarką: „makaron” + Trendy = makarony z trendów
+    state.quick = state.quick === b.dataset.quick ? "" : b.dataset.quick;
     state.focus = null;
     renderRecipes();
   });
@@ -1063,6 +1209,8 @@ function bind() {
     }
     const swap = e.target.closest("[data-swap]");
     if (swap) return swapMeal(swap.dataset.swap);
+    const fav = e.target.closest("[data-fav]");
+    if (fav) return toggleFav(fav.dataset.fav);
     const share = e.target.closest("[data-share]");
     if (share) return shareRecipe(share.dataset.share);
     const copyRec = e.target.closest("[data-copy-recipe]");

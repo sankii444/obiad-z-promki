@@ -63,6 +63,10 @@ i odrzucone) są w `tools/trendy_rejestr.md` — przeczytaj go przed szukaniem i
 4. **Nowy składnik** (jeśli trzeba).
    - Dodaj wpis w `app/data/ingredients.json`. Wzoruj się na podobnych: `kw`, `not`, czasem `ready_ok` (opis
      w README, „Dane”). Cena `pack` to zwykła cena w dyskoncie, nie promocyjna.
+   - Dopisz grupy „Nie jem” w `contains` (lista z góry pliku: grzyby, ryby, owoce_morza, wieprzowina, nabial,
+     jajka, gluten, orzechy, soja), np. `"contains": ["gluten", "jajka"]` dla makaronu jajecznego. Przy
+     wątpliwości dopisz grupę: lepiej pominąć danie, niż podsunąć komuś alergen. Składnik bez żadnej grupy
+     (warzywa, owoce) nie ma pola `contains`. Nie zmieniaj `version` pliku.
    - Dopisz przypadki do `tests/test_offers.py::test_matcher`: co ma się dopasować i co nie (gotowe dania,
      przekąski, słodycze z tą nazwą).
    - Uruchom `.venv/Scripts/python.exe -m pytest -q`.

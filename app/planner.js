@@ -6,7 +6,7 @@
 import * as E from "./engine.js";
 
 /** Wersja zestawu plików: engine.js, planner.js, app.js, index.html i styles.css muszą mieć tę samą. */
-export const API = 10;
+export const API = 11;
 
 export const MEALS = ["sniadanie", "obiad", "kolacja"];
 export const MEAL_NAMES = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };
@@ -24,11 +24,14 @@ export const EQUIPMENT_NAMES = { kuchenka: "kuchenka", piekarnik: "piekarnik", m
  * - quickBreakfast: śniadanie w dzień roboczy, kara za minutę ponad 15;
  * - sklep, w którym plan oszczędza mniej niż max(minStoreSaving, minStoreShare × koszt planu), wypada;
  * - spare: sztuki z promocji „przy zakupie N szt.”, których plan nie zje, są warte tyle × (1 − WASTE) ich ceny
- *   (może zjesz je później, a może nie) — gdy to za mało, plan kupuje tylko potrzebne sztuki (withSingles).
+ *   (może zjesz je później, a może nie) — gdy to za mało, plan kupuje tylko potrzebne sztuki (withSingles);
+ * - favorite: premia dla ulubionego dania (serduszko w aplikacji), trochę ponad losowość rankingu: przy 5 losowych
+ *   ulubionych ich udział w planach rośnie z 3% do 8%, przy 15 z 6% do 23%, a kwota przy kasie o 0–5% (17.12);
+ *   różnorodność i zakaz powtórek w planie działają jak zwykle.
  */
 export const PLAN = {
   leftover: 1.0, reuse: 0.85, cash: 0.15, similar: 3.5, base: 2.6, protein: 1.2, sameDay: 6, quickBreakfast: 0.12, minStoreSaving: 4, minStoreShare: 0.04,
-  spare: 0.5, bulkGain: 1, bulkTries: 4,
+  spare: 0.5, bulkGain: 1, bulkTries: 4, favorite: 3,
 };
 
 /** Jaka część resztek po planie to realna strata: mięso i pieczywo szybko się psują, kasza i puszki poczekają. */
@@ -73,10 +76,46 @@ export function dietOk(r, diet) {
 /** Dieta dla danego posiłku: „Owoce morza” dotyczy obiadów i kolacji, śniadania są wtedy jak przy „Wszystko”. */
 export const dietFor = (diet, meal) => (diet === "morze" && meal === "sniadanie" ? "" : diet);
 
-/** Czy przepis pasuje do filtrów { meals, diet, equipment, maxTime } (brak pola = bez ograniczeń). */
+const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").trim();
+
+/**
+ * „Nie jem”: grupy (contains w ingredients.json: gluten, nabiał…) i pojedyncze składniki → { ids, pantry }:
+ * składniki do pominięcia i rzeczy z szafki z tych grup (mąka i bułka tarta to gluten, masło to nabiał).
+ * defs = definicje grup (ingredients.json, contains); nieznane grupy pomijamy.
+ */
+export function noEat(ingredients, defs, groups = [], ids = []) {
+  const list = Array.isArray(ingredients) ? ingredients : Object.values(ingredients || {});
+  const g = new Set(groups.filter((x) => defs?.[x]));
+  const out = new Set(ids);
+  for (const ing of list) if ((ing.contains || []).some((x) => g.has(x))) out.add(ing.id);
+  return { ids: out, pantry: [...new Set([...g].flatMap((x) => defs[x].pantry || []).map(fold))] };
+}
+
+/**
+ * Składniki dania z „Nie jem” (ex z noEat): { ings: [id, …], pantry: [„mąka”, …] }. Opcjonalnych nie liczymy —
+ * te można pominąć (aplikacja pisze przy nich „pomiń”).
+ */
+export function noEatIn(r, ex) {
+  if (!ex) return { ings: [], pantry: [] };
+  const ings = [...new Set(r.ingredients.filter((x) => !x.optional && ex.ids.has(x.id)).map((x) => x.id))];
+  const pantry = ex.pantry.length ? (r.pantry || []).filter((p) => {
+    const f = fold(p);
+    return ex.pantry.some((w) => f === w || f.startsWith(`${w} `));
+  }) : [];
+  return { ings, pantry };
+}
+
+/** Czy danie nie ma niczego z „Nie jem” (brak ex = wszystko wolno). */
+export function eats(r, ex) {
+  if (!ex || (!ex.ids.size && !ex.pantry.length)) return true;
+  const n = noEatIn(r, ex);
+  return !n.ings.length && !n.pantry.length;
+}
+
+/** Czy przepis pasuje do filtrów { meals, diet, equipment, maxTime, exclude } (brak pola = bez ograniczeń; exclude z noEat). */
 export function fits(r, f) {
   return (!f.meals?.length || r.meal.some((m) => f.meals.includes(m))) && (!f.maxTime || r.time <= f.maxTime) &&
-    dietOk(r, f.diet) && (!f.equipment || canCook(r, f.equipment));
+    dietOk(r, f.diet) && (!f.equipment || canCook(r, f.equipment)) && eats(r, f.exclude);
 }
 
 /** „kuchenka + piekarnik lub airfryer”, a bez gotowania: „bez gotowania”. */
@@ -353,6 +392,7 @@ function pick(s, pool, chosen, pantry, ctx, o, spare) {
       (60 - r.time) * S.time + rnd * S.random - p.newLeft * PLAN.leftover -
       p.extraPay * PLAN.cash + p.reuse * PLAN.reuse - varietyPenalty(r, s.date, chosen);
     if (s.meal === "sniadanie" && workday(s.date)) score -= Math.max(0, r.time - 15) * PLAN.quickBreakfast;
+    if (o.favorites?.has(r.id)) score += PLAN.favorite;
     if (score > bestScore) {
       best = r;
       bestScore = score;
@@ -370,7 +410,7 @@ function runPlan(recipes, ingredients, offers, o, slots, stores) {
       return cache.get(date);
     },
   };
-  const filt = (meal) => ({ diet: dietFor(o.diet, meal), equipment: o.equipment, maxTime: o.maxTime });
+  const filt = (meal) => ({ diet: dietFor(o.diet, meal), equipment: o.equipment, maxTime: o.maxTime, exclude: o.exclude });
   const pools = Object.fromEntries(MEALS.map((m) => [m, recipes.filter((r) => r.meal.includes(m) && fits(r, filt(m)))]));
   // „Owoce morza”: zwykłe dania na posiłki, dla których zabraknie dań z owocami morza (np. tylko mikrofalówka)
   const spares = Object.fromEntries(MEALS.map((m) => [m, dietFor(o.diet, m) === "morze"
@@ -384,6 +424,22 @@ function runPlan(recipes, ingredients, offers, o, slots, stores) {
     if (!r || !r.meal.includes(s.meal)) continue;
     if (s.date < o.today || fits(r, filt(s.meal))) chosen.set(s.key, r);
     else if (spares[s.meal]?.includes(r)) spareFixed.set(s.key, r);
+  }
+  // powtórka zapisana, gdy dań było za mało (np. „Nie jem: gluten” — 4 śniadania na tydzień): gdy teraz jest danie,
+  // którego w planie nie ma, wybieramy od nowa (minione zostają)
+  const seen = new Set();
+  for (const s of slots) {
+    const r = chosen.get(s.key);
+    if (!r) continue;
+    if (seen.has(r.id) && s.date >= o.today) {
+      const used = new Set([...chosen.values()].map((x) => x.id));
+      const skip = new Set(o.skip?.[s.key] || []);
+      if (pools[s.meal].some((x) => !used.has(x.id) && !skip.has(x.id))) {
+        chosen.delete(s.key);
+        continue;
+      }
+    }
+    seen.add(r.id);
   }
   const fixedKeys = new Set(chosen.keys());
   // zapisane zwykłe danie przy „Owoce morza” zostaje, gdy nie ma dla niego nowego dania z owocami morza; danie
@@ -422,8 +478,10 @@ function storeSavings(slots) {
 // ------------------------------------------------------------------ plan
 /**
  * Plan posiłków. opts: { start: "RRRR-MM-DD", days: 1–7, meals: ["sniadanie", "obiad", "kolacja"],
- *   diet: ""|"wege"|"mieso", equipment: ["kuchenka", …], maxTime, servings, stores, withApps,
+ *   diet: ""|"wege"|"mieso"|"morze", equipment: ["kuchenka", …], maxTime, servings, stores, withApps,
+ *   exclude: wynik noEat („Nie jem”), favorites: [id, …] (ulubione, PLAN.favorite),
  *   fixed: { "data|posiłek": idPrzepisu }, skip: { "data|posiłek": [id, …] }, seed, today }
+ * Zapisane dania (fixed), które nie pasują już do filtrów — także do „Nie jem” — planer wybiera od nowa.
  * Dania wybiera po kolei, dzień po dniu, z zapasem resztek z wcześniejszych zakupów; potem odrzuca sklepy, które
  * dają za małą oszczędność, i liczy plan jeszcze raz bez nich. Posiłki przed today są „minione”: nie wchodzą
  * do listy zakupów ani do sum.
@@ -436,6 +494,7 @@ export function planMeals(recipes, ingredientsList, offers, opts) {
     meals: MEALS.filter((m) => (opts.meals?.length ? opts.meals : MEALS).includes(m)),
     today: opts.today || opts.start,
     stores: opts.stores?.length ? opts.stores : Object.keys(E.STORES),
+    favorites: new Set(opts.favorites || []),
   };
   const slots = planSlots(o.start, o.days, o.meals);
   let stores = [...o.stores];
