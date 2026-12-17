@@ -95,11 +95,19 @@ test("„Nie jem” w planie: bez wykluczonych składników, zapisane dania z ni
     else swapped++;
   }
   assert.ok(swapped > 0, "któreś zapisane danie miało gluten");
-  // bez glutenu jest mało śniadań: tydzień ma śniadania (powtarzają się), a bez glutenu i nabiału śniadań brak
-  const week = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment, exclude: gf });
-  assert.ok(week.slots.every((s) => s.recipe && eats(s.recipe, gf)));
+  // bez glutenu i nabiału są śniadania na cały tydzień
+  const gfdf = noEat(ingList, ingData.contains, ["gluten", "nabial"], []);
+  const gfdfWeek = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment, exclude: gfdf });
+  assert.ok(gfdfWeek.slots.every((s) => s.recipe && eats(s.recipe, gfdf)), "bez glutenu i nabiału plan bez dziur");
   const ids = (p) => p.slots.map((s) => s.recipe.id);
-  assert.ok(new Set(ids(week)).size < ids(week).length, "bez glutenu śniadania się powtarzają");
+  assert.equal(new Set(ids(gfdfWeek)).size, ids(gfdfWeek).length, "bez glutenu i nabiału tydzień bez powtórek");
+  // bez glutenu, nabiału i jajek śniadań jest mniej niż dni: tydzień ma śniadania, ale się powtarzają
+  const strict = noEat(ingList, ingData.contains, ["gluten", "nabial", "jajka"], []);
+  const fewBreakfasts = recipes.filter((r) => fits(r, { meals: ["sniadanie"], equipment, maxTime: 60, exclude: strict })).length;
+  assert.ok(fewBreakfasts >= 1 && fewBreakfasts < 7, `scenariusz potrzebuje 1–6 śniadań (jest ${fewBreakfasts}) — zmień wykluczenia w teście`);
+  const week = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment, exclude: strict });
+  assert.ok(week.slots.every((s) => s.recipe && eats(s.recipe, strict)));
+  assert.ok(new Set(ids(week)).size < ids(week).length, "przy kilku śniadaniach śniadania się powtarzają");
   // „Nie jem” wyczyszczone: zapisane powtórki wybrane od nowa, bo teraz jest z czego wybierać; reszta dań zostaje
   const saved = Object.fromEntries(week.slots.map((s) => [s.key, s.recipe.id]));
   const back = planMeals(recipes, ingList, offers, { ...base, days: 7, meals: MEALS, equipment, fixed: saved });
@@ -110,9 +118,11 @@ test("„Nie jem” w planie: bez wykluczonych składników, zapisane dania z ni
     firsts.add(s.recipe.id);
     assert.equal(back.slots.find((x) => x.key === s.key).recipe.id, s.recipe.id, `${s.key}: pierwsze wystąpienie zostaje`);
   }
-  const gfdf = noEat(ingList, ingData.contains, ["gluten", "nabial"], []);
-  const strict = planMeals(recipes, ingList, offers, { ...base, days: 3, meals: MEALS, equipment, exclude: gfdf });
-  assert.ok(strict.slots.every((s) => (s.meal === "sniadanie" ? !s.recipe : s.recipe && eats(s.recipe, gfdf))));
+  // śniadań wcale nie ma (wykluczone też wszystko, z czego są te kilka): puste śniadania, obiady i kolacje są
+  const left = recipes.filter((r) => fits(r, { meals: ["sniadanie"], equipment, maxTime: 60, exclude: strict }));
+  const none = noEat(ingList, ingData.contains, ["gluten", "nabial", "jajka"], left.flatMap((r) => r.ingredients.map((x) => x.id)));
+  const empty = planMeals(recipes, ingList, offers, { ...base, days: 3, meals: MEALS, equipment, exclude: none });
+  assert.ok(empty.slots.every((s) => (s.meal === "sniadanie" ? !s.recipe : s.recipe && eats(s.recipe, none))));
 });
 
 test("ulubione: premia w planie, ulubione dania trafiają do planu częściej", () => {

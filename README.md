@@ -2,7 +2,7 @@
 
 Aplikacja dla studentów: codziennie sprawdza promocje w gazetkach sklepów (Biedronka, Lidl, Aldi, Netto, Dino,
 Żabka, Kaufland, Stokrotka, Auchan) i układa z nich **plan tanich posiłków na 1–7 dni**: śniadania, obiady
-i kolacje do 60 minut z bazy 278 przepisów (w tym 18 dań z trendów TikToka i Instagrama), z wybraną dietą (wege, mięsne albo owoce morza) i sprzętem, który masz (kuchenka,
+i kolacje do 60 minut z bazy 287 przepisów (w tym 18 dań z trendów TikToka i Instagrama), z wybraną dietą (wege, mięsne albo owoce morza) i sprzętem, który masz (kuchenka,
 piekarnik, mikrofalówka, airfryer). Pokazuje koszt porcji, ile oszczędzasz dzięki promocjom, gdzie kupić składniki,
 warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”) i jedną listę zakupów na cały plan.
 
@@ -112,8 +112,8 @@ grzyby, ryby, owoce morza, wieprzowina, nabiał, jajka, gluten, orzechy, soja, a
 wszystkie 85 składników), sprzęt, maks. czas, porcje, aplikacje sklepów i sklepy. „Przywróć domyślne” nie czyści
 „Nie jem” (to nie filtr, tylko ograniczenie, np. alergia), ma ono własny przycisk „Wyczyść”. Składnik opcjonalny
 z „Nie jem” zostaje w przepisie z dopiskiem „pomiń”, a danie spoza filtrów (link, ulubione) ma na górze opisu
-czerwoną ramkę „Masz to w »Nie jem«”. Gdy dań na któryś posiłek jest za mało (bez glutenu są 4 śniadania, bez
-glutenu i nabiału żadne), karta planu mówi, że część się powtarza, a puste miejsce ma radę, co zmienić.
+czerwoną ramkę „Masz to w »Nie jem«”. Gdy dań na któryś posiłek jest za mało (np. bez glutenu, nabiału
+i jajek są 3 śniadania), karta planu mówi, że część się powtarza, a puste miejsce ma radę, co zmienić.
 Bez zdjęć i emoji. Skróty z ikony aplikacji: „Lista zakupów” i „Promocje”. Aplikacja zostawiona otwarta w tle
 po powrocie sama przechodzi na nowy dzień i co pół godziny pobiera świeże dane. Na laptopie
 (od 900 px) dni planu, przepisy i promocje są w dwóch kolumnach.
@@ -224,8 +224,8 @@ node --test tests/engine.test.mjs tests/planner.test.mjs
   z szafki z tej grupy). Przy wątpliwości składnik należy do grupy: pierogi i tortellini to gluten, jajka i nabiał,
   paluszki surimi to ryby, owoce morza, gluten i jajka, pesto to nabiał i orzechy, mięso mielone to wieprzowina.
   Tofu to soja, nie nabiał; kasza gryczana, jaglana i ryż są bez glutenu, płatki owsiane liczymy jako gluten.
-- `app/data/recipes.json` — 278 przepisów (maks. 60 min, 2 porcje bazowo; 39 śniadań, 210 obiadów, 141 kolacji;
-  dieta `wege` 117, `mieso` 101, `ryba` 30, `morze` 30 — dieta „morze” wtedy i tylko wtedy, gdy danie ma owoce morza;
+- `app/data/recipes.json` — 287 przepisów (maks. 60 min, 2 porcje bazowo; 49 śniadań, 210 obiadów, 141 kolacji;
+  dieta `wege` 124, `mieso` 103, `ryba` 30, `morze` 30 — dieta „morze” wtedy i tylko wtedy, gdy danie ma owoce morza;
   18 z polem `trend` = `{src: "TikTok" | "Instagram" | "TikTok i Instagram", year, what}` — `what` to jedno-dwa
   zdania własnymi słowami, czym jest trend i co zmieniliśmy):
   składniki z ilościami w jednostce bazowej, „z szafki” (sól, olej, przyprawy — nie liczone), kroki, wskazówka,

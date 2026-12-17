@@ -923,10 +923,44 @@ Prośba: „wyszukuj trendy jedzeniowe na TikToku lub Instagramie i je dodawaj�
   przy składniku z grupy, „Wyczyść”, ulubione z planu i spoza filtrów, pusty stan „Nie masz jeszcze ulubionych”.
 - **Luka w przepisach**: bez glutenu zostają 4 śniadania (większość śniadań to pieczywo i płatki owsiane), bez
   glutenu i nabiału 0, bez nabiału 11, bez jajek 14. Obiadów i kolacji wystarcza (bez glutenu 71 i 26).
+  Uzupełniona tego samego dnia (następna sekcja).
+
+## 2026-12-17 — śniadania bez glutenu i nabiału
+
+Prośba: „Tak, dodaj” (śniadania do luki z poprzedniej sekcji).
+
+- **9 nowych śniadań** (szkice `draft_recipes.py`, partie 42–43, model gpt-6-luna; każdy przeczytany
+  i przepisany): jaglanka i ryż na mleczku kokosowym (oba też bez jajek), omlet ze szpinakiem i pomidorami,
+  smażone bataty z papryką i jajkiem, jajecznica na boczku z pomidorami, kasza gryczana z jajkiem sadzonym,
+  batatowe grzanki z masłem orzechowym i bananem (bez jajek), fasola w pomidorach z jajkiem i parówkami,
+  jajecznica ze szpinakiem z mikrofalówki. Poprawki szkiców: 6 jajek zamiast 4 tam, gdzie nie ma pieczywa;
+  „dwa wgłębienia” na 4 jajka; puszka fasoli 400 g (było 480 g, więcej niż puszka w danych); batat 450 g zamiast
+  300 g na dwie osoby; zwykłe tagi zamiast „bez glutenu” (wyszukiwarka znalazłaby wtedy tylko nowe dania — do tego
+  jest „Nie jem”).
+- **Omlet hiszpański** ze szkicu odpadł: to ta sama potrawa co „Frittata ziemniaczana z cebulą” (ziemniaki,
+  cebula, jajka, ser opcjonalny), więc frittata dostała w `meal` także śniadanie. Omlet usunięty też ze szkicu
+  i z `DISHES`, żeby kolejne `--merge` go nie dodało. Zapisany plan z omletem wybiera w jego miejsce inne danie.
+- **Ile śniadań zostaje** (287 przepisów, 49 śniadań): bez glutenu 4 → 14, bez nabiału 11 → 21, bez jajek
+  14 → 17, bez glutenu i nabiału 0 → 10, bez glutenu, nabiału i jajek 0 → 3.
+- **Plany** (60 na 7 dni): bez glutenu powtórki 224 → 0 i kasa 183,42 → 174,45 zł; bez glutenu i nabiału
+  zamiast 420 pustych śniadań 7 różnych na tydzień; sama mikrofalówka bez glutenu i nabiału ma 2 śniadania
+  (powtarzają się). Zwykłe plany: 7 dni bez zmian (151,62 → 151,80 zł), 3 dni 64,40 → 67,98 zł — ryż kokosowy
+  trafia do 35 z 60 planów, bo banany są po 2,99 zł/kg (zwykle 6,99) i ryż w promocji: ranking bierze dania
+  z większą oszczędnością (+4,95 zł na plan), a część kasy zostaje w szafce (paczka ryżu, pół puszki mleczka).
+- **Testy**: tydzień bez glutenu i nabiału bez dziur i powtórek; powtórki i ich wybór od nowa po wyczyszczeniu
+  „Nie jem” sprawdzane teraz na „bez glutenu, nabiału i jajek” (test pilnuje, żeby zostało 1–6 śniadań — jeśli
+  dojdzie ich więcej, zmienić wykluczenia w teście); puste śniadania, gdy wykluczone jest też wszystko, z czego są
+  te trzy. node 37, pytest 47, check_recipes 287 / 0 problemów, `trendy_statystyki.mjs 350`: 0 pustych,
+  0 rozbieżności.
+- **Podgląd**: tydzień bez glutenu i nabiału = 7 różnych śniadań, bez notki o powtórkach; opis jaglanki z notką
+  „Albo: W mikrofalówce…”, bez błędów w konsoli.
 
 ## Do zrobienia / pomysły
 
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
+- Planer: resztka z otwartej puszki liczy się jak zamknięta (`WASTE.puszki` = 0.08), choć np. mleczko kokosowe
+  po otwarciu wytrzymuje 3 dni (`KEEP_ING`). Liczone jak nabiał (0.45) dało na 60 planach 7-dniowych −1,2 zł
+  przy kasie (sprawdzone 17.12, tylko mleczko).
 - Silnik: „1+1 gratis”, „drugi 50% taniej” `E.purchase` liczy jak „od N sztuk”: 3 sztuki przy „1+1 gratis” to
   1,5 ceny regularnej, a w sklepie 2 (czwarta gratis) — zaokrąglać do pełnych par albo resztę po cenie regularnej.
   Na razie bez skutków: 1000 planów z 16.12 miało 1262 pozycje takich promocji, wszystkie w pełnych parach/zestawach.

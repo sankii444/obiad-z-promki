@@ -306,6 +306,16 @@ Pizza z chleba i jajek na patelni (trend z Instagrama „egg bread pan pizza”:
 Kurczak „marry me” w kremowym sosie pomidorowym z makaronem (trend z TikToka: kurczak w sosie śmietanowym z pomidorami i serem; zamiast suszonych pomidorów koncentrat) | obiad | sprzęt: kuchenka
 Grzanki z karmelizowaną cebulą i serem (trend z Instagrama „caramelised onion toast”: cebula duszona do słodyczy, na pieczywie zapieczona z serem pod przykryciem) | kolacja | wege | sprzęt: kuchenka
 Słona deska na kolację: jajka, ser, ogórki kiszone i pieczywo (trend z TikToka: słony talerz przekąsek zamiast gotowania, tzw. „girl dinner”) | kolacja | wege | szybkie | sprzęt: kuchenka (jajka na twardo)
+---
+Jaglanka na mleczku kokosowym z mrożonymi owocami (bez glutenu i nabiału: kasza jaglana przelana wrzątkiem, ugotowana w wodzie z mleczkiem kokosowym, na wierzch podgrzane owoce i miód) | sniadanie | wege | sprzęt: kuchenka albo mikrofalówka
+Ryż na mleczku kokosowym z bananem i cynamonem (bez glutenu i nabiału: ryż ugotowany na słodko w wodzie z mleczkiem kokosowym, z plasterkami banana) | sniadanie | wege | sprzęt: kuchenka
+Omlet ze szpinakiem i pomidorami (bez glutenu i nabiału: jajka bez mleka i sera, smażone na oleju) | sniadanie | wege | szybkie | sprzęt: kuchenka
+Smażone bataty z papryką i jajkiem sadzonym (bataty w kostce smażone z cebulą i papryką do miękkości, na wierzchu jajka sadzone; bez pieczywa i nabiału) | sniadanie | wege | sprzęt: kuchenka
+Jajecznica na boczku z pomidorami (bez masła, mleka i pieczywa) | sniadanie | szybkie | sprzęt: kuchenka
+Kasza gryczana z jajkiem sadzonym i pomidorami (wytrawna miska śniadaniowa bez glutenu i nabiału, z cebulką z patelni) | sniadanie | wege | sprzęt: kuchenka
+Pieczone plastry batata z masłem orzechowym i bananem (plastry batata ok. 1 cm upieczone do miękkości jak grzanki, posmarowane masłem orzechowym, z bananem i cynamonem; bez glutenu i nabiału) | sniadanie | wege | sprzęt: piekarnik lub airfryer
+Fasola w pomidorach z jajkiem sadzonym i parówkami (śniadanie po angielsku bez pieczywa i nabiału) | sniadanie | sprzęt: kuchenka
+Jajka w kubku ze szpinakiem i pomidorem (roztrzepane jajka bez mleka i sera) | sniadanie | wege | szybkie | sprzęt: mikrofalówka
 """
 
 SCHEMA_HINT = """{

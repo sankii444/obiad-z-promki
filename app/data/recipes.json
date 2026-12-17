@@ -3495,8 +3495,9 @@
    "id": "frittata-ziemniaczana-z-cebula",
    "name": "Frittata ziemniaczana z cebulą",
    "meal": [
-    "kolacja",
-    "obiad"
+    "sniadanie",
+    "obiad",
+    "kolacja"
    ],
    "diet": "wege",
    "time": 40,
@@ -18781,6 +18782,525 @@
     "year": 2026,
     "what": "Talerz słonych przekąsek zamiast gotowanej kolacji (znany jako „girl dinner”) wrócił w 2026 r. pod hasłem „savoury-maxxing”; u nas w wersji z jajkami i pastą twarogową."
    }
+  },
+  {
+   "id": "jaglanka-kokosowa-z-owocami",
+   "name": "Jaglanka na mleczku kokosowym z mrożonymi owocami",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka",
+     "mikrofalowka"
+    ]
+   ],
+   "alt": {
+    "mikrofalowka": "W mikrofalówce: przepłukaną kaszę wymieszaj w dużej misce z wodą i mleczkiem, przykryj talerzykiem i podgrzewaj 10–12 minut przy 800 W, mieszając co 3 minuty; odstaw na 3 minuty. Owoce podgrzej osobno 2–3 minuty."
+   },
+   "tags": [
+    "kasza",
+    "na-słodko"
+   ],
+   "ingredients": [
+    {
+     "id": "kasza_jaglana",
+     "qty": 150,
+     "amount": "150 g kaszy jaglanej",
+     "optional": false
+    },
+    {
+     "id": "mleko_kokosowe",
+     "qty": 200,
+     "amount": "200 ml mleczka kokosowego (pół puszki)",
+     "optional": false
+    },
+    {
+     "id": "owoce_mrozone",
+     "qty": 200,
+     "amount": "200 g mrożonych owoców",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "woda",
+    "miód",
+    "sól"
+   ],
+   "steps": [
+    "Przepłucz kaszę na sitku gorącą wodą z czajnika — zejdzie z niej gorycz.",
+    "Wsyp kaszę do garnka, wlej 300 ml wody i mleczko kokosowe, dodaj szczyptę soli.",
+    "Zagotuj, zmniejsz ogień i gotuj pod przykryciem 15 minut, mieszając 2–3 razy, aż kasza zmięknie i zgęstnieje.",
+    "W tym czasie podgrzej owoce w małym garnku 4–5 minut, aż puszczą sok.",
+    "Rozłóż jaglankę do misek, dodaj owoce i polej łyżeczką miodu."
+   ],
+   "tip": "Drugą połowę mleczka przelej do słoika: wytrzyma w lodówce 2–3 dni, można ją też zamrozić w małych porcjach."
+  },
+  {
+   "id": "ryz-kokosowy-z-bananem",
+   "name": "Ryż na mleczku kokosowym z bananem i cynamonem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 30,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "ryż",
+    "na-słodko"
+   ],
+   "ingredients": [
+    {
+     "id": "ryz",
+     "qty": 150,
+     "amount": "150 g ryżu białego",
+     "optional": false
+    },
+    {
+     "id": "mleko_kokosowe",
+     "qty": 200,
+     "amount": "200 ml mleczka kokosowego (pół puszki)",
+     "optional": false
+    },
+    {
+     "id": "banany",
+     "qty": 360,
+     "amount": "2 banany (ok. 360 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "woda",
+    "cynamon",
+    "cukier",
+    "sól"
+   ],
+   "steps": [
+    "Wsyp ryż do garnka, wlej 400 ml wody i mleczko kokosowe, dodaj szczyptę soli i ½ łyżeczki cynamonu.",
+    "Zagotuj, przykryj i gotuj na małym ogniu 18–20 minut, mieszając co kilka minut, żeby nie przywarło.",
+    "Jeśli płyn się wchłonął, a ryż jest jeszcze twardy, dolej 50–100 ml wody i gotuj 3–4 minuty dłużej.",
+    "Dosłodź łyżeczką cukru, jeśli lubisz słodsze.",
+    "Podziel ryż do misek, ułóż na wierzchu pokrojone banany i posyp cynamonem."
+   ],
+   "tip": "Mleczko kokosowe łatwo przywiera: gotuj na najmniejszym ogniu i mieszaj od dna, zwłaszcza pod koniec. Resztę mleczka przelej do słoika — wytrzyma w lodówce 2–3 dni."
+  },
+  {
+   "id": "omlet-ze-szpinakiem-i-pomidorami",
+   "name": "Omlet ze szpinakiem i pomidorami",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 20,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "szybkie",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 6,
+     "amount": "6 jajek",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 100,
+     "amount": "100 g szpinaku (świeżego lub mrożonego)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Pokrój cebulę i pomidora w kostkę, a jajka roztrzep w misce z solą i pieprzem.",
+    "Rozgrzej na dużej patelni łyżkę oleju i smaż cebulę 3 minuty.",
+    "Dodaj szpinak i smaż 2 minuty, aż zwiędnie (mrożony 4–5 minut, aż odparuje woda).",
+    "Wlej jajka, rozłóż na wierzchu pomidora i smaż pod przykryciem na małym ogniu 8–10 minut, aż wierzch się zetnie.",
+    "Przetnij omlet na pół i podawaj od razu."
+   ],
+   "tip": "Bez pieczywa omlet syci krócej — jeśli zostały ugotowane ziemniaki albo kasza, podsmaż je na patelni, zanim wlejesz jajka."
+  },
+  {
+   "id": "bataty-z-papryka-i-jajkiem",
+   "name": "Smażone bataty z papryką i jajkiem sadzonym",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "jedna patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "bataty",
+     "qty": 450,
+     "amount": "1–2 bataty (ok. 450 g)",
+     "optional": false
+    },
+    {
+     "id": "papryka",
+     "qty": 200,
+     "amount": "1 papryka (ok. 200 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 120,
+     "amount": "1 cebula (ok. 120 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona"
+   ],
+   "steps": [
+    "Obierz bataty i pokrój w kostkę ok. 1,5 cm, a cebulę i paprykę w mniejszą kostkę.",
+    "Rozgrzej na dużej patelni 2 łyżki oleju i smaż bataty 5 minut, mieszając.",
+    "Dodaj cebulę i paprykę, dopraw solą, pieprzem i papryką mieloną.",
+    "Przykryj i smaż na średnio-małym ogniu 12–15 minut, mieszając co kilka minut, aż bataty zmiękną.",
+    "Zrób w warzywach cztery dołki, wbij w nie jajka, lekko je posól i przykryj patelnię.",
+    "Smaż 4–6 minut, aż białka się zetną, a żółtka zostaną płynne."
+   ],
+   "tip": "Bataty możesz zastąpić zwykłymi ziemniakami — wtedy smaż je pod przykryciem kilka minut dłużej."
+  },
+  {
+   "id": "jajecznica-na-boczku-z-pomidorami",
+   "name": "Jajecznica na boczku z pomidorami",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "mieso",
+   "time": 15,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "szybkie",
+    "patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "boczek",
+     "qty": 100,
+     "amount": "100 g boczku wędzonego",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 6,
+     "amount": "6 jajek",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 300,
+     "amount": "2 pomidory (ok. 300 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Pokrój boczek w kostkę, pomidory w ósemki, a jajka roztrzep w misce.",
+    "Wrzuć boczek na zimną patelnię i smaż 4–5 minut, aż się wytopi i zarumieni.",
+    "Dodaj pomidory i smaż 2–3 minuty, aż lekko zmiękną.",
+    "Wlej jajka i smaż na małym ogniu 3–4 minuty, delikatnie mieszając, aż się zetną.",
+    "Dopraw pieprzem, a solą dopiero po spróbowaniu — boczek jest słony."
+   ],
+   "tip": "Pomidory dodawaj do wytopionego boczku i smaż krótko: puszczą mniej soku i jajecznica nie wyjdzie wodnista."
+  },
+  {
+   "id": "kasza-gryczana-z-jajkiem-i-pomidorami",
+   "name": "Kasza gryczana z jajkiem sadzonym i pomidorami",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "kasza",
+    "jajka"
+   ],
+   "ingredients": [
+    {
+     "id": "kasza_gryczana",
+     "qty": 150,
+     "amount": "150 g kaszy gryczanej",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 300,
+     "amount": "2 pomidory (ok. 300 g)",
+     "optional": false
+    },
+    {
+     "id": "cebula",
+     "qty": 60,
+     "amount": "½ cebuli (ok. 60 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "woda",
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Wsyp kaszę do garnka, zalej 300 ml wody, posól i zagotuj.",
+    "Przykryj i gotuj na małym ogniu 15 minut, potem odstaw pod przykryciem na 2 minuty.",
+    "W tym czasie pokrój cebulę i pomidory.",
+    "Rozgrzej na patelni łyżkę oleju i smaż cebulę 3–4 minuty, dodaj pomidory, dopraw pieprzem i smaż jeszcze 2 minuty.",
+    "Przełóż warzywa do misek z kaszą, a na tej samej patelni usmaż jajka sadzone 3–4 minuty.",
+    "Połóż po dwa jajka na kaszy i dopraw pieprzem."
+   ],
+   "tip": "Ugotuj od razu podwójną porcję kaszy — wieczorem odsmażysz ją z cebulą jako dodatek do obiadu albo kolacji."
+  },
+  {
+   "id": "batatowe-grzanki-z-maslem-orzechowym-i-bananem",
+   "name": "Batatowe grzanki z masłem orzechowym i bananem",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 35,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "piekarnik",
+     "airfryer"
+    ]
+   ],
+   "alt": {
+    "airfryer": "W airfryerze: piecz plastry w jednej warstwie (partiami) w 180°C przez 15–18 minut, obracając w połowie."
+   },
+   "tags": [
+    "na-słodko",
+    "piekarnik"
+   ],
+   "ingredients": [
+    {
+     "id": "bataty",
+     "qty": 450,
+     "amount": "1 duży batat (ok. 450 g)",
+     "optional": false
+    },
+    {
+     "id": "maslo_orzechowe",
+     "qty": 60,
+     "amount": "3 łyżki (ok. 60 g)",
+     "optional": false
+    },
+    {
+     "id": "banany",
+     "qty": 360,
+     "amount": "2 banany (ok. 360 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "cynamon"
+   ],
+   "steps": [
+    "Rozgrzej piekarnik do 200°C (termoobieg), a blachę wyłóż papierem do pieczenia.",
+    "Dokładnie umyj batata (skórki nie trzeba obierać) i pokrój go wzdłuż w plastry grubości ok. 1 cm.",
+    "Ułóż plastry na blasze, posmaruj cienko olejem i piecz 20–25 minut, w połowie obracając, aż będą miękkie w środku.",
+    "Posmaruj ciepłe plastry masłem orzechowym.",
+    "Ułóż na nich pokrojone banany i posyp cynamonem."
+   ],
+   "tip": "Skórka batata po upieczeniu jest miękka i jadalna — wystarczy go dobrze umyć. Zamiast masła orzechowego pasuje dżem."
+  },
+  {
+   "id": "fasola-w-pomidorach-z-jajkiem-i-parowkami",
+   "name": "Fasola w pomidorach z jajkiem sadzonym i parówkami",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "mieso",
+   "time": 25,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "kuchenka"
+    ]
+   ],
+   "tags": [
+    "fasola",
+    "jajka",
+    "jedna patelnia"
+   ],
+   "ingredients": [
+    {
+     "id": "fasola",
+     "qty": 400,
+     "amount": "1 puszka fasoli, najlepiej białej (400 g)",
+     "optional": false
+    },
+    {
+     "id": "pomidory_puszka",
+     "qty": 400,
+     "amount": "1 puszka pomidorów (400 g)",
+     "optional": false
+    },
+    {
+     "id": "jajka",
+     "qty": 4,
+     "amount": "4 jajka",
+     "optional": false
+    },
+    {
+     "id": "parowki",
+     "qty": 150,
+     "amount": "3 parówki (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz",
+    "papryka mielona",
+    "cukier"
+   ],
+   "steps": [
+    "Odsącz fasolę na sitku i przepłucz, a parówki pokrój w plasterki.",
+    "Rozgrzej na dużej patelni łyżkę oleju i smaż parówki 3 minuty.",
+    "Dodaj fasolę i pomidory, dopraw solą, pieprzem, papryką mieloną i szczyptą cukru; duś 10 minut, mieszając, aż sos zgęstnieje.",
+    "Zrób w fasoli cztery dołki i wbij w nie jajka.",
+    "Przykryj patelnię i gotuj na małym ogniu 5–7 minut, aż białka się zetną."
+   ],
+   "tip": "Zamiast parówek pasuje pokrojona kiełbasa. Otwarte parówki zjedz w ciągu 2–3 dni."
+  },
+  {
+   "id": "jajecznica-ze-szpinakiem-z-mikrofalowki",
+   "name": "Jajecznica ze szpinakiem i pomidorem z mikrofalówki",
+   "meal": [
+    "sniadanie"
+   ],
+   "diet": "wege",
+   "time": 10,
+   "servings": 2,
+   "level": "łatwe",
+   "equipment": [
+    [
+     "mikrofalowka"
+    ]
+   ],
+   "tags": [
+    "jajka",
+    "szybkie",
+    "mikrofalówka"
+   ],
+   "ingredients": [
+    {
+     "id": "jajka",
+     "qty": 6,
+     "amount": "6 jajek",
+     "optional": false
+    },
+    {
+     "id": "szpinak",
+     "qty": 100,
+     "amount": "100 g szpinaku (świeżego lub mrożonego)",
+     "optional": false
+    },
+    {
+     "id": "pomidory",
+     "qty": 150,
+     "amount": "1 pomidor (ok. 150 g)",
+     "optional": false
+    }
+   ],
+   "pantry": [
+    "olej",
+    "sól",
+    "pieprz"
+   ],
+   "steps": [
+    "Pokrój pomidora w kostkę i posiekaj szpinak (mrożony rozmroź w misce 2 minuty przy 800 W i odlej wodę).",
+    "Dużą miskę do mikrofalówki posmaruj odrobiną oleju, wbij do niej jajka, dopraw solą i pieprzem i roztrzep widelcem.",
+    "Dodaj szpinak i pomidora, wymieszaj i przykryj miskę talerzykiem.",
+    "Podgrzewaj 1 minutę przy 800 W, potem zamieszaj.",
+    "Podgrzewaj dalej po 30–45 sekund, za każdym razem mieszając, aż jajka się zetną — łącznie ok. 3–4 minuty.",
+    "Odstaw na minutę pod przykryciem, żeby jajecznica doszła w cieple miski."
+   ],
+   "tip": "Wyjmij jajecznicę, gdy jest jeszcze lekko wilgotna — w gorącej misce dojdzie, a przesuszona robi się gumowata."
   }
  ]
 }
