@@ -14,6 +14,12 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         let configuration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
         configuration.delegateClass = SceneDelegate.self
         SceneDelegate.open(options.shortcutItem) // aplikacja uruchomiona skrótem z ikony
+        #if DEBUG
+        // test w symulatorze nie umie nacisnąć skrótu, więc podaje go w argumencie: -skrot obiadzpromki://lista
+        if let type = UserDefaults.standard.string(forKey: "skrot") {
+            SceneDelegate.open(UIApplicationShortcutItem(type: type, localizedTitle: type))
+        }
+        #endif
         return configuration
     }
 

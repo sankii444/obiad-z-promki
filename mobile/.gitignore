@@ -9,3 +9,10 @@ wyniki/
 *.p8
 *.cer
 *.mobileprovision
+
+# grafiki do sklepów i reklamy: składa je skrypty/grafiki.mjs i reklamy/reklamy.mjs
+sklep/app-store/
+sklep/google-play/[1-9]-*.png
+sklep/google-play/grafika-glowna.png
+reklamy/gotowe/
+reklamy/robocze/

@@ -191,12 +191,17 @@ export function start(app) {
     Notifications.createChannel({ id: CHANNEL, name: "Plan i zakupy", description: "Dzień zakupów, posiłki na dziś i koniec planu", importance: 3 }).catch(quiet);
   }
   // skróty z ikony: obiadzpromki://lista, obiadzpromki://promocje
-  App.addListener("appUrlOpen", ({ url }) => { // też na zimnym starcie: wtyczka czeka na tę funkcję
-    const m = /^obiadzpromki:\/\/([a-z]+)/.exec(url || "");
-    if (m) app.open(m[1]);
-  });
+  const openUrl = (url) => { const m = /^obiadzpromki:\/\/([a-z]+)/.exec(url || ""); if (m) app.open(m[1]); };
+  App.addListener("appUrlOpen", ({ url }) => openUrl(url));
+  // aplikacja uruchomiona skrótem: na iPhonie adres przychodzi przed startem wtyczki, więc trzeba o niego zapytać
+  // (raz na uruchomienie; po przeładowaniu strony lista nie ma się otwierać drugi raz)
+  if (!sessionStorage.getItem("ozp-start")) {
+    sessionStorage.setItem("ozp-start", "1");
+    App.getLaunchUrl().then((r) => openUrl(r?.url)).catch(quiet);
+  }
   Notifications.addListener("localNotificationActionPerformed", ({ notification }) => app.open(notification?.extra?.open || "plan"));
-  Notifications.checkPermissions().then(({ display }) => { denied = display === "denied" && (cfg.zakupy || cfg.rano || cfg.koniec); }).catch(quiet);
+  // przypomnienia włączone, np. przywrócone na nowym telefonie: tam zgodę trzeba wyrazić jeszcze raz
+  if (cfg.zakupy || cfg.rano || cfg.koniec) allowed().then((ok) => { if (ok && last) planChanged(last.plan, last.checked); }).catch(quiet);
   // gazetki i strony pomocy otwieramy w oknie nad aplikacją (z przyciskiem zamknięcia), nie w osobnej przeglądarce
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.('a[target="_blank"]');

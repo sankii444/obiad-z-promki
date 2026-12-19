@@ -21,7 +21,7 @@ async function check(name, fn) {
   try { await post("/wynik", { name, ok: true, info: String((await fn()) ?? ""), ms: Math.round(performance.now() - t) }); }
   catch (e) { await post("/wynik", { name, ok: false, info: String(e?.message || e), ms: Math.round(performance.now() - t) }); }
 }
-const shot = async (name) => { await sleep(500); await post(`/zrzut/${name}`); };
+const shot = async (name) => { document.activeElement?.blur(); await sleep(500); await post(`/zrzut/${name}`); };
 const act = (name) => post(`/akcja/${name}`);
 const must = (cond, msg) => { if (!cond) throw new Error(msg); };
 const tab = async (id) => { $(`[data-tab=${id}]`).click(); await sleep(300); };
@@ -40,8 +40,14 @@ const cached = () => new Promise((ok) => {
 const Preferences = registerPlugin("Preferences");
 const Notifications = registerPlugin("LocalNotifications");
 const android = Capacitor.getPlatform() === "android";
-const stage = Number(sessionStorage.getItem("e2e") || 0);
-const next = (n) => { sessionStorage.setItem("e2e", n); location.reload(); };
+// etap testu jest w ustawieniach aplikacji, bo ma przetrwać zamknięcie i ponowne uruchomienie
+const stage = Number((await Preferences.get({ key: "e2e" })).value || 0);
+const next = async (n, how) => {
+  await Preferences.set({ key: "e2e", value: String(n) });
+  if (!how) location.reload();
+  else await act(how); // serwer testu zamyka aplikację i uruchamia ją od nowa
+  await new Promise(() => {});
+};
 
 async function online() {
   await check("pierwszy start", async () => {
@@ -140,8 +146,9 @@ async function online() {
       must(notifications.some((n) => n.id === 900), `dostarczone: ${JSON.stringify(notifications.map((n) => n.id))}`);
     });
   }
-  await check("skrót z ikony otwiera listę", async () => {
-    $("#filtersDone").click();
+  $("#filtersDone").click();
+  // symulator pyta o zgodę na otwarcie adresu z zewnątrz, więc na iPhonie skrót sprawdza tylko zimny start (niżej)
+  if (android) await check("skrót z ikony otwiera listę", async () => {
     await tab("recipes");
     await act("lista");
     await until("lista", () => $("#sheet").open, 10000);
@@ -158,11 +165,11 @@ async function online() {
   });
   await act("offline");
   await sleep(1500);
-  next(1);
+  await next(1, "restart");
 }
 
 async function offline() {
-  await check("start bez internetu", async () => {
+  await check("zimny start bez internetu", async () => {
     await until("plan", rows);
     const ms = Math.round(performance.now());
     const net = await fetch("https://sankii444.github.io/obiad-z-promki/data/ingredients.json", { cache: "no-store" }).then(() => true, () => false);
@@ -173,7 +180,7 @@ async function offline() {
   await act("online");
   await sleep(3000);
   localStorage.clear(); // telefon wyczyścił pamięć strony
-  next(2);
+  await next(2);
 }
 
 async function restored() {
@@ -184,7 +191,67 @@ async function restored() {
     must(Object.keys(JSON.parse(localStorage.getItem("ozp-plan-v1") || "{}").checked || {}).length, "odhaczone rzeczy zniknęły");
     return `ulubione ${fav}, odhaczone zostało`;
   });
+  // plan do zrzutów sklepowych: 5 dni, 2 osoby, zwykłe ustawienia
+  const put = (key, v) => localStorage.setItem(key, JSON.stringify(v));
+  put("ozp-prefs-v1", { days: 5, servings: 2 });
+  put("ozp-fav-v1", []);
+  put("ozp-plan-v1", null);
+  await next(3, "skrot");
+}
+
+/** Czyste zrzuty do sklepów (skrypty/grafiki.mjs): zwykłe użycie aplikacji, pasek stanu 9:41. */
+async function scenes() {
+  await check("zimny start skrótem z ikony", async () => {
+    await until("lista", () => $("#sheet").open, 15000);
+    history.back();
+    await until("zamknięta lista", () => !$("#sheet").open, 5000);
+    return `lista po ${Math.round(performance.now())} ms`;
+  });
+  const top = async () => { window.scrollTo(0, 0); await sleep(700); };
+  await check("zrzuty do sklepów", async () => {
+    await act("sklep");
+    await until("plan", rows);
+    await top();
+    await shot("sklep-1-plan");
+    // rozwinięty przepis z dzisiejszego obiadu
+    const meal = $$("#planDays .meal-row")[1];
+    meal.click();
+    await until("przepis", () => $("#planDays [data-fav]"), 5000);
+    window.scrollTo(0, $$("#planDays .meal-row")[1].getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 10);
+    await shot("sklep-2-przepis");
+    $$("#planDays .meal-row")[1].click();
+    $("#openList").click();
+    await until("lista", () => $("#sheet").open);
+    const n = Math.min(3, $$("#sheet [data-line]").length);
+    for (let i = 0; i < n; i++) { $$("#sheet [data-line]")[i].click(); await sleep(150); }
+    await shot("sklep-3-lista");
+    history.back();
+    await until("zamknięta lista", () => !$("#sheet").open, 5000);
+    $("#filtersBtn").click();
+    await top();
+    await shot("sklep-4-ustawienia");
+    // przypomnienia: na iPhonie zgoda systemu wymaga dotknięcia okna, więc przełączniki zaznaczamy tylko na obrazku
+    for (const el of $$("[data-rem]")) el.checked = true;
+    for (const el of $$("[data-rem-h]")) el.hidden = false;
+    $("#nativeRow").scrollIntoView({ block: "center" });
+    await shot("sklep-5-przypomnienia");
+    $("#filtersDone").click();
+    await tab("recipes");
+    await top();
+    await shot("sklep-6-przepisy");
+    await tab("deals");
+    await top();
+    await shot("sklep-7-promocje");
+    await tab("plan");
+    await act("ciemny");
+    await until("ciemny motyw", () => matchMedia("(prefers-color-scheme: dark)").matches, 10000);
+    await top();
+    await shot("sklep-8-ciemny");
+    await act("jasny");
+    return `${rows()} posiłków, ${$("#planHead")?.innerText.replace(/\s+/g, " ").slice(0, 160)}`;
+  });
   await post("/koniec");
 }
 
-await [online, offline, restored][stage]().catch((e) => post("/koniec", { error: String(e?.stack || e) }));
+if (!stage) await Preferences.set({ key: "e2e", value: "0" });
+await [online, offline, restored, scenes][stage]().catch((e) => post("/koniec", { error: String(e?.stack || e) }));

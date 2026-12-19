@@ -1,0 +1,93 @@
+# Wydanie do sklepów, uruchamiane ręcznie: Actions → „Wydanie do sklepów” → Run workflow.
+# Wymaga sekretów opisanych w mobile/INSTRUKCJA.md. Numer wydania rośnie sam (numer przebiegu).
+name: Wydanie do sklepów
+
+on:
+  workflow_dispatch:
+    inputs:
+      android:
+        description: "Google Play: plik AAB do pobrania"
+        type: boolean
+        default: true
+      iphone:
+        description: "App Store: wysyłka do TestFlight"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: mobile
+
+jobs:
+  android:
+    if: inputs.android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Klucz
+        env:
+          KLUCZ: ${{ secrets.ANDROID_KLUCZ }}
+          HASLO: ${{ secrets.ANDROID_HASLO }}
+        run: |
+          if [ -z "$KLUCZ" ] || [ -z "$HASLO" ]; then echo "::error::Brak sekretów ANDROID_KLUCZ i ANDROID_HASLO (mobile/INSTRUKCJA.md, część Google Play)"; exit 1; fi
+          printf %s "$KLUCZ" | base64 --decode > "$RUNNER_TEMP/klucz.p12"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - run: npm ci --no-fund --no-audit
+      - name: Plik AAB
+        env:
+          OZP_KEYSTORE: ${{ runner.temp }}/klucz.p12
+          OZP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_HASLO }}
+          OZP_BUILD: ${{ github.run_number }}
+        run: |
+          node skrypty/zbuduj_www.mjs && npx cap sync android
+          (cd android && bash ./gradlew --no-daemon bundleRelease)
+          mkdir -p "$RUNNER_TEMP/wydanie"
+          W=$(node -p "require('./package.json').version")
+          cp android/app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/wydanie/obiad-z-promki-$W-$OZP_BUILD.aab"
+          echo "Plik do Google Play: obiad-z-promki-$W-$OZP_BUILD.aab (na dole tej strony, w „Artifacts”)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-play
+          path: ${{ runner.temp }}/wydanie
+          retention-days: 30
+
+  iphone:
+    if: inputs.iphone
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Klucz
+        env:
+          P8: ${{ secrets.APPLE_KLUCZ_P8 }}
+          KLUCZ_ID: ${{ secrets.APPLE_KLUCZ_ID }}
+          ISSUER: ${{ secrets.APPLE_ISSUER_ID }}
+          ZESPOL: ${{ secrets.APPLE_ZESPOL }}
+        run: |
+          if [ -z "$P8" ] || [ -z "$KLUCZ_ID" ] || [ -z "$ISSUER" ] || [ -z "$ZESPOL" ]; then echo "::error::Brak sekretów APPLE_KLUCZ_P8, APPLE_KLUCZ_ID, APPLE_ISSUER_ID i APPLE_ZESPOL (mobile/INSTRUKCJA.md, część App Store)"; exit 1; fi
+          umask 077; printf '%s\n' "$P8" > "$RUNNER_TEMP/AuthKey.p8"
+      - run: npm ci --no-fund --no-audit
+      - name: Archiwum (jeszcze bez podpisu)
+        run: |
+          node skrypty/zbuduj_www.mjs && npx cap sync ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO archive > "$RUNNER_TEMP/archiwum.log" 2>&1 \
+            || { grep -E "error|ARCHIVE" "$RUNNER_TEMP/archiwum.log" | tail -40; exit 1; }
+      - name: Podpis i wysyłka do App Store Connect
+        env:
+          KLUCZ_ID: ${{ secrets.APPLE_KLUCZ_ID }}
+          ISSUER: ${{ secrets.APPLE_ISSUER_ID }}
+          ZESPOL: ${{ secrets.APPLE_ZESPOL }}
+        run: |
+          sed "s/ZESPOL/$ZESPOL/" skrypty/wysylka_ios.plist > "$RUNNER_TEMP/wysylka.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportPath "$RUNNER_TEMP/wysylka" -exportOptionsPlist "$RUNNER_TEMP/wysylka.plist" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$KLUCZ_ID" -authenticationKeyIssuerID "$ISSUER"
+          echo "Wydanie $GITHUB_RUN_NUMBER wysłane. Po kilku–kilkunastu minutach pojawi się w App Store Connect → TestFlight." >> "$GITHUB_STEP_SUMMARY"
+      - name: Usuń klucz
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

@@ -6,15 +6,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const [platform, out] = process.argv.slice(2);
-const LIMIT = 5 * 60 * 1000;
+const LIMIT = 8 * 60 * 1000;
 mkdirSync(out, { recursive: true });
 const run = (cmd, ...args) => execFileSync(cmd, args, { maxBuffer: 1 << 26, timeout: 40000 });
 const sim = (...a) => run("xcrun", "simctl", ...a);
 const adb = (...a) => run("adb", ...a);
 const HOSTS = "127.0.0.1 sankii444.github.io";
+const demo = (...a) => adb("shell", "am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", ...a);
+const APP = "pl.obiadzpromki.app";
 const ios = {
   zrzut: (f) => sim("io", "booted", "screenshot", "--type=png", f),
-  lista: () => sim("openurl", "booted", "obiadzpromki://lista"),
+  restart: () => sim("launch", "--terminate-running-process", "booted", APP),
+  skrot: () => sim("launch", "--terminate-running-process", "booted", APP, "-skrot", "obiadzpromki://lista"),
   ciemny: () => sim("ui", "booted", "appearance", "dark"),
   jasny: () => sim("ui", "booted", "appearance", "light"),
   // symulator używa sieci Maca: adres strony z danymi kierujemy donikąd
@@ -23,7 +26,9 @@ const ios = {
 };
 const android = {
   zrzut: (f) => writeFileSync(f, adb("exec-out", "screencap", "-p")),
-  lista: () => adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "obiadzpromki://lista", "-n", "pl.obiadzpromki.app/.MainActivity"),
+  lista: () => adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "obiadzpromki://lista", "-n", `${APP}/.MainActivity`),
+  restart: () => { adb("shell", "am", "force-stop", APP); adb("shell", "am", "start", "-n", `${APP}/.MainActivity`); },
+  skrot: () => { adb("shell", "am", "force-stop", APP); android.lista(); },
   wstecz: () => adb("shell", "input", "keyevent", "4"),
   powiadomienia: () => adb("shell", "cmd", "statusbar", "expand-notifications"),
   zwin: () => adb("shell", "cmd", "statusbar", "collapse"),
@@ -31,6 +36,16 @@ const android = {
   jasny: () => adb("shell", "cmd", "uimode", "night", "no"),
   offline: () => adb("shell", "cmd", "connectivity", "airplane-mode", "enable"),
   online: () => adb("shell", "cmd", "connectivity", "airplane-mode", "disable"),
+  // czysty pasek stanu do zrzutów (iPhone ma go od początku testu)
+  sklep: () => {
+    adb("shell", "settings", "put", "global", "sysui_demo_allowed", "1");
+    demo("enter");
+    demo("clock", "-e", "hhmm", "0941");
+    demo("battery", "-e", "level", "100", "-e", "plugged", "false");
+    demo("network", "-e", "wifi", "show", "-e", "level", "4", "-e", "fully", "true");
+    demo("network", "-e", "mobile", "show", "-e", "datatype", "none", "-e", "level", "4", "-e", "fully", "true");
+    demo("notifications", "-e", "visible", "false");
+  },
 };
 const phone = platform === "ios" ? ios : android;
 const results = [];
@@ -51,11 +66,12 @@ http.createServer((req, res) => {
     res.setHeader("access-control-allow-headers", "*");
     res.setHeader("access-control-allow-private-network", "true");
     try {
+      if (what === "akcja" && (name === "restart" || name === "skrot")) res.end("ok"); // strona zaraz zniknie
       if (what === "zrzut") phone.zrzut(join(out, `${name}.png`));
       else if (what === "akcja") phone[name]?.();
       else if (what === "wynik") { results.push(data); console.log(`${data.ok ? "OK  " : "BŁĄD"} ${data.name} (${data.ms} ms) ${data.info}`); }
     } catch (e) { results.push({ name: `${what} ${name}`, ok: false, info: String(e.message || e).slice(0, 500) }); console.log(`BŁĄD ${what} ${name}: ${e.message}`); }
-    res.end("ok");
+    if (!res.writableEnded) res.end("ok");
     if (what === "koniec") setTimeout(() => finish(data.error), 200);
   });
 }).listen(8099, "127.0.0.1", () => console.log("serwer testu czeka"));

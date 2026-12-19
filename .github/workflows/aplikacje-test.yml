@@ -4,7 +4,7 @@ name: Aplikacje - test
 on:
   push:
     branches: [main]
-    paths: ["mobile/**", ".github/workflows/aplikacje-test.yml"]
+    paths: ["mobile/**", "!mobile/sklep/**", "!mobile/reklamy/**", "!mobile/*.md", "app/*.js", "app/*.css", "app/index.html", ".github/workflows/aplikacje-test.yml"]
   workflow_dispatch:
 
 permissions:
@@ -50,11 +50,13 @@ jobs:
       - name: Wydanie (AAB i APK z jednorazowym kluczem)
         run: |
           node skrypty/zbuduj_www.mjs && npx cap sync android
-          export OZP_KEYSTORE="$RUNNER_TEMP/jednorazowy.p12" OZP_KEYSTORE_PASSWORD=tylko-do-testu OZP_BUILD=$GITHUB_RUN_NUMBER
-          "$JAVA_HOME/bin/keytool" -genkeypair -storetype PKCS12 -keystore "$OZP_KEYSTORE" -alias obiad -storepass "$OZP_KEYSTORE_PASSWORD" -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Test"
+          node skrypty/klucz_android.mjs --folder "$RUNNER_TEMP/klucz" > /dev/null # ten sam skrypt, którym powstaje prawdziwy klucz
+          export OZP_KEYSTORE="$RUNNER_TEMP/klucz/obiad-wysylka.p12" OZP_BUILD=$GITHUB_RUN_NUMBER
+          OZP_KEYSTORE_PASSWORD=$(cat "$RUNNER_TEMP/klucz/ANDROID_HASLO.txt"); export OZP_KEYSTORE_PASSWORD
           cd android && bash ./gradlew --no-daemon bundleRelease assembleRelease 2>&1 | tee "$WYNIKI/gradle-wydanie.log" | tail -30
           ls -l app/build/outputs/bundle/release app/build/outputs/apk/release | tee "$WYNIKI/pliki.txt"
-          "$ANDROID_HOME"/build-tools/37.0.0/aapt2 dump badging app/build/outputs/apk/release/app-release.apk | tee "$WYNIKI/manifest.txt" | head -30
+          "$ANDROID_HOME"/build-tools/37.0.0/aapt2 dump badging app/build/outputs/apk/release/app-release.apk > "$WYNIKI/manifest.txt"
+          grep -E "package|sdkVersion|uses-permission|launchable" "$WYNIKI/manifest.txt"
       - name: Test w emulatorze
         run: |
           timeout 300 adb wait-for-device
@@ -116,9 +118,9 @@ jobs:
           xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
           xcrun simctl install booted "$RUNNER_TEMP/test/Build/Products/Debug-iphonesimulator/App.app"
           node testy/serwer.mjs ios "$WYNIKI" & SERWER=$!
-          sleep 1; (xcrun simctl launch --console-pty booted pl.obiadzpromki.app > "$RUNNER_TEMP/log.txt" 2>&1) &
+          sleep 1; xcrun simctl launch booted pl.obiadzpromki.app
           KOD=0; wait $SERWER || KOD=$?
-          tail -300 "$RUNNER_TEMP/log.txt" | cut -c1-600 > "$WYNIKI/aplikacja.log" || true
+          xcrun simctl spawn booted log show --last 12m --style compact --predicate 'process == "App" AND (messageType == error OR messageType == fault OR sender == "App")' 2>/dev/null | tail -300 | cut -c1-500 > "$WYNIKI/aplikacja.log" || true
           exit $KOD
       - name: Wydanie na telefon (bez podpisu)
         if: always()
@@ -126,9 +128,10 @@ jobs:
           node skrypty/zbuduj_www.mjs && npx cap sync ios
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination "generic/platform=iOS" \
-            -derivedDataPath "$RUNNER_TEMP/wydanie" CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO build > "$WYNIKI/xcode-wydanie.log" 2>&1 || { grep -E "error|BUILD" "$WYNIKI/xcode-wydanie.log" | tail -40; exit 1; }
-          APP="$RUNNER_TEMP/wydanie/Build/Products/Release-iphoneos/App.app"
-          (du -sh "$APP"; ls "$APP"; plutil -p "$APP/Info.plist"; [ -f "$APP/PrivacyInfo.xcprivacy" ] && echo "plik prywatności jest") | tee "$WYNIKI/pliki.txt" | head -70
+            -archivePath "$RUNNER_TEMP/App.xcarchive" CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO archive > "$WYNIKI/xcode-wydanie.log" 2>&1 || { grep -E "error|BUILD" "$WYNIKI/xcode-wydanie.log" | tail -40; exit 1; }
+          APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          (plutil -p "$RUNNER_TEMP/App.xcarchive/Info.plist"; du -sh "$APP"; ls "$APP"; plutil -p "$APP/Info.plist"; [ -f "$APP/PrivacyInfo.xcprivacy" ] && echo "plik prywatności jest") > "$WYNIKI/pliki.txt"
+          cat "$WYNIKI/pliki.txt"
       - name: Wyniki na gałąź
         if: always()
         working-directory: .
