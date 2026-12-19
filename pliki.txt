@@ -1,0 +1,110 @@
+{
+  "ApplicationProperties" => {
+    "ApplicationPath" => "Applications/App.app"
+    "Architectures" => [
+      0 => "arm64"
+    ]
+    "CFBundleIdentifier" => "pl.obiadzpromki.app"
+    "CFBundleShortVersionString" => "1.0.0"
+    "CFBundleVersion" => "4"
+    "SigningIdentity" => ""
+    "Team" => ""
+  }
+  "ArchiveVersion" => 2
+  "CreationDate" => 2026-12-19 14:13:36 +0000
+  "Name" => "App"
+  "SchemeName" => "App"
+}
+3.1M	/Users/runner/work/_temp/App.xcarchive/Products/Applications/App.app
+App
+AppIcon60x60@2x.png
+AppIcon76x76@2x~ipad.png
+Assets.car
+Base.lproj
+Capacitor_Capacitor.bundle
+capacitor.config.json
+config.xml
+Info.plist
+PkgInfo
+PrivacyInfo.xcprivacy
+public
+{
+  "BuildMachineOSBuild" => "26A434"
+  "CFBundleDevelopmentRegion" => "pl"
+  "CFBundleDisplayName" => "Obiad z Promki"
+  "CFBundleExecutable" => "App"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+    }
+  }
+  "CFBundleIdentifier" => "pl.obiadzpromki.app"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleLocalizations" => [
+    0 => "pl"
+  ]
+  "CFBundleName" => "App"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleURLTypes" => [
+    0 => {
+      "CFBundleURLName" => "pl.obiadzpromki.app"
+      "CFBundleURLSchemes" => [
+        0 => "obiadzpromki"
+      ]
+    }
+  ]
+  "CFBundleVersion" => "4"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "24A94232"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "27.1"
+  "DTSDKBuild" => "24A94232"
+  "DTSDKName" => "iphoneos27.1"
+  "DTXcode" => "2710"
+  "DTXcodeBuild" => "27A9275"
+  "ITSAppUsesNonExemptEncryption" => false
+  "LSRequiresIPhoneOS" => true
+  "MinimumOSVersion" => "16.0"
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => false
+  }
+  "UIApplicationShortcutItems" => [
+    0 => {
+      "UIApplicationShortcutItemIconSymbolName" => "cart"
+      "UIApplicationShortcutItemTitle" => "Lista zakupów"
+      "UIApplicationShortcutItemType" => "obiadzpromki://lista"
+    }
+    1 => {
+      "UIApplicationShortcutItemIconSymbolName" => "tag"
+      "UIApplicationShortcutItemTitle" => "Promocje na dziś"
+      "UIApplicationShortcutItemType" => "obiadzpromki://promocje"
+    }
+  ]
+  "UIDeviceFamily" => [
+    0 => 1
+  ]
+  "UILaunchStoryboardName" => "LaunchScreen"
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+  ]
+  "UIViewControllerBasedStatusBarAppearance" => true
+}
+plik prywatności jest

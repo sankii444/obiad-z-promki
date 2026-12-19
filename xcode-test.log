@@ -1,0 +1,337 @@
+_modules/@capacitor/app
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.B816PW/Metal.xctoolchain --module-name AppPlugin --sdk-root /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 16.0 --bundle-identifier app.AppPlugin --output /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/AppPlugin.appintents --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/AppPlugin.o --dependency-file /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapacitorApp.build/Debug-iphonesimulator/AppPlugin-t.build/Objects-normal/arm64/AppPlugin_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapacitorApp.build/Debug-iphonesimulator/AppPlugin-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapacitorApp.build/Debug-iphonesimulator/AppPlugin-t.build/Objects-normal/arm64/AppPlugin.SwiftFileList --metadata-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapacitorApp.build/Debug-iphonesimulator/AppPlugin-t.build/AppPlugin.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapacitorApp.build/Debug-iphonesimulator/AppPlugin-t.build/AppPlugin.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapacitorApp.build/Debug-iphonesimulator/AppPlugin-t.build/Objects-normal/arm64/AppPlugin.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-19 14:03:14.183 appintentsmetadataprocessor[6290:28846] Starting appintentsmetadataprocessor export
+2026-12-19 14:03:14.424 appintentsmetadataprocessor[6290:28846] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftDriver App normal arm64 com.apple.xcode.tools.swift.compiler (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-SwiftDriver -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name App -Onone @/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/Users/runner/work/_temp/test/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CapacitorObjCShims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/test/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CapacitorObjC.modulemap -D COCOAPODS -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/_temp/test/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/test/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/test/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/test/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/test/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-generated-files.hmap -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App-0ca3007d900a678c2b4d53418799ee3d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-project-headers.hmap -Xcc -I/Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM/symlinks/capacitor-ios/Sources/CapacitorObjCShims/include -Xcc -I/Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM/symlinks/capacitor-ios/Sources/CapacitorObjC/include -Xcc -I/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -working-directory /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/CapApp-SPM.o normal (in target 'CapApp-SPM' from project 'CapApp-SPM')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -r -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/runner/work/_temp/test/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/CapApp-SPM.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/CapApp-SPM_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/CapApp-SPM_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/CapApp_SPM.swiftmodule -o /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/CapApp-SPM.o
+
+ExtractAppIntentsMetadata (in target 'CapApp-SPM' from project 'CapApp-SPM')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.B816PW/Metal.xctoolchain --module-name CapApp_SPM --sdk-root /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 16.0 --bundle-identifier capapp-spm.CapApp-SPM --output /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/CapApp_SPM.appintents --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/CapApp-SPM.o --dependency-file /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/CapApp-SPM_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/CapApp-SPM.SwiftFileList --metadata-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/CapApp-SPM.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/CapApp-SPM.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/CapApp-SPM.build/Debug-iphonesimulator/CapApp-SPM-t.build/Objects-normal/arm64/CapApp-SPM.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-19 14:03:14.602 appintentsmetadataprocessor[6326:28923] Starting appintentsmetadataprocessor export
+2026-12-19 14:03:14.841 appintentsmetadataprocessor[6326:28923] Extracted no relevant App Intents symbols, skipping writing output
+
+CpResource /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/public /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/public (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/public /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+Ld /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/__preview.dylib normal (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -install_name @rpath/App.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/__preview.dylib
+
+CpResource /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/config.xml /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/config.xml (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/config.xml /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+CpResource /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/capacitor.config.json /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/capacitor.config.json (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/capacitor.config.json /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+CpResource /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/PrivacyInfo.xcprivacy (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/PrivacyInfo.xcprivacy /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+Copy /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Capacitor_Capacitor.bundle /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/Capacitor_Capacitor.bundle (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/Capacitor_Capacitor.bundle /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+CompileStoryboard /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/Base.lproj/LaunchScreen.storyboard (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module App --output-partial-info-plist /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Base.lproj/LaunchScreen-SBPartialInfo.plist --auto-activate-custom-fonts --target-device iphone --minimum-deployment-target 16.0 --output-format human-readable-text /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/Base.lproj/LaunchScreen.storyboard --compilation-directory /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Base.lproj
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_float-2XROTZJ4O76DNFJNBA7H22UQK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_stdbool-2LEN5O4H5UKXRQ3MC4GS4ZLT4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_stddef-98E3K56XYD6E7ED20H1M9O3ZU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/DeveloperToolsSupport-5X00AEK9QGL2DE7BOZGWOH3MY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_AvailabilityInternal-DY8O6JDHD9CPCVVJ99QFAANGG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/ptrauth-WWQ3WN5E0UUJW7U21YTPH7HR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/SwiftShims-2X2M6HCRAS2P1TM2N5ZUHF2EY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_stdarg-MUMOWKIQSWIGIXLR3EFSCJKU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/ptrcheck-2YL3DK6V1GKF1E80QFKPE9AYD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-2Y1CX5OGHV1RP5WJXXUZL5WC3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_DarwinFoundation1-BINA72KSBM18CDPFP71VR3OF3.pcm
+
+LinkStoryboards (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module App --target-device iphone --minimum-deployment-target 16.0 --output-format human-readable-text --link /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Base.lproj/LaunchScreen.storyboardc
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_limits-4JAANVE6RCXZTSCD2MU2KOT1X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_DarwinFoundation2-8JAJVRD2ORL1VE5601CB8IHRB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/sys_types-6DSY8SSX109K97KHX3JIL7GK4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_tgmath-EUP36MYRDY1B2OA5XZNVGK7DZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_stdint-3SF1VVRZ0NF1W1X0M5XCHMLAN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/string_h-248XF45NB0CY85CCETF3PNXKG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_stdatomic-C2EK3AHEAL0HEGB9B2SRKV6U2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_intrinsics-CTPPPH7AX60VCOHFGD0FH3WCJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_DarwinFoundation3-FJZF4JXP1I60T3M4CLF9GXY2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CommonCrypto-9FKVQDFZUW5GL8D8QUKSPG8AT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_Builtin_inttypes-DV75IYZS3JKB0RK3ILC07XP7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Darwin-4GPNNODYC347UMCZHA6CCODAH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/simd-214E31EDBDQVS8RR6DG1AUOOR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/ObjectiveC-AQQ9Q6U1WYUEDCZ96KGLU08R3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/MachO-D9286E2AEFYYQ44XZ4FY0BO00.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/os_object-79NGOTQCFAHNPFMSNXDFWA2MB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Spatial-77WE3W6GWSEH0XRAZP7G5QMFZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/os_workgroup-4DVB3HGTQ5DJ3ZRPUXY4VL54.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Dispatch-41N2FYC16BRKRBQHXTS5Y6GPA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreFoundation-4J9YESSXJ0H2Z84LE5J9PQ11H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/XPC-29RC2983PPD3W9GSX4R2EP1GJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/dnssd-EXIJRX18ZW9OP3QH8GJ0BM8XO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/os-2IP1SIR42IKVYM2OG3LRCCH0Y.pcm
+
+LinkAssetCatalog /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/Assets.xcassets (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-linkAssetCatalog --thinned /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app --plist-output /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/AppIcon60x60@2x.png (in target 'App' from project 'App')
+note: Emplaced /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Assets.car (in target 'App' from project 'App')
+note: Emplaced /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/AppIcon76x76@2x~ipad.png (in target 'App' from project 'App')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Security-5BTANYI5NIVT0CG91H064MUSF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreGraphics-8ZHVGG8J2VW5YRZB3KY32N0SX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreAudioTypes-3D4WYBSI99J0YMBW18JU3AD4D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CFNetwork-BMESRYV5I20KVHSNT04686LHI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreAudio-19C2DY07YCZY6H3WZJ5PMJV9C.pcm
+
+ProcessInfoPlistFile /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Info.plist /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/Info.plist (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-infoPlistUtility /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Base.lproj/LaunchScreen-SBPartialInfo.plist -additionalcontentfile /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Capacitor_Capacitor.bundle -o /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreText-67IJK9ZBLVOM5VWUUM63YKGHB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/ImageIO-AO792FKF0BVU7VBOTEAEM82B8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Foundation-DOX30KYXKJZVDP3IHABYKP16H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/_LocationEssentials-C2WDTYO417OECU0M0CKAE2EX6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/OpenGLES-3WKTVZUBHFGM3WSKSHHK89R3V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-9NJFJRTEUS9QM9KMOZ1BDMUUY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/UserNotifications-7EWVDB954H55ICN9LLF3JAIVL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreLocation-8MO4SRV76AQX18AC4L1NQDOPC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/UIUtilities-CCZ05HT7TT01HCNP24UVSTXFP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/DataDetection-6U3N9P168LFO44J2D6ATPIDSH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/OSLog-7UAPPKRT8OHGNXN4WVQQSHJ5T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/FileProvider-AG4IJW4SZADE4C3PD06B1IYLM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreMotion-D437WETJOBKW3C1DS2DWDSR10.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreData-32DWEW01FNHU5TLGV13YC5PTO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreTransferable-CHTLXS8GMPIFBSG7P97YUOV3K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/IOSurface-BZBS0Y1KVLNL03A38KTFT37MK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Symbols-BDXSG5JLUYPSTUW1MJJ1HN2NO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Accessibility-83SU8EDBFUS5I7KA8SEB52FKR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Network-1GZHI3T15UCM4KWD5IMBAIB8I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/Metal-D6ESVKMK0DWXWYHXT2EHCQXBY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreVideo-AF2WMP8ZPFGPFJPPAXJLY7YG9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreImage-3QOJINA94AQW0ZK797SVALWI8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/QuartzCore-59HOF9U30PP8PPXU47DB0QCTA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/CoreMedia-2RNJ33AKTH0KXG6P8TJOJ7GMO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/SwiftUICore-4Q3KOKW3GFA0LYKBL72RZ411N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/UIKit-AVDR1Q020R2WQYAW0CECL57ZN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/WebKit-CHANKEACMOS63B5YQ9IEMOJ4V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules/SwiftUI-4VWPVSQE0YLREVZVM92N5DBGQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/test/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/CapacitorObjC-AE48OOA6R8FIXM4ZX7NE7LJK3.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ App (in target 'App' from project 'App')
+
+SwiftCompile normal arm64 (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    
+
+SwiftCompile normal arm64 Compiling\ App.swift,\ AppDelegate.swift /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/App.swift /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/AppDelegate.swift (in target 'App' from project 'App')
+
+SwiftCompile normal arm64 /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/App.swift (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-SwiftPerFileCompile App.swift
+
+SwiftCompile normal arm64 /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/AppDelegate.swift (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-SwiftPerFileCompile AppDelegate.swift
+
+SwiftCompile normal arm64 Compiling\ CapacitorView.swift,\ SceneDelegate.swift /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/CapacitorView.swift /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/SceneDelegate.swift (in target 'App' from project 'App')
+
+SwiftCompile normal arm64 /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/CapacitorView.swift (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-SwiftPerFileCompile CapacitorView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/App/SceneDelegate.swift (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-SwiftPerFileCompile SceneDelegate.swift
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'App' from project 'App')
+
+SwiftCompile normal arm64 /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for App (in target 'App' from project 'App')
+
+SwiftDriver\ Compilation\ Requirements App normal arm64 com.apple.xcode.tools.swift.compiler (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name App -Onone @/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/Users/runner/work/_temp/test/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CapacitorObjCShims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/test/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CapacitorObjC.modulemap -D COCOAPODS -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/_temp/test/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/test/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/test/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/test/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/test/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-generated-files.hmap -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App-0ca3007d900a678c2b4d53418799ee3d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-project-headers.hmap -Xcc -I/Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM/symlinks/capacitor-ios/Sources/CapacitorObjCShims/include -Xcc -I/Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM/symlinks/capacitor-ios/Sources/CapacitorObjC/include -Xcc -I/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -working-directory /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift, AppDelegate.swift (in target 'App' from project 'App')
+
+SwiftDriverJobDiscovery normal arm64 Compiling CapacitorView.swift, SceneDelegate.swift (in target 'App' from project 'App')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/App-Swift.h /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -o /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/App-Swift.h
+
+Copy /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftdoc (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftdoc /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.abi.json (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.abi.json /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftsourceinfo (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftsourceinfo /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'App' from project 'App')
+
+SwiftDriver\ Compilation App normal arm64 com.apple.xcode.tools.swift.compiler (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-Swift-Compilation -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name App -Onone @/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/Users/runner/work/_temp/test/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CapacitorObjCShims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/test/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CapacitorObjC.modulemap -D COCOAPODS -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/_temp/test/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/test/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/test/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/test/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/test/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-generated-files.hmap -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App-0ca3007d900a678c2b4d53418799ee3d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-project-headers.hmap -Xcc -I/Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM/symlinks/capacitor-ios/Sources/CapacitorObjCShims/include -Xcc -I/Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App/CapApp-SPM/symlinks/capacitor-ios/Sources/CapacitorObjC/include -Xcc -I/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -working-directory /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib normal (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/_temp/test/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/test/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.LinkFileList -install_name @rpath/App.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-ExecutorLinkFileList-normal-arm64.txt (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    construct-stub-executor-link-file-list /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'App' from project 'App')
+
+Ld /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App normal (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App.app-Simulated.xcent.der /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App
+
+ExtractAppIntentsMetadata (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.B816PW/Metal.xctoolchain --module-name App --sdk-root /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 16.0 --bundle-identifier pl.obiadzpromki.app --output /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App --dependency-file /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList --metadata-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-19 14:03:36.296 appintentsmetadataprocessor[7134:30926] Starting appintentsmetadataprocessor export
+2026-12-19 14:03:36.299 appintentsmetadataprocessor[7134:30926] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib --scan-folder /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Frameworks --scan-folder /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/PlugIns --scan-folder /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/SystemExtensions --scan-folder /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.B816PW/Metal.xctoolchain --toolchain /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Info.plist --temp-dir-path /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/ssu --bundle-id pl.obiadzpromki.app --product-path /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app --extracted-metadata-path /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/test/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/App.DependencyMetadataFileList --source-file /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/Info.plist --archive-ssu-assets
+2026-12-19 14:03:36.453 appintentsnltrainingprocessor[7139:30938] Parsing options for appintentsnltrainingprocessor
+2026-12-19 14:03:36.456 appintentsnltrainingprocessor[7139:30938] Starting AppIntents SSU YAML Generation
+2026-12-19 14:03:36.462 appintentsnltrainingprocessor[7139:30938] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib
+
+CodeSign /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/__preview.dylib (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app/__preview.dylib
+
+CodeSign /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+Validate /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    builtin-validationUtility /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/obiad-z-promki/obiad-z-promki/mobile/ios/App
+    /usr/bin/touch -c /Users/runner/work/_temp/test/Build/Products/Debug-iphonesimulator/App.app
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/test/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/test/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/test/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
