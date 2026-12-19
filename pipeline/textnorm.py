@@ -49,6 +49,22 @@ READY_MEALS = [
 ]
 
 
+# Skład, który zdradza nazwa produktu, a nie ma go składnik z listy: „Makaron 4-jajeczny” to zwykły makaron, ale nie
+# dla kogoś, kto w „Nie jem” zaznaczył jajka. Klucze to grupy „Nie jem” (contains w ingredients.json). Aplikacja pomija
+# takie oferty przy liczeniu (pole contains oferty, app.js offersNow).
+NAME_REVEALS = {
+    "jajka": ["jajeczn*", "z jajk*"],
+    "grzyby": ["grzyb*", "pieczark*", "borowik*", "z kurkami", "trufl*"],
+    "nabial": ["serow*", "z serem", "zoltym serem", "smietan*", "mleczn*", "maslan*", "jogurt*", "twarog*", "mozzarell*"],
+    "orzechy": ["orzech*", "orzeszk*", "migdal*", "pistacj*"],
+    "soja": ["sojow*", "z soja"],
+    "gluten": ["pszenn*", "orkisz*", "zytni*"],
+    "ryby": ["losos*", "tunczyk*", "makrel*", "dorsz*", "sledz*"],
+    "owoce_morza": ["krewet*", "kalmar*", "malz*", "owocami morza", "surimi"],
+    "wieprzowina": ["wieprzow*", "szynk*", "boczk*", "boczek"],
+}
+
+
 # Produkty, które nie są jedzeniem - dla źródeł z gotowymi ofertami (Netto), gdzie nie ocenia tego model.
 NON_FOOD = [
     "mydl*", "szampon*", "odzywk* do wlosow", "zel* pod prysznic", "dezodorant*", "antyperspirant*", "pasta do zebow",

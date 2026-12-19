@@ -3,8 +3,8 @@ import json
 import pathlib
 
 from pipeline.offers import (effective_price, explicit_days, mechanic, parse_package, parse_range, parse_unit_price,
-                             resolve_dates, unit_price)
-from pipeline.textnorm import IngredientMatcher
+                             resolve_dates, revealed, unit_price)
+from pipeline.textnorm import NAME_REVEALS, IngredientMatcher
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ITEMS = json.loads((ROOT / "app/data/ingredients.json").read_text(encoding="utf-8"))["items"]
@@ -61,6 +61,22 @@ def test_dates():
     assert resolve_dates("weekend", *lf) == (D(2026, 12, 12), D(2026, 12, 13))
     assert resolve_dates(None, *lf) == lf
     assert parse_range("od 30.12 do 03.01.2027", D(2026, 12, 29)) == (D(2026, 12, 30), D(2027, 1, 3))
+
+
+def test_revealed():
+    cases = {
+        ("Makaron krajanka 5-jajeczny Tradycyjny Smak", "makaron"): ["jajka"],
+        ("Makaron spaghetti Lubella", "makaron"): [],
+        ("Parówki z serem Krakus", "parowki"): ["nabial"],
+        ("Chleb żytni z orzechami", "chleb"): ["orzechy"],  # gluten ma już sam składnik
+        ("Mięso mielone wieprzowe z łopatki", "mieso_mielone"): [],
+        ("Ser gouda", None): [],  # bez składnika oferta i tak nie wchodzi do liczenia
+    }
+    for (name, iid), want in cases.items():
+        assert revealed(name, ING.get(iid)) == want, name
+    # klucze to grupy „Nie jem” z aplikacji, inaczej filtr by ich nie znalazł
+    groups = json.loads((ROOT / "app/data/ingredients.json").read_text(encoding="utf-8"))["contains"]
+    assert set(NAME_REVEALS) <= set(groups)
 
 
 def test_matcher():
@@ -179,6 +195,17 @@ def test_matcher():
         "Bagietka z masłem i czosnkiem": None,
         "Kefir pieczone jabłko z cynamonem Hej!": None,
         "Tortilla pszenna 6 szt.": "tortilla",
+        # nadzienie musi zgadzać się z przepisem (pierogi ruskie, tortellini z serem): bez mięsa i bez grzybów
+        "Pierogi z kapustą i grzybami Smakmak": None,
+        "Nasze Smaki Pierogi z mięsem i cebulką": None,
+        "Pierogi ruskie Twoje Bistro": "pierogi",
+        "Pierogi Nowy Wiśnicz": "pierogi",
+        "Pierogi (ruskie, z serem, z mięsem, ze szpinakiem i serem lub z jagodami)": "pierogi",
+        "Tortelloni z ricottą i szpinakiem lub z grzybami": "tortellini",
+        "Ravioli z mięsem": None,
+        "SERENADA Ser gouda z kurkami i cebulką w plastrach": None,
+        "Bułka serowo-cebulowa": None,
+        "Bułka z żółtym serem": None,
         # nadzienie, smak i przeznaczenie po przyimku to nie produkt (pomyłki z gazetek z 10.12.2026)
         "Uszka z kapustą i grzybami": None,
         "Wiejskie filety śledziowe z cebulą": "sledz",  # filety w oleju z cebulą; smakowe (żurawina) i w sosach nie

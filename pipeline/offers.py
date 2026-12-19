@@ -5,7 +5,9 @@ import datetime as dt
 import hashlib
 import re
 
-from .textnorm import norm
+from .textnorm import NAME_REVEALS, compile_kw, norm
+
+_REVEALS = {g: [compile_kw(k) for k in kws] for g, kws in NAME_REVEALS.items()}
 
 WEEKDAYS = {
     "poniedzial": 0, "pon": 0, "wtor": 1, "wt": 1, "srod": 2, "sr": 2, "czwart": 3, "czw": 3,
@@ -308,6 +310,13 @@ def ingredient_fields(raw: dict, full: str, price, matcher, ingredients: dict):
     return ing_id, upr, base, pack_qty
 
 
+def revealed(full: str, ing: dict | None) -> list[str]:
+    """Grupy „Nie jem”, które zdradza nazwa oferty, a których nie ma jej składnik (makaron 4-jajeczny → jajka)."""
+    text = norm(full)
+    return [g for g, rxs in _REVEALS.items()
+            if ing and g not in ing.get("contains", []) and any(rx.search(text) for rx in rxs)]
+
+
 def is_promo(discount, mech: dict, upr, base) -> bool:
     """Czy to w ogóle promocja: gazetka Żabki "spożywcza" pokazuje też zwykłe ceny bez rabatu."""
     return bool(discount or mech["factor"] or mech["second_for"] is not None or mech["minus"]
@@ -337,6 +346,7 @@ def build_offer(raw: dict, *, store: str, leaflet, page, matcher, ingredients: d
     elif mech["factor"] and not price:
         discount = round(100 * (1 - mech["factor"]))
     promo = is_promo(discount, mech, upr, base)
+    contains = revealed(full, ingredients.get(ing_id))
     return {
         "id": offer_id(store, full, price, vf),
         "store": store,
@@ -357,6 +367,7 @@ def build_offer(raw: dict, *, store: str, leaflet, page, matcher, ingredients: d
         "promo": promo,
         "day_text": raw.get("day_text"),
         "ingredient": ing_id,
+        **({"contains": contains} if contains else {}),
         "unit_price": round(upr, 6) if upr else None,
         "pack_qty": pack_qty,
         "discount": discount,

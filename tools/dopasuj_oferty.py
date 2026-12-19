@@ -21,7 +21,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline.offers import ingredient_fields, is_promo, mechanic  # noqa: E402
+from pipeline.offers import ingredient_fields, is_promo, mechanic, revealed  # noqa: E402
 from pipeline.textnorm import IngredientMatcher, norm  # noqa: E402
 
 
@@ -40,7 +40,7 @@ def main(argv):
     matcher = IngredientMatcher(items)
     path = ROOT / "app/data/offers.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    changed, other = [], []
+    changed, other, marked = [], [], []
     for o in data["offers"]:
         full = f"{o['name']} {o['brand']}" if o.get("brand") and norm(o["brand"]) not in norm(o["name"]) else o["name"]
         raw = {k: o.get(k) for k in ("price", "price_per", "package", "mechanic")}
@@ -59,6 +59,17 @@ def main(argv):
             o.update(after)
             changed.append((o["store"], o["name"], o.get("package"), o.get("price"), o["valid_from"], o["valid_to"], before, after))
 
+    for o in data["offers"]:  # „Nie jem” z nazwy produktu (NAME_REVEALS): zawsze dla wszystkich ofert
+        full = f"{o['name']} {o['brand']}" if o.get("brand") else o["name"]
+        new = revealed(full, ingredients.get(o.get("ingredient")))
+        if new != o.get("contains", []):
+            marked.append((o["store"], o["name"], o.get("ingredient"), o.pop("contains", []), new))
+            if new:
+                o["contains"] = new
+
+    print(f"Skład z nazwy („Nie jem”): {len(marked)} zmian")
+    for c in marked:
+        print("  +", c)
     print(f"Zmienione oferty ({', '.join(sorted(ids))}): {len(changed)}")
     for c in changed:
         print("  *", c[:6])
@@ -69,11 +80,11 @@ def main(argv):
     print(f"Inne różnice dopasowania (nie zapisuję; zwykle brak tekstu ceny jednostkowej z gazetki): {len(other)}")
     for c in other:
         print("  ~", c)
-    if write and changed:
+    if write and (changed or marked):
         # tak jak pipeline/run.py: write_text na Windows daje CRLF, jak w repozytorium
         path.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
         print("Zapisano", path)
-    elif changed:
+    elif changed or marked:
         print("To był podgląd — dopisz --write, żeby zapisać")
     return 0
 

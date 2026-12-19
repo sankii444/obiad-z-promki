@@ -298,9 +298,9 @@
 "days": null,
 "promo": true,
 "day_text": null,
-"ingredient": "bulki",
-"unit_price": 1.59,
-"pack_qty": 1,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": 20,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/bulka-serowo-cebulowa-16120000.html",
@@ -3133,9 +3133,9 @@
 "days": null,
 "promo": true,
 "day_text": null,
-"ingredient": "bulki",
-"unit_price": 1.35,
-"pack_qty": 1,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": 11,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 14.12",
 "url": "https://www.biedronka.pl/pl/press,id,j42pj40y2,title,codziennie-niskie-ceny-p-oferta-od-14-12",
@@ -4705,7 +4705,10 @@
 "discount": 30,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 14.12",
 "url": "https://www.biedronka.pl/pl/press,id,j42pj40y2,title,codziennie-niskie-ceny-p-oferta-od-14-12",
-"page": 63
+"page": 63,
+"contains": [
+"jajka"
+]
 },
 {
 "id": "biedronka-8cdf51f2c3",
@@ -5110,7 +5113,10 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 16.12",
 "url": "https://www.biedronka.pl/pl/press,id,j44hj87xs,title,codziennie-niskie-ceny-p-oferta-od-16-12",
-"page": 36
+"page": 36,
+"contains": [
+"grzyby"
+]
 },
 {
 "id": "biedronka-c3c48034ff",
@@ -5642,11 +5648,11 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-19",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": "ŚRODA – SOBOTA 16.12-19.12",
-"ingredient": "pierogi",
-"unit_price": 0.01299,
-"pack_qty": 1000.0,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 16.12",
 "url": "https://www.biedronka.pl/pl/press,id,j44hj87xs,title,codziennie-niskie-ceny-p-oferta-od-16-12",
@@ -14716,9 +14722,9 @@
 "days": null,
 "promo": true,
 "day_text": null,
-"ingredient": "pierogi",
-"unit_price": 0.00999,
-"pack_qty": 1000.0,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": 23,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_71_05e08bbc_5mJsn4Y.webp",
@@ -14741,11 +14747,11 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
-"ingredient": "pierogi",
-"unit_price": 0.00999,
-"pack_qty": 1000.0,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_71_05e08bbc_5mJsn4Y.webp",
@@ -24382,9 +24388,9 @@
 "days": null,
 "promo": false,
 "day_text": "Od czw., 17.12",
-"ingredient": "pierogi",
-"unit_price": 0.022475,
-"pack_qty": 400.0,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": null,
 "leaflet": "Gazetka Lidl od 17.12",
 "url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/104",
@@ -24706,9 +24712,9 @@
 "days": null,
 "promo": true,
 "day_text": "Od czw., 17.12 do ndz., 20.12",
-"ingredient": "ser_zolty",
-"unit_price": 0.036963,
-"pack_qty": 135.0,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": 17,
 "leaflet": "Gazetka Lidl od 17.12",
 "url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/78",
@@ -26972,11 +26978,11 @@
 "valid_from": "2026-12-17",
 "valid_to": "2026-12-20",
 "days": null,
-"promo": false,
+"promo": true,
 "day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
+"ingredient": "pierogi",
+"unit_price": 0.014975,
+"pack_qty": 400.0,
 "discount": null,
 "leaflet": "Gazetka Lidl od 17.12",
 "url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/32",
@@ -29653,7 +29659,10 @@
 "discount": null,
 "leaflet": "Netto: Katalog Xmass 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=FJ5WrG6B&page=9",
-"page": 9
+"page": 9,
+"contains": [
+"jajka"
+]
 },
 {
 "id": "netto-d63ab5b0c7",
@@ -29680,7 +29689,10 @@
 "discount": null,
 "leaflet": "Netto: Gazetka T51A 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=K47SC76U&page=24",
-"page": 24
+"page": 24,
+"contains": [
+"jajka"
+]
 },
 {
 "id": "netto-2ff4eb0d71",
@@ -29707,7 +29719,10 @@
 "discount": 33,
 "leaflet": "Netto: Gazetka T51B Food 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=9ouZUqdq&page=18",
-"page": 18
+"page": 18,
+"contains": [
+"jajka"
+]
 },
 {
 "id": "netto-c16312db76",
@@ -29761,7 +29776,10 @@
 "discount": null,
 "leaflet": "Netto: Katalog Xmass 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=FJ5WrG6B&page=9",
-"page": 9
+"page": 9,
+"contains": [
+"jajka"
+]
 },
 {
 "id": "netto-1a2a985c7a",
@@ -30698,11 +30716,11 @@
 "valid_from": "2026-12-13",
 "valid_to": "2026-12-20",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": "od 13.12 do 20.12",
-"ingredient": "pierogi",
-"unit_price": 0.010653,
-"pack_qty": 750.0,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": null,
 "leaflet": "Netto: Gazetka T51A 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=K47SC76U&page=21",
@@ -30727,9 +30745,9 @@
 "days": null,
 "promo": true,
 "day_text": "od 20.12 do 20.12",
-"ingredient": "pierogi",
-"unit_price": 0.014975,
-"pack_qty": 400.0,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
 "discount": 26,
 "leaflet": "Netto: oferta na niedziele 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=uvq7yTdm&page=4",
