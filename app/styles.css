@@ -310,6 +310,9 @@ main { padding: 0 14px; }
 .storedot i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .storedot .i { width: 15px; height: 15px; }
 .link { color: var(--link); text-decoration: none; font-weight: 600; }
+/* pole dotyku większe niż napis (19 px to za mało pod palec), układ bez zmian */
+:is(.deal, .ing .promo) .link, .more-ing summary { position: relative; }
+:is(.deal, .ing .promo) .link::after, .more-ing summary::after { content: ""; position: absolute; inset: -6px -5px; }
 .linkbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font-size: inherit; }
 .linkbtn .i { width: 14px; height: 14px; }
 
