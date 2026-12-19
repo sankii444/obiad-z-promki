@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write # wyniki i zrzuty trafiają na gałąź testy/<system>-<numer>
 
-concurrency: # nowsza wersja zastępuje cały trwający przebieg
+concurrency: # nowsza wersja zastępuje cały trwający przebieg (stąd niżej „!cancelled()”, a nie „always()”)
   group: aplikacje-test
   cancel-in-progress: true
 
@@ -101,7 +101,7 @@ jobs:
           adb logcat -d > "$RUNNER_TEMP/log.txt"; grep -E "Capacitor|chromium|AndroidRuntime|FATAL" "$RUNNER_TEMP/log.txt" | tail -300 > "$WYNIKI/aplikacja.log" || true
           exit $KOD
       - name: Wydanie w emulatorze
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           adb shell cmd connectivity airplane-mode disable || true
           adb uninstall pl.obiadzpromki.app || true
@@ -117,7 +117,7 @@ jobs:
           { adb logcat -d | grep -E "FATAL|AndroidRuntime: |Process pl.obiad.* has died" || true; } | tee "$WYNIKI/wydanie-bledy.log"
           [ ! -s "$WYNIKI/wydanie-bledy.log" ] && adb shell pidof pl.obiadzpromki.app
       - name: Wyniki na gałąź
-        if: always()
+        if: ${{ !cancelled() }}
         working-directory: .
         run: bash mobile/testy/wyslij_wyniki.sh "$WYNIKI" android
         env:
@@ -165,7 +165,7 @@ jobs:
           xcrun simctl spawn booted log show --last 12m --style compact --predicate 'process == "App" AND (messageType == error OR messageType == fault OR sender == "App")' 2>/dev/null | grep -v "compose failure" | tail -300 | cut -c1-500 > "$WYNIKI/aplikacja.log" || true
           exit $KOD
       - name: Wydanie na telefon (bez podpisu)
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           node skrypty/zbuduj_www.mjs && npx cap sync ios
           set -o pipefail
@@ -175,7 +175,7 @@ jobs:
           (plutil -p "$RUNNER_TEMP/App.xcarchive/Info.plist"; du -sh "$APP"; ls "$APP"; plutil -p "$APP/Info.plist"; [ -f "$APP/PrivacyInfo.xcprivacy" ] && echo "plik prywatności jest") > "$WYNIKI/pliki.txt"
           cat "$WYNIKI/pliki.txt"
       - name: Wyniki na gałąź
-        if: always()
+        if: ${{ !cancelled() }}
         working-directory: .
         run: bash mobile/testy/wyslij_wyniki.sh "$WYNIKI" ios
         env:
