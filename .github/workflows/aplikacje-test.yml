@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write # wyniki i zrzuty trafiają na gałąź testy/<system>-<numer>
 
+concurrency: # nowsza wersja zastępuje cały trwający przebieg
+  group: aplikacje-test
+  cancel-in-progress: true
+
 defaults:
   run:
     shell: bash
@@ -19,7 +23,6 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    concurrency: { group: aplikacje-android, cancel-in-progress: true }
     env:
       WYNIKI: ${{ github.workspace }}/mobile/wyniki
     steps:
@@ -123,7 +126,6 @@ jobs:
   ios:
     runs-on: xcode-27
     timeout-minutes: 45
-    concurrency: { group: aplikacje-ios, cancel-in-progress: true }
     env:
       WYNIKI: ${{ github.workspace }}/mobile/wyniki
       TELEFON: iPhone 18 Pro Max
