@@ -2,7 +2,7 @@
 :root {
   --api: 13; /* wersja plików, jak w app.js, engine.js, planner.js, platform.js i <body data-v> */
   /* Bazylia: zieleń bazylii, krem, żółtko */
-  --bg: #f3f0e8; --surface: #ffffff; --surface-2: #ece8de; --ink: #16211b; --muted: #5f6b64; --line: #e2ddd1;
+  --bg: #f3f0e8; --surface: #ffffff; --surface-2: #ece8de; --ink: #16211b; --muted: #5d6962; --line: #e2ddd1;
   --brand: #1e5a44; --brand-ink: #ffffff; --brand-soft: #dceae1; --link: #1e6b4e;
   --accent: #f5c542; --accent-ink: #1e2416;
   --hero-bg: #1e5a44; --hero-ink: #ffffff; --hero-muted: rgba(255, 255, 255, 0.74); --hero-kicker: #f5c542;
@@ -21,7 +21,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0e1411; --surface: #17201b; --surface-2: #212c26; --ink: #edf3ef; --muted: #9aa9a0; --line: #26322b;
-    --brand: #3f9a72; --brand-ink: #ffffff; --brand-soft: #1b3127; --link: #7fd1a9;
+    --brand: #2f7d5b; --brand-ink: #ffffff; --brand-soft: #1b3127; --link: #7fd1a9; /* biały tekst na --brand: kontrast co najmniej 4,5 */
     --accent: #f5c542; --accent-ink: #1e2416;
     --hero-bg: #1c4a39; --hero-ink: #ffffff; --hero-muted: rgba(255, 255, 255, 0.72); --hero-kicker: #f5c542;
     --save: #5dcb92; --save-soft: #163527; --warn: #f1b45a; --warn-soft: #3a2a12; --danger: #ff8a80; --danger-soft: #3d1715;
@@ -88,7 +88,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 .day small { display: block; font-size: 11.5px; color: var(--muted); }
 .day .n { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 650; color: var(--link); }
 .day.on { background: var(--brand); color: var(--brand-ink); }
-.day.on small, .day.on .n { color: inherit; opacity: 0.82; }
+.day.on small, .day.on .n { color: inherit; opacity: 0.95; }
 
 /* ---------- ustawienia planu i filtry
    minmax(0, 1fr) i zawijanie: przy dużej czcionce systemu (Android powiększa nią każdy tekst) przełączniki łamią się
@@ -107,6 +107,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 .chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .chip.on { background: var(--brand); color: var(--brand-ink); }
 .chip small { opacity: 0.7; }
+.chip.on small { opacity: 0.95; }
 .chip.nodata small { opacity: 0.4; }
 .seg { display: flex; flex-wrap: wrap; background: var(--surface-2); border-radius: 13px; padding: 3px; }
 .seg button { flex: 1; border: 0; background: none; padding: 7px 6px; border-radius: 10px; font-size: 14px; white-space: nowrap; color: var(--muted); }
@@ -280,7 +281,7 @@ main { padding: 0 14px; }
 }
 .search:focus-within { outline: 2px solid var(--link); outline-offset: 1px; }
 .search input { flex: 1; min-width: 0; padding: 12px 0; border: 0; background: none; font: inherit; color: var(--ink); outline: none; }
-.search input::placeholder { color: var(--muted); opacity: 0.85; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
 .deals-tools .search { flex: 1 1 110px; min-width: 0; }
 .mini-check { font-size: 13px; color: var(--muted); white-space: nowrap; display: flex; gap: 6px; align-items: center; }
 .mini-check input { accent-color: var(--brand); }
