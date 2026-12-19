@@ -30,7 +30,7 @@ const future = { // strona ma już nowszy format przepisów i składnik, któreg
 
 /** Udawana część natywna (Android): ustawienia aplikacji, powolna zgoda na powiadomienia i lista zaplanowanych. */
 function fakePhone({ settings = {}, page = {} }) {
-  const store = { ...settings }, pending = new Map();
+  const store = { ...settings }, pending = new Map(), opened = [], outside = [];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const methods = {
     Preferences: ["get", "set"], App: ["getInfo", "getLaunchUrl", "minimizeApp"], Haptics: ["impact"], Share: ["share"], Browser: ["open"],
@@ -38,6 +38,7 @@ function fakePhone({ settings = {}, page = {} }) {
   };
   for (const [k, v] of Object.entries(page)) localStorage.setItem(k, v);
   window.androidBridge = {};
+  window.open = (url) => { outside.push(url); return null; };
   window.Capacitor = {
     PluginHeaders: Object.entries(methods).map(([name, list]) => ({ name, methods: [
       ...list.map((m) => ({ name: m, rtype: "promise" })), { name: "addListener", rtype: "callback" }, { name: "removeListener", rtype: "callback" }] })),
@@ -50,10 +51,14 @@ function fakePhone({ settings = {}, page = {} }) {
       if (method === "getPending") return { notifications: [...pending.values()] };
       if (method === "cancel") o.notifications.forEach((n) => pending.delete(n.id));
       if (method === "schedule") o.notifications.forEach((n) => pending.set(n.id, n));
+      if (plugin === "Browser") {
+        opened.push(performance.now());
+        if (opened.length > 1 && opened.at(-1) - opened.at(-2) < 900) throw new Error("Unable to display URL"); // tak robi iPhone
+      }
       return method === "getInfo" ? { name: "Obiad z Promki", build: "1", version: "1.0.0" } : {};
     },
   };
-  window.phone = { store, pending };
+  window.phone = { store, pending, opened, outside };
 }
 
 /** Czcionka telefonu 130%: Android mnoży nią każdy tekst na stronie. Czy widoki mieszczą się w ekranie, a paski w sobie. */
@@ -190,6 +195,16 @@ try {
       return need([done.on === 3, `włączone ${done.on} z 3`], [cfg.zakupy && cfg.rano && cfg.koniec, `zapisane: ${done.cfg}`],
         [done.ids.includes(300) && done.ids.filter((x) => x >= 200 && x < 300).length >= 2, `zaplanowane: ${done.ids}`]);
     }),
+    run("link dotknięty dwa razy otwiera jedno okno nad aplikacją", { phone: {}, act: `(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      document.querySelector("[data-tab=info]").click(); await wait(200);
+      const a = document.querySelector('#info a[href$="prywatnosc.html"]');
+      a.click(); await wait(150); a.click(); await wait(1200);
+      const once = phone.opened.length;
+      a.click(); await wait(200);
+      return { once, again: phone.opened.length, outside: phone.outside };
+    })()` }, ({ done }) => need([done.once === 1, `otwarte okna: ${done.once}`], [done.again === 2, "po chwili link już nie działa"],
+      [!done.outside.length, `w osobnej przeglądarce: ${done.outside}`])),
     // aplikacja zamknięta tuż po zmianie: strona ma stary zapis, ustawienia telefonu nowy
     run("nowszy zapis w ustawieniach telefonu wygrywa", {
       phone: { settings: { "ozp-prefs-v1": JSON.stringify({ days: 5, servings: 4 }) }, page: { "ozp-prefs-v1": JSON.stringify({ days: 1, servings: 1 }) } },

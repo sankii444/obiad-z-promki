@@ -242,11 +242,15 @@ export function start(app) {
   Notifications.addListener("localNotificationActionPerformed", ({ notification }) => app.open(notification?.extra?.open || "plan"));
   // przypomnienia włączone, np. przywrócone na nowym telefonie: tam zgodę trzeba wyrazić jeszcze raz
   if (cfg.zakupy || cfg.rano || cfg.koniec) allowed().then((ok) => { if (ok && last) planChanged(last.plan, last.checked); }).catch(quiet);
-  // gazetki i strony pomocy otwieramy w oknie nad aplikacją (z przyciskiem zamknięcia), nie w osobnej przeglądarce
+  // gazetki i strony pomocy otwieramy w oknie nad aplikacją (z przyciskiem zamknięcia), nie w osobnej przeglądarce;
+  // drugie dotknięcie z rozpędu pomijamy: iPhone je odrzuca i wtedy otworzyłaby się właśnie osobna
+  let opened = -1000;
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.('a[target="_blank"]');
     if (!a) return;
     e.preventDefault();
+    if (e.timeStamp - opened < 1000) return;
+    opened = e.timeStamp;
     Browser.open({ url: a.href }).catch(() => window.open(a.href, "_blank"));
   }, true);
 }

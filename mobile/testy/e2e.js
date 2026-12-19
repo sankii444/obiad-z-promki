@@ -174,15 +174,22 @@ async function online() {
   });
   await check("polityka prywatności w oknie nad aplikacją", async () => {
     const page = await watch("Browser", "browserPageLoaded"), app = await watch("App", "pause", "resume");
+    const start = Date.now(), times = [], mark = (what) => times.push(`${what} ${((Date.now() - start) / 1000).toFixed(1)} s`);
     $('#info a[href$="prywatnosc.html"]').click();
     if (android) await until("okno nad aplikacją", () => app.includes("pause"), 20000);
     const loaded = await until("wczytana strona", () => page.length, android ? 20000 : 60000).catch((e) => { if (!android) throw e; });
+    mark(loaded ? "strona wczytana" : "okno otwarte, strona do obejrzenia na zrzucie");
     await sleep(2000);
     await snap("14-prywatnosc");
-    if (android) { await act("wstecz"); await until("powrót do aplikacji", () => app.includes("resume"), 10000); }
+    mark("zrzut");
+    const back = () => app.includes("resume");
+    // pierwsze „Wstecz” zamyka czasem tylko jednorazową podpowiedź Chrome'a
+    for (let i = 0; android && i < 3 && !back(); i++) { await act("wstecz"); await until("", back, 6000).catch(() => {}); }
+    if (android) must(back(), "„Wstecz” nie wraca do aplikacji");
     else await registerPlugin("Browser").close();
+    mark("powrót");
     must(!$("#view-info").hidden, "po powrocie inna zakładka");
-    return loaded ? "strona wczytana" : "okno otwarte, strona do obejrzenia na zrzucie";
+    return times.join(", "); // symulator iPhone'a pierwsze okno Safari otwiera nawet kilka minut
   });
   await check("przypomnienia", async () => {
     await tab("plan");
