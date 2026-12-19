@@ -32,6 +32,18 @@ Powód: aplikacja pobiera pliki z GitHub Pages, ale nie wysyła ustawień, planu
 
 **DSA: czy jesteś przedsiębiorcą (trader)?** Oceniasz to samodzielnie. Apple podaje, że hobbysta, który nie zamierza zarabiać na aplikacji, może nie być przedsiębiorcą; znaczenie mają przychody, reklama produktów, VAT i działalność gospodarcza. Przedsiębiorcy Apple pokazuje w sklepie adres, telefon i e-mail. [Kryteria](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements).
 
+**App Accessibility** (ułatwienia dostępu): dobrowolne, a [opublikować to można dopiero przy wydanej aplikacji](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/manage-accessibility-nutrition-labels) (menu aplikacji → *App Accessibility*). Zaznacza się tylko to, z czym [da się zrobić wszystko, co w aplikacji najważniejsze](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels).
+
+| Funkcja | Odpowiedź | Dlaczego |
+|---|---|---|
+| Dark Interface | tak | ciemny motyw włącza się razem z telefonem |
+| Sufficient Contrast | tak | [wymóg](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/sufficient-contrast-evaluation-criteria) 4,5 spełnia każdy zwykły tekst we wszystkich widokach i obu motywach (duże napisy i ikony co najmniej 3) |
+| Reduced Motion | tak | animacje znikają, gdy telefon ma ograniczony ruch |
+| Larger Text | dopiero po próbie na iPhonie | tekst rośnie z czcionką telefonu do 200%, czyli tyle, ile [wymaga Apple](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/larger-text-evaluation-criteria), ale w symulatorze sprawdzone jest 135% |
+| VoiceOver, Voice Control | dopiero po próbie na iPhonie | przyciski mają opisy, nikt nie przeszedł jednak całej aplikacji z czytnikiem |
+| Differentiate Without Color Alone | nie | zaznaczone posiłki, sprzęt i sklepy odróżnia tylko kolor tła |
+| Captions, Audio Descriptions | nie dotyczy | nie ma filmów ani dźwięku |
+
 ## Google Play Console
 
 Przy tworzeniu: język polski (pl-PL), typ *Aplikacja*, *Bezpłatna* (bezpłatnej nie da się potem zmienić na płatną).

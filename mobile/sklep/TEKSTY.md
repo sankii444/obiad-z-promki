@@ -79,7 +79,7 @@ HOW TO TEST (no account needed)
 6. Touch and hold the app icon for quick actions. Turn on Airplane Mode: the app keeps working.
 
 NATIVE FEATURES
-Local notifications, Home Screen quick actions, share sheet, haptics, offline use, Dark Mode.
+Local notifications, Home Screen quick actions, share sheet, haptics, offline use, Dark Mode, Dynamic Type (text follows the system text size).
 
 DATA AND THIRD PARTIES
 No account, no purchases, no ads, no analytics, no tracking, no data collection. Promotions are facts (product, price, dates) read from public leaflets of Polish grocery chains; we do not show leaflet pages or product photos. Each promotion links to the chain's own leaflet, which opens in Safari View. Chain names are used only to say where a promotion is valid. The app is independent and not affiliated with any chain.
