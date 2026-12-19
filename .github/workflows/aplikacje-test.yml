@@ -10,10 +10,6 @@ on:
 permissions:
   contents: write # wyniki i zrzuty trafiają na gałąź testy/<system>-<numer>
 
-concurrency:
-  group: aplikacje-test
-  cancel-in-progress: true
-
 defaults:
   run:
     shell: bash
@@ -22,7 +18,8 @@ defaults:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
+    concurrency: { group: aplikacje-android, cancel-in-progress: true }
     env:
       WYNIKI: ${{ github.workspace }}/mobile/wyniki
     steps:
@@ -47,22 +44,40 @@ jobs:
            emulator -list-avds >> "$WYNIKI/avd.log" 2>&1
            nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$WYNIKI/emulator.log" 2>&1) &
           disown -a
+      # biblioteki z poprzedniego przebiegu: pobieranie wszystkich za każdym razem kończyło się odmową Maven Central (429)
+      - name: Biblioteki z pamięci podręcznej
+        id: biblioteki
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('mobile/package-lock.json', 'mobile/android/**/*.gradle', 'mobile/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - run: npm ci --no-fund --no-audit
       - name: Wersja testowa
         run: |
           node skrypty/zbuduj_www.mjs --test && npx cap sync android
-          cd android && bash ./gradlew --no-daemon assembleDebug 2>&1 | tee "$WYNIKI/gradle-debug.log" | tail -30
-          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/test.apk"
+          bash skrypty/gradle.sh assembleDebug 2>&1 | tee "$WYNIKI/gradle-debug.log" | tail -30
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/test.apk"
       - name: Wydanie (AAB i APK z jednorazowym kluczem)
         run: |
           node skrypty/zbuduj_www.mjs && npx cap sync android
           node skrypty/klucz_android.mjs --folder "$RUNNER_TEMP/klucz" > /dev/null # ten sam skrypt, którym powstaje prawdziwy klucz
           export OZP_KEYSTORE="$RUNNER_TEMP/klucz/obiad-wysylka.p12" OZP_BUILD=$GITHUB_RUN_NUMBER
           OZP_KEYSTORE_PASSWORD=$(cat "$RUNNER_TEMP/klucz/ANDROID_HASLO.txt"); export OZP_KEYSTORE_PASSWORD
-          cd android && bash ./gradlew --no-daemon bundleRelease assembleRelease 2>&1 | tee "$WYNIKI/gradle-wydanie.log" | tail -30
-          ls -l app/build/outputs/bundle/release app/build/outputs/apk/release | tee "$WYNIKI/pliki.txt"
+          bash skrypty/gradle.sh bundleRelease assembleRelease 2>&1 | tee "$WYNIKI/gradle-wydanie.log" | tail -30
+          cd android; ls -l app/build/outputs/bundle/release app/build/outputs/apk/release | tee "$WYNIKI/pliki.txt"
           "$ANDROID_HOME"/build-tools/37.0.0/aapt2 dump badging app/build/outputs/apk/release/app-release.apk > "$WYNIKI/manifest.txt"
           grep -E "package|sdkVersion|uses-permission|launchable" "$WYNIKI/manifest.txt"
+      - name: Biblioteki do pamięci podręcznej
+        if: steps.biblioteki.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: ${{ steps.biblioteki.outputs.cache-primary-key }}
       - name: Test w emulatorze
         run: |
           timeout 300 adb wait-for-device
@@ -102,6 +117,7 @@ jobs:
   ios:
     runs-on: xcode-27
     timeout-minutes: 45
+    concurrency: { group: aplikacje-ios, cancel-in-progress: false } # długi test: kolejny czeka, aż ten się skończy
     env:
       WYNIKI: ${{ github.workspace }}/mobile/wyniki
       TELEFON: iPhone 18 Pro Max

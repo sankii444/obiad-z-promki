@@ -45,7 +45,7 @@ jobs:
           OZP_BUILD: ${{ github.run_number }}
         run: |
           node skrypty/zbuduj_www.mjs && npx cap sync android
-          (cd android && bash ./gradlew --no-daemon bundleRelease)
+          bash skrypty/gradle.sh bundleRelease
           mkdir -p "$RUNNER_TEMP/wydanie"
           W=$(node -p "require('./package.json').version")
           cp android/app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/wydanie/obiad-z-promki-$W-$OZP_BUILD.aab"
