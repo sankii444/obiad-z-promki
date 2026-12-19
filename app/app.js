@@ -513,8 +513,8 @@ function offerConditions(o) {
     return [{ t: "bez promocji" }, { t: `${E.fmtPLN(o.single.price)}${per} dopiero przy ${o.single.min_qty} szt.` }];
   }
   const c = [];
-  // "-33%" czy "-15 zł" to już widać w cenie i znaczku rabatu; pokazujemy tylko warunki typu "1+1", "przy zakupie 2"
-  const plain = /^[\s−–-]*\d+(?:[.,]\d+)?\s*(?:%|zł)\s*$/i.test(o.mechanic || "");
+  // „-33%” czy „42% taniej” powtarza znaczek rabatu, więc pokazujemy to tylko tam, gdzie znaczka nie ma (nieznana cena regularna)
+  const plain = o.discount && /^[\s−–-]*\d+(?:[.,]\d+)?\s*(?:%|zł)(?:\s+taniej)?\s*$/i.test(o.mechanic || "");
   const mech = o.mechanic && o.price != null && !plain ? o.mechanic : "";
   if (mech) c.push({ t: esc(mech) });
   // bez drugiego „przy zakupie 3 szt.”, gdy gazetka podała dokładnie ten warunek jako mechanikę
@@ -774,7 +774,7 @@ function recipeShoppingText(it) {
     let line = `• ${l.ing.name} — ${E.fmtQty(l.qty, l.ing.unit)}`;
     if (x.packs && x.pack) {
       if (x.piece) line += ` (kup ${x.packs} szt.)`;
-      else if (!(l.ing.unit === "szt" && x.pack === 1)) line += ` (kup ${x.packs} × ${E.fmtQty(x.pack, l.ing.unit)})`;
+      else if (!(l.ing.unit === "szt" && x.pack === 1)) line += ` (kup ${x.packs} × ${packSize(x.pack, l.ing.unit, o)})`;
       else if (x.packs > Math.ceil(l.qty - 0.05)) line += ` (kup ${x.packs} szt.)`;
     }
     if (o) line += `\n   ↳ ${o.single ? "" : "promocja: "}${offerLine(o)}`;
@@ -821,11 +821,15 @@ async function shareRecipe(id) {
 }
 
 // ------------------------------------------------------------------ lista zakupów planu
+/** Wielkość opakowania. Sztuki policzone z wagi wychodzą ułamkowe (500 g cytryn to 4,2 szt.), więc wtedy to, co na etykiecie. */
+const packSize = (pack, unit, offer) => (unit === "szt" && pack % 1 && offer?.package) || E.fmtQty(pack, unit);
+
 function buyAmount(l) {
   const u = l.ing.unit;
   if (l.packs && l.pack) {
     if (l.piece || (u === "szt" && l.pack === 1)) return `${l.packs} szt.`;
-    return l.packs > 1 ? `${l.packs} × ${E.fmtQty(l.pack, u)}` : E.fmtQty(l.pack, u);
+    const size = packSize(l.pack, u, l.deal?.offer);
+    return l.packs > 1 ? `${l.packs} × ${size}` : size;
   }
   return E.fmtQty(l.buyQty, u);
 }
@@ -865,7 +869,7 @@ function droppedStores(p) {
   return selectedStores().filter((s) => !p.allowedStores.includes(s) && state.data.offers.some((o) => o.store === s && E.notEnded(o, today)));
 }
 
-const leftText = (xs) => xs.map((x) => `${shortName(x.ing).toLowerCase()} ${E.fmtQty(x.qty, x.ing.unit)}`).join(", ");
+const leftText = (xs) => xs.map((x) => `${shortName(x.ing).toLowerCase()} ${E.fmtQty(x.ing.unit === "szt" ? Math.max(0.5, Math.round(x.qty * 2) / 2) : x.qty, x.ing.unit)}`).join(", ");
 
 function listCount() {
   const p = state.plan;
