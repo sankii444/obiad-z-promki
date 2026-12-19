@@ -100,6 +100,8 @@ async function online() {
   await check("kopiowanie listy", async () => {
     $("#copyList").click();
     await until("komunikat", () => !$("#toast").hidden, 3000);
+    const box = $("#toast").getBoundingClientRect();
+    must(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === $("#toast"), "komunikat jest zasłonięty");
     return $("#toast").textContent;
   });
   await check("„Wstecz” zamyka listę", async () => {

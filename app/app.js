@@ -220,8 +220,11 @@ function toggleFav(id) {
   else if (state.tab === "plan") renderPlan();
   toast(on ? "Dodano do ulubionych — częściej trafi do planu" : "Usunięto z ulubionych");
 }
+/** Otwarta lista przykrywa całą stronę, więc komunikat i pole do kopiowania muszą trafić do niej, a nie pod spód. */
+const onTop = () => ($("#sheet").open ? $("#sheet") : document.body);
 function toast(msg) {
   const t = $("#toast");
+  onTop().append(t);
   t.textContent = msg;
   t.hidden = false;
   clearTimeout(toast.t);
@@ -804,7 +807,7 @@ async function copyText(txt, msg = "Skopiowano listę zakupów") {
   } catch {
     const ta = document.createElement("textarea");
     ta.value = txt;
-    document.body.append(ta);
+    onTop().append(ta);
     ta.select();
     document.execCommand("copy");
     ta.remove();
@@ -1142,16 +1145,20 @@ function resetFilters() {
   toast("Przywrócono domyślne ustawienia");
 }
 
+/** Panel ustawień jest na górze strony. Czy widać choć jego kawałek pod nagłówkiem? */
+const filtersSeen = () => !$("#filters").hidden && $("#filters").getBoundingClientRect().bottom > $(".top").getBoundingClientRect().bottom;
+
 function openFilters() {
-  const f = $("#filters");
-  f.hidden = false;
+  $("#filters").hidden = false;
   $("#filtersBtn").setAttribute("aria-expanded", "true");
-  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  window.scrollTo({ top: 0 });
 }
 
 function closeFilters() {
+  const seen = filtersSeen();
   $("#filters").hidden = true;
   $("#filtersBtn").setAttribute("aria-expanded", "false");
+  if (seen) window.scrollTo({ top: 0 }); // plan od początku, a nie od środka
 }
 
 function renderSubtitle() {
@@ -1251,11 +1258,8 @@ function bind() {
     state.date = b.dataset.date;
     renderAll();
   });
-  $("#filtersBtn").addEventListener("click", () => {
-    const f = $("#filters");
-    f.hidden = !f.hidden;
-    $("#filtersBtn").setAttribute("aria-expanded", String(!f.hidden));
-  });
+  // otwarty panel, którego nie widać (strona przewinięta niżej), przycisk pokazuje, zamiast po cichu zamknąć
+  $("#filtersBtn").addEventListener("click", () => (filtersSeen() ? closeFilters() : openFilters()));
   $("#storeChips").addEventListener("click", (e) => {
     const b = e.target.closest("[data-store]");
     if (!b) return;

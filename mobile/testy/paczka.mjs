@@ -159,6 +159,24 @@ try {
       need([first.promo > 0, "plan bez promocji"], [fresh, "oferty nie weszły"], [deals > 0, "puste Promocje"])),
     run("czcionka telefonu 130%, ekran 360 px", { width: 360, act: `(${bigText})(360)` }, ({ done }) =>
       need([!done.wide.length, `szersze niż ekran: ${done.wide.join(", ")}`], [done.gaps.every((g) => Math.abs(g) < 4), `odstępy pasków: ${done.gaps}`])),
+    // panel ustawień jest na górze strony: przycisk z nagłówka ma go pokazać także z połowy planu, a „Gotowe” wrócić na początek
+    run("przycisk ustawień z połowy planu", { act: `(async () => {
+      const wait = () => new Promise((r) => setTimeout(r, 120)), tap = (s) => document.querySelector(s).click(), out = [];
+      const note = () => out.push(Math.round(scrollY) + (document.querySelector("#filters").hidden ? " zamknięty" : " otwarty"));
+      for (const [y, button] of [[600, "#filtersBtn"], [2000, "#filtersBtn"], [900, "#filtersDone"]]) { scrollTo(0, y); await wait(); tap(button); await wait(); note(); }
+      tap("#filtersBtn"); await wait(); tap("#filtersBtn"); await wait(); note();
+      return out.join(", ");
+    })()` }, ({ done }) => need([done === "0 otwarty, 0 otwarty, 0 zamknięty, 0 zamknięty", done])),
+    // okno listy przykrywa całą stronę: komunikat musi być w nim, nie pod spodem
+    run("potwierdzenie kopiowania widać nad listą", { act: `(async () => {
+      document.querySelector("#openList").click(); await new Promise((r) => setTimeout(r, 200));
+      [...document.querySelectorAll("#sheet button")].find((b) => /Kopiuj/.test(b.innerText)).click(); await new Promise((r) => setTimeout(r, 300));
+      const t = document.querySelector("#toast"), r = t.getBoundingClientRect();
+      const seen = !t.hidden && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === t, text = t.textContent;
+      history.back(); await new Promise((r) => setTimeout(r, 200));
+      document.querySelector("#resetFiltersPanel").click();
+      return { seen, text, later: document.querySelector("#toast").checkVisibility() };
+    })()` }, ({ done }) => need([done.seen, "komunikat jest zasłonięty"], [/Skopiowano/.test(done.text), done.text], [done.later, "po zamknięciu listy brak komunikatów"])),
     // zgoda przychodzi po 250 ms, a przełączniki są klikane co 100 ms: żaden nie może zniknąć
     run("przypomnienia: trzy przełączniki szybko po kolei", { phone: {}, act: `(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
