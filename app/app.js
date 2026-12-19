@@ -895,7 +895,7 @@ function renderList() {
       <button class="close" id="closeSheet" aria-label="Zamknij">${icon("close")}</button>
       <span class="muted small" id="listCount">${listCount()}</span>
     </div>
-    <h2 id="sheetTitle" class="sheet-h">Lista zakupów</h2>
+    <h2 id="sheetTitle" class="sheet-h" tabindex="-1">Lista zakupów</h2>
     <p class="muted sheet-sub">Plan ${rangeText(p)} · ${posilki(t.meals)} · ${porcje(state.servings)}</p>
     <div class="summary">
       <div class="price-line" style="margin-top:0"><span class="price-big">${E.fmtPLN(t.till)}</span><span class="muted">razem przy kasie</span>
@@ -944,7 +944,10 @@ function planShoppingText() {
 function openList(push = true) {
   renderList();
   const dlg = $("#sheet");
-  if (!dlg.open) dlg.showModal();
+  if (!dlg.open) {
+    dlg.showModal();
+    $("#sheetTitle").focus({ preventScroll: true }); // nie na „×”: bez obwódki na starcie, a czytnik ekranu zaczyna od tytułu
+  }
   dlg.scrollTop = 0;
   if (push) history.pushState({ list: 1 }, "", "#lista");
 }

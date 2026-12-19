@@ -86,7 +86,10 @@ jobs:
           timeout 300 adb wait-for-device
           for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
           adb shell settings put global window_animation_scale 0
-          adb shell settings put global hide_error_dialogs 1 # wolny emulator: okno „System UI nie odpowiada” zasłoniłoby zrzuty
+          # wolny emulator: okno „System UI nie odpowiada” zasłania zrzuty i przejmuje klawisze; system czyta to
+          # ustawienie dopiero przy zmianie konfiguracji, stąd przełączenie trybu ciemnego
+          adb shell settings put global hide_error_dialogs 1
+          adb shell cmd uimode night yes; sleep 2; adb shell cmd uimode night no
           adb shell input keyevent 82
           adb install -r "$RUNNER_TEMP/test.apk"
           adb shell pm grant pl.obiadzpromki.app android.permission.POST_NOTIFICATIONS

@@ -170,13 +170,14 @@ try {
     // okno listy przykrywa całą stronę: komunikat musi być w nim, nie pod spodem
     run("potwierdzenie kopiowania widać nad listą", { act: `(async () => {
       document.querySelector("#openList").click(); await new Promise((r) => setTimeout(r, 200));
+      const focus = document.activeElement.id;
       [...document.querySelectorAll("#sheet button")].find((b) => /Kopiuj/.test(b.innerText)).click(); await new Promise((r) => setTimeout(r, 300));
       const t = document.querySelector("#toast"), r = t.getBoundingClientRect();
       const seen = !t.hidden && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === t, text = t.textContent;
       history.back(); await new Promise((r) => setTimeout(r, 200));
       document.querySelector("#resetFiltersPanel").click();
-      return { seen, text, later: document.querySelector("#toast").checkVisibility() };
-    })()` }, ({ done }) => need([done.seen, "komunikat jest zasłonięty"], [/Skopiowano/.test(done.text), done.text], [done.later, "po zamknięciu listy brak komunikatów"])),
+      return { seen, text, focus, later: document.querySelector("#toast").checkVisibility() };
+    })()` }, ({ done }) => need([done.focus === "sheetTitle", `fokus po otwarciu listy: ${done.focus}`], [done.seen, "komunikat jest zasłonięty"], [/Skopiowano/.test(done.text), done.text], [done.later, "po zamknięciu listy brak komunikatów"])),
     // zgoda przychodzi po 250 ms, a przełączniki są klikane co 100 ms: żaden nie może zniknąć
     run("przypomnienia: trzy przełączniki szybko po kolei", { phone: {}, act: `(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));

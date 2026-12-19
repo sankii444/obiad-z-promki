@@ -373,6 +373,7 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .close { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; }
 .close .i { width: 20px; height: 20px; }
 .sheet-h { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.sheet-h:focus { outline: none; } /* tytuł dostaje fokus tylko przy otwarciu listy */
 .sheet-sub { margin: 4px 0 0; font-size: 14px; }
 .summary { margin: 16px 0; padding: 16px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .summary .price-big { font-size: 30px; }

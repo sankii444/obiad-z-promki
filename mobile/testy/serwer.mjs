@@ -41,7 +41,6 @@ const android = {
   skrot: () => { leave(); android.lista(); },
   wstecz: () => adb("shell", "input", "keyevent", "4"),
   enter: () => adb("shell", "input", "keyevent", "66"),
-  wklej: () => adb("shell", "input", "keycombination", "113", "50"), // Ctrl+V
   powiadomienia: () => adb("shell", "cmd", "statusbar", "expand-notifications"),
   zwin: () => adb("shell", "cmd", "statusbar", "collapse"),
   ciemny: () => adb("shell", "cmd", "uimode", "night", "yes"),

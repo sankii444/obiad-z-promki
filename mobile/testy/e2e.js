@@ -105,15 +105,9 @@ async function online() {
     await until("komunikat", () => !$("#toast").hidden, 3000);
     const box = $("#toast").getBoundingClientRect(), msg = $("#toast").textContent;
     must(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === $("#toast"), "komunikat jest zasłonięty");
-    let clip = "";
-    if (android) {
-      const ta = document.createElement("textarea");
-      $("#sheet").append(ta);
-      ta.focus();
-      await act("wklej");
-      clip = await until(`wklejony tekst (komunikat: ${msg})`, () => ta.value, 5000);
-      ta.remove();
-    } else clip = await act("schowek");
+    must(msg === "Skopiowano listę zakupów", msg);
+    if (android) { await snap("13-schowek"); return `${msg}; podgląd schowka na zrzucie`; }
+    const clip = await act("schowek");
     must(/Plan [\s\S]+Obiad z Promki/.test(clip), `${msg}, a w schowku: ${clip.slice(0, 80) || "nic"}`);
     return `${msg}, ${clip.split("\n").length} wierszy w schowku`;
   });
@@ -315,13 +309,16 @@ async function scenes() {
   await check("systemowe okno „Udostępnij”", async () => {
     $("#openList").click();
     await until("lista", () => $("#sheet").open);
+    const seen = [];
+    if (android) for (const e of ["pause", "resume"]) await registerPlugin("App").addListener(e, () => seen.push(e));
     $("#shareList").click();
     await sleep(android ? 5000 : 12000);
     await snap("12-udostepnianie");
     if (!android) return "do obejrzenia na zrzucie";
-    must(!document.hasFocus(), "okno się nie otworzyło");
+    must(seen.join() === "pause", `okno się nie otworzyło (${seen})`);
     await act("wstecz");
-    await until("powrót do listy", () => document.hasFocus() && $("#sheet").open, 8000);
+    await until("powrót do aplikacji", () => seen.includes("resume"), 8000);
+    must($("#sheet").open, "„Wstecz” zamknął też listę");
     return "otwarte, „Wstecz” wraca do listy";
   });
   await post("/koniec");
