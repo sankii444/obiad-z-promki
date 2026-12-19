@@ -63,7 +63,11 @@ async function watch(plugin, ...events) {
 /** Włącza trzy przypomnienia i czeka, aż system je zaplanuje. */
 async function remind() {
   // szybko, jeden po drugim: sprawdzanie zgody nie może zgubić przełącznika włączonego chwilę wcześniej
-  for (const id of ["zakupy", "rano", "koniec"]) { $(`[data-rem=${id}]`).click(); await sleep(150); }
+  for (const id of ["zakupy", "rano", "koniec"]) {
+    const box = $(`[data-rem=${id}]`);
+    if (!box.checked) box.click();
+    await sleep(150);
+  }
   const list = await until("zaplanowane powiadomienia (poranne i o końcu planu)", async () => {
     const { notifications: n } = await Notifications.getPending();
     return n.some((x) => x.id === 300) && n.some((x) => x.id >= 200 && x.id < 300) && n;
@@ -191,15 +195,31 @@ async function online() {
     must(!$("#view-info").hidden, "po powrocie inna zakładka");
     return times.join(", "); // symulator iPhone'a pierwsze okno Safari otwiera nawet kilka minut
   });
-  await check("przypomnienia", async () => {
+  await check("zgoda na powiadomienia", async () => {
     await tab("plan");
     $("#filtersBtn").click();
     $("#nativeRow").scrollIntoView({ block: "center" });
-    const before = (await Notifications.checkPermissions()).display;
-    if (android) return remind();
-    must(before === "prompt", `zgoda przed włączeniem: ${before}`);
-    return "bez pytania o zgodę przed włączeniem; planowanie niżej";
+    const consent = async () => (await Notifications.checkPermissions()).display;
+    const before = await consent();
+    must(before === "prompt", `przed włączeniem przypomnień: ${before}`);
+    if (!android) return "aplikacja nie pyta przed włączeniem przypomnień";
+    // prawdziwe okno systemu: najpierw odmowa, potem zgoda
+    const box = () => $("[data-rem=zakupy]");
+    box().click();
+    await sleep(2500);
+    await snap("15-zgoda");
+    await act("odmow");
+    await until("wyłączony przełącznik po odmowie", () => !box().checked, 10000);
+    const why = `${$("#toast").textContent} | ${$("#nativeRow .f-hint")?.textContent}`;
+    must(/włącz powiadomienia.*wyłączone w ustawieniach telefonu/i.test(why), `po odmowie: ${why}`);
+    box().click();
+    await act("zezwol");
+    await until("zgoda", async () => (await consent()) === "granted", 10000);
+    await sleep(500);
+    must(box().checked, "przełącznik wyłączony mimo zgody");
+    return "odmowa wyłącza przełącznik i mówi dlaczego, zgoda go włącza";
   });
+  if (android) await check("przypomnienia", remind);
   await shot("5-przypomnienia");
   if (android) {
     await check("powiadomienie przychodzi", async () => {

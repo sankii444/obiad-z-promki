@@ -21,6 +21,20 @@ const APP = "pl.obiadzpromki.app";
  * ustawienia; zabita od razu po zmianie aplikacja na wolnym emulatorze traciła ostatni zapis (trwa do sekundy).
  */
 const leave = () => { adb("shell", "input", "keyevent", "HOME"); adb("shell", "sleep", "3"); adb("shell", "am", "force-stop", APP); };
+/** Dotyka tego, co na ekranie Androida pasuje do wzoru; miejsce podaje opis ekranu z uiautomatora. */
+const touch = (what, pattern) => {
+  const at = new RegExp(`${pattern}[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`);
+  for (let i = 0; i < 12; i++) {
+    const f = `/sdcard/ekran-${Date.now()}.xml`; // za każdym razem nowy plik: po nieudanym opisie zostałby w nim stary ekran
+    try {
+      adb("shell", "uiautomator", "dump", f);
+      const m = at.exec(String(adb("exec-out", "cat", f)));
+      if (m) return adb("shell", "input", "tap", String((+m[1] + +m[3]) >> 1), String((+m[2] + +m[4]) >> 1));
+    } catch { /* ekran się jeszcze rusza */ }
+    adb("shell", "sleep", "3");
+  }
+  throw new Error(`nie widać na ekranie: ${what}`);
+};
 const ios = {
   zrzut: (f) => runAsync("xcrun", "simctl", "io", "booted", "screenshot", "--type=png", f),
   restart: () => sim("launch", "--terminate-running-process", "booted", APP),
@@ -43,19 +57,9 @@ const android = {
   enter: () => adb("shell", "input", "keyevent", "66"),
   powiadomienia: () => adb("shell", "cmd", "statusbar", "expand-notifications"),
   zwin: () => adb("shell", "cmd", "statusbar", "collapse"),
-  /** Dotyka próbnego powiadomienia na rozwiniętym pasku; miejsce podaje opis ekranu z uiautomatora. */
-  dotknij: () => {
-    for (let i = 0; i < 12; i++) {
-      const f = `/sdcard/ekran-${Date.now()}.xml`; // za każdym razem nowy plik: po nieudanym opisie zostałby w nim stary ekran
-      try {
-        adb("shell", "uiautomator", "dump", f);
-        const m = /text="Dziś zakupy"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(String(adb("exec-out", "cat", f)));
-        if (m) return adb("shell", "input", "tap", String((+m[1] + +m[3]) >> 1), String((+m[2] + +m[4]) >> 1));
-      } catch { /* ekran się jeszcze rusza */ }
-      adb("shell", "sleep", "3");
-    }
-    throw new Error("nie widać powiadomienia na pasku");
-  },
+  dotknij: () => touch("powiadomienie", 'text="Dziś zakupy"'),
+  odmow: () => touch("odmowa w pytaniu o powiadomienia", 'resource-id="[^"]*:id/permission_deny_button"'),
+  zezwol: () => touch("zgoda w pytaniu o powiadomienia", 'resource-id="[^"]*:id/permission_allow_button"'),
   // system zamyka aplikację w tle; force-stop skasowałby też zaplanowane przypomnienia
   przypomnienie: () => {
     demo("exit");

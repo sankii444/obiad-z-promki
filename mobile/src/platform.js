@@ -180,7 +180,10 @@ async function sync() {
   sent = sig;
 }
 
-async function allowed() {
+let asking = null;
+/** Zgoda na powiadomienia. Pytamy raz naraz: na drugie pytanie, zadane w trakcie, Android odpowiada od razu odmową. */
+const allowed = () => (asking ??= ask().finally(() => { asking = null; }));
+async function ask() {
   let { display } = await Notifications.checkPermissions();
   if (display.startsWith("prompt")) ({ display } = await Notifications.requestPermissions());
   denied = display !== "granted";

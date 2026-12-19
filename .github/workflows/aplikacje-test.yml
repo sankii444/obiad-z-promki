@@ -97,7 +97,6 @@ jobs:
           adb shell "echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"
           adb shell am set-debug-app --persistent com.android.chrome
           adb install -r "$RUNNER_TEMP/test.apk"
-          adb shell pm grant pl.obiadzpromki.app android.permission.POST_NOTIFICATIONS
           # polski telefon: język aplikacji i zegar 24-godzinny
           adb shell settings put system time_12_24 24
           adb shell cmd locale set-app-locales pl.obiadzpromki.app --user 0 --locales pl-PL || true

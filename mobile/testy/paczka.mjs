@@ -31,6 +31,7 @@ const future = { // strona ma już nowszy format przepisów i składnik, któreg
 /** Udawana część natywna (Android): ustawienia aplikacji, powolna zgoda na powiadomienia i lista zaplanowanych. */
 function fakePhone({ settings = {}, page = {} }) {
   const store = { ...settings }, pending = new Map(), opened = [], outside = [];
+  let consent = "prompt", asking = false;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const methods = {
     Preferences: ["get", "set"], App: ["getInfo", "getLaunchUrl", "minimizeApp"], Haptics: ["impact"], Share: ["share"], Browser: ["open"],
@@ -47,7 +48,15 @@ function fakePhone({ settings = {}, page = {} }) {
       await wait(plugin === "LocalNotifications" ? 250 : 5);
       if (plugin === "Preferences" && method === "set") store[o.key] = o.value;
       if (plugin === "Preferences" && method === "get") return { value: store[o.key] ?? null };
-      if (/Permissions$/.test(method)) return { display: "granted" };
+      if (method === "checkPermissions") return { display: consent };
+      if (method === "requestPermissions") {
+        if (asking) return { display: consent }; // na drugie pytanie, zadane w trakcie, Android odpowiada od razu i bez okna
+        asking = true;
+        await wait(600);
+        asking = false;
+        consent = "granted";
+        return { display: consent };
+      }
       if (method === "getPending") return { notifications: [...pending.values()] };
       if (method === "cancel") o.notifications.forEach((n) => pending.delete(n.id));
       if (method === "schedule") o.notifications.forEach((n) => pending.set(n.id, n));
@@ -183,7 +192,7 @@ try {
       document.querySelector("#resetFiltersPanel").click();
       return { seen, text, focus, later: document.querySelector("#toast").checkVisibility() };
     })()` }, ({ done }) => need([done.focus === "sheetTitle", `fokus po otwarciu listy: ${done.focus}`], [done.seen, "komunikat jest zasłonięty"], [/Skopiowano/.test(done.text), done.text], [done.later, "po zamknięciu listy brak komunikatów"])),
-    // zgoda przychodzi po 250 ms, a przełączniki są klikane co 100 ms: żaden nie może zniknąć
+    // użytkownik zgadza się po 850 ms, a przełączniki są klikane co 100 ms: żaden nie może zniknąć
     run("przypomnienia: trzy przełączniki szybko po kolei", { phone: {}, act: `(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       document.querySelector("#filtersBtn").click();
