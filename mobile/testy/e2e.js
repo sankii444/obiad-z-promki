@@ -16,12 +16,16 @@ async function until(what, fn, ms = 25000) {
     await sleep(100);
   }
 }
+/** Jedno sprawdzenie; zawieszone (np. wtyczka nie odpowiada) jest błędem po limicie, a test idzie dalej. */
 async function check(name, fn) {
-  const t = performance.now();
-  try { await post("/wynik", { name, ok: true, info: String((await fn()) ?? ""), ms: Math.round(performance.now() - t) }); }
-  catch (e) { await post("/wynik", { name, ok: false, info: String(e?.message || e), ms: Math.round(performance.now() - t) }); }
+  const t = performance.now(), took = () => Math.round(performance.now() - t);
+  const limit = new Promise((_, stop) => setTimeout(() => stop(new Error(`brak odpowiedzi przez ${CHECK_LIMIT / 1000} s`)), CHECK_LIMIT));
+  try { const info = String((await Promise.race([fn(), limit])) ?? ""); await post("/wynik", { name, ok: true, info, ms: took() }); }
+  catch (e) { await post("/wynik", { name, ok: false, info: String(e?.message || e), ms: took() }); }
 }
-const shot = async (name) => { document.activeElement?.blur(); await sleep(500); await post(`/zrzut/${name}`); };
+// symulator potrafi robić zrzut prawie minutę, a tyle WebView czeka na odpowiedź: dlatego pytamy, czy już gotowy
+const snap = async (name) => { await post(`/zrzut/${name}`); while ((await post("/gotowe")) !== "tak") await sleep(200); };
+const shot = async (name) => { document.activeElement?.blur(); await sleep(android ? 1200 : 500); await snap(name); };
 const act = (name) => post(`/akcja/${name}`);
 const must = (cond, msg) => { if (!cond) throw new Error(msg); };
 const tab = async (id) => { $(`[data-tab=${id}]`).click(); await sleep(300); };
@@ -40,6 +44,7 @@ const cached = () => new Promise((ok) => {
 const Preferences = registerPlugin("Preferences");
 const Notifications = registerPlugin("LocalNotifications");
 const android = Capacitor.getPlatform() === "android";
+const CHECK_LIMIT = android ? 90000 : 300000; // symulator iPhone'a na GitHubie potrafi stanąć na kilka minut
 // etap testu jest w ustawieniach aplikacji, bo ma przetrwać zamknięcie i ponowne uruchomienie
 const stage = Number((await Preferences.get({ key: "e2e" })).value || 0);
 const next = async (n, how) => {
@@ -138,14 +143,15 @@ async function online() {
   await shot("5-przypomnienia");
   if (android) {
     await check("powiadomienie przychodzi", async () => {
-      await Notifications.schedule({ notifications: [{ id: 900, title: "Dziś zakupy", body: "Test: lista czeka w aplikacji.", channelId: "plan", extra: { open: "lista" }, schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true } }] });
-      await sleep(9000);
+      const t = Date.now();
+      await Notifications.schedule({ notifications: [{ id: 900, title: "Dziś zakupy", body: "Test: lista czeka w aplikacji.", channelId: "plan", extra: { open: "lista" }, schedule: { at: new Date(t + 3000), allowWhileIdle: true }, isExactNotification: false }] });
+      await until("powiadomienie", async () => (await Notifications.getDeliveredNotifications()).notifications.some((n) => n.id === 900), 40000);
+      const info = `po ${Date.now() - t} ms od zaplanowania na za 3 s`;
       await act("powiadomienia");
       await sleep(1500);
-      await post("/zrzut/6-powiadomienie");
-      const { notifications } = await Notifications.getDeliveredNotifications();
+      await snap("6-powiadomienie");
       await act("zwin");
-      must(notifications.some((n) => n.id === 900), `dostarczone: ${JSON.stringify(notifications.map((n) => n.id))}`);
+      return info;
     });
   }
   $("#filtersDone").click();

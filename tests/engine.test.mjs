@@ -22,6 +22,8 @@ test("offersForDate filtruje po dacie, sklepie i aplikacji", () => {
     offer({ ingredient: "makaron", unit_price: 0.005, valid_from: "2026-12-14", valid_to: "2026-12-20" }),
     offer({ ingredient: "makaron", unit_price: 0.004, store: "biedronka", requires: "karta/aplikacja Moja Biedronka" }),
     offer({ ingredient: null, unit_price: 0.004 }),
+    // „dobierz do zakupów za min. 10 zł”: plan nie wie, czy warunek będzie spełniony
+    offer({ ingredient: "makaron", unit_price: 0.001, store: "zabka", requires: "zakupy za min. 10 zł" }),
   ];
   assert.equal(offersForDate(offers, "2026-12-11").length, 2);
   assert.equal(offersForDate(offers, "2026-12-11", { stores: ["lidl"] }).length, 1);

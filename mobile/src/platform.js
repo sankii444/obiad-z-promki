@@ -151,9 +151,11 @@ async function sync() {
   const { notifications } = await Notifications.getPending();
   if (notifications.length) await Notifications.cancel({ notifications: notifications.map(({ id }) => ({ id })) });
   if (list.length) {
+    // isExactNotification: domyślne true na Androidzie 12+ nic nie planuje, tylko otwiera systemowe „Alarmy i przypomnienia”
+    // (o dokładne budziki nie prosimy, patrz AndroidManifest.xml). Z false system pokazuje przypomnienie do godziny później.
     await Notifications.schedule({ notifications: list.map((n) => ({
       id: n.id, title: n.title, body: n.body, largeBody: n.body, channelId: CHANNEL, extra: { open: n.open },
-      schedule: { at: new Date(n.at), allowWhileIdle: true },
+      schedule: { at: new Date(n.at), allowWhileIdle: true }, isExactNotification: false,
     })) });
   }
   sent = sig;

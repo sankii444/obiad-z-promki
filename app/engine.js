@@ -39,7 +39,8 @@ export function offersForDate(offers, date, { stores = null, withApps = true } =
       o.ingredient &&
       validOn(o, date) &&
       (!stores || stores.includes(o.store)) &&
-      (withApps || !requiresApp(o)) &&
+      // inny warunek niż aplikacja lub karta („dobierz do zakupów za min. 10 zł”) może nie być spełniony, więc go nie liczymy
+      (!o.requires || (withApps && requiresApp(o))) &&
       (o.unit_price != null || o.factor != null),
   );
 }

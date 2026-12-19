@@ -4,9 +4,12 @@ import datetime as dt
 import json
 import pathlib
 
+import pytest
+import requests
+
 from pipeline.net import Leaflet, Page
 from pipeline.offers import build_offer, unit_price
-from pipeline.sources import aldi, dino, tjek
+from pipeline.sources import aldi, dino, tjek, zabka
 from pipeline.textnorm import IngredientMatcher, looks_non_food
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -344,3 +347,26 @@ def test_grams_and_millilitres_are_interchangeable():
     assert abs(unit_price({"package": "200 g", "price_per": "szt"}, 2.29, ING["smietana"]) - 2.29 / 200) < 1e-9
     o = offer({"name": "Śmietana 18% OSM Piątnica", "package": "200 g", "price": 2.29, "price_per": "szt"}, "dino")
     assert o["ingredient"] == "smietana" and o["pack_qty"] == 200
+
+
+# ------------------------------------------------------------------ Żabka (tu tylko lista gazetek, ceny czyta model)
+
+def zabka_net(new):
+    """Strona gazetki w tygodniu zmiany: osadzone są dwie, a stara jest już skasowana."""
+    def gone(url):
+        raise requests.HTTPError(f"404 Client Error: Not Found for url: {url}")
+    html = "".join(f'<iframe src="https://gazetka.zabka.pl/gazetka-promocyjna-{w}-2026/?publitas_embed=maximized"></iframe>' for w in ("49-50", "51-52"))
+    return FakeNet({"www.zabka.pl/gazetka-promocyjna": html, "www.zabka.pl/gazetka-spozywcza": "<p>przerwa</p>",
+                    "49-50": gone, "51-52": new or gone})
+
+
+def test_zabka_takes_the_new_leaflet_next_to_a_deleted_one():
+    page = {"number": 1, "text": "Informacja handlowa obowiązuje\n\nod 16.12 do 29.12.2026 r.", "images": {"at1600": "/1/a.jpg"}}
+    lf, = zabka.leaflets(zabka_net([{"pages": [page]}]), {}, dt.date(2026, 12, 19))
+    assert (lf.id, lf.valid_from, lf.valid_to) == ("zabka-gazetka-promocyjna-51-52-2026", dt.date(2026, 12, 16), dt.date(2026, 12, 29))
+    assert lf.pages[0].image_url == "https://view.publitas.com/1/a.jpg"
+
+
+def test_zabka_reports_an_error_when_no_leaflet_opens():  # pipeline zostawia wtedy poprzednie oferty
+    with pytest.raises(requests.HTTPError):
+        zabka.leaflets(zabka_net(None), {}, dt.date(2026, 12, 19))

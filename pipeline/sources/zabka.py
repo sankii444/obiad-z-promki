@@ -4,6 +4,8 @@ from __future__ import annotations
 import datetime as dt
 import re
 
+import requests
+
 from ..net import Leaflet, Page
 from ..offers import parse_range
 
@@ -25,15 +27,20 @@ def _weeks(slug: str) -> tuple[dt.date, dt.date] | None:
         return None
 
 
+def embedded(html: str) -> list[tuple[str, str]]:
+    """Gazetki osadzone na stronie (adres, nazwa). Po zmianie są tam dwie: stara, często już skasowana, i nowa."""
+    return list(dict.fromkeys(re.findall(r'src="(https://gazetka\.zabka\.pl/([a-z0-9-]+))/?\?publitas_embed', html)))
+
+
 def leaflets(net, cfg: dict, today: dt.date) -> list[Leaflet]:
-    out = []
-    for listing, label in LISTINGS.items():
-        html = net.text(listing)
-        m = re.search(r'src="(https://gazetka\.zabka\.pl/([a-z0-9-]+))/?\?publitas_embed', html)
-        if not m:
+    out, missing, got = [], None, 0
+    for label, base, slug in [(label, *e) for listing, label in LISTINGS.items() for e in embedded(net.text(listing))]:
+        try:
+            spreads = net.json(f"{base}/spreads.json")
+        except requests.RequestException as e:
+            missing = e
             continue
-        base, slug = m.group(1), m.group(2)
-        spreads = net.json(f"{base}/spreads.json")
+        got += 1
         pages = []
         for sp in spreads:
             for p in sp.get("pages", []):
@@ -61,4 +68,6 @@ def leaflets(net, cfg: dict, today: dt.date) -> list[Leaflet]:
         out.append(Leaflet(store="zabka", id=f"zabka-{slug}", title=f"Żabka: {label} {start:%d.%m}–{end:%d.%m}",
                            url=f"{base}/", valid_from=start, valid_to=end, pages=pages, has_text=True,
                            dates_confirmed=confirmed))
+    if missing and not got:  # żadnej nie dało się pobrać: pipeline zostawi poprzednie oferty
+        raise missing
     return out

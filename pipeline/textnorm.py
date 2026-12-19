@@ -42,9 +42,10 @@ def compile_not(kw: str) -> tuple[re.Pattern, list[re.Pattern]] | None:
 
 
 # Gotowe dania i przekąski: to nie są składniki do gotowania, nawet jeśli w nazwie jest "ziemniak" czy "szynka".
+# „Bagietki Tomcio Paluch” i „Bułka Tomcio Paluch” to kanapki z nadzieniem.
 READY_MEALS = [
     "po zboju", "zupa", "zupy", "krem z", "salatka", "kanapka", "kanapki", "hot dog", "hotdog", "burger*",
-    "zapiekanka", "pizza", "lunchbox", "danie", "dania", "obiad", "wrap z", "kebab*",
+    "zapiekanka", "pizza", "lunchbox", "danie", "dania", "obiad", "wrap z", "kebab*", "tomcio paluch",
     "karma", "dla psa", "dla kota", "przysmak*",
 ]
 

@@ -1,21 +1,23 @@
 // Strona „telefonu” w teście: node testy/serwer.mjs <ios|android> <folder>. Robi zrzuty ekranu, wykonuje akcje systemu
 // (wstecz, tryb ciemny, brak sieci) i zapisuje wyniki z e2e.js. Kończy się kodem 1, gdy coś nie przeszło.
 import http from "node:http";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { promisify } from "node:util";
 
 const [platform, out] = process.argv.slice(2);
-const LIMIT = 8 * 60 * 1000;
+const LIMIT = 14 * 60 * 1000;
 mkdirSync(out, { recursive: true });
 const run = (cmd, ...args) => execFileSync(cmd, args, { maxBuffer: 1 << 26, timeout: 40000 });
+const runAsync = async (cmd, ...args) => (await promisify(execFile)(cmd, args, { maxBuffer: 1 << 26, timeout: 100000, encoding: "buffer" })).stdout;
 const sim = (...a) => run("xcrun", "simctl", ...a);
 const adb = (...a) => run("adb", ...a);
 const HOSTS = "127.0.0.1 sankii444.github.io";
 const demo = (...a) => adb("shell", "am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", ...a);
 const APP = "pl.obiadzpromki.app";
 const ios = {
-  zrzut: (f) => sim("io", "booted", "screenshot", "--type=png", f),
+  zrzut: (f) => runAsync("xcrun", "simctl", "io", "booted", "screenshot", "--type=png", f),
   restart: () => sim("launch", "--terminate-running-process", "booted", APP),
   skrot: () => sim("launch", "--terminate-running-process", "booted", APP, "-skrot", "obiadzpromki://lista"),
   ciemny: () => sim("ui", "booted", "appearance", "dark"),
@@ -25,7 +27,7 @@ const ios = {
   online: () => run("sudo", "sh", "-c", `sed -i '' '/sankii444/d' /etc/hosts && dscacheutil -flushcache && killall -HUP mDNSResponder`),
 };
 const android = {
-  zrzut: (f) => writeFileSync(f, adb("exec-out", "screencap", "-p")),
+  zrzut: async (f) => writeFileSync(f, await runAsync("adb", "exec-out", "screencap", "-p")),
   lista: () => adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "obiadzpromki://lista", "-n", `${APP}/.MainActivity`),
   restart: () => { adb("shell", "am", "force-stop", APP); adb("shell", "am", "start", "-n", `${APP}/.MainActivity`); },
   skrot: () => { adb("shell", "am", "force-stop", APP); android.lista(); },
@@ -49,6 +51,16 @@ const android = {
 };
 const phone = platform === "ios" ? ios : android;
 const results = [];
+let shooting = false;
+/** Zrzut ekranu w tle (strona pyta o /gotowe), z jedną powtórką. */
+async function shoot(name) {
+  shooting = true;
+  const f = join(out, `${name}.png`);
+  try { await phone.zrzut(f).catch(() => phone.zrzut(f)); }
+  catch (e) { failed(`zrzut ${name}`, e); }
+  shooting = false;
+}
+const failed = (name, e) => { results.push({ name, ok: false, info: String(e.message || e).slice(0, 500) }); console.log(`BŁĄD ${name}: ${e.message}`); };
 const finish = (error) => {
   if (error) results.push({ name: "koniec testu", ok: false, info: error });
   const bad = results.filter((r) => !r.ok);
@@ -67,10 +79,11 @@ http.createServer((req, res) => {
     res.setHeader("access-control-allow-private-network", "true");
     try {
       if (what === "akcja" && (name === "restart" || name === "skrot")) res.end("ok"); // strona zaraz zniknie
-      if (what === "zrzut") phone.zrzut(join(out, `${name}.png`));
+      if (what === "zrzut") shoot(name);
+      else if (what === "gotowe") res.end(shooting ? "nie" : "tak");
       else if (what === "akcja") phone[name]?.();
       else if (what === "wynik") { results.push(data); console.log(`${data.ok ? "OK  " : "BŁĄD"} ${data.name} (${data.ms} ms) ${data.info}`); }
-    } catch (e) { results.push({ name: `${what} ${name}`, ok: false, info: String(e.message || e).slice(0, 500) }); console.log(`BŁĄD ${what} ${name}: ${e.message}`); }
+    } catch (e) { failed(`${what} ${name}`, e); }
     if (!res.writableEnded) res.end("ok");
     if (what === "koniec") setTimeout(() => finish(data.error), 200);
   });

@@ -230,6 +230,12 @@ function toast(msg) {
 const storeDot = (id) => `<span class="storedot"><i style="background:${E.STORES[id]?.color || "#999"}"></i>${esc(E.STORES[id]?.name || id)}</span>`;
 const storePill = (id) => `<span class="pill store"><i style="background:${E.STORES[id]?.color || "#999"}"></i>${esc(E.STORES[id]?.name || id)}</span>`;
 const selectedStores = () => (state.stores.length ? state.stores : Object.keys(E.STORES));
+/** Sieci, z których mamy promocje. Pozostałe (np. bez dostępnej gazetki) nie mają przycisku w ustawieniach, wrócą same z gazetką. */
+function liveStores() {
+  const has = new Set(state.data.offers.map((o) => o.store));
+  const live = Object.keys(E.STORES).filter((id) => has.has(id));
+  return live.length ? live : Object.keys(E.STORES);
+}
 
 // ------------------------------------------------------------------ dane
 async function loadData() {
@@ -685,7 +691,7 @@ function matchesQuery(r, q) {
 function filtersChanged() {
   const d = DEFAULTS;
   return Boolean(state.diet || state.maxTime !== d.maxTime || !state.withApps || state.servings !== d.servings ||
-    state.stores.length !== Object.keys(E.STORES).length || state.meals.length !== d.meals.length ||
+    liveStores().some((id) => !selectedStores().includes(id)) || state.meals.length !== d.meals.length ||
     state.equip.join() !== d.equip.join() || state.days !== d.days || state.from !== d.from);
 }
 
@@ -1061,8 +1067,11 @@ function pressed(sel, isOn) {
 function renderFilters() {
   const counts = {};
   for (const o of state.data.offers) if (E.validOn(o, state.date) && o.ingredient && o.promo !== false) counts[o.store] = (counts[o.store] || 0) + 1;
-  // liczba przy sklepie = promocje na wybrany dzień; sieci bez promocji idą na koniec
-  const ids = Object.keys(E.STORES).sort((a, b) => (counts[b] ? 1 : 0) - (counts[a] ? 1 : 0));
+  // liczba przy sklepie = promocje na wybrany dzień; sieci bez promocji tego dnia idą na koniec. Gdy wybrana jest tylko
+  // sieć, której gazetki dziś nie ma, zostaje widoczna: inaczej nie byłoby widać, skąd brak promocji w planie
+  const live = liveStores();
+  const ids = [...live, ...(live.some((id) => state.stores.includes(id)) ? [] : state.stores.filter((id) => !live.includes(id)))]
+    .sort((a, b) => (counts[b] ? 1 : 0) - (counts[a] ? 1 : 0));
   $("#storeChips").innerHTML = ids.map((id) => [id, E.STORES[id]]).map(([id, s]) =>
     `<button class="chip ${state.stores.includes(id) ? "on" : ""} ${counts[id] ? "" : "nodata"}" data-store="${id}" aria-pressed="${state.stores.includes(id)}"
       title="${counts[id] ? `${promocje(counts[id])} na ${dayShort(state.date)}` : "Brak promocji z tej sieci na ten dzień"}"><i style="background:${s.color}"></i>${s.name} <small>${counts[id] || 0}</small></button>`).join("");
@@ -1237,7 +1246,7 @@ function bind() {
     if (!b) return;
     const id = b.dataset.store;
     state.stores = state.stores.includes(id) ? state.stores.filter((s) => s !== id) : [...state.stores, id];
-    if (!state.stores.length) state.stores = [id];
+    if (!liveStores().some((s) => state.stores.includes(s))) state.stores = [...state.stores, id]; // ostatniego sklepu nie da się wyłączyć
     changed();
   });
   $("#mealChips").addEventListener("click", (e) => {

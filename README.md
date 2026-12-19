@@ -133,7 +133,7 @@ grzyby, ryby, owoce morza, wieprzowina, nabiał, jajka, gluten, orzechy, soja, a
 wszystkie 85 składników), „Mam w domu” (12 częstych rzeczy na wierzchu — ryż, makaron, kasza gryczana, płatki,
 ziemniaki, cebula, czosnek, jajka, mleko, masło, ser żółty, pomidory z puszki — a reszta pod „Inne składniki”;
 zapis w `ozp-prefs-v1`, każda zmiana układa plan od dziś od nowa), sprzęt, maks. czas, porcje, aplikacje sklepów
-i sklepy. „Przywróć domyślne” nie czyści „Nie jem” (to nie filtr, tylko ograniczenie, np. alergia) ani „Mam
+i sklepy (przycisk mają tylko sieci, z których są promocje; `liveStores`). „Przywróć domyślne” nie czyści „Nie jem” (to nie filtr, tylko ograniczenie, np. alergia) ani „Mam
 w domu”; oba mają własne przyciski „Wyczyść”. Składnik opcjonalny z „Nie jem” zostaje w przepisie z dopiskiem „pomiń”, a danie spoza filtrów (link, ulubione) ma na górze opisu
 czerwoną ramkę „Masz to w »Nie jem«”. Gdy dań na któryś posiłek jest za mało (np. bez glutenu, nabiału
 i jajek są 3 śniadania), karta planu mówi, że część się powtarza, a puste miejsce ma radę, co zmienić.

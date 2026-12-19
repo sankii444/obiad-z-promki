@@ -271,6 +271,10 @@ def test_matcher():
         "Krem czekoladowo-orzechowy": None,
         "Baton z masłem orzechowym": None,
         "Zupy błyskawiczne Vifon": "makaron_instant",
+        "Zupa Vifon różne rodzaje": "makaron_instant",
+        "Zupa barszcz czerwony Krakus": None,
+        "Bagietki Tomcio Paluch, różne rodzaje": None,  # kanapki z nadzieniem
+        "Bagietka pszenna": "bagietka",
         "Zupa błyskawiczna o smaku kurczaka Ko-Lee": "makaron_instant",
         "Zupka chińska łagodna": "makaron_instant",
         "Makaron instant Oyakata": "makaron_instant",

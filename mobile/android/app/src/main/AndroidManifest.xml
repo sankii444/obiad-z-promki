@@ -45,6 +45,6 @@
     </application>
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- przypomnienia mogą przyjść kilka minut później: nie prosimy o dokładne budziki, które dodaje wtyczka -->
+    <!-- przypomnienia mogą przyjść później (system ma na to godzinę): nie prosimy o dokładne budziki, które dodaje wtyczka -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>
