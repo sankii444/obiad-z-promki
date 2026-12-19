@@ -1,5 +1,6 @@
 // Reklamy z prawdziwej aplikacji i dzisiejszych promocji. Najpierw: node skrypty/zbuduj_www.mjs, potem:
 //   node reklamy/reklamy.mjs dane                       — liczby do reklam (robocze/dane.json) z działającej aplikacji
+//   node reklamy/reklamy.mjs dane kuchnia               — te same liczby, tylko nowe losowanie do filmu „kuchnia”
 //   node reklamy/reklamy.mjs film [plan kuchnia piatka] — filmy 1080×1920 z lektorem i muzyką (gotowe/)
 //   node reklamy/reklamy.mjs klatki plan 0.5,3,8        — podgląd wybranych chwil (robocze/)
 //   node reklamy/reklamy.mjs grafiki                    — posty 1080×1350 i relacje 1080×1920 (gotowe/)
@@ -41,17 +42,43 @@ async function serve() {
 }
 
 // ------------------------------------------------------------------ liczby z aplikacji
-async function numbers(c) {
+async function numbers(c, old) {
   const srv = await serve();
   const p = await c.page({ width: 402, height: 874, mobile: true });
   await p.block(SITE);
-  const openApp = async (prefs) => {
+  const openApp = async (prefs, plan = null) => {
     await p.goto(`${srv.url}/app/icons/icon.svg`);
-    await p.evaluate(`localStorage.clear(); localStorage.setItem("ozp-prefs-v1", ${JSON.stringify(JSON.stringify(prefs))}); localStorage.setItem("ozp-plan-v1", "null"); localStorage.setItem("ozp-fav-v1", "[]"); 1`);
+    await p.evaluate(`localStorage.clear(); localStorage.setItem("ozp-prefs-v1", ${JSON.stringify(JSON.stringify(prefs))}); localStorage.setItem("ozp-plan-v1", ${JSON.stringify(JSON.stringify(plan))}); localStorage.setItem("ozp-fav-v1", "[]"); 1`);
     await p.goto(`${srv.url}/app/index.html`);
     await p.waitFor("document.querySelectorAll('#planDays .meal-row').length > 0", 20000);
   };
   const prefs = { days: 5, servings: 2 };
+  // Film „kuchnia” mówi „Nie masz piekarnika?”, więc w jego planie nie może wypaść nic z „zapiekane” w nazwie, choćby
+  // dało się to zrobić w mikrofalówce. Te same dotknięcia co w filmie, aż trafi się właściwe losowanie.
+  const kitchen = async (saved) => {
+    for (let seed = 1; seed <= 25; seed++) {
+      await openApp(prefs, { ...saved, seed });
+      const dishes = await p.evaluate(`(async () => {
+        const tap = async (el) => { el.click(); await new Promise((r) => setTimeout(r, 150)); };
+        const chip = (name) => [...document.querySelectorAll("#homeChips .chip")].find((b) => b.textContent.trim() === name);
+        await tap(document.querySelector("#filtersBtn"));
+        await tap(document.querySelector('#dietSeg [data-v="wege"]'));
+        await tap(document.querySelector('#equipChips [data-eq="piekarnik"]'));
+        await tap(chip("Ryż")); await tap(chip("Jajka"));
+        await tap(document.querySelector("#filtersDone"));
+        return [...document.querySelectorAll("#planDays .mn")].map((x) => x.textContent);
+      })()`);
+      if (!dishes.some((n) => /zapiek|pieczon|piekarnik/i.test(n))) return { seed, dishes };
+    }
+    throw new Error("film „kuchnia”: w 25 losowaniach zawsze trafiało się coś zapiekanego");
+  };
+  const save = (data) => {
+    writeFileSync(join(work, "dane.json"), JSON.stringify(data, null, 1));
+    console.log(`film „kuchnia”, losowanie ${data.kitchen.seed}: ${data.kitchen.dishes.join(", ")}`);
+    srv.close();
+    return data;
+  };
+  if (old) return save({ ...old, kitchen: await kitchen(old.plan.saved) });
   await openApp(prefs);
   // 15 losowań; do reklamy idzie plan ze środka stawki, nie najtańszy
   const plans = await p.evaluate(`(async () => {
@@ -82,13 +109,10 @@ async function numbers(c) {
   const WANT = ["Spaghetti bolognese", "Risotto z pieczarkami", "Racuchy z jabłkami", "Naleśniki z twarogiem", "Ziemniaki z gzikiem", "Pierogi ze sklepu podsmażane z cebulką i boczkiem", "Chili con carne z ryżem", "Schabowy z ziemniakami i surówką"];
   const pick = [...WANT.map((n) => cheap.find((r) => r.name === n)).filter(Boolean), ...cheap.filter((r) => r.name.length < 34 && r.promo >= 2)];
   const list = [...new Set(pick)].slice(0, 5);
-  srv.close();
   const iso = new Date(), date = `${iso.getDate()}.${String(iso.getMonth() + 1).padStart(2, "0")}.${iso.getFullYear()}`;
-  const data = { date, plan, lunches: { n: cheap.length, all: rows.length, list } };
-  writeFileSync(join(work, "dane.json"), JSON.stringify(data, null, 1));
   console.log(`plan: ${plan.till} zł (15 losowań: ${plans[0].till}–${plans[14].till}), ${plan.meals} posiłków, ${plan.stores.join(" + ")}; obiady < 5 zł: ${cheap.length} z ${rows.length}`);
   console.log(list.map((x) => `  ${x.name} ${x.cost} zł, ${x.time} min`).join("\n"));
-  return data;
+  return save({ date, plan, lunches: { n: cheap.length, all: rows.length, list }, kitchen: await kitchen(plan.saved) });
 }
 
 // ------------------------------------------------------------------ lektor
@@ -189,7 +213,7 @@ if (!existsSync(join(www, "index.html"))) { console.error("Najpierw: node skrypt
 const load = () => JSON.parse(readFileSync(join(work, "dane.json"), "utf8"));
 const c = await chrome();
 try {
-  if (what === "dane") await numbers(c);
+  if (what === "dane") await numbers(c, rest[0] === "kuchnia" && load());
   else if (what === "klatki") await stills(c, rest[0], rest[1].split(",").map(Number), load());
   else if (what === "film") {
     const names = rest.length ? rest : Object.keys(FILMS);

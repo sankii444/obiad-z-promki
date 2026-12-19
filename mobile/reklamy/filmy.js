@@ -79,7 +79,7 @@ export const FILMS = {
 
   // 2. Ustawienia pod siebie: dieta, sprzęt, zapasy
   kuchnia: {
-    app: (d) => ({ prefs: { days: 5, servings: 2 }, plan: d.plan.saved }),
+    app: (d) => ({ prefs: { days: 5, servings: 2 }, plan: { ...d.plan.saved, seed: d.kitchen.seed } }),
     async before({ q }) { q("#filtersBtn").click(); q("#filters").ownerDocument.defaultView.scrollTo(0, 0); },
     scenes: [
       {
