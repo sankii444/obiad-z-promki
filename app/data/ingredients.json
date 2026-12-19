@@ -156,7 +156,7 @@
     {"id": "bataty", "name": "Bataty", "cat": "warzywa", "unit": "g", "pack": {"qty": 1000, "price": 7.99}, "kcal": 80, "protein": 1.5, "home": 600, "piece": 300, "loose": true,
      "kw": ["batat*", "slodk* ziemniak*"],
      "not": ["frytk*", "chips*", "puree", "mrozon*", "salatk*", "chrupki", "przecier*", "sok*", "karma", "przysmak*"]},
-    {"id": "tortilla", "name": "Tortille pszenne", "cat": "pieczywo", "contains": ["gluten"], "unit": "szt", "pack": {"qty": 6, "price": 6.99}, "kcal": 190, "protein": 5,
+    {"id": "tortilla", "name": "Tortille pszenne", "cat": "pieczywo", "contains": ["gluten"], "unit": "szt", "piece": 62, "pack": {"qty": 6, "price": 6.99}, "kcal": 190, "protein": 5,
      "kw": ["tortill*", "wrap*", "placki pszenne", "placki tortilla"],
      "not": ["chips*", "nachos", "chrupk*", "z kurczakiem gotow*", "kanapk*"]},
     {"id": "bulki", "name": "Bułki pszenne", "cat": "pieczywo", "contains": ["gluten"], "unit": "szt", "pack": {"qty": 1, "price": 0.69}, "kcal": 150, "protein": 5, "home": 4,
