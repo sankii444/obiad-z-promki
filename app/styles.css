@@ -201,7 +201,8 @@ main { padding: 0 14px; }
 .pday { margin-bottom: 22px; }
 .pday h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; margin: 0 4px 10px; font-size: 17px; font-weight: 700; }
 .pday h3 small { font-family: var(--font); font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pday.past { opacity: 0.55; }
+.pday.past .meal { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.pday.past :is(h3, .mt, .mn, .cost) { color: var(--muted); }
 /* kalorie dnia na osobę pod nagłówkiem dnia */
 .pday-kcal { display: flex; align-items: center; gap: 5px; margin: -6px 4px 9px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pday-kcal .i { width: 14px; height: 14px; }
@@ -389,7 +390,10 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .buy .bo { display: flex; flex-wrap: wrap; gap: 3px 6px; align-items: center; margin-top: 3px; font-size: 12px; color: var(--muted); }
 .buy .bo b { color: var(--ink); font-weight: 650; }
 .buy .bp { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.buy:has(input:checked) { opacity: 0.5; }
+/* odhaczone: szary tekst na płaskiej karcie zamiast przezroczystości, żeby dalej dało się go przeczytać */
+.buy:has(input:checked) { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.buy:has(input:checked) :is(.bn, .bp, .bo b, .tag) { color: var(--muted); }
+.buy:has(input:checked) .tag { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 .buy:has(input:checked) .bn { text-decoration: line-through; }
 .sec-h { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin: 24px 4px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .sec-h span + span { font-size: 11.5px; font-weight: 500; text-transform: none; letter-spacing: 0; text-align: right; }
@@ -404,7 +408,7 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .ing .promo .tag.app { background: var(--warn-soft); }
 .ing .promo.single { background: var(--surface-2); } /* 1 sztuka po cenie regularnej zamiast promocji na N sztuk */
 .ing .promo.single .tag { background: var(--surface); }
-.ing.opt { opacity: 0.75; }
+.ing.opt { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 .pantry { display: flex; flex-wrap: wrap; gap: 6px; }
 .pantry span { font-size: 13px; padding: 5px 11px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow-sm); }
 .pantry.home span { display: inline-flex; align-items: center; gap: 5px; background: var(--brand-soft); color: var(--link); font-weight: 600; box-shadow: none; }
@@ -415,7 +419,7 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
   content: counter(s); position: absolute; left: 13px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
   display: grid; place-items: center; background: var(--brand-soft); color: var(--link); font-weight: 700; font-size: 14px;
 }
-.steps li.done { opacity: 0.55; text-decoration: line-through; }
+.steps li.done { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); text-decoration: line-through color-mix(in srgb, var(--muted) 45%, transparent); }
 .steps li.done::before { content: "✓"; background: var(--save-soft); color: var(--save); }
 .tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 13px 15px; border-radius: 16px; background: var(--save-soft); color: var(--ink); font-size: 14.5px; }
 .tip .i { width: 20px; height: 20px; color: var(--save); margin-top: 1px; }
