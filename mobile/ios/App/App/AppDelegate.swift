@@ -1,8 +1,15 @@
 import UIKit
+import UserNotifications
 import Capacitor
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        #if DEBUG
+        // test w symulatorze nie dotknie okna z pytaniem o powiadomienia; o cichą zgodę (-zgoda YES) system nie pyta
+        if UserDefaults.standard.bool(forKey: "zgoda") {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge, .provisional]) { @Sendable _, _ in }
+        }
+        #endif
         return true
     }
 

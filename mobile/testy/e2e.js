@@ -54,6 +54,39 @@ const next = async (n, how) => {
   await new Promise(() => {});
 };
 
+/** Lista zdarzeń wtyczki, uzupełniana od tej chwili, np. „pause”, gdy aplikację przykryje inne okno. */
+async function watch(plugin, ...events) {
+  const seen = [];
+  for (const e of events) await registerPlugin(plugin).addListener(e, () => seen.push(e));
+  return seen;
+}
+/** Włącza trzy przypomnienia i czeka, aż system je zaplanuje. */
+async function remind() {
+  // szybko, jeden po drugim: sprawdzanie zgody nie może zgubić przełącznika włączonego chwilę wcześniej
+  for (const id of ["zakupy", "rano", "koniec"]) { $(`[data-rem=${id}]`).click(); await sleep(150); }
+  const list = await until("zaplanowane powiadomienia (poranne i o końcu planu)", async () => {
+    const { notifications: n } = await Notifications.getPending();
+    return n.some((x) => x.id === 300) && n.some((x) => x.id >= 200 && x.id < 300) && n;
+  }, android ? 15000 : 60000);
+  must($$("[data-rem]").every((x) => x.checked), "przełącznik sam się wyłączył");
+  return list.map((n) => `${n.id} ${n.schedule?.at || ""} ${n.title}: ${n.body.replaceAll("\n", " / ")}`).join(" || ");
+}
+/** Próbne powiadomienie za kilka sekund, takie jak przypomnienie o zakupach. */
+const probe = (after) => Notifications.schedule({ notifications: [{
+  id: 900, title: "Dziś zakupy", body: "Test: lista czeka w aplikacji.", channelId: "plan", extra: { open: "lista" },
+  schedule: { at: new Date(Date.now() + after), allowWhileIdle: true }, isExactNotification: false,
+}] });
+async function arrives(after) {
+  const t = Date.now();
+  let seen = false;
+  await Notifications.addListener("localNotificationReceived", () => { seen = true; });
+  await probe(after);
+  const listed = async () => (await Notifications.getDeliveredNotifications()).notifications.some((n) => n.id === 900);
+  await until("powiadomienie", async () => (await listed()) || (!android && seen), 60000);
+  const info = `po ${Date.now() - t} ms od zaplanowania na za ${after / 1000} s`;
+  return android ? info : `${info}; w Centrum powiadomień: ${(await listed()) ? "tak" : "nie"}`;
+}
+
 async function online() {
   await check("pierwszy start", async () => {
     await until("plan", rows);
@@ -139,34 +172,43 @@ async function online() {
     must(!/Safari|Chrome/.test(t), "tekst o instalacji ze strony");
     return t.match(/Wersja .*/)[0];
   });
+  await check("polityka prywatności w oknie nad aplikacją", async () => {
+    const page = await watch("Browser", "browserPageLoaded"), app = await watch("App", "pause", "resume");
+    $('#info a[href$="prywatnosc.html"]').click();
+    if (android) await until("okno nad aplikacją", () => app.includes("pause"), 20000);
+    const loaded = await until("wczytana strona", () => page.length, android ? 20000 : 60000).catch((e) => { if (!android) throw e; });
+    await sleep(2000);
+    await snap("14-prywatnosc");
+    if (android) { await act("wstecz"); await until("powrót do aplikacji", () => app.includes("resume"), 10000); }
+    else await registerPlugin("Browser").close();
+    must(!$("#view-info").hidden, "po powrocie inna zakładka");
+    return loaded ? "strona wczytana" : "okno otwarte, strona do obejrzenia na zrzucie";
+  });
   await check("przypomnienia", async () => {
     await tab("plan");
     $("#filtersBtn").click();
     $("#nativeRow").scrollIntoView({ block: "center" });
     const before = (await Notifications.checkPermissions()).display;
-    if (!android) return `zgoda: ${before} (bez pytania przed włączeniem)`;
-    // szybko, jeden po drugim: sprawdzanie zgody nie może zgubić przełącznika włączonego chwilę wcześniej
-    for (const id of ["zakupy", "rano", "koniec"]) { $(`[data-rem=${id}]`).click(); await sleep(150); }
-    const list = await until("zaplanowane powiadomienia (poranne i o końcu planu)", async () => {
-      const { notifications: n } = await Notifications.getPending();
-      return n.some((x) => x.id === 300) && n.some((x) => x.id >= 200 && x.id < 300) && n;
-    }, 15000);
-    must($$("[data-rem]").every((x) => x.checked), "przełącznik sam się wyłączył");
-    return list.map((n) => `${n.id} ${n.schedule?.at || ""} ${n.title}: ${n.body.replaceAll("\n", " / ")}`).join(" || ");
+    if (android) return remind();
+    must(before === "prompt", `zgoda przed włączeniem: ${before}`);
+    return "bez pytania o zgodę przed włączeniem; planowanie niżej";
   });
   await shot("5-przypomnienia");
   if (android) {
     await check("powiadomienie przychodzi", async () => {
-      const t = Date.now();
-      await Notifications.schedule({ notifications: [{ id: 900, title: "Dziś zakupy", body: "Test: lista czeka w aplikacji.", channelId: "plan", extra: { open: "lista" }, schedule: { at: new Date(t + 3000), allowWhileIdle: true }, isExactNotification: false }] });
-      await until("powiadomienie", async () => (await Notifications.getDeliveredNotifications()).notifications.some((n) => n.id === 900), 40000);
-      const info = `po ${Date.now() - t} ms od zaplanowania na za 3 s`;
+      const info = await arrives(3000);
       await act("powiadomienia");
       await sleep(4000); // powolny emulator rysuje nowe powiadomienie na pasku dopiero po chwili
       await snap("6-powiadomienie");
-      await act("zwin");
       return info;
     });
+    await check("dotknięte powiadomienie otwiera listę", async () => {
+      await act("dotknij");
+      await until("lista", () => $("#sheet").open, 15000);
+      history.back();
+      await until("zamknięta lista", () => !$("#sheet").open, 5000);
+    });
+    await act("zwin");
   }
   $("#filtersDone").click();
   // symulator pyta o zgodę na otwarcie adresu z zewnątrz, więc na iPhonie skrót sprawdza tylko zimny start (niżej)
@@ -262,6 +304,16 @@ async function scenes() {
     await until("zamknięta lista", () => !$("#sheet").open, 5000);
     return `lista po ${Math.round(performance.now())} ms`;
   });
+  // okna z pytaniem o zgodę test nie dotknie, więc do tego uruchomienia iPhone dostał cichą zgodę (AppDelegate.swift)
+  if (!android) await check("przypomnienia po zgodzie", async () => {
+    await until("plan", rows);
+    const { display } = await Notifications.checkPermissions();
+    must(display === "granted", `zgoda: ${display}`);
+    $("#filtersBtn").click();
+    const list = await remind();
+    $("#filtersDone").click();
+    return list;
+  });
   const top = async () => { window.scrollTo(0, 0); await sleep(700); };
   await check("zrzuty do sklepów", async () => {
     await act("sklep");
@@ -285,9 +337,6 @@ async function scenes() {
     $("#filtersBtn").click();
     await top();
     await shot("sklep-4-ustawienia");
-    // przypomnienia: na iPhonie zgoda systemu wymaga dotknięcia okna, więc przełączniki zaznaczamy tylko na obrazku
-    for (const el of $$("[data-rem]")) el.checked = true;
-    for (const el of $$("[data-rem-h]")) el.hidden = false;
     $("#nativeRow").scrollIntoView({ block: "center" });
     await shot("sklep-5-przypomnienia");
     $("#filtersDone").click();
@@ -305,12 +354,12 @@ async function scenes() {
     await act("jasny");
     return `${rows()} posiłków, ${$("#planHead")?.innerText.replace(/\s+/g, " ").slice(0, 160)}`;
   });
+  if (!android) await check("powiadomienie przychodzi", () => arrives(10000)); // symulator bywa wolny: zapas, żeby chwila nie minęła
   // na końcu, bo na iPhonie test nie umie zamknąć okna systemu
   await check("systemowe okno „Udostępnij”", async () => {
     $("#openList").click();
     await until("lista", () => $("#sheet").open);
-    const seen = [];
-    if (android) for (const e of ["pause", "resume"]) await registerPlugin("App").addListener(e, () => seen.push(e));
+    const seen = await watch("App", "pause", "resume");
     $("#shareList").click();
     await sleep(android ? 5000 : 12000);
     await snap("12-udostepnianie");
@@ -321,8 +370,19 @@ async function scenes() {
     must($("#sheet").open, "„Wstecz” zamknął też listę");
     return "otwarte, „Wstecz” wraca do listy";
   });
+  if (!android) return post("/koniec");
+  await probe(15000);
+  await next(4, "przypomnienie");
+}
+
+/** Jak w życiu: system zamknął aplikację, przyszło przypomnienie, a jego dotknięcie właśnie ją uruchomiło. */
+async function reminded() {
+  await check("przypomnienie przy zamkniętej aplikacji", async () => {
+    await until("lista", () => $("#sheet").open, 30000);
+    return `dotknięcie otworzyło listę po ${Math.round(performance.now())} ms`;
+  });
   await post("/koniec");
 }
 
 if (!stage) await Preferences.set({ key: "e2e", value: "0" });
-await [online, offline, restored, scenes][stage]().catch((e) => post("/koniec", { error: String(e?.stack || e) }));
+await [online, offline, restored, scenes, reminded][stage]().catch((e) => post("/koniec", { error: String(e?.stack || e) }));

@@ -45,7 +45,13 @@ jobs:
            yes | sdkmanager --install "$OBRAZ" emulator platform-tools > "$WYNIKI/sdk.log" 2>&1
            echo no | avdmanager create avd -n test -k "$OBRAZ" -d pixel_7 --force > "$WYNIKI/avd.log" 2>&1
            emulator -list-avds >> "$WYNIKI/avd.log" 2>&1
-           nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$WYNIKI/emulator.log" 2>&1) &
+           nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$WYNIKI/emulator.log" 2>&1 &
+           # Gradle zajmuje procesor, gdy telefon dopiero startuje, i okno „System UI nie odpowiada” czekało na ekranie do
+           # testu. System czyta to ustawienie przy zmianie konfiguracji, stąd przełączenie trybu ciemnego.
+           until adb shell settings put global hide_error_dialogs 1; do sleep 1; done
+           until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 1; done
+           adb shell cmd uimode night yes; adb shell cmd uimode night no
+           wait) > /dev/null 2>&1 &
           disown -a
       # biblioteki z poprzedniego przebiegu: pobieranie wszystkich za każdym razem kończyło się odmową Maven Central (429)
       - name: Biblioteki z pamięci podręcznej
@@ -86,11 +92,10 @@ jobs:
           timeout 300 adb wait-for-device
           for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
           adb shell settings put global window_animation_scale 0
-          # wolny emulator: okno „System UI nie odpowiada” zasłania zrzuty i przejmuje klawisze; system czyta to
-          # ustawienie dopiero przy zmianie konfiguracji, stąd przełączenie trybu ciemnego
-          adb shell settings put global hide_error_dialogs 1
-          adb shell cmd uimode night yes; sleep 2; adb shell cmd uimode night no
           adb shell input keyevent 82
+          # Chrome bez ekranu powitalnego: w jego oknie aplikacja otwiera gazetki i politykę prywatności
+          adb shell "echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"
+          adb shell am set-debug-app --persistent com.android.chrome
           adb install -r "$RUNNER_TEMP/test.apk"
           adb shell pm grant pl.obiadzpromki.app android.permission.POST_NOTIFICATIONS
           # polski telefon: język aplikacji i zegar 24-godzinny

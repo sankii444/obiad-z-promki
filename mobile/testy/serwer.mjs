@@ -24,7 +24,7 @@ const leave = () => { adb("shell", "input", "keyevent", "HOME"); adb("shell", "s
 const ios = {
   zrzut: (f) => runAsync("xcrun", "simctl", "io", "booted", "screenshot", "--type=png", f),
   restart: () => sim("launch", "--terminate-running-process", "booted", APP),
-  skrot: () => sim("launch", "--terminate-running-process", "booted", APP, "-skrot", "obiadzpromki://lista"),
+  skrot: () => sim("launch", "--terminate-running-process", "booted", APP, "-skrot", "obiadzpromki://lista", "-zgoda", "YES"),
   ciemny: () => sim("ui", "booted", "appearance", "dark"),
   jasny: () => sim("ui", "booted", "appearance", "light"),
   tekst135: () => sim("ui", "booted", "content_size", "extra-extra-extra-large"), // 23 px zamiast 17
@@ -43,6 +43,30 @@ const android = {
   enter: () => adb("shell", "input", "keyevent", "66"),
   powiadomienia: () => adb("shell", "cmd", "statusbar", "expand-notifications"),
   zwin: () => adb("shell", "cmd", "statusbar", "collapse"),
+  /** Dotyka próbnego powiadomienia na rozwiniętym pasku; miejsce podaje opis ekranu z uiautomatora. */
+  dotknij: () => {
+    for (let i = 0; i < 12; i++) {
+      const f = `/sdcard/ekran-${Date.now()}.xml`; // za każdym razem nowy plik: po nieudanym opisie zostałby w nim stary ekran
+      try {
+        adb("shell", "uiautomator", "dump", f);
+        const m = /text="Dziś zakupy"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(String(adb("exec-out", "cat", f)));
+        if (m) return adb("shell", "input", "tap", String((+m[1] + +m[3]) >> 1), String((+m[2] + +m[4]) >> 1));
+      } catch { /* ekran się jeszcze rusza */ }
+      adb("shell", "sleep", "3");
+    }
+    throw new Error("nie widać powiadomienia na pasku");
+  },
+  // system zamyka aplikację w tle; force-stop skasowałby też zaplanowane przypomnienia
+  przypomnienie: () => {
+    demo("exit");
+    adb("shell", "input", "keyevent", "HOME");
+    adb("shell", "sleep", "4");
+    adb("shell", "am", "kill", APP);
+    adb("shell", "sleep", "1");
+    if (String(adb("shell", "ps", "-A", "-o", "NAME")).split(/\s+/).includes(APP)) throw new Error("aplikacja dalej działa, test nic nie sprawdza");
+    android.powiadomienia();
+    android.dotknij();
+  },
   ciemny: () => adb("shell", "cmd", "uimode", "night", "yes"),
   jasny: () => adb("shell", "cmd", "uimode", "night", "no"),
   offline: () => adb("shell", "cmd", "connectivity", "airplane-mode", "enable"),
@@ -87,7 +111,7 @@ http.createServer((req, res) => {
     res.setHeader("access-control-allow-headers", "*");
     res.setHeader("access-control-allow-private-network", "true");
     try {
-      if (what === "akcja" && (name === "restart" || name === "skrot")) res.end("ok"); // strona zaraz zniknie
+      if (what === "akcja" && ["restart", "skrot", "przypomnienie"].includes(name)) res.end("ok"); // strona zaraz zniknie
       if (what === "zrzut") shoot(name);
       else if (what === "gotowe") res.end(shooting ? "nie" : "tak");
       else if (what === "akcja") {
@@ -100,7 +124,10 @@ http.createServer((req, res) => {
         results.push(data);
         console.log(`${data.ok ? "OK  " : "BŁĄD"} ${data.name} (${data.ms} ms) ${data.info}`);
       }
-    } catch (e) { failed(`${what} ${name}`, e); }
+    } catch (e) {
+      failed(`${what} ${name}`, e);
+      if (name === "przypomnienie") setTimeout(finish, 200); // aplikacja zamknięta, nikt już nie zgłosi końca
+    }
     if (!res.writableEnded) res.end("ok");
     if (what === "koniec") setTimeout(() => finish(data.error), 200);
   });
