@@ -270,8 +270,8 @@ async function scenes() {
     $$("#planDays .meal-row")[1].click();
     $("#openList").click();
     await until("lista", () => $("#sheet").open);
-    const n = Math.min(3, $$("#sheet [data-line]").length);
-    for (let i = 0; i < n; i++) { $$("#sheet [data-line]")[i].click(); await sleep(150); }
+    $("#sheet [data-line]").click(); // jedna rzecz w koszyku, reszta do kupienia
+    await sleep(300);
     await shot("sklep-3-lista");
     history.back();
     await until("zamknięta lista", () => !$("#sheet").open, 5000);
