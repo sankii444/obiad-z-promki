@@ -1,6 +1,6 @@
 /* Kolory są w zmiennych. Zestaw „Bazylia” (wybrany 2026-12-11): jasny w :root, ciemny w media query niżej. */
 :root {
-  --api: 12; /* wersja plików, jak w app.js, engine.js, planner.js i <body data-v> */
+  --api: 13; /* wersja plików, jak w app.js, engine.js, planner.js, platform.js i <body data-v> */
   /* Bazylia: zieleń bazylii, krem, żółtko */
   --bg: #f3f0e8; --surface: #ffffff; --surface-2: #ece8de; --ink: #16211b; --muted: #5f6b64; --line: #e2ddd1;
   --brand: #1e5a44; --brand-ink: #ffffff; --brand-soft: #dceae1; --link: #1e6b4e;

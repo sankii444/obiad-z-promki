@@ -6,7 +6,7 @@
 import * as E from "./engine.js";
 
 /** Wersja zestawu plików: engine.js, planner.js, app.js, index.html i styles.css muszą mieć tę samą. */
-export const API = 12;
+export const API = 13;
 
 export const MEALS = ["sniadanie", "obiad", "kolacja"];
 export const MEAL_NAMES = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };

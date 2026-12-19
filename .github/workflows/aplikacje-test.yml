@@ -1,0 +1,137 @@
+# Buduje aplikację na Androida i iPhone'a i przechodzi przez nią w emulatorze i symulatorze (mobile/testy).
+name: Aplikacje - test
+
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/aplikacje-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # wyniki i zrzuty trafiają na gałąź testy/<system>-<numer>
+
+concurrency:
+  group: aplikacje-test
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: mobile
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      WYNIKI: ${{ github.workspace }}/mobile/wyniki
+    steps:
+      - uses: actions/checkout@v5
+      - name: Emulator i JDK
+        run: |
+          mkdir -p "$WYNIKI"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools" | tr ':' '\n' >> "$GITHUB_PATH"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start emulatora w tle
+        run: |
+          OBRAZ="system-images;android-36;google_apis;x86_64"
+          (yes | sdkmanager --install "$OBRAZ" emulator platform-tools > "$WYNIKI/sdk.log" 2>&1
+           echo no | avdmanager create avd -n test -k "$OBRAZ" -d pixel_7 --force >> "$WYNIKI/sdk.log" 2>&1
+           nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 >> "$WYNIKI/emulator.log" 2>&1) &
+          disown -a
+      - run: npm ci --no-fund --no-audit
+      - name: Wersja testowa
+        run: |
+          node skrypty/zbuduj_www.mjs --test && npx cap sync android
+          cd android && bash ./gradlew --no-daemon assembleDebug 2>&1 | tee "$WYNIKI/gradle-debug.log" | tail -30
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/test.apk"
+      - name: Wydanie (AAB i APK z jednorazowym kluczem)
+        run: |
+          node skrypty/zbuduj_www.mjs && npx cap sync android
+          export OZP_KEYSTORE="$RUNNER_TEMP/jednorazowy.p12" OZP_KEYSTORE_PASSWORD=tylko-do-testu OZP_BUILD=$GITHUB_RUN_NUMBER
+          "$JAVA_HOME/bin/keytool" -genkeypair -storetype PKCS12 -keystore "$OZP_KEYSTORE" -alias obiad -storepass "$OZP_KEYSTORE_PASSWORD" -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Test"
+          cd android && bash ./gradlew --no-daemon bundleRelease assembleRelease 2>&1 | tee "$WYNIKI/gradle-wydanie.log" | tail -30
+          ls -l app/build/outputs/bundle/release app/build/outputs/apk/release | tee "$WYNIKI/pliki.txt"
+          "$ANDROID_HOME"/build-tools/37.0.0/aapt2 dump badging app/build/outputs/apk/release/app-release.apk | tee "$WYNIKI/manifest.txt" | head -30
+      - name: Test w emulatorze
+        run: |
+          timeout 300 adb wait-for-device
+          for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          adb shell settings put global window_animation_scale 0
+          adb shell input keyevent 82
+          adb install -r "$RUNNER_TEMP/test.apk"
+          adb shell pm grant pl.obiadzpromki.app android.permission.POST_NOTIFICATIONS
+          adb reverse tcp:8099 tcp:8099
+          adb logcat -c
+          node testy/serwer.mjs android "$WYNIKI" & SERWER=$!
+          sleep 1; adb shell am start -W -n pl.obiadzpromki.app/.MainActivity
+          KOD=0; wait $SERWER || KOD=$?
+          adb logcat -d > "$RUNNER_TEMP/log.txt"; grep -E "Capacitor|chromium|AndroidRuntime|FATAL" "$RUNNER_TEMP/log.txt" | tail -300 > "$WYNIKI/aplikacja.log" || true
+          exit $KOD
+      - name: Wydanie w emulatorze
+        if: always()
+        run: |
+          adb shell cmd connectivity airplane-mode disable || true
+          adb uninstall pl.obiadzpromki.app || true
+          adb install -r android/app/build/outputs/apk/release/app-release.apk
+          adb logcat -c; adb shell am start -W -n pl.obiadzpromki.app/.MainActivity; sleep 12
+          adb exec-out screencap -p > "$WYNIKI/9-wydanie.png"
+          adb logcat -d | grep -E "FATAL|AndroidRuntime: |Process pl.obiad.* has died" | tee "$WYNIKI/wydanie-bledy.log"
+          [ ! -s "$WYNIKI/wydanie-bledy.log" ] && adb shell pidof pl.obiadzpromki.app
+      - name: Wyniki na gałąź
+        if: always()
+        working-directory: .
+        run: bash mobile/testy/wyslij_wyniki.sh "$WYNIKI" android
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      WYNIKI: ${{ github.workspace }}/mobile/wyniki
+      TELEFON: iPhone 18 Pro Max
+    steps:
+      - uses: actions/checkout@v5
+      - name: Symulator w tle
+        run: |
+          mkdir -p "$WYNIKI"; xcodebuild -version | tee "$WYNIKI/xcode.txt"
+          (xcrun simctl boot "$TELEFON" > "$WYNIKI/symulator.log" 2>&1) &
+          disown -a
+      - run: npm ci --no-fund --no-audit
+      - name: Wersja testowa
+        run: |
+          node skrypty/zbuduj_www.mjs --test && npx cap sync ios
+          cp ios/App/App/Info.plist "$RUNNER_TEMP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" ios/App/App/Info.plist
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination "platform=iOS Simulator,name=$TELEFON" \
+            -derivedDataPath "$RUNNER_TEMP/test" CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER build > "$WYNIKI/xcode-test.log" 2>&1 || { grep -E "error|warning: |BUILD" "$WYNIKI/xcode-test.log" | tail -40; exit 1; }
+          cp "$RUNNER_TEMP/Info.plist" ios/App/App/Info.plist
+      - name: Test w symulatorze
+        run: |
+          xcrun simctl bootstatus "$TELEFON" -b
+          xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl install booted "$RUNNER_TEMP/test/Build/Products/Debug-iphonesimulator/App.app"
+          node testy/serwer.mjs ios "$WYNIKI" & SERWER=$!
+          sleep 1; (xcrun simctl launch --console-pty booted pl.obiadzpromki.app > "$RUNNER_TEMP/log.txt" 2>&1) &
+          KOD=0; wait $SERWER || KOD=$?
+          tail -300 "$RUNNER_TEMP/log.txt" | cut -c1-600 > "$WYNIKI/aplikacja.log" || true
+          exit $KOD
+      - name: Wydanie na telefon (bez podpisu)
+        if: always()
+        run: |
+          node skrypty/zbuduj_www.mjs && npx cap sync ios
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination "generic/platform=iOS" \
+            -derivedDataPath "$RUNNER_TEMP/wydanie" CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO build > "$WYNIKI/xcode-wydanie.log" 2>&1 || { grep -E "error|BUILD" "$WYNIKI/xcode-wydanie.log" | tail -40; exit 1; }
+          APP="$RUNNER_TEMP/wydanie/Build/Products/Release-iphoneos/App.app"
+          (du -sh "$APP"; ls "$APP"; plutil -p "$APP/Info.plist"; [ -f "$APP/PrivacyInfo.xcprivacy" ] && echo "plik prywatności jest") | tee "$WYNIKI/pliki.txt" | head -70
+      - name: Wyniki na gałąź
+        if: always()
+        working-directory: .
+        run: bash mobile/testy/wyslij_wyniki.sh "$WYNIKI" ios
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

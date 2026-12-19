@@ -1,0 +1,25 @@
+{
+  "appId": "pl.obiadzpromki.app",
+  "appName": "Obiad z Promki",
+  "webDir": "www",
+  "loggingBehavior": "debug",
+  "backgroundColor": "#F3F0E8",
+  "android": {
+    "minWebViewVersion": 111
+  },
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_powiadomienie",
+      "iconColor": "#2F6B3C"
+    }
+  }
+}

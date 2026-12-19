@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Znak z app/icons/icon.svg w bezpiecznym polu ikony adaptacyjnej -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="15.6" android:translateY="15.6" android:scaleX="0.15" android:scaleY="0.15">
+        <path android:fillColor="#FFFFFF" android:pathData="M90,166a76,76 0 1,0 152,0a76,76 0 1,0 -152,0zM270,346a76,76 0 1,0 152,0a76,76 0 1,0 -152,0z" />
+        <path android:fillColor="#CFE3D7" android:pathData="M122,166a44,44 0 1,0 88,0a44,44 0 1,0 -88,0zM302,346a44,44 0 1,0 88,0a44,44 0 1,0 -88,0z" />
+        <group android:rotation="45" android:pivotX="256" android:pivotY="256">
+            <path android:fillColor="#F5C542" android:pathData="M219,70a8,8 0 0,1 16,0v80a8,8 0 0,1 -16,0zM248,70a8,8 0 0,1 16,0v80a8,8 0 0,1 -16,0zM277,70a8,8 0 0,1 16,0v80a8,8 0 0,1 -16,0zM219,140H293V156C293,192 272,204 266,220V240H246V220C240,204 219,192 219,156zM246,236H266L276,416Q277,448 256,448Q235,448 236,416z" />
+        </group>
+    </group>
+</vector>

@@ -25,9 +25,9 @@ const rec = (id, items, o = {}) => ({
 });
 const base = { start: "2026-12-15", today: "2026-12-15", servings: 2, maxTime: 60, seed: 1, stores: ["lidl", "biedronka"] };
 
-test("wersja API taka sama w engine.js, planner.js, app.js, index.html i styles.css; wersje danych jak w app.js", () => {
-  assert.equal(API, 12);
-  assert.equal(E.API, 12);
+test("wersja API taka sama w engine.js, planner.js, platform.js, app.js, index.html i styles.css; wersje danych jak w app.js", () => {
+  assert.equal(API, 13);
+  assert.equal(E.API, 13);
   assert.equal(recipesData.version, 4);
   assert.equal(ingData.version, 3);
   const file = (f) => readFileSync(new URL(`../app/${f}`, import.meta.url), "utf8");
@@ -38,6 +38,13 @@ test("wersja API taka sama w engine.js, planner.js, app.js, index.html i styles.
   assert.equal(Number(app.match(/const RECIPES_VERSION = (\d+);/)[1]), recipesData.version, "app.js czyta tę wersję przepisów");
   assert.equal(Number(app.match(/const INGREDIENTS_VERSION = (\d+);/)[1]), ingData.version, "app.js czyta tę wersję składników");
   assert.equal(file("sw.js").match(/const VERSION = "ozp-v(\d+)";/)[1], String(API), "sw.js: nowa pamięć podręczna z nową wersją");
+  for (const f of ["platform.js", "../mobile/src/platform.js"]) assert.equal(Number(file(f).match(/export const API = (\d+);/)[1]), API, f);
+  // strona i aplikacja ze sklepu mają te same funkcje, a app.js nie używa innych
+  const names = (f) => [...file(f).matchAll(/^export (?:const|async function|function) (\w+)/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(names("../mobile/src/platform.js"), names("platform.js"));
+  for (const [, n] of app.matchAll(/\bOS\.(\w+)/g)) assert.ok(names("platform.js").includes(n), `app.js: OS.${n}`);
+  // pliki importowane przez app.js są w pamięci podręcznej strony (praca bez internetu)
+  for (const [, f] of app.matchAll(/^import .* from "\.\/(\w+\.js)";/gm)) assert.ok(file("sw.js").includes(`"${f}"`), `sw.js: ${f}`);
 });
 
 test("„Nie jem”: grupy składników w danych", () => {

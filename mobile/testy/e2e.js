@@ -1,0 +1,190 @@
+// Test w symulatorze iPhone'a i emulatorze Androida: przechodzi przez aplikację, sprawdza część natywną i prosi
+// serwer testu (serwer.mjs) o zrzuty ekranu. Trafia tylko do paczki budowanej z --test, nigdy do sklepu.
+import { Capacitor, registerPlugin } from "./vendor/capacitor-core.js";
+
+const HOST = "http://127.0.0.1:8099";
+const post = (path, body = {}) => fetch(HOST + path, { method: "POST", body: JSON.stringify(body) }).then((r) => r.text());
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+async function until(what, fn, ms = 25000) {
+  const end = Date.now() + ms;
+  for (;;) {
+    const v = await fn();
+    if (v) return v;
+    if (Date.now() > end) throw new Error(`nie doczekano się: ${what}`);
+    await sleep(100);
+  }
+}
+async function check(name, fn) {
+  const t = performance.now();
+  try { await post("/wynik", { name, ok: true, info: String((await fn()) ?? ""), ms: Math.round(performance.now() - t) }); }
+  catch (e) { await post("/wynik", { name, ok: false, info: String(e?.message || e), ms: Math.round(performance.now() - t) }); }
+}
+const shot = async (name) => { await sleep(500); await post(`/zrzut/${name}`); };
+const act = (name) => post(`/akcja/${name}`);
+const must = (cond, msg) => { if (!cond) throw new Error(msg); };
+const tab = async (id) => { $(`[data-tab=${id}]`).click(); await sleep(300); };
+const rows = () => $$("#planDays .meal-row").length;
+const cached = () => new Promise((ok) => {
+  const r = indexedDB.open("ozp", 1);
+  r.onerror = () => ok(null);
+  r.onsuccess = () => {
+    if (!r.result.objectStoreNames.contains("pliki")) { r.result.close(); return ok(null); }
+    const q = r.result.transaction("pliki").objectStore("pliki").get("dane");
+    q.onsuccess = () => { r.result.close(); ok(q.result); };
+    q.onerror = () => { r.result.close(); ok(null); };
+  };
+});
+
+const Preferences = registerPlugin("Preferences");
+const Notifications = registerPlugin("LocalNotifications");
+const android = Capacitor.getPlatform() === "android";
+const stage = Number(sessionStorage.getItem("e2e") || 0);
+const next = (n) => { sessionStorage.setItem("e2e", n); location.reload(); };
+
+async function online() {
+  await check("pierwszy start", async () => {
+    await until("plan", rows);
+    return `plan po ${Math.round(performance.now())} ms, ${$("#subtitle").textContent}`;
+  });
+  await shot("1-plan");
+  await check("część natywna", () => {
+    must(Capacitor.isNativePlatform(), "to nie jest aplikacja natywna");
+    const missing = ["App", "Share", "Browser", "Haptics", "Preferences", "LocalNotifications"].filter((p) => !Capacitor.isPluginAvailable(p));
+    must(!missing.length, `brak wtyczek: ${missing}`);
+    return `${Capacitor.getPlatform()}, ${navigator.userAgent.match(/(Chrome|Version)\/[\d.]+|OS [\d_]+/g)}`;
+  });
+  await check("świeże dane ze strony w pamięci telefonu", async () => {
+    const set = await until("zapis danych", cached, 15000);
+    return `${set[0].recipes.length} przepisów, ${set[2].offers.length} ofert z ${set[2].generated_at}`;
+  });
+  await check("marginesy ekranu", () => {
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)";
+    document.body.append(d);
+    const s = getComputedStyle(d), top = s.paddingTop, bottom = s.paddingBottom;
+    d.remove();
+    const bar = $(".tabbar").getBoundingClientRect(), brand = $(".brand").getBoundingClientRect();
+    must(bar.bottom <= innerHeight - parseFloat(bottom), `pasek zakładek pod krawędzią: ${bar.bottom} > ${innerHeight} - ${bottom}`);
+    must(brand.top >= parseFloat(top), "nagłówek pod paskiem stanu");
+    must(document.documentElement.scrollWidth <= innerWidth, `strona szersza niż ekran: ${document.documentElement.scrollWidth} > ${innerWidth}`);
+    return `ekran ${innerWidth}×${innerHeight} @${devicePixelRatio}, góra ${top}, dół ${bottom}`;
+  });
+  await check("lista zakupów i zapis w ustawieniach aplikacji", async () => {
+    $("#openList").click();
+    await until("lista", () => $("#sheet").open);
+    const boxes = $$("#sheet [data-line]");
+    must(boxes.length, "pusta lista");
+    boxes[0].click();
+    const { value } = await until("kopia planu", async () => {
+      const r = await Preferences.get({ key: "ozp-plan-v1" });
+      return r.value && Object.keys(JSON.parse(r.value).checked).length ? r : null;
+    }, 5000);
+    return `${boxes.length} rzeczy, ${$("#listCount").textContent}, kopia ${value.length} B`;
+  });
+  await shot("2-lista");
+  await check("kopiowanie listy", async () => {
+    $("#copyList").click();
+    await until("komunikat", () => !$("#toast").hidden, 3000);
+    return $("#toast").textContent;
+  });
+  await check("„Wstecz” zamyka listę", async () => {
+    if (android) await act("wstecz"); else history.back();
+    await until("zamknięta lista", () => !$("#sheet").open, 5000);
+  });
+  await check("przepisy i ulubione", async () => {
+    await tab("recipes");
+    const row = await until("przepisy", () => $("#list .meal-row"));
+    row.click();
+    const fav = await until("przycisk ulubionych", () => $("#list [data-fav]"), 5000);
+    fav.click();
+    await until("kopia ulubionych", async () => JSON.parse((await Preferences.get({ key: "ozp-fav-v1" })).value || "[]").length, 5000);
+    return `${$("#countInfo").textContent}; ulubione: ${localStorage.getItem("ozp-fav-v1")}`;
+  });
+  await shot("3-przepisy");
+  await check("promocje", async () => { await tab("deals"); return $("#deals").innerText.split("\n").slice(0, 3).join(" | "); });
+  await shot("4-promocje");
+  await check("„Wstecz” wraca do planu", async () => {
+    if (!android) return "tylko Android";
+    await act("wstecz");
+    await until("zakładka Plan", () => !$("#view-plan").hidden, 5000);
+  });
+  await check("informacje", async () => {
+    await tab("info");
+    const t = $("#info").innerText;
+    must(/Wersja \d+\.\d+\.\d+ \(\d+\)/.test(t), "brak numeru wersji");
+    must(!/Safari|Chrome/.test(t), "tekst o instalacji ze strony");
+    return t.match(/Wersja .*/)[0];
+  });
+  await check("przypomnienia", async () => {
+    await tab("plan");
+    $("#filtersBtn").click();
+    $("#nativeRow").scrollIntoView({ block: "center" });
+    const before = (await Notifications.checkPermissions()).display;
+    if (!android) return `zgoda: ${before} (bez pytania przed włączeniem)`;
+    for (const id of ["zakupy", "rano", "koniec"]) { $(`[data-rem=${id}]`).click(); await until(id, () => $(`[data-rem=${id}]`).checked, 5000); await sleep(200); }
+    const list = await until("zaplanowane powiadomienia", async () => { const { notifications: n } = await Notifications.getPending(); return n.length > 1 && n; }, 8000);
+    return list.map((n) => `${n.id} ${n.schedule?.at || ""} ${n.title}: ${n.body.replaceAll("\n", " / ")}`).join(" || ");
+  });
+  await shot("5-przypomnienia");
+  if (android) {
+    await check("powiadomienie przychodzi", async () => {
+      await Notifications.schedule({ notifications: [{ id: 900, title: "Dziś zakupy", body: "Test: lista czeka w aplikacji.", channelId: "plan", extra: { open: "lista" }, schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true } }] });
+      await sleep(9000);
+      await act("powiadomienia");
+      await sleep(1500);
+      await post("/zrzut/6-powiadomienie");
+      const { notifications } = await Notifications.getDeliveredNotifications();
+      await act("zwin");
+      must(notifications.some((n) => n.id === 900), `dostarczone: ${JSON.stringify(notifications.map((n) => n.id))}`);
+    });
+  }
+  await check("skrót z ikony otwiera listę", async () => {
+    $("#filtersDone").click();
+    await tab("recipes");
+    await act("lista");
+    await until("lista", () => $("#sheet").open, 10000);
+    history.back();
+    await until("zamknięta lista", () => !$("#sheet").open, 5000);
+  });
+  await check("tryb ciemny", async () => {
+    await act("ciemny");
+    await until("ciemny motyw", () => matchMedia("(prefers-color-scheme: dark)").matches, 10000);
+    window.scrollTo(0, 0);
+    await shot("7-ciemny");
+    await act("jasny");
+    await until("jasny motyw", () => !matchMedia("(prefers-color-scheme: dark)").matches, 10000);
+  });
+  await act("offline");
+  await sleep(1500);
+  next(1);
+}
+
+async function offline() {
+  await check("start bez internetu", async () => {
+    await until("plan", rows);
+    const ms = Math.round(performance.now());
+    const net = await fetch("https://sankii444.github.io/obiad-z-promki/data/ingredients.json", { cache: "no-store" }).then(() => true, () => false);
+    must(!net, "sieć wciąż działa, test nic nie sprawdza");
+    return `plan po ${ms} ms, ${$("#subtitle").textContent}`;
+  });
+  await shot("8-bez-internetu");
+  await act("online");
+  await sleep(3000);
+  localStorage.clear(); // telefon wyczyścił pamięć strony
+  next(2);
+}
+
+async function restored() {
+  await check("ustawienia wracają po wyczyszczeniu pamięci strony", async () => {
+    await until("plan", rows);
+    const fav = JSON.parse(localStorage.getItem("ozp-fav-v1") || "[]");
+    must(fav.length === 1, `ulubione: ${localStorage.getItem("ozp-fav-v1")}`);
+    must(Object.keys(JSON.parse(localStorage.getItem("ozp-plan-v1") || "{}").checked || {}).length, "odhaczone rzeczy zniknęły");
+    return `ulubione ${fav}, odhaczone zostało`;
+  });
+  await post("/koniec");
+}
+
+await [online, offline, restored][stage]().catch((e) => post("/koniec", { error: String(e?.stack || e) }));

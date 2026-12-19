@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kopia zapasowa Google: tylko ustawienia, plan i ulubione (wtyczka Preferences), bez plików przeglądarki -->
+<data-extraction-rules>
+    <cloud-backup><include domain="sharedpref" path="CapacitorStorage.xml" /></cloud-backup>
+    <device-transfer><include domain="sharedpref" path="CapacitorStorage.xml" /></device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,11 @@
+node_modules/
+# składane przez skrypty/zbuduj_www.mjs
+www/
+wyniki/
+# klucze do podpisywania wydań: nigdy do repozytorium
+*.p12
+*.jks
+*.keystore
+*.p8
+*.cer
+*.mobileprovision

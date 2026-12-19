@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- te same kolory co w app/styles.css (--bg, --brand) -->
+    <color name="tlo">#F3F0E8</color>
+    <color name="marka">#1E5A44</color>
+</resources>

@@ -6,8 +6,9 @@
 // i wczytujemy stronę jeszcze raz, zamiast zatrzymać aplikację na brakującej funkcji.
 import * as E from "./engine.js";
 import * as P from "./planner.js";
+import * as OS from "./platform.js"; // strona albo aplikacja ze sklepu (mobile/src/platform.js)
 
-const API = 12;
+const API = 13;
 const RECIPES_VERSION = 4;
 const INGREDIENTS_VERSION = 3; // 2: grupy „Nie jem” (contains); 3: kalorie i białko, ilość „w domu”, szafka (pantry_nutrition)
 
@@ -61,6 +62,7 @@ const validText = (o, short = false) =>
 const MEALS = ["sniadanie", "obiad", "kolacja"];
 const MEAL_NAME = { sniadanie: "śniadanie", obiad: "obiad", kolacja: "kolacja" };
 const MEAL_LABEL = { sniadanie: "Śniadanie", obiad: "Obiad", kolacja: "Kolacja" };
+const TABS = { plan: "plan", przepisy: "recipes", promocje: "deals", info: "info" }; // nazwy w linkach i skrótach z ikony
 const MEAL_GEN_PL = { sniadanie: "śniadań", obiad: "obiadów", kolacja: "kolacji" };
 const EQUIP = ["kuchenka", "piekarnik", "mikrofalowka", "airfryer"];
 const EQUIP_NAME = { kuchenka: "kuchenka", piekarnik: "piekarnik", mikrofalowka: "mikrofalówka", airfryer: "airfryer" };
@@ -121,7 +123,9 @@ function loadJSON(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
 }
 function saveJSON(key, v) {
-  try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* tryb prywatny */ }
+  const json = JSON.stringify(v);
+  try { localStorage.setItem(key, json); } catch { /* tryb prywatny */ }
+  OS.saved(key, json);
 }
 
 /** Zapisane filtry z poprawkami: nowe sieci zaznaczone, dawna dieta „Ryby” = „Mięsne”, złe wartości = domyślne. */
@@ -198,6 +202,7 @@ function noEatText() {
 
 function toggleFav(id) {
   const on = !state.fav.has(id);
+  OS.tap();
   if (on) state.fav.add(id);
   else state.fav.delete(id);
   saveJSON(FAV_KEY, [...state.fav]);
@@ -219,11 +224,7 @@ const selectedStores = () => (state.stores.length ? state.stores : Object.keys(E
 
 // ------------------------------------------------------------------ dane
 async function loadData() {
-  const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
-  const [rec, ing, off] = await Promise.all([
-    get("data/recipes.json"), get("data/ingredients.json"),
-    get("data/offers.json").catch(() => ({ offers: [], stores: {}, generated_at: null })),
-  ]);
+  const [rec, ing, off] = await OS.loadFiles({ recipes: RECIPES_VERSION, ingredients: INGREDIENTS_VERSION });
   const ingMap = Object.fromEntries(ing.items.map((i) => [i.id, i]));
   const pantryNut = ing.pantry_nutrition || {};
   // stary engine.js z pamięci telefonu nie ma nutrition: versionOk i tak przeładuje stronę
@@ -240,14 +241,14 @@ async function loadData() {
 }
 
 // ------------------------------------------------------------------ wersja plików
-/** Czy wszystkie pliki są z tej samej wersji (app.js, engine.js, planner.js, index.html, styles.css, przepisy). */
+/** Czy wszystkie pliki są z tej samej wersji (app.js, engine.js, planner.js, platform.js, index.html, styles.css, przepisy). */
 async function versionOk() {
   let css = getComputedStyle(document.documentElement).getPropertyValue("--api").trim();
   if (!css && document.readyState !== "complete") {
     await new Promise((r) => addEventListener("load", r, { once: true }));
     css = getComputedStyle(document.documentElement).getPropertyValue("--api").trim();
   }
-  return E.API === API && P.API === API && document.body.dataset.v === String(API) && css === String(API) &&
+  return E.API === API && P.API === API && OS.API === API && document.body.dataset.v === String(API) && css === String(API) &&
     state.data.version === RECIPES_VERSION && state.data.ingVersion === INGREDIENTS_VERSION;
 }
 
@@ -259,7 +260,7 @@ async function heal(box) {
   if (last !== null && navigator.onLine && Date.now() - last > 60000) {
     try {
       sessionStorage.setItem(k, String(Date.now()));
-      const files = ["./", "index.html", "styles.css", "app.js", "engine.js", "planner.js", "data/recipes.json", "data/ingredients.json"];
+      const files = ["./", "index.html", "styles.css", "app.js", "engine.js", "planner.js", "platform.js", "data/recipes.json", "data/ingredients.json"];
       await Promise.all(files.map((f) => fetch(f, { cache: "reload" }).catch(() => {})));
       if (window.caches) for (const key of await caches.keys()) await caches.delete(key);
     } catch { /* i tak przeładowujemy */ }
@@ -341,6 +342,7 @@ function computePlan() {
   state.plan = plan;
   state.planKey = planKeyNow();
   saveJSON(PLAN_KEY, ps);
+  OS.planChanged(plan, ps.checked);
 }
 
 function newPlan() {
@@ -791,12 +793,12 @@ async function copyText(txt, msg = "Skopiowano listę zakupów") {
   toast(msg);
 }
 
-function shareRecipe(id) {
+async function shareRecipe(id) {
   const r = state.data.recipes.find((x) => x.id === id);
   if (!r) return;
-  const url = `${location.origin}${location.pathname}#p/${encodeURIComponent(id)}`;
-  if (navigator.share) navigator.share({ title: r.name, text: `${r.name} (${r.time} min) — przepis z Obiad z Promki`, url }).catch(() => {});
-  else copyText(`${r.name} (${r.time} min)\n${url}`, "Skopiowano link do przepisu");
+  const url = `${OS.shareBase()}#p/${encodeURIComponent(id)}`;
+  const shared = await OS.share({ title: r.name, text: `${r.name} (${r.time} min) — przepis z Obiad z Promki`, url });
+  if (!shared) copyText(`${r.name} (${r.time} min)\n${url}`, "Skopiowano link do przepisu");
 }
 
 // ------------------------------------------------------------------ lista zakupów planu
@@ -1029,7 +1031,11 @@ function renderInfo() {
       <li>Ceny regularne składników są orientacyjne (dyskonty, grudzień 2026). Przyprawy, olej, mąkę i sól traktujemy jak zapas z szafki. Czajnik, garnek i patelnię zakładamy w każdym planie.</li>
       <li>Kalorie i białko są przybliżone: liczymy je z tabel wartości odżywczych dla składników (bez dodatków opcjonalnych) i z oleju, mąki czy miodu z szafki — tyle, ile podaje przepis, a gdy nie podaje, typową ilość (np. ok. 7 g oleju na porcję). Konkretne produkty mogą się różnić, więc przy diecie sprawdzaj etykiety.</li>
       <li>Ceny mogą się różnić w zależności od regionu i sklepu. Aplikacja nie jest powiązana z żadną siecią handlową.</li></ul></div>
-    ${standalone() ? "" : `<div class="info-card"><h3>Na telefonie jak aplikacja</h3>
+    <div class="info-card"><h3>Prywatność i kontakt</h3>
+      <p>Nie zakładasz konta i nic o Tobie nie zbieramy. Ustawienia, plan, lista zakupów i ulubione zostają w ${OS.NATIVE ? "Twoim telefonie" : "tej przeglądarce"}.</p>
+      <p><a class="link" href="${esc(OS.page("prywatnosc.html"))}" target="_blank" rel="noopener">Polityka prywatności</a> · <a class="link" href="${esc(OS.page("pomoc.html"))}" target="_blank" rel="noopener">Pomoc i kontakt</a></p>
+      ${OS.versionText() ? `<p class="muted small">${esc(OS.versionText())}</p>` : ""}</div>
+    ${OS.NATIVE || standalone() ? "" : `<div class="info-card"><h3>Na telefonie jak aplikacja</h3>
       ${installEvt ? `<p><button class="btn primary" id="installApp">${icon("download")}Zainstaluj aplikację</button></p>` : ""}
       <p>iPhone: Safari → <b>Udostępnij</b> → <b>Do ekranu początkowego</b>. Android: Chrome → menu ⋮ → <b>Zainstaluj aplikację</b>.</p></div>`}`;
 }
@@ -1058,6 +1064,7 @@ function renderFilters() {
   $("#filtersDot").hidden = !filtersChanged();
   show("#resetFiltersPanel", filtersChanged());
   renderNoEat();
+  OS.settings($("#nativeRow")); // aplikacja ze sklepu: przypomnienia
 }
 
 /** „Nie jem”: grupy (contains w ingredients.json), a pod „Pojedyncze składniki” wszystkie składniki według kategorii. */
@@ -1116,6 +1123,11 @@ function openFilters() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function closeFilters() {
+  $("#filters").hidden = true;
+  $("#filtersBtn").setAttribute("aria-expanded", "false");
+}
+
 function renderSubtitle() {
   const n = E.indexOffers(E.offersForDate(state.data.offers, todayIso(), { stores: selectedStores(), withApps: state.withApps }), state.data.ing).size;
   $("#subtitle").textContent = n ? `${skladniki(n)} dziś taniej · do ${state.maxTime} min` : "tanio · do 60 minut · z gazetek";
@@ -1170,6 +1182,22 @@ function focusRecipe(id) {
     renderRecipes();
   }
   requestAnimationFrame(() => $(`[data-row="rec:${CSS.escape(id)}"]`)?.scrollIntoView({ block: "start" }));
+}
+
+/** Przycisk „Wstecz” w aplikacji na Androida: zamyka listę, potem ustawienia, potem wraca do planu; false = wyjście. */
+function goBack() {
+  if ($("#sheet").open) history.back();
+  else if (!$("#filters").hidden) closeFilters();
+  else if (state.tab !== "plan") setTab("plan");
+  else return false;
+  return true;
+}
+
+/** Skrót z ikony albo dotknięte powiadomienie (aplikacja ze sklepu): „lista”, „plan”, „przepisy”, „promocje”. */
+function openView(name) {
+  if ($("#sheet").open) { if (name === "lista") return; history.back(); }
+  setTab(TABS[name] || "plan");
+  if (name === "lista") openList();
 }
 
 // ------------------------------------------------------------------ zdarzenia
@@ -1273,8 +1301,7 @@ function bind() {
     toast("Wyczyszczono „Mam w domu”");
   });
   on("#filtersDone", "click", () => {
-    $("#filters").hidden = true;
-    $("#filtersBtn").setAttribute("aria-expanded", "false");
+    closeFilters();
     $("#filtersBtn").focus();
   });
   on("#resetFiltersPanel", "click", resetFilters);
@@ -1303,6 +1330,7 @@ function bind() {
       else set.add(i);
       state.done.set(step.dataset.rid, set);
       step.classList.toggle("done", set.has(i));
+      OS.tap();
       return;
     }
     const swap = e.target.closest("[data-swap]");
@@ -1353,13 +1381,12 @@ function bind() {
   $("#allFood").addEventListener("change", renderDeals);
 
   const dlg = $("#sheet");
-  dlg.addEventListener("click", (e) => {
+  dlg.addEventListener("click", async (e) => {
     if (e.target === dlg || e.target.closest("#closeSheet")) return history.back();
     if (e.target.closest("#copyList")) return copyText(planShoppingText());
     if (e.target.closest("#shareList")) {
       const txt = planShoppingText();
-      if (navigator.share) navigator.share({ title: "Lista zakupów — Obiad z Promki", text: txt }).catch(() => {});
-      else copyText(txt);
+      if (!(await OS.share({ title: "Lista zakupów — Obiad z Promki", text: txt }))) copyText(txt);
     }
   });
   dlg.addEventListener("change", (e) => {
@@ -1369,6 +1396,8 @@ function bind() {
     else delete state.ps.checked[cb.dataset.line];
     saveJSON(PLAN_KEY, state.ps);
     $("#listCount").textContent = listCount();
+    OS.tap();
+    OS.planChanged(state.plan, state.ps.checked);
   });
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); history.back(); });
   window.addEventListener("popstate", () => {
@@ -1379,18 +1408,21 @@ function bind() {
   });
   // Aplikacja wraca z tła (telefon trzyma ją otwartą godzinami): po północy przechodzimy na nowy dzień
   // (minione posiłki, koniec planu), a po pół godzinie pobieramy świeże dane (nowe gazetki ok. 9:30).
-  document.addEventListener("visibilitychange", async () => {
+  const refresh = async (maxAge) => {
     if (document.hidden) return;
     let dirty = false;
     if (state.date < todayIso()) { state.date = todayIso(); dirty = true; }
     if (state.plan && state.plan.today !== todayIso()) dirty = true;
-    if (Date.now() - state.loadedAt > 30 * 60 * 1000) {
+    if (Date.now() - state.loadedAt > maxAge) {
       try { state.data = await loadData(); state.loadedAt = Date.now(); dirty = true; } catch { /* offline: zostają dane z pamięci */ }
     }
     if (!dirty) return;
     renderAll();
     if ($("#sheet").open) renderList();
-  });
+  };
+  document.addEventListener("visibilitychange", () => refresh(30 * 60 * 1000));
+  window.addEventListener("online", () => refresh(60 * 1000)); // start bez internetu: świeże oferty, gdy wróci
+  window.addEventListener("ozp-dane", () => refresh(0)); // aplikacja ze sklepu: dane dotarły po czasie (platform.js)
   window.addEventListener("beforeinstallprompt", (e) => { installEvt = e; if (state.tab === "info") renderInfo(); });
   window.addEventListener("appinstalled", () => { installEvt = null; if (state.tab === "info") renderInfo(); });
 }
@@ -1418,7 +1450,7 @@ async function start() {
   try { sessionStorage.removeItem("ozp-heal"); } catch { /* tryb prywatny */ }
   bind();
   // skrót z ikony aplikacji (manifest „shortcuts”): ?tab=promocje / ?tab=przepisy; potem czyścimy adres
-  const tab = { plan: "plan", przepisy: "recipes", promocje: "deals", info: "info" }[new URLSearchParams(location.search).get("tab")];
+  const tab = TABS[new URLSearchParams(location.search).get("tab")];
   if (location.search) history.replaceState(null, "", location.pathname + location.hash);
   state.tab = "";
   const m = location.hash.match(/^#p\/(.+)$/);
@@ -1430,7 +1462,8 @@ async function start() {
     history.pushState({ list: 1 }, "", "#lista");
     openList(false);
   }
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  OS.start({ back: goBack, open: openView, toast });
+  if (!OS.NATIVE && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 }

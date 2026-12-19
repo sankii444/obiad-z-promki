@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skróty po przytrzymaniu ikony; adres odbiera mobile/src/platform.js (appUrlOpen) -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="lista" android:enabled="true" android:icon="@drawable/skrot_lista"
+        android:shortcutShortLabel="@string/skrot_lista" android:shortcutLongLabel="@string/skrot_lista">
+        <intent android:action="android.intent.action.VIEW" android:data="obiadzpromki://lista"
+            android:targetPackage="pl.obiadzpromki.app" android:targetClass="pl.obiadzpromki.app.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="promocje" android:enabled="true" android:icon="@drawable/skrot_promocje"
+        android:shortcutShortLabel="@string/skrot_promocje" android:shortcutLongLabel="@string/skrot_promocje_dlugi">
+        <intent android:action="android.intent.action.VIEW" android:data="obiadzpromki://promocje"
+            android:targetPackage="pl.obiadzpromki.app" android:targetClass="pl.obiadzpromki.app.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Obiad z Promki</string>
+    <string name="title_activity_main">Obiad z Promki</string>
+    <string name="package_name">pl.obiadzpromki.app</string>
+    <string name="custom_url_scheme">pl.obiadzpromki.app</string>
+    <string name="skrot_lista">Lista zakupów</string>
+    <string name="skrot_promocje">Promocje</string>
+    <string name="skrot_promocje_dlugi">Promocje na dziś</string>
+</resources>

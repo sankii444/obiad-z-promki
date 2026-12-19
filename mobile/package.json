@@ -1,0 +1,28 @@
+{
+  "name": "obiad-z-promki-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Obiad z Promki na iPhone'a i Androida (Capacitor): strona z ../app w aplikacji ze sklepu",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "www": "node skrypty/zbuduj_www.mjs",
+    "sync": "node skrypty/zbuduj_www.mjs && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/browser": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/preferences": "9.0.2",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
