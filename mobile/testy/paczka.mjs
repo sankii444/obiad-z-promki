@@ -1,7 +1,7 @@
 // Paczka www w zwykłym Chrome, bez telefonu: jak aplikacja startuje przy szybkiej, wolnej i żadnej sieci.
 // Użycie (w folderze mobile): node skrypty/zbuduj_www.mjs && node testy/paczka.mjs
 // Stronę z danymi (github.io) udaje ten skrypt, więc test nie zależy od internetu ani od dzisiejszych gazetek.
-// Dwa ostatnie przypadki mają też udawaną część natywną (fakePhone): ustawienia aplikacji i przypomnienia.
+// Przypadki z „phone” mają też udawaną część natywną (fakePhone): ustawienia aplikacji i przypomnienia.
 import http from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
@@ -56,12 +56,37 @@ function fakePhone({ settings = {}, page = {} }) {
   window.phone = { store, pending };
 }
 
+/** Czcionka telefonu 130%: Android mnoży nią każdy tekst na stronie. Czy widoki mieszczą się w ekranie, a paski w sobie. */
+async function bigText(width) {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const box = (s) => document.querySelector(s).getBoundingClientRect();
+  const wide = [];
+  const look = async (name, el = document.documentElement) => {
+    await wait(150);
+    const all = [...document.querySelectorAll("body, body *")].filter((e) => !(e instanceof SVGElement));
+    all.forEach((e) => e.style.removeProperty("font-size"));
+    const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+    all.forEach((e, i) => e.style.setProperty("font-size", `${sizes[i] * 1.3}px`, "important"));
+    await wait(150);
+    if (el.scrollWidth > width) wide.push(`${name} ${el.scrollWidth}`);
+  };
+  const tap = (s) => document.querySelector(s).click();
+  await look("plan");
+  tap("#planDays .meal-row"); await look("przepis");
+  tap("#openList"); await look("lista", document.querySelector("#sheet"));
+  history.back(); await wait(200);
+  tap("#filtersBtn"); await look("ustawienia"); tap("#filtersDone");
+  for (const tab of ["info", "recipes", "deals"]) { tap(`[data-tab=${tab}]`); await look(tab); }
+  window.scrollTo(0, 1200); await wait(200);
+  return { wide, gaps: [box("#dates").top - box(".top").bottom, box(".deals-tools").top - box("#dates").bottom].map(Math.round) };
+}
+
 const c = await chrome();
 const servers = [];
 const results = [];
 let port = 8820;
 /** Osobny port = osobna pamięć przeglądarki dla każdego przypadku. */
-async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay = 40, touch = 0, after = 0, phone = null, act = "" }, check) {
+async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay = 40, touch = 0, after = 0, width = 402, phone = null, act = "" }, check) {
   const origin = `http://127.0.0.1:${port}`;
   const srv = http.createServer((q, r) => {
     const path = new URL(q.url, origin).pathname.replace(/\/$/, "/index.html");
@@ -71,7 +96,7 @@ async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay 
     r.end(path === "/data/offers.json" ? JSON.stringify(shipped) : readFileSync(file));
   }).listen(port++, "127.0.0.1");
   servers.push(srv);
-  const p = await c.page({ width: 402, height: 874, mobile: true, window: true });
+  const p = await c.page({ width, height: 874, mobile: true, window: true });
   if (phone) await p.cmd("Page.addScriptToEvaluateOnNewDocument", { source: `(${fakePhone})(${JSON.stringify(phone)})` });
   let asked = 0;
   await p.cmd("Fetch.enable", { patterns: [{ urlPattern: "https://sankii444.github.io/*" }] });
@@ -132,6 +157,8 @@ try {
     run("bez sieci", { remote: null, after: 1500 }, ({ first, fresh }) => need([first.at < 2500, "za wolno"], [first.promo > 0, "brak promocji z paczki"], [!fresh, "skąd te dane?"])),
     run("strona z nowszym formatem przepisów", { remote: future, after: 1500 }, ({ first, fresh, deals }) =>
       need([first.promo > 0, "plan bez promocji"], [fresh, "oferty nie weszły"], [deals > 0, "puste Promocje"])),
+    run("czcionka telefonu 130%, ekran 360 px", { width: 360, act: `(${bigText})(360)` }, ({ done }) =>
+      need([!done.wide.length, `szersze niż ekran: ${done.wide.join(", ")}`], [done.gaps.every((g) => Math.abs(g) < 4), `odstępy pasków: ${done.gaps}`])),
     // zgoda przychodzi po 250 ms, a przełączniki są klikane co 100 ms: żaden nie może zniknąć
     run("przypomnienia: trzy przełączniki szybko po kolei", { phone: {}, act: `(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));

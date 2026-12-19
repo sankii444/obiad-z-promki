@@ -153,7 +153,7 @@ async function online() {
       await until("powiadomienie", async () => (await Notifications.getDeliveredNotifications()).notifications.some((n) => n.id === 900), 40000);
       const info = `po ${Date.now() - t} ms od zaplanowania na za 3 s`;
       await act("powiadomienia");
-      await sleep(1500);
+      await sleep(4000); // powolny emulator rysuje nowe powiadomienie na pasku dopiero po chwili
       await snap("6-powiadomienie");
       await act("zwin");
       return info;

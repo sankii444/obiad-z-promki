@@ -1207,7 +1207,18 @@ function focusRecipe(id) {
     state.focus = id;
     renderRecipes();
   }
-  requestAnimationFrame(() => $(`[data-row="rec:${CSS.escape(id)}"]`)?.scrollIntoView({ block: "start" }));
+  requestAnimationFrame(() => {
+    measureBars();
+    $(`[data-row="rec:${CSS.escape(id)}"]`)?.scrollIntoView({ block: "start" });
+  });
+}
+
+/** Wysokość nagłówka i paska dni dla stylów: przy większej czcionce telefonu rosną, a pod nimi przyklejają się kolejne. */
+function measureBars() {
+  for (const [name, sel] of [["--top-h", ".top"], ["--dates-h", "#dates"]]) {
+    const h = Math.floor($(sel)?.getBoundingClientRect().height || 0);
+    if (h) document.documentElement.style.setProperty(name, `${h}px`);
+  }
 }
 
 /** Przycisk „Wstecz” w aplikacji na Androida: zamyka listę, potem ustawienia, potem wraca do planu; false = wyjście. */
@@ -1456,6 +1467,10 @@ function bind() {
     state.loadedAt = 0; // w tle refresh nic nie robi: dane wejdą po powrocie na ekran
     refresh(0);
   });
+  if (window.ResizeObserver) {
+    const bars = new ResizeObserver(measureBars);
+    for (const el of [$(".top"), $("#dates")]) if (el) bars.observe(el);
+  }
   window.addEventListener("beforeinstallprompt", (e) => { installEvt = e; if (state.tab === "info") renderInfo(); });
   window.addEventListener("appinstalled", () => { installEvt = null; if (state.tab === "info") renderInfo(); });
 }

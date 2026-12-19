@@ -15,6 +15,7 @@
   --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 3px 12px rgba(var(--shadow-rgb), 0.05);
   --shadow-md: 0 2px 6px rgba(var(--shadow-rgb), 0.06), 0 14px 34px rgba(var(--shadow-rgb), 0.1);
   --tabbar: 70px; /* kapsuła 56 px + 14 px odstępu od dołu */
+  --top-h: calc(env(safe-area-inset-top) + 64px); --dates-h: 78px; /* przyklejone paski; app.js wpisuje zmierzone (rosną z czcionką telefonu) */
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -57,7 +58,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 /* ---------- nagłówek */
 .top {
   position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: calc(env(safe-area-inset-top) + 12px) 18px 10px;
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
@@ -67,7 +68,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 .brand h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .sub { margin: 1px 0 0; font-size: 12.5px; color: var(--muted); }
 .icon-btn {
-  position: relative; width: 42px; height: 42px; border-radius: 50%; border: 0;
+  position: relative; flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 0;
   background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); display: grid; place-items: center;
 }
 .icon-btn[aria-expanded="true"] { background: var(--brand); color: var(--brand-ink); }
@@ -76,7 +77,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 /* ---------- dni (zakładki Przepisy i Promocje) */
 .dates {
   display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 12px; scrollbar-width: none;
-  position: sticky; top: calc(env(safe-area-inset-top) + 64px); z-index: 19; background: var(--bg);
+  position: sticky; top: var(--top-h); z-index: 19; background: var(--bg);
 }
 .dates::-webkit-scrollbar { display: none; }
 .day {
@@ -89,13 +90,15 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 .day.on { background: var(--brand); color: var(--brand-ink); }
 .day.on small, .day.on .n { color: inherit; opacity: 0.82; }
 
-/* ---------- ustawienia planu i filtry */
+/* ---------- ustawienia planu i filtry
+   minmax(0, 1fr) i zawijanie: przy dużej czcionce systemu (Android powiększa nią każdy tekst) przełączniki łamią się
+   do drugiego wiersza, zamiast rozpychać panel poza ekran */
 .filters {
   margin: 0 14px 14px; padding: 16px; border-radius: var(--radius);
-  background: var(--surface); box-shadow: var(--shadow-md); display: grid; gap: 16px;
+  background: var(--surface); box-shadow: var(--shadow-md); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
 }
-.f-row { display: grid; gap: 8px; }
-.f-row.two { grid-template-columns: auto 1fr; gap: 18px; align-items: end; }
+.f-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.f-row.two { grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: end; }
 .f-label { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 6px; }
 .f-row > .f-label { margin-bottom: -2px; }
 .f-hint { font-size: 12px; color: var(--muted); }
@@ -105,7 +108,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 .chip.on { background: var(--brand); color: var(--brand-ink); }
 .chip small { opacity: 0.7; }
 .chip.nodata small { opacity: 0.4; }
-.seg { display: flex; background: var(--surface-2); border-radius: 13px; padding: 3px; }
+.seg { display: flex; flex-wrap: wrap; background: var(--surface-2); border-radius: 13px; padding: 3px; }
 .seg button { flex: 1; border: 0; background: none; padding: 7px 6px; border-radius: 10px; font-size: 14px; white-space: nowrap; color: var(--muted); }
 .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(var(--shadow-rgb), 0.16); font-weight: 650; }
 .seg.days button { padding: 7px 0; font-variant-numeric: tabular-nums; }
@@ -195,20 +198,20 @@ main { padding: 0 14px; }
 
 /* ---------- dni planu i wiersze dań: nazwa, a opis po rozwinięciu */
 .pday { margin-bottom: 22px; }
-.pday h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 4px 10px; font-size: 17px; font-weight: 700; }
+.pday h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; margin: 0 4px 10px; font-size: 17px; font-weight: 700; }
 .pday h3 small { font-family: var(--font); font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pday.past { opacity: 0.55; }
 /* kalorie dnia na osobę pod nagłówkiem dnia */
 .pday-kcal { display: flex; align-items: center; gap: 5px; margin: -6px 4px 9px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pday-kcal .i { width: 14px; height: 14px; }
-.meal { margin-bottom: 8px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-sm); scroll-margin-top: calc(env(safe-area-inset-top) + 80px); }
-#view-recipes .meal { scroll-margin-top: calc(env(safe-area-inset-top) + 156px); } /* pod nagłówkiem i paskiem dni */
+.meal { margin-bottom: 8px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-sm); scroll-margin-top: calc(var(--top-h) + 16px); }
+#view-recipes .meal { scroll-margin-top: calc(var(--top-h) + var(--dates-h) + 14px); } /* pod nagłówkiem i paskiem dni */
 .meal-row {
-  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "mt mc" "mn mc" "mm mc"; gap: 1px 12px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "mt mc" "mn mc" "mm mc"; gap: 1px 12px; align-items: center;
   width: 100%; padding: 12px 12px 12px 15px; border: 0; border-radius: 18px; background: none; text-align: left; color: inherit;
 }
 .meal-row .mt { grid-area: mt; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); }
-.meal-row .mn { grid-area: mn; font-size: 15.5px; font-weight: 650; line-height: 1.3; }
+.meal-row .mn { grid-area: mn; font-size: 15.5px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
 .meal-row .mm { grid-area: mm; display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 2px; font-size: 12.5px; color: var(--muted); }
 .meal-row .mm:empty { display: none; }
 .meal-row .mm span { display: inline-flex; align-items: center; gap: 4px; }
@@ -256,7 +259,7 @@ main { padding: 0 14px; }
 .row-actions .btn { flex: 1 1 auto; padding: 11px 14px; font-size: 14px; }
 
 /* ---------- lista przepisów */
-.list-wrap { scroll-margin-top: calc(env(safe-area-inset-top) + 150px); }
+.list-wrap { scroll-margin-top: calc(var(--top-h) + var(--dates-h) + 8px); }
 .list-wrap .search { margin: 0 0 14px; }
 .list-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 4px 12px; }
 .list-head h2 { font-size: 19px; font-weight: 700; white-space: nowrap; }
@@ -267,8 +270,8 @@ main { padding: 0 14px; }
 
 /* ---------- promocje */
 .deals-tools {
-  display: flex; gap: 10px; align-items: center; margin-bottom: 14px; padding: 4px 0 8px;
-  position: sticky; top: calc(env(safe-area-inset-top) + 142px); z-index: 5; background: var(--bg);
+  display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 14px; padding: 4px 0 8px;
+  position: sticky; top: calc(var(--top-h) + var(--dates-h)); z-index: 5; background: var(--bg);
 }
 /* pole wyszukiwania (przepisy i promocje): lupa + pole w jednej kapsule */
 .search {
@@ -278,24 +281,24 @@ main { padding: 0 14px; }
 .search:focus-within { outline: 2px solid var(--link); outline-offset: 1px; }
 .search input { flex: 1; min-width: 0; padding: 12px 0; border: 0; background: none; font: inherit; color: var(--ink); outline: none; }
 .search input::placeholder { color: var(--muted); opacity: 0.85; }
-.deals-tools .search { flex: 1; min-width: 0; }
+.deals-tools .search { flex: 1 1 110px; min-width: 0; }
 .mini-check { font-size: 13px; color: var(--muted); white-space: nowrap; display: flex; gap: 6px; align-items: center; }
 .mini-check input { accent-color: var(--brand); }
 .group { margin-bottom: 22px; }
 .group h3 { font-size: 16px; font-weight: 700; margin: 0 4px 10px; display: flex; gap: 8px; align-items: center; }
 .group h3 small { color: var(--muted); font-family: var(--font); font-size: 13px; font-weight: 500; }
 .deal {
-  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px; margin-bottom: 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 4px 12px; padding: 12px 14px; margin-bottom: 8px;
   background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-sm);
 }
-.deal .name { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.deal .name { font-weight: 600; font-size: 14.5px; line-height: 1.3; overflow-wrap: anywhere; }
 .deal .sub2 { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 2px; }
 .deal .pr { text-align: right; }
 .deal .pr b { font-family: var(--font-display); font-size: 18px; font-weight: 700; display: block; font-variant-numeric: tabular-nums; }
 .deal .pr b small { font-family: var(--font); font-size: 12px; font-weight: 500; color: var(--muted); }
 .deal .pr s { font-size: 12.5px; color: var(--muted); }
 .deal .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; padding: 3px 8px; border-radius: 99px; background: var(--surface-2); color: var(--ink); }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; padding: 3px 8px; border-radius: 13px; background: var(--surface-2); color: var(--ink); }
 .tag .i { width: 13px; height: 13px; }
 .tag.hot { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 .tag.app { background: var(--warn-soft); color: var(--warn); }
@@ -328,19 +331,20 @@ main { padding: 0 14px; }
 /* ---------- pasek zakładek: pływająca kapsuła (wybrana 2026-12-11), podpis tylko przy otwartej sekcji */
 .tabbar {
   position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
-  bottom: calc(env(safe-area-inset-bottom) + 14px); max-width: calc(100% - 32px);
+  bottom: calc(env(safe-area-inset-bottom) + 14px); max-width: calc(100% - 20px);
   display: flex; gap: 4px; padding: 6px; border-radius: 99px;
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
   box-shadow: 0 0 0 1px var(--line), 0 12px 30px -6px rgba(var(--shadow-rgb), 0.28);
 }
 .tabbar button {
-  display: flex; align-items: center; gap: 8px; padding: 11px 16px; border: 0; border-radius: 99px; background: none;
+  display: flex; align-items: center; gap: 8px; padding: 11px clamp(10px, 4vw, 16px); border: 0; border-radius: 99px; background: none;
   font-size: 14px; font-weight: 600; color: var(--muted); transition: background-color 0.2s, color 0.2s;
 }
 .tabbar .i { width: 22px; height: 22px; }
 .tabbar button:hover { color: var(--ink); }
-.tabbar button.on { background: var(--brand); color: var(--brand-ink); padding-right: 20px; }
+.tabbar button.on { background: var(--brand); color: var(--brand-ink); padding-right: 20px; min-width: 0; }
+.tabbar button.on span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tabbar button:not(.on) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .tabbar button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
@@ -361,7 +365,7 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
 }
-.close { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; }
+.close { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; }
 .close .i { width: 20px; height: 20px; }
 .sheet-h { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
 .sheet-sub { margin: 4px 0 0; font-size: 14px; }
@@ -370,16 +374,16 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .summary p { margin: 10px 0 0; }
 .trip { margin-top: 22px; }
 .trip h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 4px 4px; font-size: 18px; font-weight: 700; }
-.trip h3 small { font-family: var(--font); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.trip h3 small { font-family: var(--font); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .shop-store { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 4px 8px; font-size: 14px; }
 .shop-store small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .buy {
-  display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 11px 14px; margin-bottom: 6px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 11px 14px; margin-bottom: 6px;
   background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); cursor: pointer;
 }
 .buy input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand); }
 .buy .bt { display: grid; gap: 1px; min-width: 0; }
-.buy .bn { font-weight: 600; line-height: 1.3; }
+.buy .bn { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .buy .ba { font-size: 12.5px; color: var(--muted); }
 .buy .bo { display: flex; flex-wrap: wrap; gap: 3px 6px; align-items: center; margin-top: 3px; font-size: 12px; color: var(--muted); }
 .buy .bo b { color: var(--ink); font-weight: 650; }
@@ -388,8 +392,8 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .buy:has(input:checked) .bn { text-decoration: line-through; }
 .sec-h { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin: 24px 4px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .sec-h span + span { font-size: 11.5px; font-weight: 500; text-transform: none; letter-spacing: 0; text-align: right; }
-.ing { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 14px; margin-bottom: 8px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-sm); }
-.ing .n { font-weight: 600; }
+.ing { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 12px 14px; margin-bottom: 8px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-sm); }
+.ing .n { font-weight: 600; overflow-wrap: anywhere; }
 .ing .a { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .ing .c { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
 .ing .c s { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
@@ -404,7 +408,7 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .pantry span { font-size: 13px; padding: 5px 11px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow-sm); }
 .pantry.home span { display: inline-flex; align-items: center; gap: 5px; background: var(--brand-soft); color: var(--link); font-weight: 600; box-shadow: none; }
 .pantry.home .i { width: 14px; height: 14px; }
-.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 8px; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow-wrap: break-word; }
 .steps li { counter-increment: s; position: relative; padding: 13px 14px 13px 52px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-sm); cursor: pointer; }
 .steps li::before {
   content: counter(s); position: absolute; left: 13px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
@@ -414,7 +418,8 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 .steps li.done::before { content: "✓"; background: var(--save-soft); color: var(--save); }
 .tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 13px 15px; border-radius: 16px; background: var(--save-soft); color: var(--ink); font-size: 14.5px; }
 .tip .i { width: 20px; height: 20px; color: var(--save); margin-top: 1px; }
-.sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.sheet-actions .btn { flex: 1; }
 
 /* ---------- szeroki ekran (laptop): dni planu, przepisy i promocje w dwóch kolumnach */
 @media (min-width: 900px) {
