@@ -123,7 +123,7 @@ jobs:
   ios:
     runs-on: xcode-27
     timeout-minutes: 45
-    concurrency: { group: aplikacje-ios, cancel-in-progress: false } # długi test: kolejny czeka, aż ten się skończy
+    concurrency: { group: aplikacje-ios, cancel-in-progress: true }
     env:
       WYNIKI: ${{ github.workspace }}/mobile/wyniki
       TELEFON: iPhone 18 Pro Max
