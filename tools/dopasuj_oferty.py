@@ -50,6 +50,8 @@ def main(argv):
             if new_id != old_id:
                 other.append((o["store"], o["name"], old_id, new_id))
             continue
+        if new_id == old_id and upr is None and o.get("unit_price") is not None:
+            continue  # ten sam składnik, a tu ceny jednostkowej nie da się policzyć: zostaje ta z gazetki
         promo = is_promo(o.get("discount"), mechanic(o.get("mechanic")), upr, base)
         before = {k: o.get(k) for k in ("ingredient", "unit_price", "pack_qty", "promo")}
         after = {"ingredient": new_id, "unit_price": round(upr, 6) if upr else None, "pack_qty": pack_qty, "promo": promo}

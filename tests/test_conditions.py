@@ -42,7 +42,7 @@ def test_labels_number_only_food_with_price():
     assert C.labels(p) == ["Fasola piękny Jaś Kuchnia Smaku 500 g — 4,99 zł",
                            "Kiełbasa Zwyczajna — 17,99 zł/kg",
                            "Kasza jęczmienna wiejska gruba Kuchnia Smaku 2,5 kg — 3,89 zł"]
-    assert C.matched(p, M) == 3  # fasola, kiełbasa i kasza są składnikami przepisów, zabawka nie jest nawet jedzeniem
+    assert C.matched(p, M) == 2  # kiełbasa i kasza są składnikami przepisów; sucha fasola (w przepisach jest z puszki) i zabawka nie
 
 
 def test_multibuy_condition_and_single_price():
