@@ -52,8 +52,9 @@ export async function chrome() {
     if (mobile) await cmd("Emulation.setTouchEmulationEnabled", { enabled: true });
     await cmd("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }] });
     if (transparent) await cmd("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
-    const evaluate = async (expression) => {
-      const r = await cmd("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    /** userGesture: licz jak dotknięcie użytkownika (bez niego przeglądarka nie pozwala np. kopiować). */
+    const evaluate = async (expression, userGesture = false) => {
+      const r = await cmd("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, userGesture });
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
       return r.result.value;
     };

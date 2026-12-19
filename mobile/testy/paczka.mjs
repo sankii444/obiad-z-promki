@@ -121,7 +121,7 @@ async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay 
     if (touch) await p.evaluate("document.querySelector('#openList').click(); document.querySelector('#sheet [data-line]').click(); history.back()");
     if (after) await sleep(Math.max(0, after - first.at));
     const last = await view();
-    const done = act ? await p.evaluate(act) : null;
+    const done = act ? await p.evaluate(act, true) : null;
     await p.evaluate("document.querySelector('[data-tab=info]').click()");
     const info = await p.evaluate("document.querySelector('#info').innerText");
     await p.evaluate("document.querySelector('[data-tab=deals]').click()");
