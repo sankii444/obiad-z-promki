@@ -22,6 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache" / "nazwy.json"
 GROUP = 150      # nazw na jedno pytanie
 MAX_CALLS = 12   # pytań na aktualizację (pierwsza miała ok. 1200 nazw, zwykle nowych jest 100-300)
+MOST_BAD = 0.5   # nie-jedzenie to ok. 10% nazw (w najgorszej grupie 23%); ponad połowa znaczy, że model odwrócił listę
 DIRECT = ("aldi", "dino", "netto")  # gotowe dane sklepu: co jest jedzeniem, ocenia nazwa, a nie odczyt strony
 
 
@@ -45,6 +46,8 @@ def learn(offers: list[dict], llm, path: pathlib.Path, log=print) -> dict[str, b
         group = new[i:i + GROUP]
         try:
             bad = llm.not_food(group)
+            if len(group) >= 30 and len(bad) > MOST_BAD * len(group):  # pamięć jest na stałe, więc takiej odpowiedzi nie bierzemy
+                raise LLMError(f"model odrzucił {len(bad)} z {len(group)} nazw")
         except (LLMError, ValueError) as e:
             log(f"  nazwy produktów: {len(new) - asked} nowych bez oceny ({e})")
             break
