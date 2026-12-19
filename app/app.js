@@ -1146,7 +1146,7 @@ function openFilters() {
   const f = $("#filters");
   f.hidden = false;
   $("#filtersBtn").setAttribute("aria-expanded", "true");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function closeFilters() {
