@@ -1,0 +1,109 @@
+[
+ {
+  "name": "pierwszy start",
+  "ok": true,
+  "info": "plan po 3553 ms, 60 składników dziś taniej · do 60 min",
+  "ms": 974
+ },
+ {
+  "name": "część natywna",
+  "ok": true,
+  "info": "ios, OS 18_7, 15:00",
+  "ms": 10
+ },
+ {
+  "name": "świeże dane ze strony w pamięci telefonu",
+  "ok": true,
+  "info": "287 przepisów, 1749 ofert z 2026-12-19T13:46; pobieranie (start + czas, ms): 2550+732, 2552+360, 2552+411",
+  "ms": 43
+ },
+ {
+  "name": "marginesy ekranu",
+  "ok": true,
+  "info": "ekran 440×956 @3, góra 62px, dół 34px",
+  "ms": 32
+ },
+ {
+  "name": "lista zakupów i zapis w ustawieniach aplikacji",
+  "ok": true,
+  "info": "25 rzeczy, 1 z 25 w koszyku, kopia 778 B",
+  "ms": 153
+ },
+ {
+  "name": "kopiowanie listy",
+  "ok": true,
+  "info": "Skopiowano listę zakupów",
+  "ms": 215
+ },
+ {
+  "name": "„Wstecz” zamyka listę",
+  "ok": true,
+  "info": "",
+  "ms": 102
+ },
+ {
+  "name": "przepisy i ulubione",
+  "ok": true,
+  "info": "287 przepisów · 273 z promocjami; ulubione: [\"fasolka-pomidorowa-kielbasa-mikrofalowka\"]",
+  "ms": 466
+ },
+ {
+  "name": "promocje",
+  "ok": true,
+  "info": "Mięso i wędliny | 81 | Kiełbasa śląska, duża paczka Morliny",
+  "ms": 429
+ },
+ {
+  "name": "„Wstecz” wraca do planu",
+  "ok": true,
+  "info": "tylko Android",
+  "ms": 1
+ },
+ {
+  "name": "informacje",
+  "ok": true,
+  "info": "Wersja 1.0.0 (5)",
+  "ms": 324
+ },
+ {
+  "name": "przypomnienia",
+  "ok": true,
+  "info": "zgoda: prompt (bez pytania przed włączeniem)",
+  "ms": 395
+ },
+ {
+  "name": "tryb ciemny",
+  "ok": true,
+  "info": "",
+  "ms": 5843
+ },
+ {
+  "name": "zimny start bez internetu",
+  "ok": true,
+  "info": "plan po 3405 ms, 60 składników dziś taniej · do 60 min",
+  "ms": 336
+ },
+ {
+  "name": "ustawienia wracają po wyczyszczeniu pamięci strony",
+  "ok": true,
+  "info": "ulubione fasolka-pomidorowa-kielbasa-mikrofalowka, odhaczone zostało",
+  "ms": 520
+ },
+ {
+  "name": "zimny start skrótem z ikony",
+  "ok": true,
+  "info": "lista po 6549 ms",
+  "ms": 627
+ },
+ {
+  "name": "zrzut sklep-6-przepisy",
+  "ok": false,
+  "info": "spawnSync xcrun ETIMEDOUT"
+ },
+ {
+  "name": "zrzuty do sklepów",
+  "ok": true,
+  "info": "15 posiłków, TWÓJ PLAN · 19.12–23.12 Zmień 5 dni · śniadanie, obiad, kolacja 2 porcje do 60 min kuchenka, piekarnik, mikrofalówka 122,46 zł przy kasie −33,90 zł dzięki promo",
+  "ms": 123699
+ }
+]
