@@ -31,6 +31,8 @@ i odrzucone) są w `tools/trendy_rejestr.md` — przeczytaj go przed szukaniem i
   daje trendom premii). Pomysły na zmiany w aplikacji wpisz do raportu.
 - **Wersje.** Nie zmieniaj `version` w `app/data/recipes.json` ani `RECIPES_VERSION`. To wersja formatu, nie
   liczba przepisów: sama zmiana danych bez aplikacji kończy się przeładowaniem strony u użytkowników.
+- **Aplikacje ze sklepów** (`mobile/`) czytają te same `app/data/*.json` ze strony, także starsze wersje
+  w telefonach. Dodawaj przepisy, składniki i pola, ale nie zmieniaj znaczenia istniejących pól.
 - **Codzienna aktualizacja ofert** (9:30, `tools/daily_update.py`) używa tego samego katalogu. Póki istnieje
   `logs/daily.lock`, nie zapisuj `app/data/offers.json` i nie rób commita. Nigdy nie uruchamiaj ręcznie
   `pipeline.run`.

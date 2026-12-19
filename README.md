@@ -11,6 +11,8 @@ warunki promocji (aplikacja sklepu, „przy zakupie 3 szt.”) i jedną listę z
 Telefon: strona działa jak aplikacja (PWA) — iPhone: Safari → Udostępnij → **Do ekranu początkowego**;
 Android: Chrome → ⋮ → **Zainstaluj aplikację**. Po pierwszym otwarciu działa też bez internetu.
 
+Wersje do App Store i Google Play są gotowe do wydania: folder `mobile/`, instrukcja w `mobile/INSTRUKCJA.md`.
+
 ## Jak to działa
 
 ```
@@ -222,11 +224,40 @@ trendy, dodane i odrzucone, są w `tools/trendy_rejestr.md`.
 node tools\trendy_statystyki.mjs 700                        # dania z trendów w planach i ich dzisiejszy koszt
 ```
 
+## Aplikacje na iPhone'a i Androida
+
+Folder `mobile/` to ta sama aplikacja w opakowaniu [Capacitor](https://capacitorjs.com/) (identyfikator
+`pl.obiadzpromki.app`, iOS 16+, Android 8+). Konta, klucze i wysyłka krok po kroku: `mobile/INSTRUKCJA.md`.
+
+- **Jeden kod.** `app/app.js`, silnik i planer są wspólne. Różnice są w jednym pliku: strona bierze
+  `app/platform.js`, a paczka `mobile/src/platform.js` (przypomnienia, systemowe udostępnianie, wibracje, skróty
+  z ikony, gazetki w przeglądarce wewnątrz aplikacji, kopia ustawień w pamięci systemu).
+- **Dane.** Paczka ma przepisy, składniki i oferty z dnia budowania, więc działa od pierwszego uruchomienia bez
+  internetu. Przy starcie pobiera świeże `data/*.json` ze strony. Pola w tych plikach można dodawać, ale nie wolno
+  zmieniać ich znaczenia: czytają je też starsze wersje w telefonach.
+- **Budowanie i testy** robi GitHub Actions, Mac nie jest potrzebny. `aplikacje-test.yml` po zmianie w programie
+  buduje obie wersje, przechodzi przez nie w emulatorze i symulatorze (`mobile/testy/e2e.js`) i odkłada wyniki ze
+  zrzutami na gałęziach `testy/android-N` i `testy/ios-N`. `wydanie.yml` (uruchamiany ręcznie) robi podpisany plik
+  dla Google Play i wysyła wersję na iPhone'a do TestFlight.
+- **Sklepy i reklamy.** Teksty i odpowiedzi do formularzy są w `mobile/sklep/`, teksty i źródła filmów w
+  `mobile/reklamy/`. Same obrazy i filmy nie są w repozytorium: robi się je od nowa z dzisiejszych promocji.
+
+W folderze `mobile` (pierwszy raz: `npm ci`):
+
+```powershell
+node skrypty/zbuduj_www.mjs           # paczka strony do mobile/www
+node skrypty/sprawdz_teksty.mjs       # limity znaków tekstów do sklepów
+node skrypty/grafiki.mjs --pobierz    # grafiki do sklepów ze zrzutów z ostatniego testu
+node reklamy/reklamy.mjs dane         # świeże promocje do reklam; potem „film” i „grafiki”
+```
+
 ## Testy
 
 ```powershell
 .venv\Scripts\python -m pytest -q tests
-node --test tests/engine.test.mjs tests/planner.test.mjs
+node --test tests/engine.test.mjs tests/planner.test.mjs tests/przypomnienia.test.mjs
+.venv\Scripts\python tools\check_recipes.py
+.venv\Scripts\python mobile\testy\sprawdz_xml.py
 ```
 
 ## Dane

@@ -7,7 +7,9 @@ import { clean, reminders } from "./przypomnienia.js";
 export const API = 13;
 export const NATIVE = true;
 const SITE = "https://sankii444.github.io/obiad-z-promki/"; // stąd świeże oferty; tu też prowadzą linki z przepisów
-const WAIT_MS = 6000; // tyle czekamy na sieć przy starcie, potem dane z telefonu
+// Tyle czekamy na sieć, zanim pokażemy dane z telefonu. Świeże (do 3 dni, promocje trwają zwykle tydzień) widać prawie
+// od razu; na stare, np. z paczki sprzed miesiąca, nie ma sensu patrzeć, póki jest szansa na nowe.
+const FRESH_HOURS = 72, WAIT_FRESH_MS = 1200, WAIT_STALE_MS = 6000;
 
 const App = registerPlugin("App");
 const Share = registerPlugin("Share");
@@ -82,14 +84,28 @@ async function download(versions) {
   return set;
 }
 
+/** Co odróżnia zestawy danych: czas odczytu gazetek, data składników i liczba przepisów. */
+const stamp = ([rec, ing, off]) => `${off.generated_at}|${ing.updated}|${rec.recipes.length}`;
+let late = null; // { set, at }: dane, które dotarły po czasie; odbiera je najbliższe loadFiles, bez drugiego pobierania
+
 export async function loadFiles(versions) {
+  if (late && Date.now() - late.at < 60000) {
+    const { set } = late;
+    late = null;
+    return set;
+  }
   const net = download(versions);
-  let late = false;
-  net.then(() => { if (late) dispatchEvent(new Event("ozp-dane")); }, quiet); // dotarły po czasie: app.js odświeży widok
-  const fresh = await Promise.race([net, sleep(WAIT_MS)]).catch(() => null);
-  if (fresh) return fresh;
-  late = true;
-  return localSet(versions);
+  net.catch(quiet);
+  const local = await localSet(versions).catch(() => null);
+  const stale = !(Date.now() - Date.parse(local?.[2].generated_at) < FRESH_HOURS * 36e5);
+  const quick = await Promise.race([net, sleep(stale ? WAIT_STALE_MS : WAIT_FRESH_MS)]).catch(() => null);
+  if (quick || !local) return quick || net;
+  net.then((set) => {
+    if (stamp(set) === stamp(local)) return;
+    late = { set, at: Date.now() };
+    dispatchEvent(new CustomEvent("ozp-dane", { detail: { stale } })); // app.js odświeży widok
+  }, quiet);
+  return local;
 }
 
 // ------------------------------------------------------------------ drobiazgi

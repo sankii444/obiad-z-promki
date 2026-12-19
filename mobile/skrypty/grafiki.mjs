@@ -3,7 +3,7 @@
 // node skrypty/grafiki.mjs <ios> <android>      — bierze zrzuty z podanych folderów
 // Wyniki: sklep/app-store (1320×2868) i sklep/google-play (1080×1920 oraz grafika główna 1024×500).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chrome } from "./chrome.mjs";
@@ -30,14 +30,16 @@ const fromGit = args.includes("--pobierz");
 const ios = fromGit ? fetchShots("ios") : args[0];
 const android = fromGit ? fetchShots("android") : args[1];
 
-// [zrzut, podpis, kolory]; bez cen, nazw sklepów i innych systemów w podpisach (zasady obu sklepów)
+// [zrzut, podpis, kolory, tylko w sklepie]; w podpisach nie ma cen, nazw sieci ani innych systemów (zasady obu sklepów).
+// App Store zamiast listy promocji dostaje przepisy: przegląd samych gazetek wygląda tam jak zbiór cudzych treści.
 const SLIDES = [
-  ["sklep-1-plan", "Plan posiłków z&nbsp;gazetek, gotowy w&nbsp;chwilę", "zielony"],
+  ["sklep-1-plan", "Plan posiłków ułożony z&nbsp;gazetek", "zielony"],
   ["sklep-3-lista", "Lista zakupów układa się sama", "krem"],
   ["sklep-2-przepis", "Proste przepisy do&nbsp;60&nbsp;minut", "zolty"],
-  ["sklep-4-ustawienia", "Dieta, alergie i&nbsp;sprzęt: ustawiasz raz", "krem"],
+  ["sklep-4-ustawienia", "Dieta, sprzęt i&nbsp;to, czego nie jesz", "krem"],
   ["sklep-5-przypomnienia", "Przypomni o&nbsp;zakupach i&nbsp;o&nbsp;obiedzie", "zielony"],
-  ["sklep-7-promocje", "Gazetki wielu sklepów w&nbsp;jednym miejscu", "krem"],
+  ["sklep-6-przepisy", "Przepisy z&nbsp;tego, co&nbsp;dziś tańsze", "krem", "app-store"],
+  ["sklep-7-promocje", "Gazetki wielu sklepów w&nbsp;jednym miejscu", "krem", "google-play"],
   ["sklep-8-ciemny", "Działa też bez&nbsp;internetu", "ciemny"],
 ];
 const COLORS = {
@@ -65,7 +67,7 @@ function slide({ w, h, head, side, text, image, color, size }) {
 const mark = readFileSync(join(root, "..", "app", "icons", "icon.svg"), "utf8");
 /** Grafika główna Google Play: znak, nazwa i kawałek planu (bez cen i bez telefonu). */
 function feature() {
-  const meals = [["Śniadanie", "Owsianka z jabłkiem", true], ["Obiad", "Spaghetti bolognese", true], ["Kolacja", "Zapiekanka z serem", false]];
+  const meals = [["Śniadanie", "Naleśniki z dżemem", true], ["Obiad", "Spaghetti bolognese", true], ["Kolacja", "Shakshuka z pieczywem", false]]; // nazwy przepisów z aplikacji
   const tick = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
   return `<!doctype html><meta charset="utf-8"><style>
     * { margin: 0; box-sizing: border-box; }
@@ -90,16 +92,15 @@ const jobs = [];
 const add = (dir, name, w, h, html) => jobs.push({ file: join(shop, dir, name), w, h, html });
 for (const [dir, from, size] of [["app-store", ios, { w: 1320, h: 2868, head: 470, side: 110, size: 108 }], ["google-play", android, { w: 1080, h: 1920, head: 330, side: 130, size: 74 }]]) {
   if (!from) continue;
-  SLIDES.forEach(([shot, text, color], i) => {
+  SLIDES.filter((s) => !s[3] || s[3] === dir).forEach(([shot, text, color], i) => {
     const image = join(from, `${shot}.png`);
     if (!existsSync(image)) { console.log(`brak ${image}`); return; }
     add(dir, `${i + 1}-${shot.replace(/^sklep-\d-/, "")}.png`, size.w, size.h, slide({ ...size, text, image, color }));
   });
 }
 add("google-play", "grafika-glowna.png", 1024, 500, feature());
-for (const d of ["app-store", "google-play"]) for (let i = 1; i < 10; i++) { // stare wersje tych samych obrazów
-  const re = new RegExp(`^${i}-`);
-  if (existsSync(join(shop, d))) for (const f of (await import("node:fs")).readdirSync(join(shop, d))) if (re.test(f)) rmSync(join(shop, d, f));
+for (const [d, from] of [["app-store", ios], ["google-play", android]]) { // poprzednie obrazy „1-….png”
+  if (from && existsSync(join(shop, d))) for (const f of readdirSync(join(shop, d))) if (/^\d-.*\.png$/.test(f)) rmSync(join(shop, d, f));
 }
 const c = await chrome();
 try {

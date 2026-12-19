@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Obiad z Promki — reklama</title>
+  <!-- Scena 1080×1920. Film renderuje reklamy.mjs: dla każdej klatki woła film.frame(t) i robi zrzut.
+       Wszystko, co trzeba przeczytać, mieści się w x 120–960 i y 270–1250: poza tym TikTok i Reels rysują swoje przyciski i opis. -->
+  <style>
+    :root { --green: #1e5a44; --green-2: #2c6a53; --cream: #f3f0e8; --cream-2: #e6dfcd; --yellow: #f5c542; --ink: #16211b;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; }
+    body { width: 1080px; height: 1920px; overflow: hidden; position: relative; font-family: var(--font); color: var(--ink); background: var(--cream); }
+    .layer { position: absolute; inset: 0; }
+    .blob { position: absolute; width: 1300px; height: 1300px; border-radius: 50%; right: -520px; top: 240px; }
+
+    .title { position: absolute; left: 120px; top: 262px; width: 900px; font-size: 86px; line-height: 1.08; font-weight: 800; letter-spacing: -0.032em; }
+    .title span { display: inline-block; white-space: pre; position: relative; z-index: 1; will-change: transform, opacity; }
+    .title .m { z-index: 0; background: var(--yellow); color: #1e2416; border-radius: 22px; padding: 0 20px 8px; margin: 0 -4px; }
+    .title.yellow .m { background: var(--green); color: #fff; }
+
+    #phone { position: absolute; left: 50%; top: 520px; width: 800px; height: 1690px; margin-left: -400px; padding: 18px; border-radius: 104px; background: #0c110e;
+      box-shadow: 0 50px 120px rgba(8, 22, 15, 0.45), inset 0 0 0 3px #39443d; transform-origin: 50% 0; will-change: transform; }
+    #screen { position: relative; width: 764px; height: 1654px; border-radius: 86px; overflow: hidden; background: var(--cream); }
+    #app, #over { position: absolute; left: 0; top: 0; width: 402px; height: 870px; border: 0; transform-origin: 0 0; transform: scale(1.9005); }
+    #over { pointer-events: none; }
+    #bar { position: absolute; left: 0; right: 0; top: 0; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 8px 30px 0 46px; font-weight: 700; font-size: 16px; }
+    #bar svg { height: 13px; display: block; }
+    #island { position: absolute; left: 50%; top: 12px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; }
+    #tap { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: rgba(22, 33, 27, 0.22); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 6px 18px rgba(0, 0, 0, 0.25); opacity: 0; }
+    #ripple { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(245, 197, 66, 0.95); opacity: 0; }
+
+    #big { position: absolute; left: 120px; right: 120px; }
+    .num { font-size: 228px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .num small { font-size: 100px; letter-spacing: -0.03em; }
+    .sub { margin-top: 22px; font-size: 50px; line-height: 1.22; font-weight: 600; }
+    .pills { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 34px; }
+    .note { margin-top: 32px; font-size: 26px; line-height: 1.36; font-weight: 500; opacity: 0.84; }
+    .pills span { padding: 16px 32px 20px; border-radius: 99px; background: #fff; color: var(--green); font-size: 42px; font-weight: 700; box-shadow: 0 10px 30px rgba(10, 30, 20, 0.14); }
+    .dish { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; padding: 30px 36px; border-radius: 40px; background: #fff; color: var(--ink); box-shadow: 0 16px 44px rgba(8, 25, 17, 0.22); }
+    .dish b { display: block; font-size: 45px; line-height: 1.12; letter-spacing: -0.02em; }
+    .dish small { display: block; margin-top: 6px; font-size: 30px; font-weight: 600; color: #5f6b64; }
+    .dish i { font-style: normal; font-size: 56px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; color: var(--green); font-variant-numeric: tabular-nums; }
+
+    #end { position: absolute; inset: 0; display: none; text-align: center; color: #fff; }
+    #end .mark { position: absolute; left: 50%; top: 290px; width: 270px; height: 270px; margin-left: -135px; }
+    #end .mark svg { width: 270px; height: 270px; border-radius: 60px; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.16); filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.35)); }
+    #end h1 { position: absolute; left: 0; right: 0; top: 622px; font-size: 118px; letter-spacing: -0.04em; line-height: 1; }
+    #end p { position: absolute; left: 120px; right: 120px; top: 770px; font-size: 48px; line-height: 1.28; font-weight: 500; color: rgba(255, 255, 255, 0.9); }
+    #end .cta { position: absolute; left: 50%; top: 944px; transform: translateX(-50%); padding: 28px 52px 34px; border-radius: 99px; background: var(--yellow); color: #1e2416; font-size: 46px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
+    #end .url { position: absolute; left: 0; right: 0; top: 1086px; font-size: 36px; font-weight: 600; color: rgba(255, 255, 255, 0.82); }
+
+    /* tylko na grafikach (posty, relacje): pasek z nazwą i adresem */
+    #brand { position: absolute; left: 120px; right: 120px; display: none; align-items: center; gap: 26px; padding: 22px 30px; border-radius: 44px; background: #fff; color: var(--ink); box-shadow: 0 24px 70px rgba(6, 20, 13, 0.38); }
+    #brand .mark svg { width: 104px; height: 104px; border-radius: 24px; display: block; }
+    #brand b { display: block; font-size: 46px; line-height: 1.1; letter-spacing: -0.03em; }
+    #brand span { display: block; margin-top: 6px; font-size: 31px; line-height: 1.25; font-weight: 600; color: #4c5951; }
+    .still #tap, .still #ripple { visibility: hidden; }
+    .still #brand { display: flex; }
+  </style>
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="big"></div>
+  <div id="phone"><div id="screen">
+    <iframe id="app" title="Aplikacja"></iframe>
+    <div id="over">
+      <div id="bar"><span>9:41</span>
+        <svg viewBox="0 0 78 14" fill="currentColor"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6.5" width="3.4" height="7.5" rx="1"/><rect x="10" y="3.5" width="3.4" height="10.5" rx="1"/><rect x="15" y="0.5" width="3.4" height="13.5" rx="1"/><path d="M33 2.6c3 0 5.700 1.200 7.700 3.100l1.500-1.600C39.800 1.800 36.600.4 33 .4s-6.800 1.400-9.200 3.700l1.500 1.600c2-1.900 4.700-3.100 7.700-3.100zm0 4.600c1.700 0 3.300.700 4.500 1.800l1.500-1.600a8.700 8.700 0 0 0-12 0l1.500 1.600A6.500 6.500 0 0 1 33 7.200zm0 4.200-2.200 1.200L33 14l2.200-1.400z"/><rect x="49.500" y=".7" width="24" height="12.600" rx="4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="51.300" y="2.500" width="20.400" height="9" rx="2.400"/><path d="M75 5v4c.800-.300 1.400-1.100 1.400-2S75.800 5.300 75 5z" fill-opacity=".5"/></svg>
+      </div>
+      <div id="island"></div>
+      <div id="ripple"></div><div id="tap"></div>
+    </div>
+  </div></div>
+  <div id="titles"></div>
+  <div id="end"><div class="mark"></div><h1>Obiad z&nbsp;Promki</h1><p></p><div class="cta"></div><div class="url"></div></div>
+  <div id="brand"><div class="mark"></div><div><b>Obiad z&nbsp;Promki</b><span>Za darmo, bez konta<br>sankii444.github.io/obiad-z-promki</span></div></div>
+  <script type="module" src="film.js"></script>
+</body>
+</html>

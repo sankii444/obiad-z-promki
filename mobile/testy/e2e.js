@@ -59,11 +59,13 @@ async function online() {
     must(Capacitor.isNativePlatform(), "to nie jest aplikacja natywna");
     const missing = ["App", "Share", "Browser", "Haptics", "Preferences", "LocalNotifications"].filter((p) => !Capacitor.isPluginAvailable(p));
     must(!missing.length, `brak wtyczek: ${missing}`);
-    return `${Capacitor.getPlatform()}, ${navigator.userAgent.match(/(Chrome|Version)\/[\d.]+|OS [\d_]+/g)}`;
+    must(navigator.language.startsWith("pl"), `telefon testowy nie jest po polsku: ${navigator.language}`);
+    return `${Capacitor.getPlatform()}, ${navigator.userAgent.match(/(Chrome|Version)\/[\d.]+|OS [\d_]+/g)}, ${new Date(2026, 11, 19, 15).toLocaleTimeString([], { timeStyle: "short" })}`;
   });
   await check("świeże dane ze strony w pamięci telefonu", async () => {
-    const set = await until("zapis danych", cached, 15000);
-    return `${set[0].recipes.length} przepisów, ${set[2].offers.length} ofert z ${set[2].generated_at}`;
+    const set = await until("zapis danych", cached, 40000);
+    const times = performance.getEntriesByType("resource").filter((r) => r.name.startsWith("https://sankii444.github.io/")).map((r) => `${Math.round(r.startTime)}+${Math.round(r.duration)}`);
+    return `${set[0].recipes.length} przepisów, ${set[2].offers.length} ofert z ${set[2].generated_at}; pobieranie (start + czas, ms): ${times.join(", ")}`;
   });
   await check("marginesy ekranu", () => {
     const d = document.createElement("div");

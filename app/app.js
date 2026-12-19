@@ -229,9 +229,11 @@ async function loadData() {
   const pantryNut = ing.pantry_nutrition || {};
   // stary engine.js z pamięci telefonu nie ma nutrition: versionOk i tak przeładuje stronę
   const strong = (r) => typeof E.nutrition === "function" && E.highProtein(E.nutrition(r, ingMap, pantryNut));
+  // oferta składnika, którego ta wersja nie zna (starsza aplikacja w telefonie, nowsze dane ze strony): zwykła promocja
+  const offers = (off.offers || []).map((o) => (o.ingredient && !ingMap[o.ingredient] ? { ...o, ingredient: null } : o));
   return {
     version: rec.version || 1, ingVersion: ing.version || 1, recipes: rec.recipes, ingredients: ing.items, cats: ing.categories,
-    contains: ing.contains || {}, ing: ingMap, pantryNut, file: off, offers: off.offers || [],
+    contains: ing.contains || {}, ing: ingMap, pantryNut, file: off, offers,
     // tekst do wyszukiwarki: nazwa, składniki, tagi, posiłek, dieta i sprzęt bez polskich znaków (szukamy od początku słowa)
     hay: new Map(rec.recipes.map((r) => [r.id, ` ${fold([r.name, ...r.ingredients.map((x) => ingMap[x.id]?.name || x.id),
       ...(r.tags || []), ...r.meal.map((m) => MEAL_NAME[m] || m), DIET[r.diet] || "", ...(r.equipment || []).flat().map((x) => EQUIP_NAME[x] || x),
@@ -285,9 +287,11 @@ const freshPlan = () => ({
  */
 function ensurePlan() {
   let ps = state.ps || loadJSON(PLAN_KEY);
+  const had = ps;
   if (!ps || ps.v !== 1 || !ps.start) ps = freshPlan();
   else if (ps.sig !== planSig()) Object.assign(ps, { sig: planSig(), start: E.addDays(todayIso(), state.from) });
   else if (E.addDays(ps.start, state.days - 1) < todayIso()) ps = freshPlan();
+  if (ps !== had) state.newPlan = true; // ułożony przy tym uruchomieniu
   ps.slots ||= {};
   ps.skip ||= {};
   ps.checked ||= {};
@@ -1422,7 +1426,14 @@ function bind() {
   };
   document.addEventListener("visibilitychange", () => refresh(30 * 60 * 1000));
   window.addEventListener("online", () => refresh(60 * 1000)); // start bez internetu: świeże oferty, gdy wróci
-  window.addEventListener("ozp-dane", () => refresh(0)); // aplikacja ze sklepu: dane dotarły po czasie (platform.js)
+  // Aplikacja ze sklepu: nowsze dane dotarły po czasie (platform.js). Dania zostają, zmieniają się ceny. Tylko plan
+  // ułożony przed chwilą ze starych promocji (stale), którego nikt nie ruszał, układamy od nowa.
+  window.addEventListener("ozp-dane", (e) => {
+    const ps = state.ps;
+    if (e.detail?.stale && state.newPlan && ps && !Object.keys(ps.checked).length && !Object.keys(ps.skip).length) ps.slots = {};
+    state.loadedAt = 0; // w tle refresh nic nie robi: dane wejdą po powrocie na ekran
+    refresh(0);
+  });
   window.addEventListener("beforeinstallprompt", (e) => { installEvt = e; if (state.tab === "info") renderInfo(); });
   window.addEventListener("appinstalled", () => { installEvt = null; if (state.tab === "info") renderInfo(); });
 }

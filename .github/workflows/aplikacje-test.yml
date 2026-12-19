@@ -37,9 +37,11 @@ jobs:
       - name: Start emulatora w tle
         run: |
           OBRAZ="system-images;android-36;google_apis;x86_64"
-          (yes | sdkmanager --install "$OBRAZ" emulator platform-tools > "$WYNIKI/sdk.log" 2>&1
-           echo no | avdmanager create avd -n test -k "$OBRAZ" -d pixel_7 --force >> "$WYNIKI/sdk.log" 2>&1
-           nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 >> "$WYNIKI/emulator.log" 2>&1) &
+          # set +e: „yes” ginie, gdy sdkmanager przestaje czytać, i bez tego cały blok kończyłby się przed startem emulatora
+          (set +eo pipefail
+           yes | sdkmanager --install "$OBRAZ" emulator platform-tools > "$WYNIKI/sdk.log" 2>&1
+           echo no | avdmanager create avd -n test -k "$OBRAZ" -d pixel_7 --force > "$WYNIKI/avd.log" 2>&1
+           nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$WYNIKI/emulator.log" 2>&1) &
           disown -a
       - run: npm ci --no-fund --no-audit
       - name: Wersja testowa
@@ -65,6 +67,9 @@ jobs:
           adb shell input keyevent 82
           adb install -r "$RUNNER_TEMP/test.apk"
           adb shell pm grant pl.obiadzpromki.app android.permission.POST_NOTIFICATIONS
+          # polski telefon: język aplikacji i zegar 24-godzinny
+          adb shell settings put system time_12_24 24
+          adb shell cmd locale set-app-locales pl.obiadzpromki.app --user 0 --locales pl-PL || true
           adb reverse tcp:8099 tcp:8099
           adb logcat -c
           node testy/serwer.mjs android "$WYNIKI" & SERWER=$!
@@ -80,7 +85,7 @@ jobs:
           adb install -r android/app/build/outputs/apk/release/app-release.apk
           adb logcat -c; adb shell am start -W -n pl.obiadzpromki.app/.MainActivity; sleep 12
           adb exec-out screencap -p > "$WYNIKI/9-wydanie.png"
-          adb logcat -d | grep -E "FATAL|AndroidRuntime: |Process pl.obiad.* has died" | tee "$WYNIKI/wydanie-bledy.log"
+          { adb logcat -d | grep -E "FATAL|AndroidRuntime: |Process pl.obiad.* has died" || true; } | tee "$WYNIKI/wydanie-bledy.log"
           [ ! -s "$WYNIKI/wydanie-bledy.log" ] && adb shell pidof pl.obiadzpromki.app
       - name: Wyniki na gałąź
         if: always()
@@ -100,6 +105,11 @@ jobs:
       - name: Symulator w tle
         run: |
           mkdir -p "$WYNIKI"; xcodebuild -version | tee "$WYNIKI/xcode.txt"
+          # polski telefon: język i region muszą być w ustawieniach przed pierwszym startem symulatora
+          xcrun simctl list devices available > "$RUNNER_TEMP/symulatory.txt"
+          ID=$(grep -m1 "$TELEFON (" "$RUNNER_TEMP/symulatory.txt" | grep -oE "[0-9A-F-]{36}")
+          G="$HOME/Library/Developer/CoreSimulator/Devices/$ID/data/Library/Preferences"; mkdir -p "$G"
+          printf '%s' '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>AppleLanguages</key><array><string>pl-PL</string></array><key>AppleLocale</key><string>pl_PL</string></dict></plist>' > "$G/.GlobalPreferences.plist"
           (xcrun simctl boot "$TELEFON" > "$WYNIKI/symulator.log" 2>&1) &
           disown -a
       - run: npm ci --no-fund --no-audit
@@ -115,12 +125,12 @@ jobs:
       - name: Test w symulatorze
         run: |
           xcrun simctl bootstatus "$TELEFON" -b
-          xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl status_bar booted override --time 9:41 --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
           xcrun simctl install booted "$RUNNER_TEMP/test/Build/Products/Debug-iphonesimulator/App.app"
           node testy/serwer.mjs ios "$WYNIKI" & SERWER=$!
           sleep 1; xcrun simctl launch booted pl.obiadzpromki.app
           KOD=0; wait $SERWER || KOD=$?
-          xcrun simctl spawn booted log show --last 12m --style compact --predicate 'process == "App" AND (messageType == error OR messageType == fault OR sender == "App")' 2>/dev/null | tail -300 | cut -c1-500 > "$WYNIKI/aplikacja.log" || true
+          xcrun simctl spawn booted log show --last 12m --style compact --predicate 'process == "App" AND (messageType == error OR messageType == fault OR sender == "App")' 2>/dev/null | grep -v "compose failure" | tail -300 | cut -c1-500 > "$WYNIKI/aplikacja.log" || true
           exit $KOD
       - name: Wydanie na telefon (bez podpisu)
         if: always()

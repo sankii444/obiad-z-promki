@@ -36,9 +36,9 @@ export async function chrome() {
     ws.send(JSON.stringify({ id, method, params, sessionId }));
   });
 
-  /** Nowa karta: rozmiar w punktach CSS, scale = piksele na punkt. */
-  async function page({ width, height, scale = 1, mobile = false, dark = false, transparent = false }) {
-    const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+  /** Nowa karta: rozmiar w punktach CSS, scale = piksele na punkt, window = osobne okno (karta w tle jest „ukryta”). */
+  async function page({ width, height, scale = 1, mobile = false, dark = false, transparent = false, window = false }) {
+    const { targetId } = await send("Target.createTarget", { url: "about:blank", newWindow: window });
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
     const cmd = (method, params) => send(method, params, sessionId);
     const errors = [];
@@ -60,6 +60,7 @@ export async function chrome() {
     const loaded = () => new Promise((ok) => { const l = (m) => { if (m.sessionId === sessionId && m.method === "Page.loadEventFired") { listeners.delete(l); ok(); } }; listeners.add(l); });
     return {
       cmd, evaluate, errors,
+      on(method, fn) { listeners.add((m) => { if (m.sessionId === sessionId && m.method === method) fn(m.params); }); },
       async goto(u) { const done = loaded(); await cmd("Page.navigate", { url: u }); await done; },
       async html(text) {
         const { frameTree } = await cmd("Page.getFrameTree");

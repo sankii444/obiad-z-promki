@@ -353,8 +353,14 @@ dialog#sheet::backdrop { background: rgba(10, 12, 10, 0.5); }
 @media (min-width: 760px) {
   dialog#sheet { height: auto; max-height: 92vh; margin-top: 4vh; border-radius: 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3); }
 }
-.sheet-inner { padding: calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 28px); }
-.sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sheet-inner { padding: 0 18px calc(env(safe-area-inset-bottom) + 28px); }
+/* pasek z zamknięciem i licznikiem zostaje na górze: lista przewija się pod nim, a nie pod zegarem telefonu */
+.sheet-top {
+  position: sticky; top: 0; z-index: 2; margin: 0 -18px 2px; padding: calc(env(safe-area-inset-top) + 12px) 18px 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
 .close { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; }
 .close .i { width: 20px; height: 20px; }
 .sheet-h { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
