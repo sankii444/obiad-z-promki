@@ -16,6 +16,11 @@ const adb = (...a) => run("adb", ...a);
 const HOSTS = "127.0.0.1 sankii444.github.io";
 const demo = (...a) => adb("shell", "am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", ...a);
 const APP = "pl.obiadzpromki.app";
+/**
+ * Zamyka aplikację na Androidzie jak człowiek: najpierw ekran główny, potem koniec procesu. Przy wyjściu system utrwala
+ * ustawienia; zabita od razu po zmianie aplikacja na wolnym emulatorze traciła ostatni zapis (trwa do sekundy).
+ */
+const leave = () => { adb("shell", "input", "keyevent", "HOME"); adb("shell", "sleep", "3"); adb("shell", "am", "force-stop", APP); };
 const ios = {
   zrzut: (f) => runAsync("xcrun", "simctl", "io", "booted", "screenshot", "--type=png", f),
   restart: () => sim("launch", "--terminate-running-process", "booted", APP),
@@ -29,8 +34,8 @@ const ios = {
 const android = {
   zrzut: async (f) => writeFileSync(f, await runAsync("adb", "exec-out", "screencap", "-p")),
   lista: () => adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "obiadzpromki://lista", "-n", `${APP}/.MainActivity`),
-  restart: () => { adb("shell", "am", "force-stop", APP); adb("shell", "am", "start", "-n", `${APP}/.MainActivity`); },
-  skrot: () => { adb("shell", "am", "force-stop", APP); android.lista(); },
+  restart: () => { leave(); adb("shell", "am", "start", "-n", `${APP}/.MainActivity`); },
+  skrot: () => { leave(); android.lista(); },
   wstecz: () => adb("shell", "input", "keyevent", "4"),
   powiadomienia: () => adb("shell", "cmd", "statusbar", "expand-notifications"),
   zwin: () => adb("shell", "cmd", "statusbar", "collapse"),
@@ -82,7 +87,12 @@ http.createServer((req, res) => {
       if (what === "zrzut") shoot(name);
       else if (what === "gotowe") res.end(shooting ? "nie" : "tak");
       else if (what === "akcja") phone[name]?.();
-      else if (what === "wynik") { results.push(data); console.log(`${data.ok ? "OK  " : "BŁĄD"} ${data.name} (${data.ms} ms) ${data.info}`); }
+      else if (what === "wynik") {
+        // etap testu nie przetrwał zamknięcia aplikacji: bez tego test kręciłby się w kółko do końca czasu
+        if (results.some((r) => r.name === data.name)) setTimeout(() => finish(`test zaczął się od początku („${data.name}” drugi raz)`), 200);
+        results.push(data);
+        console.log(`${data.ok ? "OK  " : "BŁĄD"} ${data.name} (${data.ms} ms) ${data.info}`);
+      }
     } catch (e) { failed(`${what} ${name}`, e); }
     if (!res.writableEnded) res.end("ok");
     if (what === "koniec") setTimeout(() => finish(data.error), 200);

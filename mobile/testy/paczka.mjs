@@ -1,6 +1,7 @@
 // Paczka www w zwykłym Chrome, bez telefonu: jak aplikacja startuje przy szybkiej, wolnej i żadnej sieci.
 // Użycie (w folderze mobile): node skrypty/zbuduj_www.mjs && node testy/paczka.mjs
 // Stronę z danymi (github.io) udaje ten skrypt, więc test nie zależy od internetu ani od dzisiejszych gazetek.
+// Dwa ostatnie przypadki mają też udawaną część natywną (fakePhone): ustawienia aplikacji i przypomnienia.
 import http from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
@@ -27,12 +28,40 @@ const future = { // strona ma już nowszy format przepisów i składnik, któreg
   offers: { ...offers(0, "09:31"), offers: [{ ...offers(0).offers.find((o) => o.ingredient), id: "nowe-1", ingredient: "zupelnie_nowy" }, ...offers(0).offers] },
 };
 
+/** Udawana część natywna (Android): ustawienia aplikacji, powolna zgoda na powiadomienia i lista zaplanowanych. */
+function fakePhone({ settings = {}, page = {} }) {
+  const store = { ...settings }, pending = new Map();
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const methods = {
+    Preferences: ["get", "set"], App: ["getInfo", "getLaunchUrl", "minimizeApp"], Haptics: ["impact"], Share: ["share"], Browser: ["open"],
+    LocalNotifications: ["checkPermissions", "requestPermissions", "getPending", "cancel", "schedule", "createChannel"],
+  };
+  for (const [k, v] of Object.entries(page)) localStorage.setItem(k, v);
+  window.androidBridge = {};
+  window.Capacitor = {
+    PluginHeaders: Object.entries(methods).map(([name, list]) => ({ name, methods: [
+      ...list.map((m) => ({ name: m, rtype: "promise" })), { name: "addListener", rtype: "callback" }, { name: "removeListener", rtype: "callback" }] })),
+    nativeCallback: () => "1",
+    async nativePromise(plugin, method, o = {}) {
+      await wait(plugin === "LocalNotifications" ? 250 : 5);
+      if (plugin === "Preferences" && method === "set") store[o.key] = o.value;
+      if (plugin === "Preferences" && method === "get") return { value: store[o.key] ?? null };
+      if (/Permissions$/.test(method)) return { display: "granted" };
+      if (method === "getPending") return { notifications: [...pending.values()] };
+      if (method === "cancel") o.notifications.forEach((n) => pending.delete(n.id));
+      if (method === "schedule") o.notifications.forEach((n) => pending.set(n.id, n));
+      return method === "getInfo" ? { name: "Obiad z Promki", build: "1", version: "1.0.0" } : {};
+    },
+  };
+  window.phone = { store, pending };
+}
+
 const c = await chrome();
 const servers = [];
 const results = [];
 let port = 8820;
 /** Osobny port = osobna pamięć przeglądarki dla każdego przypadku. */
-async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay = 40, touch = 0, after = 0 }, check) {
+async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay = 40, touch = 0, after = 0, phone = null, act = "" }, check) {
   const origin = `http://127.0.0.1:${port}`;
   const srv = http.createServer((q, r) => {
     const path = new URL(q.url, origin).pathname.replace(/\/$/, "/index.html");
@@ -43,6 +72,7 @@ async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay 
   }).listen(port++, "127.0.0.1");
   servers.push(srv);
   const p = await c.page({ width: 402, height: 874, mobile: true, window: true });
+  if (phone) await p.cmd("Page.addScriptToEvaluateOnNewDocument", { source: `(${fakePhone})(${JSON.stringify(phone)})` });
   let asked = 0;
   await p.cmd("Fetch.enable", { patterns: [{ urlPattern: "https://sankii444.github.io/*" }] });
   p.on("Fetch.requestPaused", async ({ requestId, request }) => {
@@ -66,11 +96,12 @@ async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay 
     if (touch) await p.evaluate("document.querySelector('#openList').click(); document.querySelector('#sheet [data-line]').click(); history.back()");
     if (after) await sleep(Math.max(0, after - first.at));
     const last = await view();
+    const done = act ? await p.evaluate(act) : null;
     await p.evaluate("document.querySelector('[data-tab=info]').click()");
     const info = await p.evaluate("document.querySelector('#info').innerText");
     await p.evaluate("document.querySelector('[data-tab=deals]').click()");
     const deals = await p.evaluate("document.querySelectorAll('#deals .deal, #deals li, #deals article').length");
-    const seen = { first, last, fresh: info.includes("09:31"), asked, deals };
+    const seen = { first, last, fresh: info.includes("09:31"), asked, deals, done };
     const bad = check(seen);
     // w Chrome nie ma wtyczek telefonu, a przypadek „bez sieci” celowo odrzuca zapytania
     const errors = p.errors.filter((e) => !/Failed to load|ERR_|plugin is not implemented on web/.test(e));
@@ -101,6 +132,23 @@ try {
     run("bez sieci", { remote: null, after: 1500 }, ({ first, fresh }) => need([first.at < 2500, "za wolno"], [first.promo > 0, "brak promocji z paczki"], [!fresh, "skąd te dane?"])),
     run("strona z nowszym formatem przepisów", { remote: future, after: 1500 }, ({ first, fresh, deals }) =>
       need([first.promo > 0, "plan bez promocji"], [fresh, "oferty nie weszły"], [deals > 0, "puste Promocje"])),
+    // zgoda przychodzi po 250 ms, a przełączniki są klikane co 100 ms: żaden nie może zniknąć
+    run("przypomnienia: trzy przełączniki szybko po kolei", { phone: {}, act: `(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      document.querySelector("#filtersBtn").click();
+      for (const id of ["zakupy", "rano", "koniec"]) { document.querySelector("[data-rem=" + id + "]").click(); await wait(100); }
+      await wait(2500);
+      return { on: [...document.querySelectorAll("[data-rem]")].filter((x) => x.checked).length, cfg: phone.store["ozp-przypomnienia-v1"], ids: [...phone.pending.keys()] };
+    })()` }, ({ done }) => {
+      const cfg = JSON.parse(done.cfg || "{}");
+      return need([done.on === 3, `włączone ${done.on} z 3`], [cfg.zakupy && cfg.rano && cfg.koniec, `zapisane: ${done.cfg}`],
+        [done.ids.includes(300) && done.ids.filter((x) => x >= 200 && x < 300).length >= 2, `zaplanowane: ${done.ids}`]);
+    }),
+    // aplikacja zamknięta tuż po zmianie: strona ma stary zapis, ustawienia telefonu nowy
+    run("nowszy zapis w ustawieniach telefonu wygrywa", {
+      phone: { settings: { "ozp-prefs-v1": JSON.stringify({ days: 5, servings: 4 }) }, page: { "ozp-prefs-v1": JSON.stringify({ days: 1, servings: 1 }) } },
+      act: "({ days: new Set(Object.keys(JSON.parse(localStorage.getItem('ozp-plan-v1')).slots).map((k) => k.split('|')[0])).size, servings: JSON.parse(localStorage.getItem('ozp-prefs-v1')).servings })",
+    }, ({ done }) => need([done.days === 5, `dni planu: ${done.days}`], [done.servings === 4, `porcje: ${done.servings}`])),
   ]);
 } finally {
   await c.close();

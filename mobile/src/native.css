@@ -7,3 +7,5 @@
   flex: 0 0 auto; padding: 8px 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink);
   font: inherit; font-variant-numeric: tabular-nums;
 }
+/* Android daje polu godziny szerokość 20 znaków i opis obok się łamie (iPhone sam dopasowuje pole do tekstu) */
+@supports not (-webkit-touch-callout: none) { .rem input[type="time"] { width: 6.9em; } }

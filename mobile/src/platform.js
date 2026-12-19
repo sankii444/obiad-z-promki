@@ -22,16 +22,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const quiet = () => {};
 
 // ------------------------------------------------------------------ ustawienia
-// Telefon może wyczyścić pamięć strony (localStorage), gdy brakuje miejsca. Kopię trzymamy w ustawieniach aplikacji
-// (Preferences) i oddajemy, zanim app.js odczyta ustawienia: import czeka na ten plik.
+// Strona utrwala swoją pamięć (localStorage) z opóźnieniem, a telefon może ją wyczyścić, gdy brakuje miejsca. Każdy zapis
+// trafia więc też do ustawień aplikacji (Preferences), które system utrwala najpóźniej przy wyjściu z aplikacji. Przy
+// starcie to one decydują: oddajemy je stronie, zanim app.js odczyta ustawienia (import czeka na ten plik).
 const REM_KEY = "ozp-przypomnienia-v1";
 const KEYS = ["ozp-prefs-v1", "ozp-plan-v1", "ozp-fav-v1", REM_KEY];
+let early = true; // spóźniona odpowiedź nie może nadpisać tego, co aplikacja zdążyła już zmienić
 const restore = async (key) => {
-  if (localStorage.getItem(key) !== null) return;
   const { value } = await Preferences.get({ key });
-  if (value !== null) localStorage.setItem(key, value);
+  if (early && value !== null && value !== localStorage.getItem(key)) localStorage.setItem(key, value);
 };
 await Promise.race([Promise.all(KEYS.map(restore)), sleep(1500)]).catch(quiet);
+early = false;
 
 export const saved = (key, value) => { Preferences.set({ key, value }).catch(quiet); };
 
@@ -188,8 +190,11 @@ export function settings(el) {
     const { rem, remH } = e.target.dataset;
     if (rem) {
       const want = e.target.checked;
-      cfg = clean({ ...cfg, [rem]: want && (await allowed().catch(() => false)) });
-      if (want && !cfg[rem]) toast("Najpierw włącz powiadomienia w ustawieniach telefonu");
+      cfg = clean({ ...cfg, [rem]: want }); // od razu: zanim przyjdzie odpowiedź o zgodzie, może się zmienić inny przełącznik
+      if (want && !(await allowed().catch(() => false))) {
+        cfg = clean({ ...cfg, [rem]: false });
+        toast("Najpierw włącz powiadomienia w ustawieniach telefonu");
+      }
     } else if (remH) cfg = clean({ ...cfg, [remH]: e.target.value });
     else return;
     const value = JSON.stringify(cfg);

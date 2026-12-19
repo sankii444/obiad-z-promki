@@ -136,8 +136,13 @@ async function online() {
     $("#nativeRow").scrollIntoView({ block: "center" });
     const before = (await Notifications.checkPermissions()).display;
     if (!android) return `zgoda: ${before} (bez pytania przed włączeniem)`;
-    for (const id of ["zakupy", "rano", "koniec"]) { $(`[data-rem=${id}]`).click(); await until(id, () => $(`[data-rem=${id}]`).checked, 5000); await sleep(200); }
-    const list = await until("zaplanowane powiadomienia", async () => { const { notifications: n } = await Notifications.getPending(); return n.length > 1 && n; }, 8000);
+    // szybko, jeden po drugim: sprawdzanie zgody nie może zgubić przełącznika włączonego chwilę wcześniej
+    for (const id of ["zakupy", "rano", "koniec"]) { $(`[data-rem=${id}]`).click(); await sleep(150); }
+    const list = await until("zaplanowane powiadomienia (poranne i o końcu planu)", async () => {
+      const { notifications: n } = await Notifications.getPending();
+      return n.some((x) => x.id === 300) && n.some((x) => x.id >= 200 && x.id < 300) && n;
+    }, 15000);
+    must($$("[data-rem]").every((x) => x.checked), "przełącznik sam się wyłączył");
     return list.map((n) => `${n.id} ${n.schedule?.at || ""} ${n.title}: ${n.body.replaceAll("\n", " / ")}`).join(" || ");
   });
   await shot("5-przypomnienia");
@@ -173,6 +178,10 @@ async function online() {
   });
   await act("offline");
   await sleep(1500);
+  // ostatnia zmiana tuż przed zamknięciem: po ponownym uruchomieniu ma być na miejscu (sprawdza to offline())
+  $("#openList").click();
+  await until("lista", () => $("#sheet").open);
+  $$("#sheet [data-line]").find((b) => !b.checked).click();
   await next(1, "restart");
 }
 
@@ -183,6 +192,13 @@ async function offline() {
     const net = await fetch("https://sankii444.github.io/obiad-z-promki/data/ingredients.json", { cache: "no-store" }).then(() => true, () => false);
     must(!net, "sieć wciąż działa, test nic nie sprawdza");
     return `plan po ${ms} ms, ${$("#subtitle").textContent}`;
+  });
+  await check("zmiana tuż przed zamknięciem aplikacji", () => {
+    const n = Object.keys(JSON.parse(localStorage.getItem("ozp-plan-v1") || "{}").checked || {}).length;
+    must(n === 2, `odhaczonych rzeczy: ${n}, a przed zamknięciem były 2`);
+    const rem = JSON.parse(localStorage.getItem("ozp-przypomnienia-v1") || "{}");
+    if (android) must(rem.zakupy && rem.rano && rem.koniec, `przypomnienia: ${JSON.stringify(rem)}`);
+    return `odhaczone ${n} rzeczy${android ? ", trzy przypomnienia włączone" : ""}`;
   });
   await shot("8-bez-internetu");
   await act("online");
@@ -200,10 +216,10 @@ async function restored() {
     return `ulubione ${fav}, odhaczone zostało`;
   });
   // plan do zrzutów sklepowych: 5 dni, 2 osoby, zwykłe ustawienia
-  const put = (key, v) => localStorage.setItem(key, JSON.stringify(v));
-  put("ozp-prefs-v1", { days: 5, servings: 2 });
-  put("ozp-fav-v1", []);
-  put("ozp-plan-v1", null);
+  const put = (key, v) => { const value = JSON.stringify(v); localStorage.setItem(key, value); return Preferences.set({ key, value }); };
+  await put("ozp-prefs-v1", { days: 5, servings: 2 });
+  await put("ozp-fav-v1", []);
+  await put("ozp-plan-v1", null);
   await next(3, "skrot");
 }
 
