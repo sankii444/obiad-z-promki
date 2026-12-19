@@ -4,6 +4,7 @@ import pathlib
 
 from pipeline.offers import (effective_price, explicit_days, mechanic, parse_package, parse_range, parse_unit_price,
                              resolve_dates, revealed, unit_price)
+from pipeline.run import dedupe
 from pipeline.textnorm import NAME_REVEALS, IngredientMatcher
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -306,3 +307,17 @@ def test_explicit_days():
     assert explicit_days("od 02.12 do 15.12", ref) is None
     assert explicit_days("10.12-13.12", ref) is None
     assert explicit_days("czwartek 10.12", ref) is None
+
+
+def test_dedupe_same_product_on_two_pages():
+    def o(name, brand="Pilos", price=1.49, package="100 g", valid_to="2026-12-20"):
+        return {"store": "lidl", "name": name, "brand": brand, "package": package, "price": price, "unit_price": None,
+                "regular_price": None, "valid_from": "2026-12-17", "valid_to": valid_to}
+
+    # raz z marką w nazwie, raz obok: zostaje krótsza nazwa, bez względu na kolejność stron
+    pair = [o("Kabanos Boczek góralski", "Kabanos"), o("Boczek góralski", "KABANOS")]
+    assert [x["name"] for x in dedupe(pair)] == [x["name"] for x in dedupe(pair[::-1])] == ["Boczek góralski"]
+    # raz bez ceny: zostaje ta z ceną
+    assert [x["price"] for x in dedupe([o("Masło", price=None), o("Pilos Masło")])] == [1.49]
+    # inny rozmiar, inne dni albo inny produkt to nie powtórka
+    assert len(dedupe([o("Masło"), o("Masło", package="200 g"), o("Masło", valid_to="2026-12-19"), o("Masło osełka")])) == 4

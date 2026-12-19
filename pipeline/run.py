@@ -63,11 +63,13 @@ def select_pages(lf, matcher, llm, net, max_pages):
 
 
 def dedupe(offers):
-    """Ten sam produkt z tej samej gazetki bywa na dwóch stronach (raz z ceną, raz bez): zostaw pełniejszy."""
+    """Ten sam produkt z tej samej gazetki bywa na dwóch stronach (raz z ceną, raz bez; raz z marką w nazwie, raz obok):
+    zostaw pełniejszy, a z równie pełnych ten z krótszą nazwą."""
     best = {}
     for o in offers:
-        key = (o["store"], norm(o["name"]), norm(o["package"] or ""), o["valid_from"], o["valid_to"])
-        score = (o["price"] is not None, o["unit_price"] is not None, o["regular_price"] is not None)
+        words = frozenset(norm(f"{o['name']} {o['brand'] or ''}").split())
+        key = (o["store"], words, norm(o["package"] or ""), o["valid_from"], o["valid_to"])
+        score = (o["price"] is not None, o["unit_price"] is not None, o["regular_price"] is not None, -len(o["name"]))
         if key not in best or score > best[key][0]:
             best[key] = (score, o)
     keep = {id(v[1]) for v in best.values()}
