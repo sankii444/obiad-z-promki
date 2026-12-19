@@ -1,0 +1,9 @@
+app/build/outputs/apk/release:
+total 1228
+-rw-r--r-- 1 runner runner 1245423 Dec 19 13:58 app-release.apk
+drwxr-xr-x 4 runner runner    4096 Dec 19 13:58 baselineProfiles
+-rw-r--r-- 1 runner runner     709 Dec 19 13:58 output-metadata.json
+
+app/build/outputs/bundle/release:
+total 1752
+-rw-r--r-- 1 runner runner 1791978 Dec 19 13:58 app-release.aab

@@ -1,0 +1,273 @@
+12-19 13:58:47.336  4199  4199 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~PhJ6idiGlVq-2Bjyhu-Enw==/com.google.android.webview-4oGSDMh6ZKAXzheAHKt9Kg==/WebViewGoogle.apk): ok
+12-19 13:58:47.359  4199  4231 I chromium: [1219/135847.354039:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-19 13:58:47.367  4199  4231 I chromium: [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-19 13:58:47.452   641   676 I ActivityManager: Start proc 4233:com.google.android.webview:webview_service/u0a167 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-19 13:58:47.517  4199  4238 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-19 13:58:47.641   641   676 I ActivityManager: Start proc 4254:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {pl.obiadzpromki.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 13:58:47.887  4254  4254 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 13:58:47.940  4199  4199 D Capacitor: Starting BridgeActivity
+12-19 13:58:47.956  4199  4199 D Capacitor: Registering plugin instance: CapacitorCookies
+12-19 13:58:47.960  4199  4199 D Capacitor: Registering plugin instance: WebView
+12-19 13:58:47.960  4199  4199 D Capacitor: Registering plugin instance: CapacitorHttp
+12-19 13:58:47.964  4199  4199 D Capacitor: Registering plugin instance: SystemBars
+12-19 13:58:47.968  4199  4199 D Capacitor: Registering plugin instance: App
+12-19 13:58:47.969  4199  4199 D Capacitor: Registering plugin instance: Browser
+12-19 13:58:47.972  4199  4199 D Capacitor: Registering plugin instance: Haptics
+12-19 13:58:47.976  4199  4199 D Capacitor: Registering plugin instance: LocalNotifications
+12-19 13:58:47.982  4199  4199 D Capacitor: Registering plugin instance: Preferences
+12-19 13:58:47.984  4199  4199 D Capacitor: Registering plugin instance: Share
+12-19 13:58:48.097  4199  4199 W Capacitor: Unable to read file at path public/plugins
+12-19 13:58:48.114  4199  4199 D Capacitor: Loading app at https://localhost
+12-19 13:58:48.180  4199  4199 D Capacitor: App started
+12-19 13:58:48.185  4199  4199 D Capacitor/AppPlugin: Firing change: true
+12-19 13:58:48.185  4199  4199 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-19 13:58:48.185  4199  4199 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-19 13:58:48.236  4199  4303 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-19 13:58:48.246  4199  4199 D Capacitor: App resumed
+12-19 13:58:48.333  4199  4237 D Capacitor: Handling local request: https://localhost/
+12-19 13:58:48.485   641   676 I ActivityManager: Start proc 4323:com.google.android.webview:webview_apk/u0a167 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-19 13:58:48.589  4254  4291 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-19 13:58:48.594  4254  4291 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-19 13:58:48.594  4254  4291 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-19 13:58:49.474  4199  4237 D Capacitor: Handling local request: https://localhost/styles.css
+12-19 13:58:49.475  4199  4239 D Capacitor: Handling local request: https://localhost/native.css
+12-19 13:58:49.482  4199  4238 D Capacitor: Handling local request: https://localhost/app.js
+12-19 13:58:49.482  4199  4240 D Capacitor: Handling local request: https://localhost/e2e.js
+12-19 13:58:49.531  4199  4243 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-19 13:58:49.623  4199  4237 D Capacitor: Handling local request: https://localhost/engine.js
+12-19 13:58:49.625  4199  4238 D Capacitor: Handling local request: https://localhost/planner.js
+12-19 13:58:49.631  4199  4238 D Capacitor: Handling local request: https://localhost/platform.js
+12-19 13:58:49.632  4199  4238 D Capacitor: Handling local request: https://localhost/vendor/capacitor-core.js
+12-19 13:58:49.673  4199  4237 D Capacitor: Handling local request: https://localhost/przypomnienia.js
+12-19 13:58:49.714  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:49.715  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:49.715  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:49.715  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:49.715  4199  4199 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "Preferences" already registered. Cannot register plugins twice.
+12-19 13:58:49.715  4199  4199 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "LocalNotifications" already registered. Cannot register plugins twice.
+12-19 13:58:49.723  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:49.729  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330403, pluginId: Preferences, methodName: get
+12-19 13:58:49.732  4199  4199 V Capacitor: callback: 59330403, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-prefs-v1"}
+12-19 13:58:49.734  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330404, pluginId: Preferences, methodName: get
+12-19 13:58:49.735  4199  4199 V Capacitor: callback: 59330404, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-plan-v1"}
+12-19 13:58:49.735  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330405, pluginId: Preferences, methodName: get
+12-19 13:58:49.736  4199  4199 V Capacitor: callback: 59330405, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-fav-v1"}
+12-19 13:58:49.736  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330406, pluginId: Preferences, methodName: get
+12-19 13:58:49.737  4199  4199 V Capacitor: callback: 59330406, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-przypomnienia-v1"}
+12-19 13:58:49.737  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"value":null}
+12-19 13:58:49.740  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330407, pluginId: Preferences, methodName: get
+12-19 13:58:49.740  4199  4199 V Capacitor: callback: 59330407, pluginId: Preferences, methodName: get, methodData: {"key":"e2e"}
+12-19 13:58:49.741  4199  4238 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-19 13:58:49.746  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"value":null}
+12-19 13:58:49.746  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"value":null}
+12-19 13:58:49.747  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"value":null}
+12-19 13:58:49.747  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:49.748  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330408, pluginId: App, methodName: getInfo
+12-19 13:58:49.748  4199  4199 V Capacitor: callback: 59330408, pluginId: App, methodName: getInfo, methodData: {}
+12-19 13:58:49.761  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"value":null}
+12-19 13:58:49.763  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:49.764  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"name":"Obiad z Promki","id":"pl.obiadzpromki.app","build":"1","version":"1.0.0"}
+12-19 13:58:49.765  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330409, pluginId: Preferences, methodName: set
+12-19 13:58:49.765  4199  4199 V Capacitor: callback: 59330409, pluginId: Preferences, methodName: set, methodData: {"key":"e2e","value":"0"}
+12-19 13:58:49.766  4323  4364 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:58)
+12-19 13:58:49.772  4199  4252 D Capacitor: Handling local request: https://localhost/data/recipes.json
+12-19 13:58:49.772  4199  4252 D Capacitor: Handling local request: https://localhost/data/ingredients.json
+12-19 13:58:49.772  4199  4252 D Capacitor: Handling local request: https://localhost/data/offers.json
+12-19 13:58:49.851  4323  4323 E chromium: [1219/135849.851461:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+12-19 13:58:52.784  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:54.457  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:54.458  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330410, pluginId: Preferences, methodName: set
+12-19 13:58:54.459  4199  4199 V Capacitor: callback: 59330410, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-plan-v1","value":"{\"v\":1,\"start\":\"2026-12-19\",\"seed\":874663775,\"sig\":\"[3,[\\\"sniadanie\\\",\\\"obiad\\\",\\\"kolacja\\\"],\\\"\\\",[\\\"kuchenka\\\",\\\"piekarnik\\\",\\\"mikrofalowka\\\"],60,0]\",\"slots\":{\"2026-12-19|sniadanie\":\"owsianka-z-jablkiem-i-cynamonem\",\"2026-12-19|obiad\":\"makaron-z-kielbasa-papryka-i-cebula\",\"2026-12-19|kolacja\":\"twarozek-z-cebulka-i-ogorkiem-na-pieczywie\",\"2026-12-20|sniadanie\":\"jogurt-z-platkami-bananem-i-miodem\",\"2026-12-20|obiad\":\"losos-w-sosie-cytrynowo-smietanowym-z-kasza-bulgur\",\"2026-12-20|kolacja\":\"kielbaski-smazone-z-cebula-i-musztarda-z-pieczywem\",\"2026-12-21|sniadanie\":\"pasta-z-makreli-w-pomidorach-na-kanapki-z-ogorkiem\",\"2026-12-21|obiad\":\"zupa-pomidorowa-z-makaronem\",\"2026-12-21|kolacja\":\"szybki-makaron-z-serem-z-jednego-garnka\"},\"skip\":{},\"checked\":{},\"created\":\"2026-12-19\"}"}
+12-19 13:58:54.463  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:54.463  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330411, pluginId: App, methodName: addListener
+12-19 13:58:54.463  4199  4199 V Capacitor: callback: 59330411, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-19 13:58:54.465  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:54.466  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330412, pluginId: LocalNotifications, methodName: createChannel
+12-19 13:58:54.466  4199  4199 V Capacitor: callback: 59330412, pluginId: LocalNotifications, methodName: createChannel, methodData: {"id":"plan","name":"Plan i zakupy","description":"Dzień zakupów, posiłki na dziś i koniec planu","importance":3}
+12-19 13:58:54.467  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:54.467  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330413, pluginId: App, methodName: addListener
+12-19 13:58:54.467  4199  4199 V Capacitor: callback: 59330413, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+12-19 13:58:54.468  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:54.468  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:54.470  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330414, pluginId: App, methodName: getLaunchUrl
+12-19 13:58:54.470  4199  4199 V Capacitor: callback: 59330414, pluginId: App, methodName: getLaunchUrl, methodData: {}
+12-19 13:58:54.470  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330415, pluginId: LocalNotifications, methodName: addListener
+12-19 13:58:54.470  4199  4199 V Capacitor: callback: 59330415, pluginId: LocalNotifications, methodName: addListener, methodData: {"eventName":"localNotificationActionPerformed"}
+12-19 13:58:54.532  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:54.532  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:54.534  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:55.011  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:55.013  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330416, pluginId: LocalNotifications, methodName: getPending
+12-19 13:58:55.013  4199  4199 V Capacitor: callback: 59330416, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:58:55.022  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:58:56.803  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:56.803  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:56.803  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:56.805  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330417, pluginId: Preferences, methodName: set
+12-19 13:58:56.805  4199  4199 V Capacitor: callback: 59330417, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-plan-v1","value":"{\"v\":1,\"start\":\"2026-12-19\",\"seed\":874663775,\"sig\":\"[3,[\\\"sniadanie\\\",\\\"obiad\\\",\\\"kolacja\\\"],\\\"\\\",[\\\"kuchenka\\\",\\\"piekarnik\\\",\\\"mikrofalowka\\\"],60,0]\",\"slots\":{\"2026-12-19|sniadanie\":\"owsianka-z-jablkiem-i-cynamonem\",\"2026-12-19|obiad\":\"makaron-z-kielbasa-papryka-i-cebula\",\"2026-12-19|kolacja\":\"twarozek-z-cebulka-i-ogorkiem-na-pieczywie\",\"2026-12-20|sniadanie\":\"jogurt-z-platkami-bananem-i-miodem\",\"2026-12-20|obiad\":\"losos-w-sosie-cytrynowo-smietanowym-z-kasza-bulgur\",\"2026-12-20|kolacja\":\"kielbaski-smazone-z-cebula-i-musztarda-z-pieczywem\",\"2026-12-21|sniadanie\":\"pasta-z-makreli-w-pomidorach-na-kanapki-z-ogorkiem\",\"2026-12-21|obiad\":\"zupa-pomidorowa-z-makaronem\",\"2026-12-21|kolacja\":\"szybki-makaron-z-serem-z-jednego-garnka\"},\"skip\":{},\"checked\":{\"jogurt_naturalny|dino-ea87f36545|2026-12-19\":true},\"created\":\"2026-12-19\"}"}
+12-19 13:58:56.808  4199  4237 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-19 13:58:56.814  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330418, pluginId: Haptics, methodName: impact
+12-19 13:58:56.814  4199  4199 V Capacitor: callback: 59330418, pluginId: Haptics, methodName: impact, methodData: {"style":"LIGHT"}
+12-19 13:58:56.815  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:56.815  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330419, pluginId: Preferences, methodName: get
+12-19 13:58:56.815  4199  4199 V Capacitor: callback: 59330419, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-plan-v1"}
+12-19 13:58:56.833  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:56.833  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"{\"v\":1,\"start\":\"2026-12-19\",\"seed\":874663775,\"sig\":\"[3,[\\\"sniadanie\\\",\\\"obiad\\\",\\\"kolacja\\\"],\\\"\\\",[\\\"kuchenka\\\",\\\"piekarnik\\\",\\\"mikrofalowka\\\"],60,0]\",\"slots\":{\"2026-12-19|sniadanie\":\"owsianka-z-jablkiem-i-cynamonem\",\"2026-12-19|obiad\":\"makaron-z-kielbasa-papryka-i-cebula\",\"2026-12-19|kolacja\":\"twarozek-z-cebulka-i-ogorkiem-na-pieczywie\",\"2026-12-20|sniadanie\":\"jogurt-z-platkami-bananem-i-miodem\",\"2026-12-20|obiad\":\"losos-w-sosie-cytrynowo-smietanowym-z-kasza-bulgur\",\"2026-12-20|kolacja\":\"kielbaski-smazone-z-cebula-i-musztarda-z-pieczywem\",\"2026-12-21|sniadanie\":\"pasta-z-makreli-w-pomidorach-na-kanapki-z-ogorkiem\",\"2026-12-21|obiad\":\"zupa-pomidorowa-z-makaronem\",\"2026-12-21|kolacja\":\"szybki-makaron-z-serem-z-jednego-garnka\"},\"skip\":{},\"checked\":{\"jogurt_naturalny|dino-ea87f36545|2026-12-19\":true},\"created\":\"2026-12-19\"}"}
+12-19 13:58:58.161  4199  4199 V Capacitor/AppPlugin: Notifying listeners for event backButton
+12-19 13:58:58.164  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"canGoBack":false}
+12-19 13:58:58.174  4199  4237 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-19 13:58:58.939  3816  4527 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@82fd13c
+12-19 13:58:59.107  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:59.107  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:59.121  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:58:59.255  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330420, pluginId: Haptics, methodName: impact
+12-19 13:58:59.255  4199  4199 V Capacitor: callback: 59330420, pluginId: Haptics, methodName: impact, methodData: {"style":"LIGHT"}
+12-19 13:58:59.255  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330421, pluginId: Preferences, methodName: set
+12-19 13:58:59.256  4199  4199 V Capacitor: callback: 59330421, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-fav-v1","value":"[\"fasolka-pomidorowa-kielbasa-mikrofalowka\"]"}
+12-19 13:58:59.256  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330422, pluginId: Preferences, methodName: get
+12-19 13:58:59.256  4199  4199 V Capacitor: callback: 59330422, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-fav-v1"}
+12-19 13:58:59.283  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:59.284  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:58:59.284  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"[\"fasolka-pomidorowa-kielbasa-mikrofalowka\"]"}
+12-19 13:58:59.438  3816  4527 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@7bf5639
+12-19 13:59:01.500  4546  4575 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-12 (caller=/data/app/~~PhJ6idiGlVq-2Bjyhu-Enw==/com.google.android.webview-4oGSDMh6ZKAXzheAHKt9Kg==/WebViewGoogle.apk): ok
+12-19 13:59:01.541  4546  4591 I chromium: [1219/135901.524452:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-19 13:59:01.541  4546  4591 I chromium: [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-19 13:59:01.601   641  2012 I ActivityManager: Start proc 4595:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 13:59:01.619  4595  4595 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 13:59:02.105  4199  4199 V Capacitor/AppPlugin: Notifying listeners for event backButton
+12-19 13:59:02.111  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"canGoBack":false}
+12-19 13:59:02.144  4595  4619 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-19 13:59:02.158  4595  4619 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-19 13:59:02.158  4595  4619 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-19 13:59:02.768  4546  4654 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-19 13:59:03.208  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:03.310  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330423, pluginId: LocalNotifications, methodName: checkPermissions
+12-19 13:59:03.315  4199  4199 V Capacitor: callback: 59330423, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-19 13:59:03.376  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-19 13:59:03.376  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:03.376  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330424, pluginId: LocalNotifications, methodName: checkPermissions
+12-19 13:59:03.376  4199  4199 V Capacitor: callback: 59330424, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-19 13:59:03.393  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-19 13:59:03.543  4546  4689 W chromium: [1219/135903.543546:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-19 13:59:03.543  4546  4689 W chromium: 
+12-19 13:59:03.706  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:03.707  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:03.775  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330425, pluginId: Preferences, methodName: set
+12-19 13:59:03.775  4199  4199 V Capacitor: callback: 59330425, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-przypomnienia-v1","value":"{\"zakupy\":true,\"rano\":false,\"koniec\":false,\"hZakupy\":\"15:00\",\"hRano\":\"08:00\"}"}
+12-19 13:59:03.777  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330426, pluginId: LocalNotifications, methodName: checkPermissions
+12-19 13:59:03.777  4199  4199 V Capacitor: callback: 59330426, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-19 13:59:03.786  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:59:03.787  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-19 13:59:03.789  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:03.790  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330427, pluginId: Preferences, methodName: set
+12-19 13:59:03.790  4199  4199 V Capacitor: callback: 59330427, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-przypomnienia-v1","value":"{\"zakupy\":true,\"rano\":true,\"koniec\":false,\"hZakupy\":\"15:00\",\"hRano\":\"08:00\"}"}
+12-19 13:59:04.424  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:04.426  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:04.426  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:04.571  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:59:04.576  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330428, pluginId: LocalNotifications, methodName: checkPermissions
+12-19 13:59:04.576  4199  4199 V Capacitor: callback: 59330428, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-19 13:59:04.576  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330429, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:04.576  4199  4199 V Capacitor: callback: 59330429, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:04.576  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330430, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:04.576  4199  4199 V Capacitor: callback: 59330430, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:04.839  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-19 13:59:04.839  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:04.839  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:04.840  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:04.840  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:04.852  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330431, pluginId: Preferences, methodName: set
+12-19 13:59:04.852  4199  4199 V Capacitor: callback: 59330431, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-przypomnienia-v1","value":"{\"zakupy\":true,\"rano\":true,\"koniec\":true,\"hZakupy\":\"15:00\",\"hRano\":\"08:00\"}"}
+12-19 13:59:04.853  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330432, pluginId: LocalNotifications, methodName: schedule
+12-19 13:59:04.853  4199  4199 V Capacitor: callback: 59330432, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":100,"title":"Dziś zakupy","body":"Dino, Lidl i Netto: 20 rzeczy, ok. 69,38 zł. Lista czeka w aplikacji.","largeBody":"Dino, Lidl i Netto: 20 rzeczy, ok. 69,38 zł. Lista czeka w aplikacji.","channelId":"plan","extra":{"open":"lista"},"schedule":{"at":"2026-12-19T15:00:00.000Z","allowWhileIdle":true}},{"id":101,"title":"Dziś zakupy","body":"Netto: 2 rzeczy, ok. 1,14 zł. Lista czeka w aplikacji.","largeBody":"Netto: 2 rzeczy, ok. 1,14 zł. Lista czeka w aplikacji.","channelId":"plan","extra":{"open":"lista"},"schedule":{"at":"2026-12-20T15:00:00.000Z","allowWhileIdle":true}},{"id":201,"title":"Dziś w planie","body":"Śniadanie: Jogurt z płatkami owsianymi, bananem i miodem\nObiad: Łosoś w sosie cytrynowo-śmietanowym z kaszą bulgur\nKolacja: Kiełbaski smażone z cebulą i musztardą z pieczywem","largeBody":"Śniadanie: Jogurt z płatkami owsianymi, bananem i miodem\nObiad: Łosoś w sosie cytrynowo-śmietanowym z kaszą bulgur\nKolacja: Kiełbaski smażone z cebulą i musztardą z pieczywem","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-20T08:00:00.000Z","allowWhileIdle":true}},{"id":202,"title":"Dziś w planie","body":"Śniadanie: Pasta z makreli w pomidorach na kanapki z ogórkiem\nObiad: Zupa pomidorowa z makaronem\nKolacja: Szybki makaron z serem z jednego garnka","largeBody":"Śniadanie: Pasta z makreli w pomidorach na kanapki z ogórkiem\nObiad: Zupa pomidorowa z makaronem\nKolacja: Szybki makaron z serem z jednego garnka","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-21T08:00:00.000Z","allowWhileIdle":true}}]}
+12-19 13:59:04.913  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-19 13:59:04.920  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:04.984  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330433, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:05.009  4199  4199 V Capacitor: callback: 59330433, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:05.184  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:05.190  4199  4199 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-19 13:59:05.190  4199  4199 D Capacitor/AppPlugin: No listeners found for event pause
+12-19 13:59:05.205  4199  4199 D Capacitor: App paused
+12-19 13:59:05.288  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:05.297  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330434, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:05.297  4199  4199 V Capacitor: callback: 59330434, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:05.302  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:05.416  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:05.417  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330435, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:05.417  4199  4199 V Capacitor: callback: 59330435, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:05.421  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:05.522  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:05.523  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330436, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:05.523  4199  4199 V Capacitor: callback: 59330436, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:05.533  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:05.638  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:05.638  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330437, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:05.638  4199  4199 V Capacitor: callback: 59330437, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:05.639  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:05.755  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:05.756  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330438, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:05.756  4199  4199 V Capacitor: callback: 59330438, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:05.799  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:05.871  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:05.872  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330439, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:05.872  4199  4199 V Capacitor: callback: 59330439, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:05.883  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:06.001  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:06.002  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330440, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:06.007  4199  4199 V Capacitor: callback: 59330440, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:06.014  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:06.125  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:06.128  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330441, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:06.141  4199  4199 V Capacitor: callback: 59330441, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:06.251  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:06.257  2430  4165 W gle.android.gms: Verification of void org.chromium.net.impl.CronetUrlRequestContext.f() took 124.013ms (88.70 bytecodes/s) (0B arena alloc)
+12-19 13:59:06.356  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:06.356  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330442, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:06.356  4199  4199 V Capacitor: callback: 59330442, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:06.384  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:06.479  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:06.479  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330443, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:06.479  4199  4199 V Capacitor: callback: 59330443, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:06.480  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:06.650  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:06.907  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330444, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:06.907  4199  4199 V Capacitor: callback: 59330444, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:07.033  4199  4199 D Capacitor/AppPlugin: Firing change: false
+12-19 13:59:07.033  4199  4199 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-19 13:59:07.033  4199  4199 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-19 13:59:07.034  4199  4199 D Capacitor: App stopped
+12-19 13:59:07.035  4199  4199 D Capacitor: Saving instance state!
+12-19 13:59:07.066  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:07.370  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:07.371  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330445, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:07.371  4199  4199 V Capacitor: callback: 59330445, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:07.390  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:08.368  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:08.368  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330446, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:08.368  4199  4199 V Capacitor: callback: 59330446, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:08.370  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:09.368  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:09.368  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330447, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:09.369  4199  4199 V Capacitor: callback: 59330447, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:09.372  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:10.368  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:10.369  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330448, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:10.369  4199  4199 V Capacitor: callback: 59330448, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:10.370  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:11.368  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:11.368  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330449, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:11.368  4199  4199 V Capacitor: callback: 59330449, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:11.370  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:12.370  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:12.371  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330450, pluginId: LocalNotifications, methodName: getPending
+12-19 13:59:12.371  4199  4199 V Capacitor: callback: 59330450, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-19 13:59:12.377  4199  4199 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-19 13:59:13.909  4199  4199 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-19 13:59:13.910  4199  4199 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 59330451, pluginId: LocalNotifications, methodName: schedule
+12-19 13:59:13.910  4199  4199 V Capacitor: callback: 59330451, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":900,"title":"Dziś zakupy","body":"Test: lista czeka w aplikacji.","channelId":"plan","extra":{"open":"lista"},"schedule":{"at":"2026-12-19T13:59:16.909Z","allowWhileIdle":true}}]}
+12-19 13:59:25.028  2430  4730 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@5c5c2e2
+12-19 13:59:56.156   641   740 D ActivityManager: freezing 4595 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 14:00:17.641   641   740 D ActivityManager: freezing 4254 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 14:00:54.273  5006  5365 W chromium: [1219/140054.273604:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+12-19 14:00:54.273  5006  5365 W chromium: 

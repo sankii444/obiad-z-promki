@@ -1,0 +1,79 @@
+[
+ {
+  "name": "pierwszy start",
+  "ok": true,
+  "info": "plan po 6348 ms, 60 składników dziś taniej · do 60 min",
+  "ms": 4674
+ },
+ {
+  "name": "część natywna",
+  "ok": true,
+  "info": "android, Version/4.0,Chrome/133.0.6943.137, 15:00",
+  "ms": 14
+ },
+ {
+  "name": "świeże dane ze strony w pamięci telefonu",
+  "ok": true,
+  "info": "287 przepisów, 1749 ofert z 2026-12-19T13:46; pobieranie (start + czas, ms): 1621+3713, 1621+3705, 1621+3807",
+  "ms": 46
+ },
+ {
+  "name": "marginesy ekranu",
+  "ok": true,
+  "info": "ekran 412×839 @2.625, góra 0px, dół 0px",
+  "ms": 3
+ },
+ {
+  "name": "lista zakupów i zapis w ustawieniach aplikacji",
+  "ok": true,
+  "info": "23 rzeczy, 1 z 23 w koszyku, kopia 831 B",
+  "ms": 65
+ },
+ {
+  "name": "kopiowanie listy",
+  "ok": true,
+  "info": "Skopiowano listę zakupów",
+  "ms": 106
+ },
+ {
+  "name": "„Wstecz” zamyka listę",
+  "ok": true,
+  "info": "",
+  "ms": 45
+ },
+ {
+  "name": "przepisy i ulubione",
+  "ok": true,
+  "info": "287 przepisów · 273 z promocjami; ulubione: [\"fasolka-pomidorowa-kielbasa-mikrofalowka\"]",
+  "ms": 1094
+ },
+ {
+  "name": "promocje",
+  "ok": true,
+  "info": "Mięso i wędliny | 81 | Kiełbasa śląska, duża paczka Morliny",
+  "ms": 463
+ },
+ {
+  "name": "„Wstecz” wraca do planu",
+  "ok": true,
+  "info": "",
+  "ms": 116
+ },
+ {
+  "name": "informacje",
+  "ok": true,
+  "info": "Wersja 1.0.0 (1)",
+  "ms": 408
+ },
+ {
+  "name": "przypomnienia",
+  "ok": false,
+  "info": "nie doczekano się: zaplanowane powiadomienia",
+  "ms": 9665
+ },
+ {
+  "name": "koniec testu",
+  "ok": false,
+  "info": "przekroczony czas testu"
+ }
+]
