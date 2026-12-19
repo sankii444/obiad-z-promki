@@ -176,6 +176,28 @@ async function online() {
     await act("jasny");
     await until("jasny motyw", () => !matchMedia("(prefers-color-scheme: dark)").matches, 10000);
   });
+  // na Androidzie skala działa dopiero po ponownym uruchomieniu: zrzuty przy 130% robi tam aplikacje-test.yml
+  if (!android) await check("większa czcionka telefonu", async () => {
+    const root = document.documentElement, scale = () => parseInt(root.style.getPropertyValue("-webkit-text-size-adjust"), 10);
+    const before = scale(), wide = [];
+    const look = async (name, el = root) => { await sleep(400); if (el.scrollWidth > el.clientWidth) wide.push(name); };
+    try {
+      await act("tekst135");
+      await until("większy tekst", () => scale() === 135, 15000);
+      await look("plan");
+      $("#openList").click(); await until("lista", () => $("#sheet").open); await look("lista", $("#sheet"));
+      history.back(); await until("zamknięta lista", () => !$("#sheet").open);
+      $("#filtersBtn").click(); await look("ustawienia"); await shot("10-czcionka-ustawienia"); $("#filtersDone").click();
+      await tab("deals"); await look("promocje"); window.scrollTo(0, 1200); await shot("11-czcionka-promocje");
+    } finally {
+      await act("tekst100");
+      await tab("plan");
+    }
+    await until("zwykły tekst", () => scale() === before, 15000);
+    must(before === 100, `na początku ${before}%`);
+    must(!wide.length, `szersze niż ekran: ${wide.join(", ")}`);
+    return "100% → 135% → 100%, wszystko mieści się w ekranie";
+  });
   await act("offline");
   await sleep(1500);
   // ostatnia zmiana tuż przed zamknięciem: po ponownym uruchomieniu ma być na miejscu (sprawdza to offline())

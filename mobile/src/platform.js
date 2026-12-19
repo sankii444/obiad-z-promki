@@ -37,6 +37,23 @@ early = false;
 
 export const saved = (key, value) => { Preferences.set({ key, value }).catch(quiet); };
 
+// ------------------------------------------------------------------ wielkość tekstu
+// Android sam powiększa tekst strony razem z czcionką telefonu, iPhone nie. Tam mierzymy systemową czcionkę (zwykłe
+// ustawienie to 17 px) i w tej samej proporcji powiększamy tekst aplikacji, do 200%. Zmiana w telefonie działa od razu.
+if (Capacitor.getPlatform() === "ios") {
+  const probe = document.createElement("span");
+  probe.textContent = "a";
+  probe.ariaHidden = "true";
+  probe.style.cssText = "position: absolute; visibility: hidden; font: -apple-system-body; -webkit-text-size-adjust: 100%";
+  document.body.append(probe);
+  const fit = () => {
+    const scale = Math.min(2, Math.max(0.85, parseFloat(getComputedStyle(probe).fontSize) / 17 || 1));
+    document.documentElement.style.setProperty("-webkit-text-size-adjust", `${Math.round(scale * 100)}%`);
+  };
+  fit();
+  new ResizeObserver(fit).observe(probe);
+}
+
 // ------------------------------------------------------------------ dane
 // Paczka ma komplet danych z dnia budowania, więc aplikacja działa od pierwszego uruchomienia bez internetu.
 // Codziennie świeże oferty (i nowe przepisy, jeśli ta wersja aplikacji je rozumie) pobieramy ze strony.

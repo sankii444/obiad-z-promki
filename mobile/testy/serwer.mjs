@@ -27,6 +27,8 @@ const ios = {
   skrot: () => sim("launch", "--terminate-running-process", "booted", APP, "-skrot", "obiadzpromki://lista"),
   ciemny: () => sim("ui", "booted", "appearance", "dark"),
   jasny: () => sim("ui", "booted", "appearance", "light"),
+  tekst135: () => sim("ui", "booted", "content_size", "extra-extra-extra-large"), // 23 px zamiast 17
+  tekst100: () => sim("ui", "booted", "content_size", "large"),
   // symulator używa sieci Maca: adres strony z danymi kierujemy donikąd
   offline: () => run("sudo", "sh", "-c", `echo '${HOSTS}' >> /etc/hosts && dscacheutil -flushcache && killall -HUP mDNSResponder`),
   online: () => run("sudo", "sh", "-c", `sed -i '' '/sankii444/d' /etc/hosts && dscacheutil -flushcache && killall -HUP mDNSResponder`),
