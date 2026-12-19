@@ -98,11 +98,24 @@ async function online() {
   });
   await shot("2-lista");
   await check("kopiowanie listy", async () => {
-    $("#copyList").click();
+    // system pozwala kopiować tylko po dotknięciu: Android dostaje prawdziwy klawisz, a na iPhonie liczy się jako
+    // dotknięcie wszystko, co dzieje się tuż po odpowiedzi wtyczki
+    for (let i = 0; android && i < 3 && $("#toast").hidden; i++) { $("#copyList").focus(); await act("enter"); await sleep(700); }
+    if (!android) { await Preferences.get({ key: "e2e" }); $("#copyList").click(); }
     await until("komunikat", () => !$("#toast").hidden, 3000);
-    const box = $("#toast").getBoundingClientRect();
+    const box = $("#toast").getBoundingClientRect(), msg = $("#toast").textContent;
     must(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === $("#toast"), "komunikat jest zasłonięty");
-    return $("#toast").textContent;
+    let clip = "";
+    if (android) {
+      const ta = document.createElement("textarea");
+      $("#sheet").append(ta);
+      ta.focus();
+      await act("wklej");
+      clip = await until(`wklejony tekst (komunikat: ${msg})`, () => ta.value, 5000);
+      ta.remove();
+    } else clip = await act("schowek");
+    must(/Plan [\s\S]+Obiad z Promki/.test(clip), `${msg}, a w schowku: ${clip.slice(0, 80) || "nic"}`);
+    return `${msg}, ${clip.split("\n").length} wierszy w schowku`;
   });
   await check("„Wstecz” zamyka listę", async () => {
     if (android) await act("wstecz"); else history.back();
@@ -297,6 +310,19 @@ async function scenes() {
     await shot("sklep-8-ciemny");
     await act("jasny");
     return `${rows()} posiłków, ${$("#planHead")?.innerText.replace(/\s+/g, " ").slice(0, 160)}`;
+  });
+  // na końcu, bo na iPhonie test nie umie zamknąć okna systemu
+  await check("systemowe okno „Udostępnij”", async () => {
+    $("#openList").click();
+    await until("lista", () => $("#sheet").open);
+    $("#shareList").click();
+    await sleep(android ? 5000 : 12000);
+    await snap("12-udostepnianie");
+    if (!android) return "do obejrzenia na zrzucie";
+    must(!document.hasFocus(), "okno się nie otworzyło");
+    await act("wstecz");
+    await until("powrót do listy", () => document.hasFocus() && $("#sheet").open, 8000);
+    return "otwarte, „Wstecz” wraca do listy";
   });
   await post("/koniec");
 }

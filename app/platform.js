@@ -18,11 +18,11 @@ export function loadFiles() {
   ]);
 }
 
-/** Systemowe okno „Udostępnij”; false = przeglądarka go nie ma (wtedy app.js kopiuje tekst). */
+/** Systemowe okno „Udostępnij”; false = przeglądarka go nie ma albo odmówiła, jak bywa w tych wbudowanych w inne
+    aplikacje (wtedy app.js kopiuje tekst). Zamknięcie okna bez wysłania (AbortError) to nie błąd. */
 export async function share(data) {
   if (!navigator.share) return false;
-  await navigator.share(data).catch(() => {}); // zamknięcie okna bez wysłania to nie błąd
-  return true;
+  return navigator.share(data).then(() => true, (e) => e?.name === "AbortError");
 }
 
 // Tylko w aplikacji ze sklepu: kopia ustawień w pamięci telefonu, wibracja, przypomnienia o planie, wiersz w ustawieniach,

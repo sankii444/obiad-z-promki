@@ -29,6 +29,7 @@ const ios = {
   jasny: () => sim("ui", "booted", "appearance", "light"),
   tekst135: () => sim("ui", "booted", "content_size", "extra-extra-extra-large"), // 23 px zamiast 17
   tekst100: () => sim("ui", "booted", "content_size", "large"),
+  schowek: () => sim("pbpaste", "booted"),
   // symulator używa sieci Maca: adres strony z danymi kierujemy donikąd
   offline: () => run("sudo", "sh", "-c", `echo '${HOSTS}' >> /etc/hosts && dscacheutil -flushcache && killall -HUP mDNSResponder`),
   online: () => run("sudo", "sh", "-c", `sed -i '' '/sankii444/d' /etc/hosts && dscacheutil -flushcache && killall -HUP mDNSResponder`),
@@ -39,6 +40,8 @@ const android = {
   restart: () => { leave(); adb("shell", "am", "start", "-n", `${APP}/.MainActivity`); },
   skrot: () => { leave(); android.lista(); },
   wstecz: () => adb("shell", "input", "keyevent", "4"),
+  enter: () => adb("shell", "input", "keyevent", "66"),
+  wklej: () => adb("shell", "input", "keycombination", "113", "50"), // Ctrl+V
   powiadomienia: () => adb("shell", "cmd", "statusbar", "expand-notifications"),
   zwin: () => adb("shell", "cmd", "statusbar", "collapse"),
   ciemny: () => adb("shell", "cmd", "uimode", "night", "yes"),
@@ -88,7 +91,10 @@ http.createServer((req, res) => {
       if (what === "akcja" && (name === "restart" || name === "skrot")) res.end("ok"); // strona zaraz zniknie
       if (what === "zrzut") shoot(name);
       else if (what === "gotowe") res.end(shooting ? "nie" : "tak");
-      else if (what === "akcja") phone[name]?.();
+      else if (what === "akcja") {
+        const text = phone[name]?.();
+        if (name === "schowek") res.end(text);
+      }
       else if (what === "wynik") {
         // etap testu nie przetrwał zamknięcia aplikacji: bez tego test kręciłby się w kółko do końca czasu
         if (results.some((r) => r.name === data.name)) setTimeout(() => finish(`test zaczął się od początku („${data.name}” drugi raz)`), 200);

@@ -802,6 +802,7 @@ function offerLine(o) {
 }
 
 async function copyText(txt, msg = "Skopiowano listę zakupów") {
+  let ok = true;
   try {
     await navigator.clipboard.writeText(txt);
   } catch {
@@ -809,10 +810,10 @@ async function copyText(txt, msg = "Skopiowano listę zakupów") {
     ta.value = txt;
     onTop().append(ta);
     ta.select();
-    document.execCommand("copy");
+    ok = document.execCommand("copy");
     ta.remove();
   }
-  toast(msg);
+  toast(ok ? msg : "Nie udało się skopiować");
 }
 
 async function shareRecipe(id) {

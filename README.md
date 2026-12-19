@@ -260,7 +260,7 @@ node reklamy/reklamy.mjs dane         # świeże promocje do reklam; potem „fi
 
 ```powershell
 .venv\Scripts\python -m pytest -q tests
-node --test tests/engine.test.mjs tests/planner.test.mjs tests/przypomnienia.test.mjs
+node --test tests/engine.test.mjs tests/planner.test.mjs tests/przypomnienia.test.mjs tests/platform.test.mjs
 node tests/kontrast.mjs                # czy każdy tekst i ikona są czytelne w obu motywach (Chrome, ok. 15 s)
 .venv\Scripts\python tools\check_recipes.py
 .venv\Scripts\python mobile\testy\sprawdz_xml.py
