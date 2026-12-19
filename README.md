@@ -82,7 +82,9 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    na innym posiłku; po przełączeniu diety na „Owoce morza” dania z owocami morza mają pierwszeństwo.
    „Nie jem” (`noEat`, `eats`, opcja `exclude`): grupy z `contains` w `ingredients.json` i pojedyncze składniki;
    danie odpada, gdy ma taki składnik nieopcjonalny albo rzecz z szafki z tej grupy (mąka i bułka tarta to gluten,
-   masło to nabiał). Zapisane dania, które przestały pasować, planer wybiera od nowa (minione zostają), a zapisaną
+   masło to nabiał). Z liczenia wypadają też oferty, których nazwa zdradza coś z „Nie jem” (pole `contains` oferty:
+   „Makaron 4-jajeczny” → jajka; `offersNow` w app.js). Zapisane dania, które przestały pasować, planer wybiera od
+   nowa (minione zostają), a zapisaną
    powtórkę — gdy teraz jest danie spoza planu (np. po wyczyszczeniu „Nie jem: gluten”). Ulubione (`favorites`)
    dostają premię `PLAN.favorite` = 3: przy 15 ulubionych ich udział w planach rośnie z 6% do 23%, kwota przy kasie
    prawie się nie zmienia, a różnorodność i zakaz powtórek działają jak zwykle.
@@ -246,6 +248,7 @@ W folderze `mobile` (pierwszy raz: `npm ci`):
 
 ```powershell
 node skrypty/zbuduj_www.mjs           # paczka strony do mobile/www
+node testy/paczka.mjs                 # start paczki w Chrome: szybka, wolna i żadna sieć, stare dane (ok. 15 s)
 node skrypty/sprawdz_teksty.mjs       # limity znaków tekstów do sklepów
 node skrypty/grafiki.mjs --pobierz    # grafiki do sklepów ze zrzutów z ostatniego testu
 node reklamy/reklamy.mjs dane         # świeże promocje do reklam; potem „film” i „grafiki”
@@ -296,7 +299,8 @@ node --test tests/engine.test.mjs tests/planner.test.mjs tests/przypomnienia.tes
   i `protein`, pole `trend`).
 - `app/data/offers.json` — wynik pipeline'u: status sklepów i gazetek + oferty (`price`, `regular_price`,
   `unit_price` za jednostkę składnika, `pack_qty`, `min_qty`, `requires`, `valid_from`/`valid_to`/`days`,
-  `promo`, link do strony gazetki).
+  `promo`, link do strony gazetki; `contains` = grupy „Nie jem”, które zdradza nazwa produktu, a których nie ma jego
+  składnik — wzorce w `NAME_REVEALS`, `pipeline/textnorm.py`).
 
 ## Ograniczenia
 

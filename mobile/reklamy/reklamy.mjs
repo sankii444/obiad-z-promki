@@ -20,6 +20,7 @@ const work = join(here, "robocze"), ready = join(here, "gotowe");
 mkdirSync(work, { recursive: true });
 mkdirSync(ready, { recursive: true });
 const FPS = 30, LEAD = 0.18, TAIL = 0.34; // cisza przed i po zdaniu lektora
+const SITE = "https://sankii444.github.io/*"; // reklama pokazuje dane z paczki (www), nie to, co akurat jest na stronie
 const mpt = join(here, "..", "..", "..", "MoneyPrinterTurbo", ".venv");
 const PY = process.env.PY_GLOS || join(mpt, "Scripts", "python.exe");
 const ffDir = join(mpt, "Lib", "site-packages", "imageio_ffmpeg", "binaries");
@@ -43,6 +44,7 @@ async function serve() {
 async function numbers(c) {
   const srv = await serve();
   const p = await c.page({ width: 402, height: 874, mobile: true });
+  await p.block(SITE);
   const openApp = async (prefs) => {
     await p.goto(`${srv.url}/app/icons/icon.svg`);
     await p.evaluate(`localStorage.clear(); localStorage.setItem("ozp-prefs-v1", ${JSON.stringify(JSON.stringify(prefs))}); localStorage.setItem("ozp-plan-v1", "null"); localStorage.setItem("ozp-fav-v1", "[]"); 1`);
@@ -112,6 +114,7 @@ async function openFilm(c, name, data) {
   const durations = film.scenes.map((s, i) => Math.max(s.min || 0, Math.ceil((say[i].dur + LEAD + TAIL) * FPS) / FPS));
   const srv = await serve();
   const p = await c.page({ width: 1080, height: 1920 });
+  await p.block(SITE);
   await p.goto(`${srv.url}/film.html`);
   await p.waitFor("window.gotowe");
   const info = await p.evaluate(`film.start(${JSON.stringify(name)}, ${JSON.stringify(durations)}, ${JSON.stringify(data)})`);

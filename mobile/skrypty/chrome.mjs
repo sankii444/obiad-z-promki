@@ -61,6 +61,11 @@ export async function chrome() {
     return {
       cmd, evaluate, errors,
       on(method, fn) { listeners.add((m) => { if (m.sessionId === sessionId && m.method === method) fn(m.params); }); },
+      /** Odcina podane adresy, np. stronę z danymi: aplikacja zostaje przy danych z paczki. */
+      async block(urlPattern) {
+        this.on("Fetch.requestPaused", ({ requestId }) => cmd("Fetch.failRequest", { requestId, errorReason: "InternetDisconnected" }).catch(() => {}));
+        await cmd("Fetch.enable", { patterns: [{ urlPattern }] });
+      },
       async goto(u) { const done = loaded(); await cmd("Page.navigate", { url: u }); await done; },
       async html(text) {
         const { frameTree } = await cmd("Page.getFrameTree");

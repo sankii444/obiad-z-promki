@@ -31,6 +31,9 @@ jobs:
         run: |
           mkdir -p "$WYNIKI"
           echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          # jedno miejsce na telefony testowe: bez tego avdmanager zapisuje je w ~/.config, a emulator szuka w ~/.android
+          mkdir -p "$HOME/.android/avd"
+          printf 'ANDROID_USER_HOME=%s\nANDROID_AVD_HOME=%s\n' "$HOME/.android" "$HOME/.android/avd" >> "$GITHUB_ENV"
           echo "$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools" | tr ':' '\n' >> "$GITHUB_PATH"
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -41,6 +44,7 @@ jobs:
           (set +eo pipefail
            yes | sdkmanager --install "$OBRAZ" emulator platform-tools > "$WYNIKI/sdk.log" 2>&1
            echo no | avdmanager create avd -n test -k "$OBRAZ" -d pixel_7 --force > "$WYNIKI/avd.log" 2>&1
+           emulator -list-avds >> "$WYNIKI/avd.log" 2>&1
            nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$WYNIKI/emulator.log" 2>&1) &
           disown -a
       - run: npm ci --no-fund --no-audit
@@ -64,6 +68,7 @@ jobs:
           timeout 300 adb wait-for-device
           for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
           adb shell settings put global window_animation_scale 0
+          adb shell settings put global hide_error_dialogs 1 # wolny emulator: okno „System UI nie odpowiada” zasłoniłoby zrzuty
           adb shell input keyevent 82
           adb install -r "$RUNNER_TEMP/test.apk"
           adb shell pm grant pl.obiadzpromki.app android.permission.POST_NOTIFICATIONS
@@ -105,12 +110,14 @@ jobs:
       - name: Symulator w tle
         run: |
           mkdir -p "$WYNIKI"; xcodebuild -version | tee "$WYNIKI/xcode.txt"
-          # polski telefon: język i region muszą być w ustawieniach przed pierwszym startem symulatora
-          xcrun simctl list devices available > "$RUNNER_TEMP/symulatory.txt"
-          ID=$(grep -m1 "$TELEFON (" "$RUNNER_TEMP/symulatory.txt" | grep -oE "[0-9A-F-]{36}")
-          G="$HOME/Library/Developer/CoreSimulator/Devices/$ID/data/Library/Preferences"; mkdir -p "$G"
-          printf '%s' '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>AppleLanguages</key><array><string>pl-PL</string></array><key>AppleLocale</key><string>pl_PL</string></dict></plist>' > "$G/.GlobalPreferences.plist"
-          (xcrun simctl boot "$TELEFON" > "$WYNIKI/symulator.log" 2>&1) &
+          # polski telefon: język i region działają dopiero po ponownym uruchomieniu symulatora
+          (set +eo pipefail
+           xcrun simctl bootstatus "$TELEFON" -b
+           xcrun simctl spawn booted defaults write "Apple Global Domain" AppleLanguages -array pl-PL
+           xcrun simctl spawn booted defaults write "Apple Global Domain" AppleLocale -string pl_PL
+           xcrun simctl shutdown "$TELEFON"
+           xcrun simctl bootstatus "$TELEFON" -b
+           touch "$RUNNER_TEMP/symulator-gotowy") > "$WYNIKI/symulator.log" 2>&1 &
           disown -a
       - run: npm ci --no-fund --no-audit
       - name: Wersja testowa
@@ -124,6 +131,7 @@ jobs:
           cp "$RUNNER_TEMP/Info.plist" ios/App/App/Info.plist
       - name: Test w symulatorze
         run: |
+          for i in $(seq 300); do [ -f "$RUNNER_TEMP/symulator-gotowy" ] && break; sleep 2; done
           xcrun simctl bootstatus "$TELEFON" -b
           xcrun simctl status_bar booted override --time 9:41 --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
           xcrun simctl install booted "$RUNNER_TEMP/test/Build/Products/Debug-iphonesimulator/App.app"

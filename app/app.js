@@ -190,6 +190,15 @@ function exclusion() {
   return exMemo.ex;
 }
 const noEatOn = () => state.noEat.length > 0 || state.noEatIng.length > 0;
+
+/** Oferty do liczenia: bez produktów, których nazwa zdradza coś z „Nie jem” (contains oferty: makaron 4-jajeczny → jajka). */
+let offersMemo = { key: null, offers: [] };
+function offersNow() {
+  const no = [...state.noEat, ...state.noEatIng];
+  const key = JSON.stringify([no, state.loadedAt]);
+  if (offersMemo.key !== key) offersMemo = { key, offers: state.data.offers.filter((o) => !o.contains?.some((g) => no.includes(g))) };
+  return offersMemo.offers;
+}
 /** „bez glutenu, ryb i 2 składników”: grupy w dopełniaczu (gen w ingredients.json) i liczba pojedynczych składników. */
 function noEatText() {
   const defs = state.data.contains;
@@ -306,7 +315,7 @@ const planKeyNow = () => JSON.stringify([state.ps.start, state.ps.seed, state.ps
 
 function runPlanner() {
   const ps = state.ps;
-  return P.planMeals(state.data.recipes, state.data.ingredients, state.data.offers, {
+  return P.planMeals(state.data.recipes, state.data.ingredients, offersNow(), {
     start: ps.start, today: todayIso(), days: state.days, meals: state.meals, diet: state.diet, equipment: state.equip,
     maxTime: state.maxTime, servings: state.servings, stores: selectedStores(), withApps: state.withApps,
     exclude: exclusion(), favorites: [...state.fav], home: state.home.filter((id) => state.data.ing[id]),
@@ -618,7 +627,7 @@ function computeResult() {
   const recipes = state.data.recipes.filter((r) => P.fits(r, {
     meals: state.meals, diet: state.diet, equipment: state.equip, maxTime: state.maxTime, exclude: exclusion(),
   }));
-  state.result = E.suggest(recipes, state.data.ingredients, state.data.offers, {
+  state.result = E.suggest(recipes, state.data.ingredients, offersNow(), {
     date: state.date, stores: selectedStores(), meal: null, maxTime: state.maxTime, diet: null,
     servings: state.servings, withApps: state.withApps, onlyPromo: false,
   });
@@ -656,7 +665,7 @@ function renderDates() {
     d.setDate(base.getDate() + i);
     const iso = E.isoDate(d);
     // ile składników jest tego dnia naprawdę taniej niż zwykle (te same zasady co przy liczeniu przepisów)
-    const n = E.indexOffers(E.offersForDate(state.data.offers, iso, { stores: selectedStores(), withApps: state.withApps }), state.data.ing).size;
+    const n = E.indexOffers(E.offersForDate(offersNow(), iso, { stores: selectedStores(), withApps: state.withApps }), state.data.ing).size;
     const label = i === 0 ? "Dziś" : i === 1 ? "Jutro" : WD[d.getDay()];
     html += `<button class="day ${iso === state.date ? "on" : ""}" data-date="${iso}" aria-pressed="${iso === state.date}"
       aria-label="${label} ${ddmm(iso)}, ${n ? `${skladniki(n)} w promocji` : "bez promocji"}">
@@ -1133,7 +1142,7 @@ function closeFilters() {
 }
 
 function renderSubtitle() {
-  const n = E.indexOffers(E.offersForDate(state.data.offers, todayIso(), { stores: selectedStores(), withApps: state.withApps }), state.data.ing).size;
+  const n = E.indexOffers(E.offersForDate(offersNow(), todayIso(), { stores: selectedStores(), withApps: state.withApps }), state.data.ing).size;
   $("#subtitle").textContent = n ? `${skladniki(n)} dziś taniej · do ${state.maxTime} min` : "tanio · do 60 minut · z gazetek";
 }
 
