@@ -4,7 +4,7 @@ import { Capacitor, registerPlugin } from "./vendor/capacitor-core.js";
 import { STORES, fmtPLN } from "./engine.js";
 import { clean, reminders } from "./przypomnienia.js";
 
-export const API = 13;
+export const API = 14;
 export const NATIVE = true;
 const SITE = "https://sankii444.github.io/obiad-z-promki/"; // stąd świeże oferty; tu też prowadzą linki z przepisów
 // Tyle czekamy na sieć, zanim pokażemy dane z telefonu. Świeże (do 3 dni, promocje trwają zwykle tydzień) widać prawie

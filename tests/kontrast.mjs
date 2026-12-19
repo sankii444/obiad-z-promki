@@ -104,6 +104,8 @@ async function run(dark) {
   await open();
   await p.evaluate(`document.querySelector(".pday.past .meal-row").click()`); // brak takiego dnia = błąd testu
   await look("dzień, który minął");
+  // strony, do których prowadzą linki w sklepach
+  for (const page of ["prywatnosc.html", "pomoc.html"]) { await p.goto(url + page); await look(page); }
   await p.close();
   console.log(`${found.length ? "BŁĄD" : "OK  "} ${dark ? "ciemny" : "jasny"} motyw: ${n} tekstów i ikon, poniżej progu ${found.length}`);
   for (const x of found.sort((a, b) => a.r - b.r)) console.log(`     ${x.r.toFixed(2)} zamiast ${x.need}: ${x.kind} .${x.cls} „${x.text}” (${x.view})`);

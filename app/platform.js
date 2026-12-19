@@ -1,6 +1,6 @@
 // Co różni stronę od aplikacji ze sklepu. Ten plik jest dla strony (PWA). W aplikacji na iPhone'a i Androida skrypt
 // mobile/skrypty/zbuduj_www.mjs wkłada w jego miejsce mobile/src/platform.js: te same funkcje, tylko natywnie.
-export const API = 13;
+export const API = 14;
 export const NATIVE = false;
 
 /** Adres aplikacji do linków z przepisami (#p/<id>). */

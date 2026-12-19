@@ -26,8 +26,8 @@ const rec = (id, items, o = {}) => ({
 const base = { start: "2026-12-15", today: "2026-12-15", servings: 2, maxTime: 60, seed: 1, stores: ["lidl", "biedronka"] };
 
 test("wersja API taka sama w engine.js, planner.js, platform.js, app.js, index.html i styles.css; wersje danych jak w app.js", () => {
-  assert.equal(API, 13);
-  assert.equal(E.API, 13);
+  assert.equal(API, 14);
+  assert.equal(E.API, 14);
   assert.equal(recipesData.version, 4);
   assert.equal(ingData.version, 3);
   const file = (f) => readFileSync(new URL(`../app/${f}`, import.meta.url), "utf8");

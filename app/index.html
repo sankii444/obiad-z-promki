@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
-<body data-v="13">
+<body data-v="14">
   <noscript><p class="noscript">Obiad z Promki potrzebuje włączonego JavaScriptu w przeglądarce.</p></noscript>
   <header class="top">
     <div class="brand">
@@ -164,9 +164,10 @@
 
   <dialog id="sheet" aria-labelledby="sheetTitle">
     <div class="sheet-inner" id="sheetBody"></div>
+    <div role="status"></div>
   </dialog>
 
-  <div class="toast" id="toast" role="status" hidden></div>
+  <div role="status"><div class="toast" id="toast" hidden></div></div>
   <script>
     // Zapasowe wyjście, gdy app.js w ogóle się nie uruchomi (np. telefon podał z pamięci plik ze starej wersji):
     // po 12 s raz czyścimy pamięć aplikacji i wczytujemy stronę od nowa, a jeśli to nie pomogło — przycisk.

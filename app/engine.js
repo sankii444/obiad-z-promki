@@ -2,7 +2,7 @@
 // Czyste funkcje bez DOM — testy: node --test tests/engine.test.mjs
 
 /** Wersja zestawu plików (jak w planner.js i app.js): inna = telefon podał z pamięci stary plik. */
-export const API = 13;
+export const API = 14;
 
 export const STORES = {
   biedronka: { name: "Biedronka", color: "#E2231A" },

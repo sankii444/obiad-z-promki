@@ -8,7 +8,7 @@ import * as E from "./engine.js";
 import * as P from "./planner.js";
 import * as OS from "./platform.js"; // strona albo aplikacja ze sklepu (mobile/src/platform.js)
 
-const API = 13;
+const API = 14;
 const RECIPES_VERSION = 4;
 const INGREDIENTS_VERSION = 3; // 2: grupy „Nie jem” (contains); 3: kalorie i białko, ilość „w domu”, szafka (pantry_nutrition)
 
@@ -224,7 +224,7 @@ function toggleFav(id) {
 const onTop = () => ($("#sheet").open ? $("#sheet") : document.body);
 function toast(msg) {
   const t = $("#toast");
-  onTop().append(t);
+  onTop().querySelector(":scope > [role=status]").append(t); // stałe miejsce: inaczej czytnik ekranu nie przeczyta
   t.textContent = msg;
   t.hidden = false;
   clearTimeout(toast.t);
