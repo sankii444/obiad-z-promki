@@ -10,7 +10,7 @@ import requests
 from pipeline.net import Leaflet, Page
 from pipeline.offers import build_offer, unit_price
 from pipeline.sources import aldi, dino, tjek, zabka
-from pipeline.textnorm import IngredientMatcher, looks_non_food
+from pipeline.textnorm import IngredientMatcher, is_alcohol, looks_non_food
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ITEMS = json.loads((ROOT / "app/data/ingredients.json").read_text(encoding="utf-8"))["items"]
@@ -317,11 +317,26 @@ def test_non_food_filter():
     for name in ["Mydło w kostce Palmolive", "Płyn do naczyń Ludwik", "Płyn uniwersalny morski Liff", "Karma dla kota Whiskas",
                  "Kiełbasa dla psów Bobik", "Zestaw Winter Dreams Nivea", "Zestaw Head & Shoulders + Old Spice", "Poinsecja",
                  "Pomadki do ust Nivea", "Produkty do włosów Skrzypovita", "Zabawka klocki Rastar mix", "Serwetki",
-                 "Pierogownica plastikowa 9cm", "Papier do pieczenia w arkuszach Liff 38x42cm", "Rękaw do pieczenia Stella 5m"]:
+                 "Pierogownica plastikowa 9cm", "Papier do pieczenia w arkuszach Liff 38x42cm", "Rękaw do pieczenia Stella 5m",
+                 "Kapsułki do zmywarki Finish", "Suplement diety wit. D 2000 j.m. Vitrum D3", "Tabletki musujące Vita Fizz Forte",
+                 "Zestaw prezentowy Fiołek", "Kapsułki Witamina C 1000mg Eubioco"]:
         assert looks_non_food(name), name
     for name in ["Warzywa na patelnię Hortex", "Ocet balsamiczny", "Krem do smarowania orzechowy", "Jogurt naturalny w kubku",
-                 "Przyprawa uniwersalna Kucharek", "Świeży filet z kurczaka", "Piwo Żubr", "Ozdoby cukrowe do ciast"]:
+                 "Przyprawa uniwersalna Kucharek", "Świeży filet z kurczaka", "Piwo Żubr", "Ozdoby cukrowe do ciast",
+                 "Kawa kapsułki Dolce Gusto Nescafe", "Proszek do pieczenia Gellwe"]:
         assert not looks_non_food(name), name
+
+
+def test_alcohol_is_left_out():
+    for name in ["Piwo Żubr", "Piwo Lech Free smoczy owoc 0% puszka", "Wszystkie piwa w butelce bezzwrotnej",
+                 "Napój piwny Garage hard lemo 4,5% but. bzzw.", "Piwo lub napój piwny Heineken Ultimate 0,0%",
+                 "Wino czerwone Carlo Rossi", "Wódka 0,5l", "Nalewka Soplica", "Miód pitny trójniak", "Grzaniec galicyjski"]:
+        assert is_alcohol(name), name
+    for name in ["Czekoladki Jamaica Rum RITTER SPORT", "Herbatka grzaniec malinowy Loyd", "Paluszki piwne Morliny",
+                 "Przyprawa do piernika i grzanego wina Gellwe", "Delicje Szampańskie", "Winogrona białe", "Ocet winny",
+                 "Napój niegaz. z nutą jabłka Żywiec Zdrój", "Woda Żywiec Zdrój", "Szynka w winie", "Napój musujący Piccolo",
+                 "Imbir", "Rumianek", "Kwas chlebowy", "Majonez Winiary", "Pieczarki", "Pizza Guseppe"]:
+        assert not is_alcohol(name), name
 
 
 def test_matcher_exclusions_found_in_new_stores():

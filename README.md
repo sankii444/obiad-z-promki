@@ -37,7 +37,9 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    `stores.dino.conditions_max_calls` nowych odczytów na uruchomienie; bez odpowiedzi oferta zostaje z samą ceną.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
    10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 85 składników z `app/data/ingredients.json`
-   (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane).
+   (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane). Alkoholu (także piwa 0%) aplikacja
+   nie pokazuje. Gazetki Netto, Dino i Aldi mają też chemię, kwiaty i fajerwerki, więc nazwy bez składnika ocenia model
+   (sam tekst, 150 na pytanie; odpowiedzi w `cache/nazwy.json`, codziennie pyta tylko o nowe): `pipeline/food.py`.
 5. **Ranking przepisów** (`app/engine.js`, zakładka Przepisy): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
    koszt porcji, kwota przy kasie ponad koszt dania, czas + odrobina losowości; wagi w `SCORE`) i pokazuje
@@ -154,7 +156,7 @@ minutę). Przy niezgodnej zmianie podbij wszystkie naraz, razem z `VERSION` w `s
 | Lidl | automatycznie | API gazetek Lidl (te same dane co lidl.pl/gazetki), tekst + obrazy stron |
 | Biedronka | automatycznie | biedronka.pl/gazetki → obrazy stron (bez tekstu, czyta model) |
 | Żabka | automatycznie | gazetka.zabka.pl (Publitas), tekst + obrazy stron |
-| Netto | automatycznie, bez modelu | API Tjek (te same dane co netto.pl/gazetka-netto): gotowe oferty z ceną, ceną sprzed obniżki, gramaturą i warunkami; katalogi NonFood, wina, alkohole i zabawki pomijamy |
+| Netto | automatycznie, bez modelu | API Tjek (te same dane co netto.pl/gazetka-netto): gotowe oferty z ceną, ceną sprzed obniżki, gramaturą i warunkami; katalogi NonFood, wina, alkohole i zabawki pomijamy (pojedyncze oferty alkoholu odpadają we wszystkich sieciach: `is_alcohol` w `pipeline/textnorm.py`) |
 | Aldi | automatycznie, bez modelu | kafelki produktów z aldi.pl/oferty.html (cena, cena regularna, gramatura, „przy zakupie 2 szt.”, „co druga sztuka”); daty z nagłówków zakładek; zdjęć nie pobieramy |
 | Dino | automatycznie, model tylko do warunków | marketdino.pl/gazetki: oznaczone produkty na stronach gazetki (nazwa z gramaturą i cena promocyjna); „przy zakupie N szt.”, cenę 1 sztuki i cenę przed obniżką model doczytuje z obrazu strony (tylko strony z produktami do przepisów); strony bez oznaczeń pomijamy |
 | Kaufland | półautomatycznie | strona chroniona przed robotami → wklej link `leaflets.kaufland.com/...` do `config.json` (`stores.kaufland.links`) albo wrzuć PDF do `inbox/kaufland/` |

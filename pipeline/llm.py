@@ -77,6 +77,15 @@ NIE wskazuj stron wyłącznie ze słodyczami, napojami, alkoholem, kawą, chemi�
 Zwróć wyłącznie JSON: {{"pages": [numery stron]}}"""
 
 
+FOOD_PROMPT = """Poniżej są ponumerowane nazwy produktów z gazetek sklepów spożywczych.
+Wypisz numery tych, które NIE są jedzeniem ani napojem (chemia, kosmetyki, leki, suplementy diety, kwiaty, choinki, ubrania,
+zabawki, dekoracje, naczynia, sprzęt, narzędzia, fajerwerki, karma dla zwierząt, wyroby tytoniowe), oraz tych, które są alkoholem.
+Przyprawy, słodycze, napoje, kawa, herbata, lód i dodatki do pieczenia to jedzenie. Gdy nie masz pewności, nie wypisuj.
+Zwróć wyłącznie JSON bez komentarzy: {{"nie": [numery]}}
+
+{products}"""
+
+
 class LLMError(RuntimeError):
     pass
 
@@ -252,6 +261,14 @@ class VisionLLM:
             except (LLMError, ValueError) as e:
                 last = e
         raise LLMError(f"nie udało się odczytać warunków: {last}")
+
+    def not_food(self, names: list[str]) -> set[int]:
+        """Numery (1..n) nazw, które nie są jedzeniem. Sam tekst, jedno wywołanie; pamięć odpowiedzi jest w food.py."""
+        reply = self._chat([{"type": "text", "text": FOOD_PROMPT.format(products=self._listing(names))}], max_tokens=4000)
+        nums = self.parse_json(reply).get("nie")
+        if not isinstance(nums, list):
+            raise LLMError("brak listy nie")
+        return {int(n) for n in nums if str(n).strip().isdigit() and 1 <= int(n) <= len(names)}
 
     def triage(self, thumbs: list[bytes], store: str) -> list[int]:
         """Zwraca numery (1..n) stron z produktami do gotowania. Jedno wywołanie na paczkę miniatur."""

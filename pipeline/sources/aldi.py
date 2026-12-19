@@ -146,7 +146,8 @@ def tile_offer(seg: str) -> tuple[dict, str | None] | None:
     if reg is not None and price is not None and reg <= price:
         reg = None
     cat = CATEGORY.search(seg)
-    is_food = int(cat.group(1)) <= 11 if cat else not looks_non_food(f"{name} {brand or ''}")
+    # kategoria z adresu zdjęcia bywa myląca (storczyk w jedzeniu), więc nazwa też się liczy
+    is_food = (not cat or int(cat.group(1)) <= 11) and not looks_non_food(f"{name} {brand or ''}")
     raw = {"name": name, "brand": brand, "package": pkg, "price": price, "price_per": per, "regular_price": reg,
            "unit_price_text": unit_text, "mechanic": mech, "min_qty": min_qty, "requires": None, "day_text": None,
            "is_food": is_food}

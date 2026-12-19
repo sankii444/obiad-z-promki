@@ -69,7 +69,7 @@ NAME_REVEALS = {
 # Produkty, które nie są jedzeniem - dla źródeł z gotowymi ofertami (Netto), gdzie nie ocenia tego model.
 NON_FOOD = [
     "mydl*", "szampon*", "odzywk* do wlosow", "zel* pod prysznic", "dezodorant*", "antyperspirant*", "pasta do zebow",
-    "szczoteczk*", "plyn* do", "proszek do", "kapsulk* do prania", "tabletk* do zmywar*", "papier toaletowy",
+    "szczoteczk*", "plyn* do", "proszek do prania", "proszek do bial*", "proszek do kolor*", "kapsulk* do", "kapsulk* witamin*", "tabletk*", "suplement* diety", "zestaw prezentow*", "floslek", "papier toaletowy",
     "recznik*", "chusteczk*", "pieluch*", "podpask*", "wkladk*", "worki na smieci", "folia", "odswiezacz*",
     "swiec*", "swieczk*", "znicz*", "bateri*", "zarowk*", "karma", "zwirek", "dla ps*", "dla kot*", "zabawk*",
     "skarpet*", "rajstop*", "kosmetyczk*", "balsam do", "perfum*", "woda toaletowa", "lakier*",
@@ -78,7 +78,7 @@ NON_FOOD = [
     "pomadk*", "blyszczyk*", "krem* do rak", "krem* do twarzy", "do wlosow", "pielegnac*", "kosmety*", "do golenia",
     "maszynk*", "poinsecj*", "storczyk*", "lampk*", "nivea", "old spice", "dove", "head shoulders", "gillette",
     "palmolive", "colgate", "foxy", "bobini", "skrzypovita", "ziaja", "garnier", "rexona", "fanabe", "sentio", "bi es",
-    "barber*", "pierogownic*", "papier do pieczenia", "rekaw* do pieczenia",
+    "bebiko", "bebilon", "barber*", "pierogownic*", "papier do pieczenia", "rekaw* do pieczenia",
 ]
 
 
@@ -111,6 +111,30 @@ def head_end(text: str) -> int:
 
 
 _NON_FOOD = [rx for rx in map(compile_kw, NON_FOOD) if rx]
+
+
+# Alkohol, także piwo 0%: takich ofert aplikacja nie pokazuje wcale. Promocję napojów alkoholowych ogranicza w Polsce
+# ustawa o wychowaniu w trzeźwości (art. 13¹), a w formularzach App Store i Google Play deklarujemy, że alkoholu nie ma.
+ALCOHOL = [
+    "piwo", "piwa", "piw", "napoj* piwn*", "radler*", "wino", "wina", "prosecco", "szampan", "cydr*", "sangria", "grzaniec",
+    "wodka", "wodki", "whisky", "whiskey", "bourbon", "likier", "likiery", "nalewka", "nalewki", "gin", "rum", "brandy",
+    "koniak", "tequila", "aperol", "martini", "campari", "wermut", "vermouth", "miod pitny", "miody pitne", "alkohol*",
+    "soplica", "zoladkowa", "jack daniel*", "ballantine*", "jagermeister", "somersby", "desperados", "heineken",
+]
+# „Czekoladki Jamaica Rum”, „Herbatka grzaniec malinowy” to nie alkohol, tylko smak.
+ONLY_FLAVOUR = [
+    "czekolad*", "cukier*", "pralin*", "ciast*", "lody", "herbat*", "kawa", "przypraw*", "ocet", "syrop*", "aromat*",
+    "sos", "ser", "szynk*", "kielbas*",
+]
+_ALCOHOL = [rx for rx in map(compile_kw, ALCOHOL) if rx]
+_ONLY_FLAVOUR = [rx for rx in map(compile_kw, ONLY_FLAVOUR) if rx]
+
+
+def is_alcohol(name: str | None) -> bool:
+    """Czy produkt jest alkoholem. Liczy się produkt, nie dodatek (head_end): „Szynka w winie” zostaje."""
+    text = norm(name)
+    head = text[:head_end(text)]
+    return any(rx.search(head) for rx in _ALCOHOL) and not any(rx.search(head) for rx in _ONLY_FLAVOUR)
 
 
 class IngredientMatcher:

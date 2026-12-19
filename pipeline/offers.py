@@ -5,7 +5,7 @@ import datetime as dt
 import hashlib
 import re
 
-from .textnorm import NAME_REVEALS, compile_kw, norm
+from .textnorm import NAME_REVEALS, compile_kw, is_alcohol, norm
 
 _REVEALS = {g: [compile_kw(k) for k in kws] for g, kws in NAME_REVEALS.items()}
 
@@ -331,6 +331,8 @@ def build_offer(raw: dict, *, store: str, leaflet, page, matcher, ingredients: d
         return None
     brand = (raw.get("brand") or "").strip() or None
     full = f"{name} {brand}" if brand and norm(brand) not in norm(name) else name
+    if is_alcohol(full):
+        return None
     price, reg, estimated = effective_price(raw)
     mech = mechanic(raw.get("mechanic"))
     min_qty = max(int(num(raw.get("min_qty")) or 1), mech["min_qty"] or 1)

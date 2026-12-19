@@ -18,7 +18,7 @@ import sys
 import time
 import traceback
 
-from . import conditions
+from . import conditions, food
 from .llm import LLMError, VisionLLM
 from .net import Net, thumb
 from .offers import build_offer, parse_range
@@ -229,6 +229,7 @@ def main(argv=None):
                     status[store] = st
                     offers += [o for o in prev.get("offers", []) if o["store"] == store and o["valid_to"] >= today.isoformat()]
 
+    offers = food.only_food(offers, llm, log=log)  # fajerwerki i kwiaty z gazetek Netto, Dino i Aldi
     offers.sort(key=lambda o: (o["store"], o["ingredient"] or "~", o["name"]))
     matched = sum(1 for o in offers if o["ingredient"])
     if not offers and prev_path.exists():
