@@ -28,11 +28,30 @@ const future = { // strona ma już nowszy format przepisów i składnik, któreg
   offers: { ...offers(0, "09:31"), offers: [{ ...offers(0).offers.find((o) => o.ingredient), id: "nowe-1", ingredient: "zupelnie_nowy" }, ...offers(0).offers] },
 };
 
-/** Udawana część natywna (Android): ustawienia aplikacji, powolna zgoda na powiadomienia i lista zaplanowanych. */
-function fakePhone({ settings = {}, page = {} }) {
+/**
+ * Udawana część natywna (Android): ustawienia aplikacji, powolna zgoda na powiadomienia i lista zaplanowanych.
+ * answers = co użytkownik odpowiada w kolejnych oknach z pytaniem o zgodę, dialog = po ilu ms.
+ */
+function fakePhone({ settings = {}, page = {}, answers = ["granted"], dialog = 600 }) {
   const store = { ...settings }, pending = new Map(), opened = [], outside = [];
-  let consent = "prompt", asking = false;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Jak w prawdziwej wtyczce: planowanie bez zgody samo o nią pyta, na pytanie w trakcie innego Android od razu odpowiada
+  // odmową bez okna, a każdą odpowiedź dostaje najstarsze czekające wywołanie, nawet jeśli pytało inne.
+  let consent = "prompt", open = false;
+  const calls = [];
+  const ask = (o, then) => new Promise((ok, no) => {
+    calls.push({ o, ok, no });
+    const answer = () => then(calls.shift());
+    if (open) return answer();
+    open = true;
+    setTimeout(() => { open = false; consent = answers.shift(); answer(); }, dialog);
+  });
+  const told = ({ ok }) => ok({ display: consent === "granted" ? "granted" : "denied" });
+  const plan = ({ o, ok, no }) => {
+    if (consent !== "granted" || !o.notifications) return no(new Error("Notifications are not enabled on this device"));
+    o.notifications.forEach((n) => pending.set(n.id, n));
+    ok({});
+  };
   const methods = {
     Preferences: ["get", "set"], App: ["getInfo", "getLaunchUrl", "minimizeApp"], Haptics: ["impact"], Share: ["share"], Browser: ["open"],
     LocalNotifications: ["checkPermissions", "requestPermissions", "getPending", "cancel", "schedule", "createChannel"],
@@ -49,17 +68,10 @@ function fakePhone({ settings = {}, page = {} }) {
       if (plugin === "Preferences" && method === "set") store[o.key] = o.value;
       if (plugin === "Preferences" && method === "get") return { value: store[o.key] ?? null };
       if (method === "checkPermissions") return { display: consent };
-      if (method === "requestPermissions") {
-        if (asking) return { display: consent }; // na drugie pytanie, zadane w trakcie, Android odpowiada od razu i bez okna
-        asking = true;
-        await wait(600);
-        asking = false;
-        consent = "granted";
-        return { display: consent };
-      }
+      if (method === "requestPermissions") return consent === "granted" ? { display: consent } : ask(o, told);
+      if (method === "schedule") return consent === "granted" ? new Promise((ok, no) => plan({ o, ok, no })) : ask(o, plan);
       if (method === "getPending") return { notifications: [...pending.values()] };
       if (method === "cancel") o.notifications.forEach((n) => pending.delete(n.id));
-      if (method === "schedule") o.notifications.forEach((n) => pending.set(n.id, n));
       if (plugin === "Browser") {
         opened.push(performance.now());
         if (opened.length > 1 && opened.at(-1) - opened.at(-2) < 900) throw new Error("Unable to display URL"); // tak robi iPhone
@@ -100,7 +112,7 @@ const servers = [];
 const results = [];
 let port = 8820;
 /** Osobny port = osobna pamięć przeglądarki dla każdego przypadku. */
-async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay = 40, touch = 0, after = 0, width = 402, phone = null, act = "" }, check) {
+async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay = 40, lost = 0, touch = 0, after = 0, width = 402, phone = null, act = "" }, check) {
   const origin = `http://127.0.0.1:${port}`;
   const srv = http.createServer((q, r) => {
     const path = new URL(q.url, origin).pathname.replace(/\/$/, "/index.html");
@@ -116,7 +128,7 @@ async function run(name, { shipped = offers(0, "09:30"), remote = site(), delay 
   await p.cmd("Fetch.enable", { patterns: [{ urlPattern: "https://sankii444.github.io/*" }] });
   p.on("Fetch.requestPaused", async ({ requestId, request }) => {
     asked += 1;
-    if (!remote) return p.cmd("Fetch.failRequest", { requestId, errorReason: "InternetDisconnected" });
+    if (!remote || asked <= lost) return p.cmd("Fetch.failRequest", { requestId, errorReason: "InternetDisconnected" });
     await sleep(delay);
     const body = remote[request.url.match(/data\/(\w+)\.json/)?.[1]];
     await p.cmd("Fetch.fulfillRequest", {
@@ -169,6 +181,8 @@ try {
     run("to samo, ale plan już ruszony: dania zostają", { shipped: old, delay: 8500, after: 11000, touch: 1 }, ({ first, last, fresh, asked }) =>
       need([first.meals === last.meals, "dania się zmieniły"], [fresh, "brak danych ze strony"], [asked === 3, "zła liczba pobrań"])),
     run("bez sieci", { remote: null, after: 1500 }, ({ first, fresh }) => need([first.at < 2500, "za wolno"], [first.promo > 0, "brak promocji z paczki"], [!fresh, "skąd te dane?"])),
+    run("pierwsze pobieranie się urywa: aplikacja próbuje jeszcze raz", { lost: 3, after: 7500 }, ({ first, last, fresh, asked }) =>
+      need([first.at < 2500, "za wolno"], [fresh, "dane nie weszły"], [first.meals === last.meals, "dania się zmieniły"], [asked === 6, "zła liczba pobrań"])),
     run("strona z nowszym formatem przepisów", { remote: future, after: 1500 }, ({ first, fresh, deals }) =>
       need([first.promo > 0, "plan bez promocji"], [fresh, "oferty nie weszły"], [deals > 0, "puste Promocje"])),
     run("czcionka telefonu 130%, ekran 360 px", { width: 360, act: `(${bigText})(360)` }, ({ done }) =>
@@ -204,6 +218,24 @@ try {
       return need([done.on === 3, `włączone ${done.on} z 3`], [cfg.zakupy && cfg.rano && cfg.koniec, `zapisane: ${done.cfg}`],
         [done.ids.includes(300) && done.ids.filter((x) => x >= 200 && x < 300).length >= 2, `zaplanowane: ${done.ids}`]);
     }),
+    // plan jest układany tuż po odmowie, więc planowanie powiadomień trafia w drugie okno z pytaniem
+    run("przypomnienia: odmowa, a zaraz potem zgoda", { phone: { answers: ["prompt-with-rationale", "granted"], dialog: 1500 }, act: `(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms)), box = () => document.querySelector("[data-rem=zakupy]");
+      document.querySelector("#filtersBtn").click();
+      box().click();
+      for (let i = 0; i < 80 && box().checked; i++) await wait(50);
+      const refused = !box().checked, why = document.querySelector("#toast").textContent;
+      box().click();
+      await wait(4000);
+      return { refused, why, on: box().checked, ids: [...phone.pending.keys()] };
+    })()` }, ({ done }) => need([done.refused && /włącz powiadomienia/.test(done.why), `po odmowie: ${done.refused}, ${done.why}`],
+      [done.on, "przełącznik wyłączony mimo zgody"], [done.ids.length > 0, "nic nie zaplanowane"])),
+    run("przypomnienia przeniesione na nowy telefon: zgoda na nowo", {
+      phone: { dialog: 2000, settings: { "ozp-przypomnienia-v1": JSON.stringify({ zakupy: true, rano: true, koniec: true }) } }, act: `(async () => {
+        document.querySelector("#filtersBtn").click();
+        await new Promise((r) => setTimeout(r, 4500));
+        return { on: [...document.querySelectorAll("[data-rem]")].filter((x) => x.checked).length, ids: [...phone.pending.keys()] };
+      })()` }, ({ done }) => need([done.on === 3, `włączone ${done.on} z 3`], [done.ids.includes(300) && done.ids.length >= 3, `zaplanowane: ${done.ids}`])),
     run("link dotknięty dwa razy otwiera jedno okno nad aplikacją", { phone: {}, act: `(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       document.querySelector("[data-tab=info]").click(); await wait(200);

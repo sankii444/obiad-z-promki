@@ -30,16 +30,25 @@ const act = (name) => post(`/akcja/${name}`);
 const must = (cond, msg) => { if (!cond) throw new Error(msg); };
 const tab = async (id) => { $(`[data-tab=${id}]`).click(); await sleep(300); };
 const rows = () => $$("#planDays .meal-row").length;
-const cached = () => new Promise((ok) => {
+/** Dane pobrane ze strony, w pamięci telefonu (IndexedDB, jak w platform.js). */
+const stored = (mode, run) => new Promise((ok) => {
   const r = indexedDB.open("ozp", 1);
   r.onerror = () => ok(null);
   r.onsuccess = () => {
     if (!r.result.objectStoreNames.contains("pliki")) { r.result.close(); return ok(null); }
-    const q = r.result.transaction("pliki").objectStore("pliki").get("dane");
+    const q = run(r.result.transaction("pliki", mode).objectStore("pliki"));
     q.onsuccess = () => { r.result.close(); ok(q.result); };
     q.onerror = () => { r.result.close(); ok(null); };
   };
 });
+/** Czeka na pobrane dane; pierwsze pobieranie może się urwać po 30 s, aplikacja próbuje wtedy dalej, najrzadziej co minutę. */
+async function downloaded() {
+  const times = () => performance.getEntriesByType("resource").filter((r) => r.name.startsWith("https://sankii444.github.io/"))
+    .map((r) => `${Math.round(r.startTime)}+${Math.round(r.duration)}`).join(", ") || "brak";
+  const set = await until("zapis danych", () => stored("readonly", (s) => s.get("dane")), android ? 80000 : 150000)
+    .catch((e) => { throw new Error(`${e.message}; pobieranie (start + czas, ms): ${times()}`); });
+  return `${set[0].recipes.length} przepisów, ${set[2].offers.length} ofert z ${set[2].generated_at}; pobieranie (start + czas, ms): ${times()}`;
+}
 
 const Preferences = registerPlugin("Preferences");
 const Notifications = registerPlugin("LocalNotifications");
@@ -104,11 +113,7 @@ async function online() {
     must(navigator.language.startsWith("pl"), `telefon testowy nie jest po polsku: ${navigator.language}`);
     return `${Capacitor.getPlatform()}, ${navigator.userAgent.match(/(Chrome|Version)\/[\d.]+|OS [\d_]+/g)}, ${new Date(2026, 11, 19, 15).toLocaleTimeString([], { timeStyle: "short" })}`;
   });
-  await check("świeże dane ze strony w pamięci telefonu", async () => {
-    const set = await until("zapis danych", cached, 40000);
-    const times = performance.getEntriesByType("resource").filter((r) => r.name.startsWith("https://sankii444.github.io/")).map((r) => `${Math.round(r.startTime)}+${Math.round(r.duration)}`);
-    return `${set[0].recipes.length} przepisów, ${set[2].offers.length} ofert z ${set[2].generated_at}; pobieranie (start + czas, ms): ${times.join(", ")}`;
-  });
+  await check("świeże dane ze strony w pamięci telefonu", downloaded);
   await check("marginesy ekranu", () => {
     const d = document.createElement("div");
     d.style.cssText = "position:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)";
@@ -301,8 +306,14 @@ async function offline() {
     return `odhaczone ${n} rzeczy${android ? ", trzy przypomnienia włączone" : ""}`;
   });
   await shot("8-bez-internetu");
-  await act("online");
-  await sleep(3000);
+  await check("internet wraca przy otwartej aplikacji: dane same", async () => {
+    const told = [`navigator.onLine bez sieci: ${navigator.onLine}`];
+    addEventListener("online", () => told.push("zdarzenie online"));
+    await stored("readwrite", (s) => s.delete("dane"));
+    await act("online");
+    const t = performance.now(), info = await downloaded();
+    return `po ${Math.round((performance.now() - t) / 1000)} s; ${told.join(", ")}; ${info}`;
+  });
   localStorage.clear(); // telefon wyczyścił pamięć strony
   await next(2);
 }

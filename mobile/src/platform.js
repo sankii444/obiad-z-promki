@@ -103,6 +103,21 @@ async function download(versions) {
   return set;
 }
 
+let round = 0; // numer wczytywania: nowsze przerywa powtórki poprzedniego
+/**
+ * Kolejne próby po nieudanym pobieraniu: po 5, 10, 20, 40 i dalej co 60 s, gdy aplikację widać. Słaby zasięg potrafi
+ * urwać pierwszą, a o tym, że internet wrócił (zdarzenie „online”), telefon nie zawsze mówi stronie.
+ */
+async function again(versions) {
+  const mine = round;
+  for (let wait = 5000; ; wait = Math.min(2 * wait, 60000)) {
+    await sleep(wait);
+    if (mine !== round) throw new Error("trwa nowsze wczytywanie");
+    const set = document.hidden ? null : await download(versions).catch(() => null);
+    if (set) return set;
+  }
+}
+
 /** Co odróżnia zestawy danych: czas odczytu gazetek, data składników i liczba przepisów. */
 const stamp = ([rec, ing, off]) => `${off.generated_at}|${ing.updated}|${rec.recipes.length}`;
 let late = null; // { set, at }: dane, które dotarły po czasie; odbiera je najbliższe loadFiles, bez drugiego pobierania
@@ -113,12 +128,13 @@ export async function loadFiles(versions) {
     late = null;
     return set;
   }
-  const net = download(versions);
+  round += 1;
+  const first = download(versions), net = first.catch(() => again(versions));
   net.catch(quiet);
   const local = await localSet(versions).catch(() => null);
   const stale = !(Date.now() - Date.parse(local?.[2].generated_at) < FRESH_HOURS * 36e5);
-  const quick = await Promise.race([net, sleep(stale ? WAIT_STALE_MS : WAIT_FRESH_MS)]).catch(() => null);
-  if (quick || !local) return quick || net;
+  const quick = await Promise.race([first, sleep(stale ? WAIT_STALE_MS : WAIT_FRESH_MS)]).catch(() => null);
+  if (quick || !local) return quick || first;
   net.then((set) => {
     if (stamp(set) === stamp(local)) return;
     late = { set, at: Date.now() };
@@ -167,6 +183,9 @@ async function sync() {
   const list = reminders(last.plan, last.checked, cfg, names);
   const sig = JSON.stringify(list);
   if (sig === sent) return;
+  // Bez zgody nie planujemy: wtyczka sama by o nią zapytała, a gdy nasze pytanie jest jeszcze na ekranie, Android myli
+  // odpowiedzi i przełącznik gaśnie mimo „Zezwól”. Po zgodzie plan przychodzi tu jeszcze raz.
+  if (list.length && (await Notifications.checkPermissions()).display !== "granted") return;
   const { notifications } = await Notifications.getPending();
   if (notifications.length) await Notifications.cancel({ notifications: notifications.map(({ id }) => ({ id })) });
   if (list.length) {
