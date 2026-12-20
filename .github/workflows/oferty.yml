@@ -40,9 +40,9 @@ jobs:
       - name: Biblioteki
         if: steps.stan.outputs.sklepy || github.event_name == 'push'
         run: pip install -q -r requirements.txt rapidocr-onnxruntime==1.4.4
-      - name: Aktualizacja
-        if: github.event_name != 'push' && steps.stan.outputs.sklepy
-        run: python -X utf8 tools/github_update.py
+      - name: Aktualizacja # gdy nie ma czego czytać, sprawdza tylko, czy strona pokazuje najnowsze oferty
+        if: github.event_name != 'push'
+        run: python3 -X utf8 tools/github_update.py
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Próba

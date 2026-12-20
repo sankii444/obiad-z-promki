@@ -205,8 +205,8 @@ w `app/` na gałęzi `main`. Oferty odświeża ten komputer:
 ```
 
 Skrypt commituje tylko `app/data/offers.json` i `pipeline/nazwy.json`, i tylko wtedy, gdy coś się w nich zmieniło
-(nie sam znacznik czasu). Zadanie działa, gdy jesteś zalogowany na komputerze; jeśli komputer był wyłączony o 9:30,
-rusza po włączeniu. Log: `logs/daily-RRRR-MM-DD.log`. Wyłączenie:
+(nie sam znacznik czasu). Zadanie działa po zalogowaniu do Windowsa; jeśli komputer był wyłączony o 9:30, rusza po
+włączeniu. Log: `logs/daily-RRRR-MM-DD.log`. Wyłączenie:
 `Unregister-ScheduledTask -TaskName 'Obiad z Promki - oferty'`.
 
 **Dni bez laptopa.** Zadanie GitHuba „Promocje (zapas)” (`.github/workflows/oferty.yml`) rusza codziennie o 11:23

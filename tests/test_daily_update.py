@@ -213,6 +213,7 @@ def server(github, monkeypatch):
             return rc, "przebieg odczytu"
         monkeypatch.setattr(gu, "read", read)
         monkeypatch.setattr(gu, "publish_site", lambda: calls.__setitem__("site", calls["site"] + 1))
+        monkeypatch.setattr(gu, "site_time", lambda: before["generated_at"])
         return calls
     return serve, laptop, clone
 
@@ -241,6 +242,33 @@ def test_github_reads_only_stores_nobody_checked_today(server):
     assert data["offers"][0]["name"] == "B" and commit.startswith("github-actions[bot]: Oferty z gazetek ")
     assert commit.endswith("(GitHub: aldi, dino)")
     assert gu.main([]) == 0 and len(calls["read"]) == 1  # drugie uruchomienie tego dnia nie ma już nic do zrobienia
+
+
+def test_failed_publication_of_the_site_is_repeated(server, monkeypatch):
+    serve, laptop, _ = server
+    data = offers("A", **{s: store(s, NOW) for s in gu.STORES})  # laptop zrobił dziś swoje
+    calls = serve(data, offers("B"))
+    for shown, published in ((data["generated_at"], 0), ("", 0), ("2026-12-10T07:15", 1)):  # aktualna, nie odpowiada, stara
+        monkeypatch.setattr(gu, "site_time", lambda: shown)
+        assert gu.main([]) == 0
+        assert calls == {"read": [], "site": published}
+    # odczyt na GitHubie nic nie zmienił, a strona dalej jest stara
+    calls = serve(offers("A", netto=store("Netto")), offers("A", when=NOW, netto=store("Netto", NOW)))
+    monkeypatch.setattr(gu, "site_time", lambda: "2026-12-10T07:15")
+    assert gu.main([]) == 0
+    assert calls == {"read": [["netto", "aldi", "dino"]], "site": 2} and remote_main(laptop)[1].endswith("stan przed")
+
+
+def test_site_time_comes_from_the_live_file(monkeypatch):
+    monkeypatch.setattr(du, "_log", io.StringIO())
+    asked = []
+    monkeypatch.setattr(gu.urllib.request, "urlopen", lambda url, timeout: asked.append(url) or io.BytesIO(json.dumps(BASE).encode()))
+    assert gu.site_time() == BASE["generated_at"] and asked[0].startswith(gu.SITE + "?t=")  # ?t= omija pamięć podręczną
+
+    def offline(url, timeout):
+        raise OSError("brak sieci")
+    monkeypatch.setattr(gu.urllib.request, "urlopen", offline)
+    assert gu.site_time() == "" and "brak sieci" in du._log.getvalue()
 
 
 def test_check_tells_the_workflow_what_is_left(server, monkeypatch, tmp_path):
