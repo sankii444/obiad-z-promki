@@ -1101,10 +1101,49 @@ promujące aplikację (w samej aplikacji reklam nie ma), kont programisty jeszcz
   sieci, z których są dziś promocje (Kaufland, Stokrotka i Auchan wrócą same z pierwszą gazetką). Opakowania na wagę
   mają rozmiar z etykiety („500 g” cytryn zamiast „4,2 szt.”), a „42% taniej” z gazetki nie powtarza znaczka „−43%”.
 
+## 2026-12-20 — promocje także w dni bez laptopa
+
+Prośba: codzienna aktualizacja na GitHubie na dni, gdy laptop jest wyłączony (13 i 17 grudnia nie było żadnej).
+
+- **Co da się bez klucza**: wszystkie sześć sklepów odpowiada serwerom GitHuba, ale darmowe modele GitHuba (GitHub
+  Models) wyłączono 30 lipca 2026. Zostają sklepy, które podają oferty wprost: Netto, Aldi i Dino.
+- **Zadanie** (`oferty.yml` + `tools/github_update.py`): codziennie o 11:23 i 15:23 (zimą), czyli po laptopie. `offers.json`
+  ma przy każdym sklepie `checked`, czas ostatniego udanego sprawdzenia. Gdy Netto, Aldi i Dino są dzisiejsze, zadanie
+  kończy po paru sekundach. Pozostałe sklepy zostają z poprzedniego pliku, a Info pisze przy nich „Ostatnio sprawdzone 18.12”.
+- **Warunki Dino bez modelu** (`pipeline/ocr.py`): „przy zakupie 2 szt.” jest tylko na obrazie strony. RapidOCR czyta
+  napisy, a produkt rozpoznajemy po liczbach (cena i cena za kg), bo nazwy na stronie są inne niż w danych. Liczba sztuk
+  stoi w druku dwa razy, więc gdy oba miejsca sobie przeczą, odpowiedzi nie ma i produkt czeka ukryty na laptop.
+  Na 113 produktach odczytanych wcześniej przez model: 111 zgodnych (w dwóch przypadkach model się mylił, co widać na
+  stronie), 2 bez odpowiedzi, żadnej błędnej liczby sztuk; cena sprzed obniżki zgodna w 89 przypadkach, brakuje jej w 4.
+  Zgubienie dowolnego jednego napisu ani pomylenie jednej cyfry nie usuwa warunku. Obraz musi być oryginalny: z JPEG-a
+  1600 px, który dostaje model, OCR zostawiało bez odpowiedzi 7 produktów.
+- **Nazwy** (`pipeline/nazwy.json`, wcześniej `cache/nazwy.json`): oceny „jedzenie / nie jedzenie” są w repozytorium, bo
+  GitHub nie ma kogo zapytać. Nowe nazwy czekają ukryte na laptop.
+- **Laptop i GitHub razem**: laptop przed odczytem dołącza zmiany z GitHuba (`sync()`), a gdy obie strony zapisały oferty,
+  zostaje jego wersja. `.gitattributes` wyłącza łączenie tych plików linia po linii (wyszłaby mieszanka dwóch odczytów).
+- **Publikacja strony**: push z zadania GitHuba nie uruchamia innych zadań, więc publikację trzeba wystartować osobno
+  (`gh workflow run pages.yml`, uprawnienie `actions: write`). Jeden z takich przebiegów utknął w kolejce GitHuba, choć
+  następne już się skończyły. Dlatego `pages.yml` bierze zawsze najnowszy `main` (spóźniony przebieg nie cofnie strony),
+  a zadanie, gdy nie ma czego czytać, porównuje stronę z repozytorium i w razie potrzeby publikuje ją ponownie.
+- **Netto gubiło po jednym produkcie**: API oddaje po 100 ofert, a ich kolejność zmienia się między zapytaniami, więc
+  produkt ze styku dwóch porcji bywał dwa razy, a inny wcale (3 z 8 odczytów katalogu świątecznego). Porcje zachodzą
+  teraz na siebie (`STEP` w `pipeline/sources/tjek.py`). Wyszło z porównania odczytu GitHuba i laptopa.
+- **Laptop bez internetu**: zadanie Windows rusza zaraz po włączeniu laptopa, kiedy Wi-Fi może jeszcze nie działać,
+  a wtedy odczyt przepadał na cały dzień. Teraz czeka na połączenie do 15 minut (`NET_WAIT_S`), tak samo przy wysyłce,
+  a ofert, których nie udało się wysłać, nie zostawia już na laptopie do następnej zmiany (`unsent()`).
+- **Pułapki**: harmonogram GitHuba bywa spóźniony, a po 60 dniach bez zmian w repozytorium się wyłącza; `offers.json` musi
+  mieć z Windowsa i z Linuksa te same końce linii (CRLF wpisany wprost), inaczej każdy odczyt przepisywałby cały plik.
+- **Sprawdzone na GitHubie**: osiem prób na gałęziach `testy/promocje-1`…`-8` (ostatnia: 29 z 29 stron Dino w minutę,
+  435 ofert w przepisach, tyle samo co z modelem, i dwa produkty spoza przepisów ukryte do odczytu na laptopie). Potem
+  prawdziwe odświeżenie na `main`, uruchomione ręcznie: od startu do nowej strony minęło 1,5 minuty. Zaraz po nim laptop
+  dołączył commit GitHuba, odczytał wszystkie sklepy i wysłał swoją wersję. Testy telefonów: Android 26 z 26,
+  iPhone 24 z 24.
+- **Harmonogram**: próbne terminy 20 grudnia wieczorem, wynik do dopisania.
+
 ## Do zrobienia / pomysły
 
-- Świeże oferty zależą od włączonego laptopa (zadanie codziennie o 9:30). Dla aplikacji w sklepach lepiej przenieść aktualizację
-  na GitHub Actions; model do obrazów potrzebuje wtedy własnego klucza w sekretach.
+- Biedronka, Lidl i Żabka w dni bez laptopa: model na GitHubie wymaga własnego klucza (np. Gemini) w sekretach repozytorium,
+  adresu i listy modeli innych niż w `config.json` oraz pamięci `cache/llm` między przebiegami.
 - Przed wysyłką do sklepów: publiczny e-mail kontaktowy w `app/pomoc.html` i `app/prywatnosc.html` (dziś GitHub Issues).
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
 - Planer: resztka z otwartej puszki liczy się jak zamknięta (`WASTE.puszki` = 0.08), choć np. mleczko kokosowe

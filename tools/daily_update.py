@@ -3,7 +3,7 @@
 1. Sprawdza, czy model (lokalny OmniRoute) odpowiada; jeśli nie, uruchamia go (start-omniroute.cmd) i czeka.
    Gdy model nie wstanie, odczyt idzie tylko z pamięci (--cache-only): nowe strony poczekają do następnego dnia.
 2. Pobiera zmiany z GitHuba: gdy laptop był wyłączony, oferty Netto, Aldi i Dino mógł odświeżyć GitHub
-   (tools/github_update.py).
+   (tools/github_update.py). Zadanie rusza zaraz po włączeniu laptopa, więc czeka też na internet (do NET_WAIT_S).
 3. Odczytuje gazetki: python -m pipeline.run (model czyta tylko nowe strony, reszta jest w cache).
 4. Jeśli oferty się zmieniły (nie tylko znacznik czasu): commit samych plików z FILES i git push,
    a GitHub Actions publikuje stronę.
@@ -37,6 +37,7 @@ FILES = (OFFERS, NAMES)
 LOG_DIR = ROOT / "logs"
 KEEP_LOGS = 30
 LLM_WAIT_S = 240
+NET_WAIT_S = 15 * 60
 PIPELINE_TIMEOUT_S = 4 * 3600
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 START_CMD = pathlib.Path(os.environ.get("OBIAD_OMNIROUTE_START")
@@ -172,11 +173,24 @@ def message(changed: list[str]) -> str:
     return f"Oferty z gazetek {dt.date.today():%Y-%m-%d}" + (f": {s}" if s else "")
 
 
+def fetch() -> bool:
+    """Pobiera stan GitHuba. Bez połączenia (Wi-Fi po włączeniu laptopa, chwilowa przerwa) ponawia przez NET_WAIT_S."""
+    deadline = time.monotonic() + NET_WAIT_S
+    waiting = False
+    while (r := git("fetch", "origin", "main", check=False)).returncode != 0:
+        if time.monotonic() > deadline:
+            log("Nie ma połączenia z GitHubem: " + (r.stderr or "").strip()[:300])
+            return False
+        if not waiting:
+            log(f"Nie ma połączenia z GitHubem, próbuję przez {NET_WAIT_S // 60} min")
+            waiting = True
+        time.sleep(20)
+    return True
+
+
 def sync() -> None:
     """Dołącza commity z GitHuba przed odczytem. Samo przewinięcie: niewysłanych zmian w plikach nie rusza."""
-    r = git("fetch", "origin", "main", check=False)
-    if r.returncode != 0:
-        log("Nie udało się sprawdzić zmian na GitHubie: " + (r.stderr or "").strip()[:300])
+    if not fetch():
         return
     n = git("rev-list", "--count", "HEAD..origin/main").stdout.strip()
     if n == "0" or git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
@@ -206,16 +220,22 @@ def rebase_on_remote() -> bool:
     return False
 
 
+def unsent() -> bool:
+    """Czy są oferty zapisane poprzednim razem, których nie udało się wysłać."""
+    return bool(git("log", "--format=%h", "origin/main..HEAD", "--", *FILES, check=False).stdout.strip())
+
+
 def publish(push: bool) -> int:
     changed = changed_files()
-    if not changed:
+    if not changed and not (push and unsent()):
         log("Nic do wysłania")
         return 0
     branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if branch != "main":
         log(f"Bieżąca gałąź to {branch}, nie main - nie commituję ofert")
         return 1
-    git("commit", "-m", message(changed), "--", *changed)
+    if changed:
+        git("commit", "-m", message(changed), "--", *changed)
     log("Commit: " + git("log", "-1", "--format=%h %s").stdout.strip())
     if not push:
         log("--no-push: bez wysyłki na GitHuba")
@@ -223,7 +243,7 @@ def publish(push: bool) -> int:
     r = git("push", "origin", "main", check=False)
     if r.returncode != 0:
         log("Push odrzucony, pobieram zmiany z GitHuba i próbuję jeszcze raz: " + (r.stderr or "").strip()[:300])
-        if not rebase_on_remote():
+        if not fetch() or not rebase_on_remote():
             return 1
         git("push", "origin", "main")
     log("Wysłano na GitHuba - strona odświeży się w ciągu ok. minuty")

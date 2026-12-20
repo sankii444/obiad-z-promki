@@ -182,6 +182,55 @@ def test_conflict_in_another_file_is_left_for_a_human(github):
     assert "rebase" not in git(path, "status").stdout and "Opis z laptopa" in (path / "README.md").read_text(encoding="utf-8")
 
 
+@pytest.fixture
+def offline(github, monkeypatch):
+    """Brak internetu: folder udający GitHuba znika, a wraca w trakcie pierwszego czekania."""
+    path = github[0]
+    remote = pathlib.Path(git(path, "remote", "get-url", "origin").stdout.strip())
+    hidden = remote.with_name(remote.name + "-bez-sieci")
+    waits = []
+
+    def back(seconds=0):
+        waits.append(seconds)
+        if hidden.exists():
+            hidden.rename(remote)
+    monkeypatch.setattr(du.time, "sleep", back)
+    return lambda: remote.rename(hidden), back, waits
+
+
+def test_reading_waits_for_the_network_after_the_laptop_wakes_up(github, offline):
+    path, f, server = github
+    server_commit(server, "app/data/offers.json", offers("Świeże z Netto"))
+    disconnect, _, waits = offline
+    disconnect()
+    du.sync()
+    assert len(waits) == 1 and "Świeże z Netto" in f.read_text(encoding="utf-8")
+
+
+def test_push_waits_for_a_broken_connection(github, offline):
+    path, f, server = github
+    save(f, offers("Z laptopa"))
+    disconnect, _, waits = offline
+    disconnect()
+    assert du.publish(push=True) == 0
+    assert len(waits) == 1 and "Z laptopa".encode() in on_github(server, "app/data/offers.json")
+
+
+def test_offers_not_sent_yesterday_are_sent_even_without_new_ones(github, offline, monkeypatch):
+    path, f, server = github
+    save(f, offers("Z laptopa"))
+    disconnect, back, _ = offline
+    disconnect()
+    monkeypatch.setattr(du, "NET_WAIT_S", -1)
+    assert du.publish(push=True) == 1 and commits(path) == 3  # commit zostaje na laptopie
+    back()
+    du.sync()
+    save(f, offers("Z laptopa", when="2026-12-11T09:30"))  # następnego dnia te same oferty
+    assert du.publish(push=True) == 0
+    assert "Z laptopa".encode() in on_github(server, "app/data/offers.json")
+    assert du.publish(push=True) == 0 and "Nic do wysłania" in du._log.getvalue()
+
+
 # ------------------------------------------------------------------ zapasowa aktualizacja na serwerze GitHuba
 NOW = dt.datetime.now().isoformat(timespec="minutes")
 
