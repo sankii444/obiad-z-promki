@@ -83,6 +83,10 @@ def load_jpeg(page, net):
     return page.jpeg
 
 
+def load_original(page, net):
+    return net.get(page.image_url, timeout=120).content
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="lista sklepów po przecinku, np. lidl,zabka")
@@ -185,11 +189,13 @@ def main(argv=None):
         return build_offer(raw, store=lf.store, leaflet=lf, page=p, matcher=matcher, ingredients=ingredients)
 
     def all_known(lf, p):
-        """Czy wszystkie produkty strony do przepisów były już w poprzednim pliku (z warunkami cen)."""
-        return all(o["id"] in known for o in (build(raw, lf, p) for raw in p.offers) if o and o["ingredient"])
+        """Czy wszystko, co z tej strony pokazujemy, było już w poprzednim pliku (z warunkami cen)."""
+        offers = [o for o in (build(raw, lf, p) for raw in conditions.food(p)) if o]
+        return all(o["id"] in known for o in food.only_food(offers, llm, log=lambda *_: None))
 
     cond = conditions.read_all(leaflets, cfg["stores"], matcher, llm, lambda p: load_jpeg(p, net), STORE_NAMES,
-                               workers=cfg["llm"].get("concurrency", 3), is_known=all_known, log=log)
+                               load_original=lambda p: load_original(p, net), is_known=all_known,
+                               workers=cfg["llm"].get("concurrency", 3), log=log)
     for store, st in cond.items():
         log(f"{STORE_NAMES[store]}: warunki z obrazów - {st['read'] + st['ocr']} z {st['pages']} stron z produktami do przepisów,"
             f" uzupełnione oferty: {st['changed']}" + (f", przez OCR: {st['ocr']} stron" if st["ocr"] else "")

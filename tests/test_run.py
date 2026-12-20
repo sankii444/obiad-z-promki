@@ -34,7 +34,7 @@ def server(tmp_path, monkeypatch):
     shutil.copy(ROOT / "app/data/ingredients.json", data)
     monkeypatch.setattr(run, "ROOT", tmp_path)
     monkeypatch.setattr(run, "DATA", data)
-    monkeypatch.setattr(run, "load_jpeg", lambda page, net: b"obraz")
+    monkeypatch.setattr(run, "load_original", lambda page, net: b"obraz")
     monkeypatch.setattr(conditions.ocr, "available", lambda: True)
     monkeypatch.setattr(conditions.ocr, "recognize", lambda jpeg: ROWS)
 
@@ -73,11 +73,16 @@ def test_new_products_get_conditions_from_ocr_and_unsure_ones_wait(server, capsy
     assert "1 nowych produktów czeka na odczyt" in capsys.readouterr().out
 
 
-def test_unsure_product_outside_recipes_waits_every_day(server, monkeypatch):
-    page = [BROKUL, ("Pizza na ostro z boczkiem Proste Historie 400g", 8.88)]  # takiej ceny na stronie nie ma
-    assert list(names(server(dino=[leaflet("dino", *page)]))) == ["Brokuł róża Mroźny Ogród"]
-    monkeypatch.setattr(conditions.ocr, "recognize", lambda jpeg: pytest.fail("strona jest już znana"))
-    assert list(names(server(dino=[leaflet("dino", *page)]))) == ["Brokuł róża Mroźny Ogród"]
+def test_page_is_read_until_everything_shown_from_it_is_known(server, monkeypatch):
+    pages = []
+    monkeypatch.setattr(conditions.ocr, "recognize", lambda jpeg: pages.append(1) or ROWS)
+    unsure = ("Pizza na ostro z boczkiem Proste Historie 400g", 8.88)  # poza przepisami, takiej ceny na stronie nie ma
+    for day in (1, 2):
+        assert list(names(server(dino=[leaflet("dino", BROKUL, unsure)]))) == ["Brokuł róża Mroźny Ogród"]
+        assert len(pages) == day
+    # fajerwerków i nazw jeszcze nieocenionych (food.py) i tak nie pokazujemy, więc nie ma na co czekać
+    server(dino=[leaflet("dino", BROKUL, ("Rakiety Kometa 12 szt.", 8.88), ("Nazwa bez oceny 100g", 8.88))])
+    assert len(pages) == 2
 
 
 def test_conditions_read_by_the_laptop_stay(server, monkeypatch):
@@ -103,9 +108,7 @@ def test_checked_tells_which_stores_were_really_read(server):
     first = server(dino=[leaflet("dino", BROKUL)], netto=[leaflet("netto", BROKUL)], aldi=[leaflet("aldi", BROKUL)])
     assert {s["checked"][:10] for s in first["stores"].values()} == {TODAY.isoformat()}
     server.age(dino=OLD, netto=OLD, aldi=OLD)
-    new = leaflet("dino", BROKUL)
-    new.pages.append(Page(2, image_url=None, offers=leaflet("dino", PIZZA).pages[0].offers))
-    after = server(dino=[new], netto=ConnectionError("brak sieci"))
+    after = server(dino=[leaflet("dino", BROKUL, PIZZA)], netto=ConnectionError("brak sieci"))
     checked = {s: v["checked"] for s, v in after["stores"].items()}
     assert checked["dino"] == after["generated_at"]
     assert checked["netto"] == OLD and after["stores"]["netto"]["error"]  # nie odpowiedział

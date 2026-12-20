@@ -31,15 +31,15 @@ def available() -> bool:
 _engine = None
 
 
-def recognize(jpeg: bytes) -> list[tuple]:
-    """Napisy ze strony: [(4 rogi ramki, tekst)]."""
+def recognize(image: bytes) -> list[tuple]:
+    """Napisy ze strony: [(4 rogi ramki, tekst)]. Najlepiej z oryginału: JPEG dla modelu gubi drobny druk."""
     global _engine
     import numpy as np
     from PIL import Image
     from rapidocr_onnxruntime import RapidOCR
     if _engine is None:
         _engine = RapidOCR()
-    found, _ = _engine(np.asarray(Image.open(io.BytesIO(jpeg)).convert("RGB"))[:, :, ::-1])
+    found, _ = _engine(np.asarray(Image.open(io.BytesIO(image)).convert("RGB"))[:, :, ::-1])
     return [(box, text) for box, text, *_ in found or []]
 
 

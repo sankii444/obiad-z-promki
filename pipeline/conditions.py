@@ -99,15 +99,16 @@ def without_model(offer: dict, known: dict, source: str | None = None) -> dict |
 
 
 def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: dict, *, workers: int = 3,
-             is_known=lambda leaflet, page: False, log=print) -> dict:
+             load_original=None, is_known=lambda leaflet, page: False, log=print) -> dict:
     """Czyta warunki stron sklepów z "conditions_max_calls" > 0 w config.json (Dino) i dopisuje je do ofert stron.
 
     Najpierw strony z największą liczbą produktów do przepisów. Strony odczytane wcześniej biorą odpowiedź
     z pamięci; nowych wywołań modelu jest najwyżej conditions_max_calls na uruchomienie, a resztę stron
-    odczyta następna aktualizacja. Bez modelu (llm.offline) zastępuje go OCR, o ile jest zainstalowany, i tylko na
-    stronach z produktami, których nie było w poprzednim pliku (is_known). Oferty z odczytanych stron dostają w danych
-    "conditions_from": "model", "ocr" albo "unsure" (OCR nie było pewne); wszystkie poza "model" przechodzą potem
-    przez without_model.
+    odczyta następna aktualizacja. Bez modelu (llm.offline) zastępuje go OCR, o ile jest zainstalowane (GitHub), i tylko
+    na stronach z produktami, których nie było w poprzednim pliku (is_known). Czyta oryginał obrazu (load_original), bo
+    po zmniejszeniu i kompresji dla modelu gubi drobny druk (20.12.2026: 7 ze 113 produktów bez odpowiedzi zamiast 2).
+    Oferty z odczytanych stron dostają w danych "conditions_from": "model", "ocr" albo "unsure" (OCR nie było pewne);
+    wszystkie poza "model" przechodzą potem przez without_model.
     Zwraca {sklep: {"pages", "read", "ocr", "known", "changed", "errors", "left"}}.
     """
     stats = {}
@@ -124,24 +125,17 @@ def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: d
         for lf, p in pages:
             if use_ocr and is_known(lf, p):
                 st["known"] += 1
-                for o in food(p):  # czego nie ma w poprzednim pliku, tego OCR już wtedy nie było pewne
-                    o["conditions_from"] = "unsure"
                 continue
             try:
-                jpeg = load_jpeg(p)
+                image = load_original(p) if use_ocr else load_jpeg(p)
             except Exception as e:  # noqa: BLE001 - brak obrazu strony to brak warunków, nie błąd całej aktualizacji
                 st["errors"] += 1
                 log(f"  {name} str. {p.number}: nie udało się pobrać obrazu ({e})")
                 continue
             labs = labels(p)
-            if llm.has_conditions(jpeg, name, labs):
-                jobs.append((p, jpeg, labs))
-            elif budget > 0 and not llm.offline:
-                budget -= 1
-                jobs.append((p, jpeg, labs))
-            elif use_ocr:
+            if use_ocr:
                 try:
-                    answers = ocr.read(food(p), ocr.recognize(jpeg), p.offers)
+                    answers = ocr.read(food(p), ocr.recognize(image), p.offers)
                 except Exception as e:  # noqa: BLE001 - jak przy modelu: strona zostaje bez warunków
                     st["errors"] += 1
                     log(f"  {name} str. {p.number}: OCR nie odczytał strony ({type(e).__name__}: {e})")
@@ -150,6 +144,11 @@ def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: d
                 st["changed"] += apply(p, answers)
                 for o, a in zip(food(p), answers):
                     o["conditions_from"] = "ocr" if a else "unsure"
+            elif llm.has_conditions(image, name, labs):
+                jobs.append((p, image, labs))
+            elif budget > 0 and not llm.offline:
+                budget -= 1
+                jobs.append((p, image, labs))
             else:
                 st["left"] += 1
         with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:

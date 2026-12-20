@@ -5,6 +5,8 @@ import datetime as dt
 import json
 import pathlib
 
+import pytest
+
 from pipeline import conditions as C
 from pipeline.llm import LLMError
 from pipeline.net import Leaflet, Page
@@ -192,15 +194,15 @@ def test_without_model_ocr_reads_only_pages_with_new_products(monkeypatch):
     lfs, (one, two, p3) = cond_leaflets()
     loaded = []
     st = C.read_all(lfs, {"dino": {"conditions_max_calls": 40}}, M, FakeLLM(offline=True),
-                    lambda p: loaded.append(p.number) or f"img{p.number}", {"dino": "Dino"},
+                    lambda p: pytest.fail("JPEG jest dla modelu"), {"dino": "Dino"},
+                    load_original=lambda p: loaded.append(p.number) or f"img{p.number}",
                     is_known=lambda lf, p: p is one, log=lambda *a: None)
     assert seen == ["img3", "img2"] and loaded == [3, 2]  # strony 1 nawet nie pobieramy
     assert st == {"dino": {"pages": 3, "read": 0, "ocr": 1, "known": 1, "changed": 1, "errors": 1, "left": 0}}
     mleko, maslo = two.offers
     assert (mleko["min_qty"], mleko["conditions_from"]) == (3, "ocr")
     assert (maslo["min_qty"], maslo["conditions_from"]) == (1, "unsure")  # czeka na odczyt modelem
-    assert {o["conditions_from"] for o in one.offers} == {"unsure"}  # strona znana: czego brak w pliku, nadal czeka
-    assert all("conditions_from" not in o for o in p3.offers)
+    assert all("conditions_from" not in o for o in one.offers + p3.offers)
 
 
 def test_the_model_goes_before_ocr(monkeypatch):
