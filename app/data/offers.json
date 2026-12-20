@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-20T17:44",
+"generated_at": "2026-12-20T17:51",
 "today": "2026-12-20",
 "stores": {
 "biedronka": {
@@ -16,7 +16,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "lidl": {
 "name": "Lidl",
@@ -40,7 +40,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "aldi": {
 "name": "Aldi",
@@ -112,7 +112,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "netto": {
 "name": "Netto",
@@ -168,7 +168,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "dino": {
 "name": "Dino",
@@ -200,7 +200,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "kaufland": {
 "name": "Kaufland",
@@ -208,7 +208,7 @@
 "leaflets": [],
 "error": null,
 "note": "Strona Kauflandu blokuje roboty. Wklej link do gazetki (leaflets.kaufland.com) w config.json albo wrzuć PDF do inbox/kaufland.",
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "stokrotka": {
 "name": "Stokrotka",
@@ -216,7 +216,7 @@
 "leaflets": [],
 "error": null,
 "note": "Pliki gazetek Stokrotki są wyłączone dla robotów (robots.txt). Pobierz PDF ze stokrotka.pl i wrzuć do inbox/stokrotka.",
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "auchan": {
 "name": "Auchan",
@@ -224,7 +224,7 @@
 "leaflets": [],
 "error": null,
 "note": "Auchan udostępnia gazetki tylko przez prywatne API. Wrzuć PDF lub zdjęcia stron do inbox/auchan.",
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 },
 "zabka": {
 "name": "Żabka",
@@ -248,7 +248,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:51"
 }
 },
 "offers": [
@@ -37118,6 +37118,33 @@
 "leaflet": "Netto: Gazetka T51A 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=K47SC76U&page=32",
 "page": 32
+},
+{
+"id": "netto-3044a088ad",
+"store": "netto",
+"name": "Orzechy tarte BackMit",
+"brand": null,
+"package": "200 g",
+"price": 13.99,
+"price_per": "szt",
+"regular_price": null,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-03",
+"valid_to": "2026-12-23",
+"days": null,
+"promo": false,
+"day_text": "od 03.12 do 23.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": null,
+"leaflet": "Netto: Katalog Xmass 2026",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=FJ5WrG6B&page=11",
+"page": 11
 },
 {
 "id": "netto-75b36ebe72",
