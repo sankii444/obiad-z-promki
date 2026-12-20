@@ -1,45 +1,7 @@
 {
-"generated_at": "2026-12-20T09:38",
+"generated_at": "2026-12-20T17:36",
 "today": "2026-12-20",
 "stores": {
-"biedronka": {
-"name": "Biedronka",
-"mode": "auto",
-"leaflets": [
-{
-"id": "biedronka-j49a3b7f7",
-"title": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
-"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
-"pages": 94
-}
-],
-"error": null
-},
-"lidl": {
-"name": "Lidl",
-"mode": "auto",
-"leaflets": [
-{
-"id": "lidl-01a27a50-a835-7ecd-b4d1-5a2e28b01a43",
-"title": "Gazetka Lidl od 17.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/1",
-"valid_from": "2026-12-17",
-"valid_to": "2026-12-20",
-"pages": 125
-},
-{
-"id": "lidl-01a289b8-58f8-7417-a263-73e61b9658bc",
-"title": "Gazetka Lidl od 21.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-21-12-pon-kw52/view/flyer/page/1",
-"valid_from": "2026-12-21",
-"valid_to": "2026-12-24",
-"pages": 99
-}
-],
-"error": null
-},
 "aldi": {
 "name": "Aldi",
 "mode": "auto",
@@ -58,7 +20,7 @@
 "url": "https://www.aldi.pl/oferty.html",
 "valid_from": "2026-12-14",
 "valid_to": "2026-12-20",
-"pages": 45
+"pages": 44
 },
 {
 "id": "aldi-20261216-20261220-od-srody-16-12",
@@ -74,7 +36,7 @@
 "url": "https://www.aldi.pl/oferty.html",
 "valid_from": "2026-12-17",
 "valid_to": "2026-12-20",
-"pages": 26
+"pages": 25
 },
 {
 "id": "aldi-20261218-20261220-od-piatku-18-12",
@@ -109,7 +71,8 @@
 "pages": 11
 }
 ],
-"error": null
+"error": null,
+"checked": "2026-12-20T17:36"
 },
 "netto": {
 "name": "Netto",
@@ -164,7 +127,8 @@
 "pages": 18
 }
 ],
-"error": null
+"error": null,
+"checked": "2026-12-20T17:36"
 },
 "dino": {
 "name": "Dino",
@@ -193,6 +157,45 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "pages": 113
+}
+],
+"error": null,
+"checked": "2026-12-20T17:36"
+},
+"biedronka": {
+"name": "Biedronka",
+"mode": "auto",
+"leaflets": [
+{
+"id": "biedronka-j49a3b7f7",
+"title": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"pages": 94
+}
+],
+"error": null
+},
+"lidl": {
+"name": "Lidl",
+"mode": "auto",
+"leaflets": [
+{
+"id": "lidl-01a27a50-a835-7ecd-b4d1-5a2e28b01a43",
+"title": "Gazetka Lidl od 17.12",
+"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/1",
+"valid_from": "2026-12-17",
+"valid_to": "2026-12-20",
+"pages": 125
+},
+{
+"id": "lidl-01a289b8-58f8-7417-a263-73e61b9658bc",
+"title": "Gazetka Lidl od 21.12",
+"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-21-12-pon-kw52/view/flyer/page/1",
+"valid_from": "2026-12-21",
+"valid_to": "2026-12-24",
+"pages": 99
 }
 ],
 "error": null
@@ -295,7 +298,7 @@
 "discount": null,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/filety-z-piersi-kurczaka-xxl-80104830000.html",
-"page": 20
+"page": 19
 },
 {
 "id": "aldi-31be0bbbef",
@@ -349,7 +352,7 @@
 "discount": 10,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/skyr-naturalny-80138040000.html",
-"page": 27
+"page": 26
 },
 {
 "id": "aldi-cefbb2bcfe",
@@ -457,7 +460,7 @@
 "discount": null,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/mleko-32percent-uht-17780000.html",
-"page": 21
+"page": 20
 },
 {
 "id": "aldi-48632758d6",
@@ -565,7 +568,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/filet-z-mintaja-68600000.html",
-"page": 31
+"page": 30
 },
 {
 "id": "aldi-d0712f8960",
@@ -592,7 +595,7 @@
 "discount": 26,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/poledwica-z-mintaja-10890001.html",
-"page": 32
+"page": 31
 },
 {
 "id": "aldi-ac82633b36",
@@ -619,7 +622,7 @@
 "discount": 21,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/ser-gouda-66270001.html",
-"page": 26
+"page": 25
 },
 {
 "id": "aldi-a285549c49",
@@ -727,7 +730,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/smietanka-primo-30percent-55010001.html",
-"page": 29
+"page": 28
 },
 {
 "id": "aldi-fdff834d44",
@@ -754,7 +757,7 @@
 "discount": 33,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/szynka-konserwowa-80222610000.html",
-"page": 26
+"page": 25
 },
 {
 "id": "aldi-b41b3ee4f1",
@@ -781,7 +784,7 @@
 "discount": 34,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/filety-z-tunczyka-w-oleju-slonecznikowym-80039260000.html",
-"page": 19
+"page": 18
 },
 {
 "id": "aldi-c72d5ed47f",
@@ -808,7 +811,7 @@
 "discount": 31,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/twarog-klinek-poltlusty-80043020000.html",
-"page": 30
+"page": 29
 },
 {
 "id": "aldi-e6a7c4ad36",
@@ -943,7 +946,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/barszcz-czerwony-63760001.html",
-"page": 35
+"page": 34
 },
 {
 "id": "aldi-4ec84ecfec",
@@ -970,7 +973,7 @@
 "discount": 23,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/barszcz-czerwony-instant-19230000.html",
-"page": 36
+"page": 35
 },
 {
 "id": "aldi-a592857fca",
@@ -997,7 +1000,7 @@
 "discount": 96,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/borowiki-suszone-80170570000.html",
-"page": 34
+"page": 33
 },
 {
 "id": "aldi-72b4c2e25d",
@@ -1132,7 +1135,7 @@
 "discount": 33,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/ciastka-korzenne-69860000.html",
-"page": 40
+"page": 39
 },
 {
 "id": "aldi-6ad6134486",
@@ -1213,7 +1216,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/czekolada-deserowa-z-calymi-orzechami-laskowymi-53230001.html",
-"page": 45
+"page": 44
 },
 {
 "id": "aldi-aa0a0d6a26",
@@ -1267,7 +1270,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/czekoladki-jamaica-rum-85300001.html",
-"page": 41
+"page": 40
 },
 {
 "id": "aldi-3bbc69251e",
@@ -1321,7 +1324,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/frytki-cienkie-80200370000.html",
-"page": 33
+"page": 32
 },
 {
 "id": "aldi-f0cabf3d7d",
@@ -1349,33 +1352,6 @@
 "leaflet": "Aldi: Nowości 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/gran-moravia-80050050000.html",
 "page": 7
-},
-{
-"id": "aldi-d64533db73",
-"store": "aldi",
-"name": "Gęś owsiana",
-"brand": null,
-"package": null,
-"price": 42.9,
-"price_per": "kg",
-"regular_price": null,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-17",
-"valid_to": "2026-12-20",
-"days": null,
-"promo": false,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
-"url": "https://www.aldi.pl/produkt-szczegoly/ges-owsiana-1090001.html",
-"page": 11
 },
 {
 "id": "aldi-81905550c2",
@@ -1483,7 +1459,7 @@
 "discount": null,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/kaczka-tuszka-87340001.html",
-"page": 12
+"page": 11
 },
 {
 "id": "aldi-f49a60800b",
@@ -1537,7 +1513,7 @@
 "discount": 30,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/kawa-ziarnista-80081910000.html",
-"page": 39
+"page": 38
 },
 {
 "id": "aldi-37fdb23034",
@@ -1564,7 +1540,7 @@
 "discount": null,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/kawa-ziarnista-48000001.html",
-"page": 22
+"page": 21
 },
 {
 "id": "aldi-63ce524afe",
@@ -1645,7 +1621,7 @@
 "discount": null,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/kurczak-zagrodowy-63220000.html",
-"page": 13
+"page": 12
 },
 {
 "id": "aldi-b1feddc2d9",
@@ -1699,7 +1675,7 @@
 "discount": 29,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/mak-mielony-80251880000.html",
-"page": 37
+"page": 36
 },
 {
 "id": "aldi-c1c2a6a109",
@@ -1726,7 +1702,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/makowiec-35770000.html",
-"page": 38
+"page": 37
 },
 {
 "id": "aldi-c0bdb57344",
@@ -1780,7 +1756,7 @@
 "discount": 40,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/muszynianka-80216160000.html",
-"page": 42
+"page": 41
 },
 {
 "id": "aldi-70608f2699",
@@ -1888,7 +1864,7 @@
 "discount": null,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/orzechy-wloskie-20610000.html",
-"page": 16
+"page": 15
 },
 {
 "id": "aldi-1aa4c1a59e",
@@ -1942,7 +1918,7 @@
 "discount": 31,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/pepsipepsi-zeropepsi-twist-80216280000.html",
-"page": 17
+"page": 16
 },
 {
 "id": "aldi-384651cbfb",
@@ -2023,7 +1999,7 @@
 "discount": null,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/polski-karp-dzwonko-48050002.html",
-"page": 14
+"page": 13
 },
 {
 "id": "aldi-7c15a09f80",
@@ -2161,33 +2137,6 @@
 "page": 8
 },
 {
-"id": "aldi-0f7568bf1b",
-"store": "aldi",
-"name": "Ryba po grecku",
-"brand": null,
-"package": "500 g",
-"price": 7.19,
-"price_per": "szt",
-"regular_price": 8.99,
-"estimated": false,
-"mechanic": "druga sztuka -44%",
-"factor": 0.78,
-"min_qty": 2,
-"requires": null,
-"valid_from": "2026-12-14",
-"valid_to": "2026-12-20",
-"days": null,
-"promo": true,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": 20,
-"leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
-"url": "https://www.aldi.pl/produkt-szczegoly/ryba-po-grecku-66750000.html",
-"page": 25
-},
-{
 "id": "aldi-136d714a16",
 "store": "aldi",
 "name": "Sok pomarańczowy 100%",
@@ -2212,7 +2161,7 @@
 "discount": 20,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/sok-pomaranczowy-100percent-51930001.html",
-"page": 24
+"page": 23
 },
 {
 "id": "aldi-100367c2e6",
@@ -2239,7 +2188,7 @@
 "discount": 21,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/syrop-owocowy-herbapol-80063540000.html",
-"page": 25
+"page": 24
 },
 {
 "id": "aldi-1fb976468b",
@@ -2347,7 +2296,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Niedziela 14-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/twarog-sernikowy-80181110000.html",
-"page": 28
+"page": 27
 },
 {
 "id": "aldi-409a739770",
@@ -2401,7 +2350,7 @@
 "discount": 6,
 "leaflet": "Aldi: Od czwartku do niedzieli 17-20.12",
 "url": "https://www.aldi.pl/produkt-szczegoly/zeberka-wieprzowe-paski-81590002.html",
-"page": 15
+"page": 14
 },
 {
 "id": "aldi-b5aa97dc1a",
@@ -8729,7 +8678,7 @@
 "package": "80 g",
 "price": 0.99,
 "price_per": "szt",
-"regular_price": 1.14,
+"regular_price": 1.1400000000000001,
 "estimated": false,
 "mechanic": "przy zakupie 5 szt.",
 "factor": null,
@@ -11017,33 +10966,6 @@
 "page": 19
 },
 {
-"id": "dino-49cafc93b0",
-"store": "dino",
-"name": "Croissant z masłem",
-"brand": null,
-"package": "60 g",
-"price": 1.39,
-"price_per": "szt",
-"regular_price": null,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-16",
-"valid_to": "2026-12-22",
-"days": null,
-"promo": false,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Dino: Gazetka 51 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_56_993f5f92_twxpsMj.webp",
-"page": 56
-},
-{
 "id": "dino-bcc571ecfc",
 "store": "dino",
 "name": "Cukier puder Diamant",
@@ -11456,7 +11378,7 @@
 "package": "125 g",
 "price": 4.49,
 "price_per": "szt",
-"regular_price": 4.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -11465,12 +11387,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 10,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_61_e4a3f2b5_H4EpRu7.webp",
 "page": 61
@@ -11618,21 +11540,21 @@
 "package": "100 g",
 "price": 0.99,
 "price_per": "szt",
-"regular_price": null,
+"regular_price": 1.29,
 "estimated": false,
-"mechanic": null,
+"mechanic": "przy zakupie 3 szt.",
 "factor": null,
-"min_qty": 1,
+"min_qty": 3,
 "requires": null,
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": false,
+"promo": true,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": null,
+"discount": 23,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_62_d383261b_9DHR6gj.webp",
 "page": 62
@@ -11773,33 +11695,6 @@
 "page": 3
 },
 {
-"id": "dino-8f64279c72",
-"store": "dino",
-"name": "Filet maślany z indyka",
-"brand": null,
-"package": null,
-"price": 32.99,
-"price_per": "kg",
-"regular_price": null,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-16",
-"valid_to": "2026-12-22",
-"days": null,
-"promo": false,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Dino: Gazetka 51 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_45_58dfe8c2_u2GIoSF.webp",
-"page": 45
-},
-{
 "id": "dino-899b8e9dac",
 "store": "dino",
 "name": "Filet nacinany z karpia Polski Karp",
@@ -11834,7 +11729,7 @@
 "package": "170 g",
 "price": 8.99,
 "price_per": "szt",
-"regular_price": 9.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -11843,12 +11738,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 10,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_36_e473ae87_Lq7kGdZ.webp",
 "page": 36
@@ -15290,7 +15185,7 @@
 "package": "500 g",
 "price": 7.49,
 "price_per": "szt",
-"regular_price": 8.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -15299,12 +15194,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 17,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_37_cd9f29a4_o0CwlDC.webp",
 "page": 37
@@ -15371,21 +15266,21 @@
 "package": "550 g",
 "price": 4.75,
 "price_per": "szt",
-"regular_price": null,
+"regular_price": 5.99,
 "estimated": false,
-"mechanic": null,
+"mechanic": "przy zakupie 2 szt.",
 "factor": null,
-"min_qty": 1,
+"min_qty": 2,
 "requires": null,
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": false,
+"promo": true,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": null,
+"discount": 21,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_70_5d3b3161_0rUM9h6.webp",
 "page": 70
@@ -15830,7 +15725,7 @@
 "package": "1 kg",
 "price": 4.99,
 "price_per": "szt",
-"regular_price": 9.79,
+"regular_price": 6.99,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -15844,7 +15739,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 49,
+"discount": 29,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_66_e3ede49c_A0hDwKL.webp",
 "page": 66
@@ -16478,7 +16373,7 @@
 "package": "300 g",
 "price": 7.95,
 "price_per": "szt",
-"regular_price": 8.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -16487,12 +16382,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 12,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_22_15c1b0b3_tDrdoDl.webp",
 "page": 22
