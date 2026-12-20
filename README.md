@@ -205,16 +205,17 @@ w `app/` na gałęzi `main`. Oferty odświeża ten komputer:
 ```
 
 Skrypt commituje tylko `app/data/offers.json` i `pipeline/nazwy.json`, i tylko wtedy, gdy coś się w nich zmieniło
-(nie sam znacznik czasu). Zadanie działa po zalogowaniu do Windowsa; jeśli komputer był wyłączony o 9:30, rusza po
+albo to pierwszy odczyt tego dnia. Zadanie działa po zalogowaniu do Windowsa; jeśli komputer był wyłączony o 9:30, rusza po
 włączeniu i czeka na internet do 15 minut. Oferty, których nie udało się wysłać, wysyła następnym razem.
 Log: `logs/daily-RRRR-MM-DD.log`. Wyłączenie:
 `Unregister-ScheduledTask -TaskName 'Obiad z Promki - oferty'`.
 
-**Dni bez laptopa.** Zadanie GitHuba „Promocje (zapas)” (`.github/workflows/oferty.yml`) rusza codziennie o 11:23
-i 15:23 (latem godzinę później; GitHub bywa spóźniony). Patrzy na pole `checked` sklepów w `offers.json`: jeśli
-Netto, Aldi albo Dino nikt dziś jeszcze nie sprawdził, czyta je na serwerze, zapisuje zmiany w repozytorium
-i publikuje stronę (`tools/github_update.py`). Po aktualizacji laptopa kończy od razu; sprawdza tylko, czy strona
-pokazuje najnowsze oferty, a jeśli publikacja się nie udała, uruchamia ją jeszcze raz. Różnice wobec laptopa:
+**Dni bez laptopa.** Zadanie GitHuba „Promocje (zapas)” (`.github/workflows/oferty.yml`) zagląda do danych kilka razy
+na dobę. Jeśli do 11:00 nikt nie sprawdził dziś Netto, Aldi albo Dino (pole `checked` sklepów w `offers.json`), czyta
+je na serwerze przy najbliższej okazji, zapisuje w repozytorium i publikuje stronę (`tools/github_update.py`). Godziny
+nie da się ustawić: zegar GitHuba rusza w małych repozytoriach o przypadkowych porach, zwykle po południu, a czasem
+omija dzień. Po aktualizacji laptopa zadanie kończy od razu; sprawdza tylko, czy strona pokazuje najnowsze oferty,
+a jeśli publikacja się nie udała, uruchamia ją jeszcze raz. Różnice wobec laptopa:
 
 - Biedronka, Lidl i Żabka wymagają modelu czytającego obrazy, więc zostają z ostatniego odczytu na laptopie, dopóki
   ich promocje trwają. Aplikacja pisze wtedy w zakładce Info, kiedy ostatnio sprawdzono sklep.

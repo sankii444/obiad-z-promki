@@ -94,12 +94,23 @@ def test_unchanged_file_gives_no_commit(repo):
     assert commits(path) == 1
 
 
-def test_timestamp_only_change_is_dropped(repo):
+def test_another_reading_on_the_same_day_is_dropped(repo):
     path, f = repo
-    f.write_text(json.dumps(dict(BASE, generated_at="2026-12-10T09:30", today="2026-12-10")), encoding="utf-8")
+    f.write_text(json.dumps(dict(BASE, generated_at="2026-12-09T17:59")), encoding="utf-8")
     assert du.publish(push=False) == 0
     assert commits(path) == 1
     assert git(path, "status", "--porcelain").stdout == ""  # plik przywrócony z repo
+
+
+def test_first_reading_of_a_day_is_saved_even_without_new_offers(repo):
+    """Po dacie odczytu aplikacja i zadanie GitHuba poznają, że dzisiejszy odczyt już był."""
+    path, f = repo
+    day = dict(BASE, generated_at="2026-12-10T09:30", today="2026-12-10", stores={"lidl": {"name": "Lidl", "checked": "2026-12-10T09:30"}})
+    f.write_text(json.dumps(day), encoding="utf-8")
+    assert du.publish(push=False) == 0 and commits(path) == 2
+    f.write_text(json.dumps(dict(day, generated_at="2026-12-10T12:00", stores={"lidl": {"name": "Lidl", "checked": "2026-12-10T12:00"}})),
+                 encoding="utf-8")
+    assert du.publish(push=False) == 0 and commits(path) == 2
 
 
 def test_changed_offers_are_committed_alone(repo):
@@ -116,17 +127,10 @@ def test_changed_offers_are_committed_alone(repo):
     assert "A  notatki.txt" in git(path, "status", "--porcelain").stdout
 
 
-def test_reading_time_of_stores_does_not_count_as_a_change(repo):
-    path, f = repo
-    f.write_text(json.dumps(dict(BASE, stores={"lidl": {"name": "Lidl", "checked": "2026-12-10T09:30"}})), encoding="utf-8")
-    assert du.publish(push=False) == 0
-    assert commits(path) == 1
-
-
 def test_names_are_committed_even_without_new_offers(github):
     path, f, _ = github
     (path / "pipeline" / "nazwy.json").write_text('{\n"maslo": true,\n"petarda": false\n}', encoding="utf-8")
-    save(f, offers(*[f"Produkt {i}" for i in range(40)]))  # te same oferty, nowy czas
+    save(f, offers(*[f"Produkt {i}" for i in range(40)], when="2026-12-09T15:00"))  # te same oferty, nowy czas
     assert du.publish(push=False) == 0
     assert git(path, "show", "--name-only", "--format=%s", "HEAD").stdout.split("\n")[0].startswith("Nazwy produktów")
     assert git(path, "show", "--name-only", "--format=", "HEAD").stdout.split() == ["pipeline/nazwy.json"]
@@ -216,7 +220,7 @@ def test_push_waits_for_a_broken_connection(github, offline):
     assert len(waits) == 1 and "Z laptopa".encode() in on_github(server, "app/data/offers.json")
 
 
-def test_offers_not_sent_yesterday_are_sent_even_without_new_ones(github, offline, monkeypatch):
+def test_offers_not_sent_before_are_sent_even_without_new_ones(github, offline, monkeypatch):
     path, f, server = github
     save(f, offers("Z laptopa"))
     disconnect, back, _ = offline
@@ -225,7 +229,7 @@ def test_offers_not_sent_yesterday_are_sent_even_without_new_ones(github, offlin
     assert du.publish(push=True) == 1 and commits(path) == 3  # commit zostaje na laptopie
     back()
     du.sync()
-    save(f, offers("Z laptopa", when="2026-12-11T09:30"))  # następnego dnia te same oferty
+    save(f, offers("Z laptopa", when="2026-12-10T12:00"))  # drugi odczyt: te same oferty
     assert du.publish(push=True) == 0
     assert "Z laptopa".encode() in on_github(server, "app/data/offers.json")
     assert du.publish(push=True) == 0 and "Nic do wysłania" in du._log.getvalue()
@@ -273,6 +277,19 @@ def remote_main(laptop):
     return data, git(laptop, "log", "-1", "--format=%an: %s", "origin/main").stdout.strip()
 
 
+@pytest.mark.parametrize("now, checked, due", [
+    ("2026-12-21T10:20", "2026-12-20T09:38", False),  # laptop mógł dopiero co wstać: do 11:00 czekamy na niego
+    ("2026-12-21T11:05", "2026-12-20T09:38", True),
+    ("2026-12-21T23:50", "2026-12-21T09:38", False),
+    ("2026-12-22T02:12", "2026-12-21T09:38", False),  # noc po zwykłym dniu
+    ("2026-12-22T02:12", "2026-12-20T09:38", True),   # wczoraj nie czytał nikt (zegar GitHuba ominął dzień)
+    ("2026-12-22T02:12", None, True),
+])
+def test_when_github_stands_in_for_the_laptop(now, checked, due):
+    data = offers("A", **{s: store(s, checked) for s in gu.STORES})
+    assert gu.to_refresh(data, dt.datetime.fromisoformat(now)) == (list(gu.STORES) if due else [])
+
+
 def test_github_stays_idle_after_the_laptop(server):
     serve, laptop, _ = server
     calls = serve(offers("A", netto=store("Netto", NOW), aldi=store("Aldi", NOW), dino=store("Dino", NOW)), offers("B"))
@@ -301,11 +318,16 @@ def test_failed_publication_of_the_site_is_repeated(server, monkeypatch):
         monkeypatch.setattr(gu, "site_time", lambda: shown)
         assert gu.main([]) == 0
         assert calls == {"read": [], "site": published}
-    # odczyt na GitHubie nic nie zmienił, a strona dalej jest stara
-    calls = serve(offers("A", netto=store("Netto")), offers("A", when=NOW, netto=store("Netto", NOW)))
-    monkeypatch.setattr(gu, "site_time", lambda: "2026-12-10T07:15")
-    assert gu.main([]) == 0
-    assert calls == {"read": [["netto", "aldi", "dino"]], "site": 2} and remote_main(laptop)[1].endswith("stan przed")
+
+
+def test_reading_without_new_offers_is_still_saved_once_a_day(server, monkeypatch):
+    """Zadanie rusza wiele razy na dobę: bez zapisanej daty czytałoby sklepy za każdym razem od nowa."""
+    serve, laptop, _ = server
+    calls = serve(offers("A", netto=store("Netto")), offers("A", when=NOW, **{s: store(s, NOW) for s in gu.STORES}))
+    monkeypatch.setattr(gu, "site_time", lambda: NOW)
+    assert gu.main([]) == 0 and gu.main([]) == 0
+    assert calls == {"read": [["netto", "aldi", "dino"]], "site": 1}
+    assert remote_main(laptop)[1].endswith("(GitHub: netto, aldi, dino)")
 
 
 def test_site_time_comes_from_the_live_file(monkeypatch):
@@ -330,6 +352,14 @@ def test_check_tells_the_workflow_what_is_left(server, monkeypatch, tmp_path):
     out.unlink()
     assert gu.main(["--sprawdz"]) == 0 and out.read_text() == "sklepy=\n"  # pusta lista: dalsze kroki się nie uruchomią
     assert calls == {"read": [], "site": 0}
+
+
+def test_later_step_uses_the_list_from_the_check(server):
+    """Biblioteki instalują się według listy z --sprawdz; gdyby w międzyczasie wybiła 11:00, odczyt ruszyłby bez nich."""
+    serve, _, _ = server
+    calls = serve(offers("A"), offers("B", aldi=store("Aldi", NOW)))
+    assert gu.main(["--sklepy", ""]) == 0 and calls["read"] == []
+    assert gu.main(["--sklepy", "aldi"]) == 0 and calls["read"] == [["aldi"]]
 
 
 def test_laptop_wins_when_it_saves_during_reading(server):
@@ -360,13 +390,19 @@ def test_other_change_during_reading_is_kept(server):
     assert git(laptop, "show", "origin/main:README.md").stdout.strip() == "Nowy opis"
 
 
-def test_no_answer_from_stores_is_an_error_without_a_commit(server):
+@pytest.mark.parametrize("days, code", [(2, 0), (3, 1), (4, 0)])
+def test_no_answer_from_stores_gives_an_email_only_on_the_third_day(server, days, code):
     serve, laptop, _ = server
-    failed = {s: store(s, "2026-12-09T09:38", error="HTTPError: 403", stale=True) for s in gu.STORES}
-    calls = serve(offers("A", **{s: store(s, "2026-12-09T09:38") for s in gu.STORES}), offers("A", **failed))
-    assert gu.main([]) == 1
+    last = (dt.datetime.now() - dt.timedelta(days=days)).isoformat(timespec="minutes")
+    failed = {s: store(s, last, error="HTTPError: 403", stale=True) for s in gu.STORES}
+    calls = serve(offers("A", **{s: store(s, last) for s in gu.STORES}), offers("A", **failed), rc=3)
+    assert gu.main([]) == code
     assert calls["site"] == 0 and remote_main(laptop)[1].endswith("stan przed")
-    calls = serve(offers("A2", netto=store("Netto")), offers("B"), rc=1)
+
+
+def test_crash_is_reported_at_once(server):
+    serve, laptop, _ = server
+    serve(offers("A2", netto=store("Netto")), offers("B"), rc=1)
     assert gu.main([]) == 1 and remote_main(laptop)[1].endswith("stan przed")
 
 

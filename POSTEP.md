@@ -1107,9 +1107,19 @@ Prośba: codzienna aktualizacja na GitHubie na dni, gdy laptop jest wyłączony 
 
 - **Co da się bez klucza**: wszystkie sześć sklepów odpowiada serwerom GitHuba, ale darmowe modele GitHuba (GitHub
   Models) wyłączono 30 lipca 2026. Zostają sklepy, które podają oferty wprost: Netto, Aldi i Dino.
-- **Zadanie** (`oferty.yml` + `tools/github_update.py`): codziennie o 11:23 i 15:23 (zimą), czyli po laptopie. `offers.json`
-  ma przy każdym sklepie `checked`, czas ostatniego udanego sprawdzenia. Gdy Netto, Aldi i Dino są dzisiejsze, zadanie
-  kończy po paru sekundach. Pozostałe sklepy zostają z poprzedniego pliku, a Info pisze przy nich „Ostatnio sprawdzone 18.12”.
+- **Zadanie** (`oferty.yml` + `tools/github_update.py`): `offers.json` ma przy każdym sklepie `checked`, czas ostatniego
+  udanego sprawdzenia. Gdy do 11:00 nikt nie sprawdził dziś Netto, Aldi albo Dino, GitHub czyta je przy najbliższym
+  starcie; przed 11:00 tylko wtedy, gdy ostatni odczyt ma ponad 26 godzin. W innym razie kończy po paru sekundach.
+  Pozostałe sklepy zostają z poprzedniego pliku, a Info pisze przy nich „Ostatnio sprawdzone 18.12”.
+- **Zegar GitHuba nie trzyma godzin**: od 16:52 do 18:38 nie ruszył żaden z ośmiu próbnych terminów, choć ręczny start
+  działał. To samo zgłaszają inni: https://github.com/orgs/community/discussions/185355 oraz
+  https://github.com/orgs/community/discussions/201738. W publicznym repozytorium z pierwszego wątku
+  (Birnify/Albion_Crafting_Calculator) pierwszy start przyszedł 17 godzin po dodaniu zadania, a potem każdy wpis
+  `cron` ruszał 1–6 razy na dobę (mediana przerwy 8 h, najdłuższa 26 h), obojętnie, czy miał termin co 5 minut, czy co
+  godzinę. Dlatego są dwa wpisy co godzinę, a o odczycie decyduje skrypt. Policzone na tamtych godzinach: przy laptopie
+  wyłączonym przez 25 dni oferty odświeżyłyby się w 24, zwykle około 14:00, najpóźniej o 20:06.
+- **Skutki wielu startów**: pierwszy odczyt dnia zapisuje się także bez nowych ofert (inaczej GitHub czytałby sklepy przy
+  każdym starcie), a sklepy, które nie odpowiadają, dają e-mail o błędzie tylko trzeciego dnia.
 - **Warunki Dino bez modelu** (`pipeline/ocr.py`): „przy zakupie 2 szt.” jest tylko na obrazie strony. RapidOCR czyta
   napisy, a produkt rozpoznajemy po liczbach (cena i cena za kg), bo nazwy na stronie są inne niż w danych. Liczba sztuk
   stoi w druku dwa razy, więc gdy oba miejsca sobie przeczą, odpowiedzi nie ma i produkt czeka ukryty na laptop.
@@ -1131,19 +1141,20 @@ Prośba: codzienna aktualizacja na GitHubie na dni, gdy laptop jest wyłączony 
 - **Laptop bez internetu**: zadanie Windows rusza zaraz po włączeniu laptopa, kiedy Wi-Fi może jeszcze nie działać,
   a wtedy odczyt przepadał na cały dzień. Teraz czeka na połączenie do 15 minut (`NET_WAIT_S`), tak samo przy wysyłce,
   a ofert, których nie udało się wysłać, nie zostawia już na laptopie do następnej zmiany (`unsent()`).
-- **Pułapki**: harmonogram GitHuba bywa spóźniony, a po 60 dniach bez zmian w repozytorium się wyłącza; `offers.json` musi
-  mieć z Windowsa i z Linuksa te same końce linii (CRLF wpisany wprost), inaczej każdy odczyt przepisywałby cały plik.
+- **Pułapki**: harmonogram wyłącza się po 60 dniach bez zmian w repozytorium; `offers.json` musi mieć z Windowsa
+  i z Linuksa te same końce linii (CRLF wpisany wprost), inaczej każdy odczyt przepisywałby cały plik.
 - **Sprawdzone na GitHubie**: osiem prób na gałęziach `testy/promocje-1`…`-8` (ostatnia: 29 z 29 stron Dino w minutę,
   435 ofert w przepisach, tyle samo co z modelem, i dwa produkty spoza przepisów ukryte do odczytu na laptopie). Potem
   prawdziwe odświeżenie na `main`, uruchomione ręcznie: od startu do nowej strony minęło 1,5 minuty. Zaraz po nim laptop
   dołączył commit GitHuba, odczytał wszystkie sklepy i wysłał swoją wersję. Testy telefonów: Android 26 z 26,
   iPhone 24 z 24.
-- **Harmonogram**: próbne terminy 20 grudnia wieczorem, wynik do dopisania.
 
 ## Do zrobienia / pomysły
 
 - Biedronka, Lidl i Żabka w dni bez laptopa: model na GitHubie wymaga własnego klucza (np. Gemini) w sekretach repozytorium,
   adresu i listy modeli innych niż w `config.json` oraz pamięci `cache/llm` między przebiegami.
+- Gdyby zegar GitHuba zawodził całymi dniami: start z zewnątrz (np. automatyzacja w Skrótach na iPhonie), który woła
+  `workflow_dispatch` zadania „Promocje (zapas)”. Wymaga klucza do repozytorium, który tworzy właściciel.
 - Przed wysyłką do sklepów: publiczny e-mail kontaktowy w `app/pomoc.html` i `app/prywatnosc.html` (dziś GitHub Issues).
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
 - Planer: resztka z otwartej puszki liczy się jak zamknięta (`WASTE.puszki` = 0.08), choć np. mleczko kokosowe

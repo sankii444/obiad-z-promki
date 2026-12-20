@@ -5,7 +5,7 @@
 2. Pobiera zmiany z GitHuba: gdy laptop był wyłączony, oferty Netto, Aldi i Dino mógł odświeżyć GitHub
    (tools/github_update.py). Zadanie rusza zaraz po włączeniu laptopa, więc czeka też na internet (do NET_WAIT_S).
 3. Odczytuje gazetki: python -m pipeline.run (model czyta tylko nowe strony, reszta jest w cache).
-4. Jeśli oferty się zmieniły (nie tylko znacznik czasu): commit samych plików z FILES i git push,
+4. Jeśli oferty się zmieniły albo to pierwszy odczyt tego dnia: commit samych plików z FILES i git push,
    a GitHub Actions publikuje stronę.
 
 Uruchamia go zadanie Harmonogramu zadań "Obiad z Promki - oferty" (tools/install_daily_task.ps1) przez pythonw.exe,
@@ -124,8 +124,9 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return r
 
 
-def only_timestamp_changed() -> bool:
-    """True, gdy nowy plik różni się od zapisanego w repo tylko czasem odczytu (generated_at, today, checked sklepów)."""
+def only_hour_changed() -> bool:
+    """True, gdy nowy plik różni się od zapisanego w repo tylko godziną odczytu. Nowa data to już zmiana: aplikacja
+    pokazuje ją przy ofertach, a zadanie GitHuba poznaje po niej, że dzisiejszy odczyt już był."""
     r = git("show", f"HEAD:{OFFERS}", check=False)
     if r.returncode != 0:
         return False
@@ -135,10 +136,9 @@ def only_timestamp_changed() -> bool:
     except ValueError:
         return False
     for d in (old, new):
-        d.pop("generated_at", None)
-        d.pop("today", None)
+        d["generated_at"] = (d.get("generated_at") or "")[:10]
         for st in d.get("stores", {}).values():
-            st.pop("checked", None)
+            st["checked"] = (st.get("checked") or "")[:10]
     return old == new
 
 
@@ -156,11 +156,11 @@ def summary() -> str:
 
 
 def changed_files() -> list[str]:
-    """Pliki z FILES z prawdziwymi zmianami; oferty ze zmienionym samym czasem odczytu wracają do wersji z repo."""
+    """Pliki z FILES z prawdziwymi zmianami; oferty ze zmienioną samą godziną odczytu wracają do wersji z repo."""
     changed = [f for f in FILES if git("status", "--porcelain", "--", f).stdout.strip()]
-    if OFFERS in changed and only_timestamp_changed():
+    if OFFERS in changed and only_hour_changed():
         git("checkout", "--", OFFERS)
-        log("Zmienił się tylko znacznik czasu - oferty bez zmian")
+        log("Zmieniła się tylko godzina odczytu - oferty bez zmian")
         changed.remove(OFFERS)
     return changed
 

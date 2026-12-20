@@ -4,19 +4,25 @@ Wszystkie sklepy odczytuje codziennie laptop (tools/daily_update.py), bo tylko t
 Tutaj odświeżamy sklepy, które podają oferty wprost (STORES); warunki cen nowych produktów Dino czyta z obrazów stron
 zwykłe OCR (pipeline/ocr.py). Biedronka, Lidl i Żabka zostają z ostatniego odczytu na laptopie, dopóki ich promocje trwają.
 
-1. Sklepy sprawdzone już dzisiaj (pole checked w app/data/offers.json) pomija. Gdy to wszystkie, kończy.
-2. Odczyt: python -m pipeline.run --only <pozostałe> --cache-only (bez modelu).
-3. Jeśli oferty się zmieniły: commit, push i start publikacji strony (pages.yml): push z zadania GitHuba sam jej nie
-   uruchamia. Gdy w tym czasie oferty zapisał laptop, zostaje jego wersja.
+Zegar GitHuba jest niedokładny: w małych repozytoriach uruchamia zadanie parę razy na dobę o przypadkowych porach, choć
+terminów jest 48. Dlatego o tym, czy jest co robić, decyduje ten skrypt, a nie godzina w oferty.yml.
+
+1. Wybiera sklepy, których dziś nikt nie sprawdził (pole checked w app/data/offers.json), ale dopiero po 11:00, żeby nie
+   wyręczać laptopa; wcześniej tylko wtedy, gdy ostatni odczyt ma ponad 26 godzin. Gdy nie ma żadnego, przechodzi do 4.
+2. Odczyt: python -m pipeline.run --only <wybrane> --cache-only (bez modelu).
+3. Commit, push i start publikacji strony (pages.yml): push z zadania GitHuba sam jej nie uruchamia. Gdy w tym czasie
+   oferty zapisał laptop, zostaje jego wersja.
 4. Gdy nie ma czego wysyłać, sprawdza stronę: oferty starsze niż w repozytorium znaczą, że poprzednia publikacja się nie
    udała, więc uruchamia ją jeszcze raz (także po laptopie).
 
-Czy jest co robić (sama biblioteka standardowa; zadanie GitHuba instaluje resztę dopiero, gdy trzeba):
+Wybór sklepów (sama biblioteka standardowa; zadanie GitHuba instaluje resztę dopiero, gdy jest co czytać), a potem odczyt:
     python tools/github_update.py --sprawdz
+    python tools/github_update.py --sklepy netto,dino
 Próba, która niczego nie zmienia na stronie (wynik na podanej gałęzi, przebieg odczytu w opisie commita); produkty Dino
 udają w niej nowe, żeby sprawdzić też OCR:
     python tools/github_update.py --proba testy/promocje-1
 Kody wyjścia: 0 = w porządku (także "nic do zrobienia"), 1 = błąd (GitHub wyśle wtedy e-mail do właściciela).
+Sklepy, które nie odpowiadają, dają błąd tylko trzeciego dnia, bo prób jest wiele na dobę.
 """
 from __future__ import annotations
 
@@ -32,6 +38,9 @@ import urllib.request
 import daily_update as du
 
 STORES = ("netto", "aldi", "dino")
+LAPTOP_DONE = 11  # laptop czyta gazetki o 9:30, zwykle do kilkunastu minut
+MAX_AGE = dt.timedelta(hours=26)
+ALARM = dt.timedelta(days=3)
 SITE = "https://sankii444.github.io/obiad-z-promki/data/offers.json"
 AUTHOR = ("-c", "user.name=github-actions[bot]",
           "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com")
@@ -41,9 +50,21 @@ def load() -> dict:
     return json.loads((du.ROOT / du.OFFERS).read_text(encoding="utf-8"))
 
 
-def checked_today(data: dict, stores=STORES) -> list[str]:
-    today = dt.date.today().isoformat()
-    return [s for s in stores if (data["stores"].get(s, {}).get("checked") or "")[:10] == today]
+def last_check(data: dict, store: str) -> dt.datetime:
+    checked = data["stores"].get(store, {}).get("checked")
+    return dt.datetime.fromisoformat(checked) if checked else dt.datetime.min
+
+
+def to_refresh(data: dict, now: dt.datetime | None = None) -> list[str]:
+    """Sklepy, których dziś nikt nie sprawdził. Przed 11:00 czekamy na laptop, chyba że wczoraj też nikt nie czytał."""
+    now = now or dt.datetime.now()
+    return [s for s in STORES if (at := last_check(data, s)).date() < now.date()
+            and (now.hour >= LAPTOP_DONE or now - at > MAX_AGE)]
+
+
+def alarm(data: dict, stores: list[str]) -> bool:
+    """Czy nieudany odczyt zgłosić e-mailem: tylko trzeciego dnia z rzędu, a nie przy każdej z wielu prób na dobę."""
+    return max(last_check(data, s) for s in stores).date() == (dt.datetime.now() - ALARM).date()
 
 
 def forget(store: str) -> None:
@@ -103,27 +124,36 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Zapasowa aktualizacja ofert na GitHubie")
     ap.add_argument("--proba", metavar="GAŁĄŹ", help="odśwież wszystko mimo dzisiejszych danych, wynik wyślij na tę gałąź")
     ap.add_argument("--sprawdz", action="store_true", help="tylko wypisz sklepy do odświeżenia (i podaj je krokom zadania)")
+    ap.add_argument("--sklepy", help="lista z --sprawdz; pusta: sprawdź tylko stronę")
     args = ap.parse_args(argv)
     du._log = sys.stdout
-    done = [] if args.proba else checked_today(load())
-    todo = [s for s in STORES if s not in done]
+    if args.proba:
+        todo = list(STORES)
+    elif args.sklepy is not None:  # wybór z poprzedniego kroku, bo według niego zainstalowano biblioteki
+        todo = [s for s in args.sklepy.split(",") if s]
+    else:
+        todo = to_refresh(load())
     if args.sprawdz:
-        du.log("Do odświeżenia: " + (", ".join(todo) or "nic, dzisiejsza aktualizacja już jest"))
+        du.log("Do odświeżenia: " + (", ".join(todo) or "nic"))
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
                 f.write(f"sklepy={','.join(todo)}\n")
         return 0
     if not todo:
-        du.log("Dzisiejsza aktualizacja już jest")
+        du.log("Nie ma czego odświeżać, sprawdzam stronę")
         return publish_if_behind()
     if args.proba:
         forget("dino")
     rc, out = read(todo)
-    fresh = checked_today(load(), todo) if rc == 0 else []
+    if rc not in (0, 3):  # 3 = nic nie odczytano
+        du.log(f"Odczyt zakończył się błędem (kod {rc})")
+        return 1
+    data = load()
+    fresh = [s for s in todo if last_check(data, s).date() == dt.date.today()] if rc == 0 else []
     if not fresh:
         du.log("Żaden sklep nie odpowiedział - dane na stronie zostają bez zmian")
         if not args.proba:
-            return 1
+            return int(alarm(data, todo))
     changed = du.changed_files()
     if not changed and not args.proba:
         du.log("Nic do wysłania")

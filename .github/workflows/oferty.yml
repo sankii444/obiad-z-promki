@@ -1,12 +1,11 @@
 # Zapasowa, codzienna aktualizacja promocji (tools/github_update.py) na dni, gdy laptop jest wyłączony.
-# Główną robi laptop o 9:30; to zadanie rusza później i kończy od razu, gdy dane sklepów są już dzisiejsze.
+# Główną robi laptop o 9:30. To zadanie zagląda do danych częściej, ale kończy od razu, gdy dzisiejszy odczyt już jest.
 name: Promocje (zapas)
 
 on:
-  schedule: # czas UTC: zimą 11:23 i 15:23, latem godzinę później; drugie podejście na wypadek awarii sklepu
-    - cron: "23 10 * * *"
-    - cron: "23 14 * * *"
-    - cron: "*/10 16-21 20 12 *" # próba harmonogramu 20.12 wieczorem, do usunięcia
+  schedule: # zegar GitHuba rusza tylko parę razy na dobę o przypadkowych porach, stąd dużo terminów (POSTEP.md, 20.12)
+    - cron: "23 * * * *"
+    - cron: "53 * * * *"
   workflow_dispatch:
   push: # zmiana zadania: próba na gałęzi testy/promocje-<numer>, strona zostaje bez zmian
     branches: [main]
@@ -41,9 +40,10 @@ jobs:
         run: pip install -q -r requirements.txt rapidocr-onnxruntime==1.4.4
       - name: Aktualizacja # gdy nie ma czego czytać, sprawdza tylko, czy strona pokazuje najnowsze oferty
         if: github.event_name != 'push'
-        run: python3 -X utf8 tools/github_update.py
+        run: python3 -X utf8 tools/github_update.py --sklepy "$SKLEPY"
         env:
           GH_TOKEN: ${{ github.token }}
+          SKLEPY: ${{ steps.stan.outputs.sklepy }}
       - name: Próba
         if: github.event_name == 'push'
         run: python -X utf8 tools/github_update.py --proba "testy/promocje-$GITHUB_RUN_NUMBER"
