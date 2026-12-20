@@ -1135,6 +1135,7 @@ Prośba: codzienna aktualizacja na GitHubie na dni, gdy laptop jest wyłączony 
   (`gh workflow run pages.yml`, uprawnienie `actions: write`). Jeden z takich przebiegów utknął w kolejce GitHuba, choć
   następne już się skończyły. Dlatego `pages.yml` bierze zawsze najnowszy `main` (spóźniony przebieg nie cofnie strony),
   a zadanie, gdy nie ma czego czytać, porównuje stronę z repozytorium i w razie potrzeby publikuje ją ponownie.
+  Przebieg ofert też raz utknął w kolejce, ale następnego nie zablokował.
 - **Netto gubiło po jednym produkcie**: API oddaje po 100 ofert, a ich kolejność zmienia się między zapytaniami, więc
   produkt ze styku dwóch porcji bywał dwa razy, a inny wcale (3 z 8 odczytów katalogu świątecznego). Porcje zachodzą
   teraz na siebie (`STEP` w `pipeline/sources/tjek.py`). Wyszło z porównania odczytu GitHuba i laptopa.
@@ -1143,11 +1144,12 @@ Prośba: codzienna aktualizacja na GitHubie na dni, gdy laptop jest wyłączony 
   a ofert, których nie udało się wysłać, nie zostawia już na laptopie do następnej zmiany (`unsent()`).
 - **Pułapki**: harmonogram wyłącza się po 60 dniach bez zmian w repozytorium; `offers.json` musi mieć z Windowsa
   i z Linuksa te same końce linii (CRLF wpisany wprost), inaczej każdy odczyt przepisywałby cały plik.
-- **Sprawdzone na GitHubie**: osiem prób na gałęziach `testy/promocje-1`…`-8` (ostatnia: 29 z 29 stron Dino w minutę,
-  435 ofert w przepisach, tyle samo co z modelem, i dwa produkty spoza przepisów ukryte do odczytu na laptopie). Potem
-  prawdziwe odświeżenie na `main`, uruchomione ręcznie: od startu do nowej strony minęło 1,5 minuty. Zaraz po nim laptop
-  dołączył commit GitHuba, odczytał wszystkie sklepy i wysłał swoją wersję. Testy telefonów: Android 26 z 26,
-  iPhone 24 z 24.
+- **Sprawdzone na GitHubie**: osiem prób na gałęziach `testy/promocje-*` (ostatnia: 29 z 29 stron Dino
+  w minutę, 435 ofert w przepisach, tyle samo co z modelem, i dwa produkty spoza przepisów ukryte do odczytu na
+  laptopie; dwie ostatnie dały identyczne oferty). Prawdziwe odświeżenie na `main`, uruchomione ręcznie: od startu do
+  nowej strony minęło 1,5 minuty. Zaraz po nim laptop dołączył commit GitHuba, odczytał wszystkie sklepy i wysłał swoją
+  wersję. Gdy nie ma czego czytać, zadanie kończy bez zmian. Testy telefonów: Android 26 z 26, iPhone 24 z 24.
+  Niesprawdzone: start z samego zegara (jeszcze nie nadszedł).
 
 ## Do zrobienia / pomysły
 
