@@ -1,0 +1,7 @@
+[0;93m2026-12-20 16:29:59.621574491 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+29 stron [(1786, 2467)]
+jpeg1600: 2.6 s na stronę, napisów 2081
+czysty1600: 2.6 s na stronę, napisów 2088
+pelny: 2.1 s na stronę, napisów 2169
+jpegpelny: 2.2 s na stronę, napisów 2167
+pelny2600: 4.3 s na stronę, napisów 2214
