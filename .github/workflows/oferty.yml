@@ -1,0 +1,50 @@
+# Zapasowa, codzienna aktualizacja promocji (tools/github_update.py) na dni, gdy laptop jest wyłączony.
+# Główną robi laptop o 9:30; to zadanie rusza później i kończy od razu, gdy dane sklepów są już dzisiejsze.
+name: Promocje (zapas)
+
+on:
+  schedule: # czas UTC: zimą 11:23 i 15:23, latem godzinę później; drugie podejście na wypadek awarii sklepu
+    - cron: "23 10 * * *"
+    - cron: "23 14 * * *"
+  workflow_dispatch:
+  push: # zmiana zadania: próba na gałęzi testy/promocje-<numer>, strona zostaje bez zmian
+    branches: [main]
+    paths: [".github/workflows/oferty.yml", "tools/github_update.py", "pipeline/ocr.py"]
+
+permissions:
+  contents: write # commit z ofertami
+  actions: write # start publikacji strony (pages.yml)
+
+concurrency:
+  group: oferty
+
+env:
+  TZ: Europe/Warsaw
+
+jobs:
+  oferty:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Czy jest co robić
+        id: stan
+        run: python3 -X utf8 tools/github_update.py --sprawdz
+      - uses: actions/setup-python@v6
+        if: steps.stan.outputs.sklepy || github.event_name == 'push'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Biblioteki
+        if: steps.stan.outputs.sklepy || github.event_name == 'push'
+        run: pip install -q -r requirements.txt rapidocr-onnxruntime==1.4.4
+      - name: Aktualizacja
+        if: github.event_name != 'push' && steps.stan.outputs.sklepy
+        run: python -X utf8 tools/github_update.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Próba
+        if: github.event_name == 'push'
+        run: python -X utf8 tools/github_update.py --proba "testy/promocje-$GITHUB_RUN_NUMBER"
+        env:
+          GH_TOKEN: ${{ github.token }}

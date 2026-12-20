@@ -10,6 +10,7 @@ Uruchomienie (z folderu projektu):
 from __future__ import annotations
 
 import argparse
+import collections
 import concurrent.futures as cf
 import datetime as dt
 import json
@@ -153,7 +154,7 @@ def main(argv=None):
         jpeg = load_jpeg(p, net)
         return llm.extract_page(jpeg, STORE_NAMES[lf.store], p.text if lf.has_text else None)
 
-    done = skipped = 0
+    done, skipped = 0, collections.Counter()  # skipped: strony sklepu, których bez modelu nie da się odczytać
     with cf.ThreadPoolExecutor(max_workers=cfg["llm"].get("concurrency", 3)) as ex:
         futs = {ex.submit(work, t): t for t in tasks}
         for fut in cf.as_completed(futs):
@@ -163,7 +164,7 @@ def main(argv=None):
                 results[(lf.id, p.number)] = fut.result()
             except Exception as e:  # noqa: BLE001
                 if args.cache_only:
-                    skipped += 1
+                    skipped[lf.store] += 1
                     continue
                 log(f"  [{done}/{len(tasks)}] {lf.title} str. {p.number}: BŁĄD {e}")
                 status[lf.store].setdefault("page_errors", 0)
@@ -172,21 +173,34 @@ def main(argv=None):
             if done % 5 == 0 or done == len(tasks):
                 log(f"  odczytano {done}/{len(tasks)} stron (wywołań modelu: {llm.calls})")
     if skipped:
-        log(f"  pominięto {skipped} stron bez zapisanego odczytu (--cache-only)")
+        log(f"  pominięto {skipped.total()} stron bez zapisanego odczytu (--cache-only)")
 
     # Warunki cen ("przy zakupie 3 szt.") z obrazów stron sklepów, których dane ich nie mają (Dino). Po zwykłym
-    # odczycie gazetek: ten ma pierwszeństwo w dziennym limicie modelu, a strony bez warunków zostają z samą ceną.
+    # odczycie gazetek: ten ma pierwszeństwo w dziennym limicie modelu.
+    prev_path = DATA / "offers.json"
+    prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.exists() else {}
+    known = {o["id"]: o for o in prev.get("offers", [])}
+
+    def build(raw, lf, p):
+        return build_offer(raw, store=lf.store, leaflet=lf, page=p, matcher=matcher, ingredients=ingredients)
+
+    def all_known(lf, p):
+        """Czy wszystkie produkty strony do przepisów były już w poprzednim pliku (z warunkami cen)."""
+        return all(o["id"] in known for o in (build(raw, lf, p) for raw in p.offers) if o and o["ingredient"])
+
     cond = conditions.read_all(leaflets, cfg["stores"], matcher, llm, lambda p: load_jpeg(p, net), STORE_NAMES,
-                               workers=cfg["llm"].get("concurrency", 3), log=log)
+                               workers=cfg["llm"].get("concurrency", 3), is_known=all_known, log=log)
     for store, st in cond.items():
-        log(f"{STORE_NAMES[store]}: warunki z obrazów - {st['read']} z {st['pages']} stron z produktami do przepisów,"
-            f" uzupełnione oferty: {st['changed']}" + (f", błędy: {st['errors']}" if st["errors"] else "")
+        log(f"{STORE_NAMES[store]}: warunki z obrazów - {st['read'] + st['ocr']} z {st['pages']} stron z produktami do przepisów,"
+            f" uzupełnione oferty: {st['changed']}" + (f", przez OCR: {st['ocr']} stron" if st["ocr"] else "")
+            + (f", znane z poprzedniej aktualizacji: {st['known']}" if st["known"] else "")
+            + (f", błędy: {st['errors']}" if st["errors"] else "")
             + (f", odłożone na następną aktualizację: {st['left']}" if st["left"] else ""))
     if llm.calls or any(llm.failed.values()):
         log(f"  modele: {llm.usage()}")
 
     # ------------------------------------------------------------ 3. daty z okładek i oferty
-    offers, seen = [], set()
+    offers, seen, waiting = [], set(), set()
     for lf in leaflets:
         if not lf.dates_confirmed:
             for p in lf.pages[:3]:
@@ -204,20 +218,33 @@ def main(argv=None):
                 continue
             for raw in data.get("offers", []):
                 try:
-                    o = build_offer(raw, store=lf.store, leaflet=lf, page=p, matcher=matcher, ingredients=ingredients)
+                    o = build(raw, lf, p)
                 except Exception as e:  # noqa: BLE001
                     log(f"  pominięto ofertę {raw.get('name')}: {e}")
                     continue
                 if not o or o["id"] in seen or o["valid_to"] < today.isoformat():
                     continue
-                seen.add(o["id"])
+                oid = o["id"]
+                if lf.store in cond and raw.get("conditions_from") != "model":
+                    o = conditions.without_model(o, known, by_ocr=raw.get("conditions_from") == "ocr")
+                    if not o:
+                        waiting.add(oid)
+                        continue
+                seen.add(oid)
                 offers.append(o)
+    waiting -= seen  # ten sam produkt bywa na dwóch stronach, a odczytana jest jedna
+    if waiting:
+        log(f"  {len(waiting)} nowych produktów do przepisów czeka na odczyt warunków ceny z obrazu strony")
     offers = dedupe(offers)
 
+    # checked: kiedy ostatnio udało się przejrzeć gazetki sklepu. Aplikacja pokazuje to przy sklepach, które zostały
+    # w tyle za resztą, a tools/github_update.py odświeża te, których dziś jeszcze nikt nie sprawdził.
+    now = dt.datetime.now().isoformat(timespec="minutes")
+    for store, st in status.items():
+        st["checked"] = prev.get("stores", {}).get(store, {}).get("checked") if st["error"] or skipped[store] else now
+
     # Poprzednie oferty sklepów, których tym razem nie udało się pobrać, zostają (jeśli wciąż ważne).
-    prev_path = DATA / "offers.json"
-    if prev_path.exists():
-        prev = json.loads(prev_path.read_text(encoding="utf-8"))
+    if prev:
         for store, st in status.items():
             if st.get("error") and not st["leaflets"]:
                 kept = [o for o in prev.get("offers", []) if o["store"] == store and o["valid_to"] >= today.isoformat()]
@@ -234,14 +261,14 @@ def main(argv=None):
     offers = food.only_food(offers, llm, log=log)  # fajerwerki i kwiaty z gazetek Netto, Dino i Aldi
     offers.sort(key=lambda o: (o["store"], o["ingredient"] or "~", o["name"]))
     matched = sum(1 for o in offers if o["ingredient"])
-    if not offers and prev_path.exists():
+    if not offers and prev:
         still_valid = [o for o in prev.get("offers", []) if o["valid_to"] >= today.isoformat()]
         if still_valid:  # np. brak sieci albo wszystkie modele niedostępne: nie kasuj działających danych
             log(f"Brak nowych ofert, a poprzedni plik ma {len(still_valid)} wciąż ważnych - zostawiam go bez zmian.")
             return 3
-    out = {"generated_at": dt.datetime.now().isoformat(timespec="minutes"), "today": today.isoformat(),
-           "stores": status, "offers": offers}
-    prev_path.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
+    out = {"generated_at": now, "today": today.isoformat(), "stores": status, "offers": offers}
+    # CRLF wprost, a nie z systemu: ten sam plik zapisuje laptop (Windows) i serwer GitHuba (Linux)
+    prev_path.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8", newline="\r\n")
     log(f"Zapisano {len(offers)} ofert spożywczych ({matched} dopasowanych do składników) -> {prev_path}")
     for store, st in status.items():
         n = sum(1 for o in offers if o["store"] == store)

@@ -1,4 +1,5 @@
-"""Warunki cen Dino odczytane z obrazu strony (pipeline/conditions.py): łączenie z ofertami i limit wywołań modelu.
+"""Warunki cen Dino odczytane z obrazu strony (pipeline/conditions.py): łączenie z ofertami, limit wywołań modelu
+i odczyt bez modelu (OCR, warunki z poprzedniej aktualizacji).
 Przykłady z gazetki Dino 50/2026, str. 32: kasza jęczmienna 3,89 zł przy zakupie 3 szt., 1 szt. 4,79 zł."""
 import datetime as dt
 import json
@@ -149,7 +150,7 @@ def test_read_all_reads_pages_with_most_recipe_products_first_within_the_limit()
     llm = FakeLLM(cached={"img1"})
     st, (one, two, three) = run(llm, 1)
     assert llm.asked == ["img3"]  # strona z trzema produktami przed stroną z dwoma; strona 1 z pamięci, bez wywołania
-    assert st == {"dino": {"pages": 3, "read": 2, "changed": 4, "errors": 0, "left": 1}}
+    assert st == {"dino": {"pages": 3, "read": 2, "ocr": 0, "known": 0, "changed": 4, "errors": 0, "left": 1}}
     assert one.offers[0]["min_qty"] == 3 and all(o["min_qty"] == 3 for o in three.offers)
     assert all(o["min_qty"] == 1 for o in two.offers)  # odłożona na następną aktualizację
 
@@ -162,8 +163,60 @@ def test_read_all_keeps_offers_when_the_model_fails_and_skips_other_stores():
     assert all(o["min_qty"] == 1 and o["mechanic"] is None for o in three.offers)
 
 
-def test_read_all_offline_uses_only_saved_answers():
+def test_read_all_offline_uses_only_saved_answers(monkeypatch):
+    monkeypatch.setattr(C.ocr, "available", lambda: False)
     llm = FakeLLM(cached={"img2"}, offline=True)
     st, (one, two, three) = run(llm, 40)
     assert llm.asked == [] and st["dino"]["read"] == 1 and st["dino"]["left"] == 2
     assert all(o["min_qty"] == 3 for o in two.offers) and one.offers[0]["min_qty"] == 1
+
+
+def by_ocr(monkeypatch, answers, *, broken=()):
+    """Serwer GitHuba: bez modelu, za to z OCR. answers: obraz -> odpowiedzi; zwraca listę obrazów, które OCR czytał."""
+    seen = []
+
+    def recognize(jpeg):
+        seen.append(jpeg)
+        if jpeg in broken:
+            raise RuntimeError("uszkodzony obraz")
+        return jpeg
+    monkeypatch.setattr(C.ocr, "available", lambda: True)
+    monkeypatch.setattr(C.ocr, "recognize", recognize)
+    monkeypatch.setattr(C.ocr, "read", lambda offers, rows, on_page: answers.get(rows, [None] * len(offers)))
+    return seen
+
+
+def test_without_model_ocr_reads_only_pages_with_new_products(monkeypatch):
+    three = {"found": True, "min_qty": 3, "single_price": None}
+    seen = by_ocr(monkeypatch, {"img2": [three, None]}, broken={"img3"})
+    lfs, (one, two, p3) = cond_leaflets()
+    loaded = []
+    st = C.read_all(lfs, {"dino": {"conditions_max_calls": 40}}, M, FakeLLM(offline=True),
+                    lambda p: loaded.append(p.number) or f"img{p.number}", {"dino": "Dino"},
+                    is_known=lambda lf, p: p is one, log=lambda *a: None)
+    assert seen == ["img3", "img2"] and loaded == [3, 2]  # strony 1 nawet nie pobieramy
+    assert st == {"dino": {"pages": 3, "read": 0, "ocr": 1, "known": 1, "changed": 1, "errors": 1, "left": 0}}
+    mleko, maslo = two.offers
+    assert (mleko["min_qty"], mleko["conditions_from"]) == (3, "ocr")
+    assert "conditions_from" not in maslo  # OCR nie był pewien: produkt czeka na odczyt
+    assert all("conditions_from" not in o for o in one.offers + p3.offers)
+
+
+def test_the_model_goes_before_ocr(monkeypatch):
+    seen = by_ocr(monkeypatch, {})
+    st, (one, *_) = run(FakeLLM(), 40)  # laptop: model działa, więc OCR nie jest potrzebny, nawet gdy jest zainstalowany
+    assert seen == [] and st["dino"]["read"] == 3 and one.offers[0]["conditions_from"] == "model"
+
+
+def test_offers_not_read_by_the_model_keep_earlier_conditions_or_wait():
+    kasza, pizza = raw("Kasza jęczmienna 400g", "2.49"), raw("Pizza Bacon 400g", "9.99")
+    p = page(1, kasza, pizza)
+    now, other = offer(kasza, p), offer(pizza, p)
+    assert now["ingredient"] and not other["ingredient"]
+    C.apply(p, [{"found": True, "min_qty": 3, "single_price": 3.19}])
+    before = offer(kasza, p)  # ta sama oferta z poprzedniej aktualizacji, z warunkiem
+    assert before["id"] == now["id"] and before["min_qty"] == 3
+    assert C.without_model(now, {before["id"]: before}) == before
+    assert C.without_model(now, {}) is None            # nowy produkt do przepisów: "2,49 zł" bez warunku by kłamało
+    assert C.without_model(now, {}, by_ocr=True) == now
+    assert C.without_model(other, {}) == other         # poza przepisami: sama cena, jak dotąd

@@ -1041,6 +1041,10 @@ function renderInfo() {
     } else if (s) {
       badge = `<span class="badge manual">${s.leaflets?.length ? "brak aktualnych gazetek" : "brak gazetek"}</span>`;
     }
+    // Gdy laptop z modelem jest wyłączony, GitHub odświeża tylko część sklepów (pipeline/run.py: checked sklepu)
+    if (!why && s?.mode === "auto" && s.checked && s.checked.slice(0, 10) < (f.generated_at || "").slice(0, 10)) {
+      why = `Ostatnio sprawdzone ${ddmm(s.checked)} — nowszej gazetki tego sklepu możemy jeszcze nie mieć.`;
+    }
     const lfs = current.map((l) => `<small>${icon("leaflet")}${l.url ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(leafletTitle(l.title))}</a>` : esc(leafletTitle(l.title))} · ${ddmm(l.valid_from)}–${ddmm(l.valid_to)}</small>`).join("");
     return `<div class="src"><div class="st">${storeDot(id)}${badge}</div>${lfs}${why ? `<small>${why}</small>` : ""}</div>`;
   }).join("");
@@ -1056,7 +1060,7 @@ function renderInfo() {
       <p>Przy każdym daniu podajemy kalorie i białko na porcję, a w planie także kalorie na cały dzień. W zakładce Przepisy przycisk „Dużo białka” pokazuje dania z co najmniej ${E.HIGH_PROTEIN.grams} g białka na porcję, w których białko daje co najmniej ${Math.round(E.HIGH_PROTEIN.share * 100)}% kalorii — przydaje się, gdy trenujesz.</p></div>
     <div class="info-card"><h3>Źródła promocji</h3><p class="muted" style="font-size:13px">Ostatnia aktualizacja: ${esc(when)}</p>${rows}</div>
     <div class="info-card"><h3>Dobrze wiedzieć</h3><ul>
-      <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach (warunki promocji Dino, np. „przy zakupie 3 szt.”, też odczytuje model). Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
+      <li>Ceny z gazetek Biedronki, Lidla i Żabki odczytuje automatycznie model AI z obrazów stron — może się pomylić. Netto, Aldi i Dino podają ceny wprost na swoich stronach (warunki promocji Dino, np. „przy zakupie 3 szt.”, też odczytujemy z obrazu strony). Przed zakupem rzuć okiem na gazetkę (link przy każdej promocji).</li>
       <li>Część promocji wymaga aplikacji sklepu lub zakupu kilku sztuk — oznaczamy to przy cenie. Możesz je wyłączyć w filtrach.</li>
       <li>Ceny regularne składników są orientacyjne (dyskonty, grudzień 2026). Przyprawy, olej, mąkę i sól traktujemy jak zapas z szafki. Czajnik, garnek i patelnię zakładamy w każdym planie.</li>
       <li>Kalorie i białko są przybliżone: liczymy je z tabel wartości odżywczych dla składników (bez dodatków opcjonalnych) i z oleju, mąki czy miodu z szafki — tyle, ile podaje przepis, a gdy nie podaje, typową ilość (np. ok. 7 g oleju na porcję). Konkretne produkty mogą się różnić, więc przy diecie sprawdzaj etykiety.</li>

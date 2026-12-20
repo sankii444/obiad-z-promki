@@ -219,8 +219,9 @@ try {
         [done.ids.includes(300) && done.ids.filter((x) => x >= 200 && x < 300).length >= 2, `zaplanowane: ${done.ids}`]);
     }),
     // plan jest układany tuż po odmowie, więc planowanie powiadomień trafia w drugie okno z pytaniem
+    // („Co dziś w planie”, bo „W dniu zakupów” po godzinie 15 nie ma już czego zaplanować na dziś)
     run("przypomnienia: odmowa, a zaraz potem zgoda", { phone: { answers: ["prompt-with-rationale", "granted"], dialog: 1500 }, act: `(async () => {
-      const wait = (ms) => new Promise((r) => setTimeout(r, ms)), box = () => document.querySelector("[data-rem=zakupy]");
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms)), box = () => document.querySelector("[data-rem=rano]");
       document.querySelector("#filtersBtn").click();
       box().click();
       for (let i = 0; i < 80 && box().checked; i++) await wait(50);

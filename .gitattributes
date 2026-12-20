@@ -1,0 +1,4 @@
+# Te pliki codzienna aktualizacja zapisuje w całości. Łączenie linia po linii dałoby mieszankę dwóch odczytów,
+# więc przy konflikcie git ma zostawić decyzję skryptowi (tools/daily_update.py: zostaje odczyt z laptopa).
+app/data/offers.json -merge
+pipeline/nazwy.json -merge

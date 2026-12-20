@@ -2,8 +2,10 @@
 
 Netto, Dino i Aldi podają gotowe dane całej gazetki, razem z chemią, kwiatami, zabawkami i fajerwerkami, a lista słów
 (textnorm.NON_FOOD) nigdy nie będzie pełna: 19.12.2026 pod „wszystkie spożywcze” było ponad 130 takich rzeczy. Nazwy
-ofert bez składnika ocenia więc model (sam tekst, GROUP nazw na pytanie). Odpowiedzi zostają w cache/nazwy.json, więc
-codziennie pytamy tylko o nowe. Bez modelu działa sama lista słów, a nowe nazwy czekają na następną aktualizację.
+ofert bez składnika ocenia więc model (sam tekst, GROUP nazw na pytanie). Odpowiedzi zostają w pipeline/nazwy.json, więc
+codziennie pytamy tylko o nowe. Plik jest w repozytorium, bo korzysta z niego też zapasowa aktualizacja na GitHubie
+(tools/github_update.py), która modelu nie ma. Nazwa jeszcze nieoceniona (nowa, a model nie odpowiada) czeka ukryta:
+do przepisów i tak nic nie wnosi, a mogłaby być petardą albo alkoholem. Oferty ze składnikiem nie czekają na nic.
 
 Dzisiejsze dane bez pobierania gazetek:
     .venv\\Scripts\\python -m pipeline.food            # podgląd: co zniknie
@@ -19,7 +21,7 @@ from .llm import LLMError, VisionLLM
 from .textnorm import is_alcohol, looks_non_food, norm
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CACHE = ROOT / "cache" / "nazwy.json"
+CACHE = ROOT / "pipeline" / "nazwy.json"
 GROUP = 150      # nazw na jedno pytanie
 MAX_CALLS = 12   # pytań na aktualizację (pierwsza miała ok. 1200 nazw, zwykle nowych jest 100-300)
 MOST_BAD = 0.5   # nie-jedzenie to ok. 10% nazw (w najgorszej grupie 23%); ponad połowa znaczy, że model odwrócił listę
@@ -49,27 +51,28 @@ def learn(offers: list[dict], llm, path: pathlib.Path, log=print) -> dict[str, b
             if len(group) >= 30 and len(bad) > MOST_BAD * len(group):  # pamięć jest na stałe, więc takiej odpowiedzi nie bierzemy
                 raise LLMError(f"model odrzucił {len(bad)} z {len(group)} nazw")
         except (LLMError, ValueError) as e:
-            log(f"  nazwy produktów: {len(new) - asked} nowych bez oceny ({e})")
+            log(f"  nazwy produktów: {len(new) - asked} nowych bez oceny, te oferty poczekają ({e})")
             break
         known.update({norm(n): k not in bad for k, n in enumerate(group, 1)})
         asked += len(group)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(known, ensure_ascii=False, indent=0), encoding="utf-8")
+        path.write_text(json.dumps(known, ensure_ascii=False, indent=0), encoding="utf-8", newline="\n")
     return known
 
 
 def is_food(o: dict, known: dict[str, bool]) -> bool:
-    name = label(o)
-    if is_alcohol(name) or (o["store"] in DIRECT and looks_non_food(name)):
+    name, direct = label(o), o["store"] in DIRECT
+    if is_alcohol(name) or (direct and looks_non_food(name)):
         return False
-    return bool(o.get("ingredient")) or known.get(norm(name), True)
+    # Biedronkę, Lidla i Żabkę czyta model, który od razu ocenia, co jest jedzeniem: tam brak oceny nazwy nie ukrywa.
+    return bool(o.get("ingredient")) or known.get(norm(name), not direct)
 
 
 def only_food(offers: list[dict], llm, path: pathlib.Path = CACHE, log=print) -> list[dict]:
     known = learn(offers, llm, path, log)
     keep = [o for o in offers if is_food(o, known)]
     if len(keep) < len(offers):
-        log(f"Usunięte oferty, które nie są jedzeniem: {len(offers) - len(keep)}")
+        log(f"Usunięte oferty, które nie są jedzeniem albo czekają na ocenę nazwy: {len(offers) - len(keep)}")
     return keep
 
 

@@ -3,14 +3,17 @@
 Dane Dino mają przy produkcie tylko nazwę i dużą cenę z gazetki. Napis "PRZY ZAKUPIE 3 SZTUK", cena przy
 zakupie 1 sztuki i najniższa cena z 30 dni są wyłącznie na obrazie strony, więc odczytuje je model - tylko na
 stronach z produktami do przepisów. Cena z danych sklepu zostaje; z obrazu bierzemy to, czego dane nie mają.
+Na GitHubie modelu nie ma: tam nowe produkty czyta OCR (pipeline/ocr.py), a resztę warunków bierzemy z poprzedniego pliku.
 """
 from __future__ import annotations
 
 import concurrent.futures as cf
 import re
 
+from . import ocr
 from .offers import num
 
+FROM_IMAGE = ("min_qty", "mechanic", "regular_price", "discount", "promo")  # pola gotowej oferty, które zmienia apply
 MAX_QTY = 12  # więcej sztuk "przy zakupie" w gazetce spożywczej nie bywa: większa liczba to pomyłka odczytu
 MAX_REG = 3.0  # cena regularna ponad 3 razy wyższa od promocyjnej to raczej cena innego produktu z tej strony
 MIN_OMNIBUS = 1.05  # najniższa cena z 30 dni jako cena regularna dopiero od 5% różnicy
@@ -79,26 +82,46 @@ def apply(page, answers: list) -> int:
     return changed
 
 
+def without_model(offer: dict, known: dict, by_ocr: bool = False) -> dict | None:
+    """Oferta ze strony, której warunków tym razem nie odczytał model (nie ma go, błąd, limit wywołań).
+
+    Warunki tej samej oferty z poprzedniej aktualizacji (known: id -> oferta; id to sklep, nazwa, cena i początek
+    ważności) zostają. Nowy produkt do przepisów bez odczytu OCR (by_ocr) czeka na następną aktualizację (None):
+    "4,49 zł" bez dopisku "przy zakupie 2 szt." dałoby w planie kwotę, której przy kasie nie będzie. Reszta zostaje
+    z samą ceną, jak strony, których nie czytamy.
+    """
+    old = known.get(offer["id"])
+    if old:
+        return {**offer, **{k: old[k] for k in FROM_IMAGE}}
+    return offer if by_ocr or not offer["ingredient"] else None
+
+
 def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: dict, *, workers: int = 3,
-             log=print) -> dict:
+             is_known=lambda leaflet, page: False, log=print) -> dict:
     """Czyta warunki stron sklepów z "conditions_max_calls" > 0 w config.json (Dino) i dopisuje je do ofert stron.
 
     Najpierw strony z największą liczbą produktów do przepisów. Strony odczytane wcześniej biorą odpowiedź
     z pamięci; nowych wywołań modelu jest najwyżej conditions_max_calls na uruchomienie, a resztę stron
-    odczyta następna aktualizacja. Błąd odczytu zostawia oferty strony bez zmian (cena bez warunku).
-    Zwraca {sklep: {"pages", "read", "changed", "errors", "left"}}.
+    odczyta następna aktualizacja. Bez modelu (llm.offline) zastępuje go OCR, o ile jest zainstalowany, i tylko na
+    stronach z produktami, których nie było w poprzednim pliku (is_known). Odczytane oferty dostają w danych
+    "conditions_from": "model" albo "ocr"; pozostałe przechodzą potem przez without_model.
+    Zwraca {sklep: {"pages", "read", "ocr", "known", "changed", "errors", "left"}}.
     """
     stats = {}
+    use_ocr = llm.offline and ocr.available()
     for store in sorted({lf.store for lf in leaflets if lf.direct}):
         budget = int((stores_cfg.get(store) or {}).get("conditions_max_calls") or 0)
         if budget <= 0:
             continue
         name = store_names.get(store, store)
-        pages = [p for lf in leaflets if lf.store == store and lf.direct for p in condition_pages(lf, matcher)]
-        pages.sort(key=lambda p: -matched(p, matcher))
-        st = stats[store] = {"pages": len(pages), "read": 0, "changed": 0, "errors": 0, "left": 0}
+        pages = [(lf, p) for lf in leaflets if lf.store == store and lf.direct for p in condition_pages(lf, matcher)]
+        pages.sort(key=lambda item: -matched(item[1], matcher))
+        st = stats[store] = {"pages": len(pages), "read": 0, "ocr": 0, "known": 0, "changed": 0, "errors": 0, "left": 0}
         jobs = []
-        for p in pages:
+        for lf, p in pages:
+            if use_ocr and is_known(lf, p):
+                st["known"] += 1
+                continue
             try:
                 jpeg = load_jpeg(p)
             except Exception as e:  # noqa: BLE001 - brak obrazu strony to brak warunków, nie błąd całej aktualizacji
@@ -111,6 +134,18 @@ def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: d
             elif budget > 0 and not llm.offline:
                 budget -= 1
                 jobs.append((p, jpeg, labs))
+            elif use_ocr:
+                try:
+                    answers = ocr.read(food(p), ocr.recognize(jpeg), p.offers)
+                except Exception as e:  # noqa: BLE001 - jak przy modelu: strona zostaje bez warunków
+                    st["errors"] += 1
+                    log(f"  {name} str. {p.number}: OCR nie odczytał strony ({type(e).__name__}: {e})")
+                    continue
+                st["ocr"] += 1
+                st["changed"] += apply(p, answers)
+                for o, a in zip(food(p), answers):
+                    if a:
+                        o["conditions_from"] = "ocr"
             else:
                 st["left"] += 1
         with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
@@ -125,4 +160,6 @@ def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: d
                     continue
                 st["read"] += 1
                 st["changed"] += apply(p, answers)
+                for o in p.offers:
+                    o["conditions_from"] = "model"
     return stats

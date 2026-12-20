@@ -36,18 +36,29 @@ def test_names_are_asked_once_and_remembered(tmp_path):
     assert again.asked == [["Nowa świeczka"]]  # tylko to, czego nie ma w pamięci
 
 
-def test_without_a_model_only_the_word_lists_work(tmp_path):
-    log = []
-    kept = food.only_food(OFFERS, FakeLLM(fail=True), tmp_path / "nazwy.json", log.append)
-    assert [o["name"] for o in kept] == ["Petarda lontowa Bang", "Chałwa waniliowa", "Makaron świderki", "Obrus"]
-    assert "bez oceny" in log[0] and not (tmp_path / "nazwy.json").exists()
+def test_without_a_model_new_names_wait_hidden(tmp_path):
+    """Aktualizacja na GitHubie nie ma modelu: zna tylko nazwy ocenione wcześniej na laptopie (pipeline/nazwy.json)."""
+    path, log = tmp_path / "nazwy.json", []
+    offers = [*OFFERS, offer("Baton Pawełek", "lidl")]  # Lidla czyta model, który sam pomija nie-jedzenie
+    kept = food.only_food(offers, FakeLLM(fail=True), path, log.append)
+    assert [o["name"] for o in kept] == ["Makaron świderki", "Baton Pawełek"]
+    assert "6 nowych bez oceny" in log[0] and not path.exists()  # wszystkie bez składnika
+    path.write_text('{"chalwa waniliowa": true, "petarda lontowa bang": false}', encoding="utf-8")
+    assert [o["name"] for o in food.only_food(offers, FakeLLM(fail=True), path, log.append)] == [
+        "Chałwa waniliowa", "Makaron świderki", "Baton Pawełek"]
+
+
+def test_verdicts_from_the_repository_are_valid():
+    known = food.load(food.CACHE)
+    assert len(known) > 1000 and set(known.values()) == {True, False}
+    assert all(k == food.norm(k) for k in known)
 
 
 def test_reversed_answer_is_not_remembered(tmp_path):
-    """Model wskazał jedzenie zamiast reszty: oferty zostają, a nazwy pójdą do oceny jeszcze raz."""
+    """Model wskazał jedzenie zamiast reszty: odpowiedzi nie bierzemy, a nazwy pójdą do oceny jeszcze raz."""
     log, names = [], [f"Baton numer {i}" for i in range(40)]
     offers = [offer(n) for n in names]
-    assert len(food.only_food(offers, FakeLLM(bad=names[:30]), tmp_path / "nazwy.json", log.append)) == 40
+    assert food.only_food(offers, FakeLLM(bad=names[:30]), tmp_path / "nazwy.json", log.append) == []
     assert "odrzucił 30 z 40" in log[0] and not (tmp_path / "nazwy.json").exists()
     assert len(food.only_food(offers, FakeLLM(bad=names[:3]), tmp_path / "nazwy.json", log.append)) == 37
 

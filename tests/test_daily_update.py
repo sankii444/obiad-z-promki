@@ -1,9 +1,13 @@
-"""Logika publikacji z tools/daily_update.py na tymczasowym repozytorium git (bez sieci, bez push)."""
+"""Publikacja ofert z laptopa (tools/daily_update.py) i z serwera GitHuba (tools/github_update.py) na tymczasowych
+repozytoriach git (bez sieci: "GitHub" to folder obok)."""
+import datetime as dt
 import importlib.util
 import io
 import json
 import pathlib
+import shutil
 import subprocess
+import sys
 
 import pytest
 
@@ -11,6 +15,9 @@ SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "tools" / "daily_update.p
 spec = importlib.util.spec_from_file_location("daily_update", SCRIPT)
 du = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(du)
+sys.modules["daily_update"] = du  # github_update korzysta z tych samych funkcji (i z podmienionego ROOT)
+sys.path.insert(0, str(SCRIPT.parent))
+import github_update as gu  # noqa: E402
 
 BASE = {"generated_at": "2026-12-09T10:00", "today": "2026-12-09", "stores": {"lidl": {"name": "Lidl"}},
         "offers": [{"store": "lidl", "name": "Masło"}]}
@@ -33,6 +40,48 @@ def repo(tmp_path, monkeypatch):
     monkeypatch.setattr(du, "ROOT", tmp_path)
     monkeypatch.setattr(du, "_log", io.StringIO())
     return tmp_path, f
+
+
+def save(f, data):
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8", newline="\r\n")
+
+
+def offers(*names, when="2026-12-10T09:30", **stores):
+    return {"generated_at": when, "today": when[:10], "stores": stores or BASE["stores"],
+            "offers": [{"store": "lidl", "name": n, "price": i} for i, n in enumerate(names)]}
+
+
+@pytest.fixture
+def github(repo, tmp_path_factory):
+    """Zdalne repozytorium i jego drugi klon, z którego commituje serwer GitHuba."""
+    path, f = repo
+    (path / "pipeline").mkdir()
+    (path / "pipeline" / "nazwy.json").write_text('{\n"maslo": true\n}', encoding="utf-8")
+    (path / "README.md").write_text("Opis\n", encoding="utf-8")
+    shutil.copy(SCRIPT.parents[1] / ".gitattributes", path)
+    save(f, offers(*[f"Produkt {i}" for i in range(40)], when="2026-12-09T10:00"))
+    git(path, "add", "-A")
+    git(path, "commit", "-q", "-m", "dane")
+    remote, server = tmp_path_factory.mktemp("zdalne"), tmp_path_factory.mktemp("serwer")
+    git(remote, "init", "-q", "--bare", "-b", "main")
+    git(path, "remote", "add", "origin", str(remote))
+    git(path, "push", "-q", "origin", "main")
+    git(server, "clone", "-q", str(remote), ".")
+    for k, v in (("user.name", "serwer"), ("user.email", "s@example.com"), ("commit.gpgsign", "false")):
+        git(server, "config", k, v)
+    return path, f, server
+
+
+def server_commit(server, name, data):
+    f = server / name
+    f.write_text(data, encoding="utf-8") if isinstance(data, str) else save(f, data)
+    git(server, "commit", "-q", "-am", "z GitHuba")
+    git(server, "push", "-q", "origin", "main")
+
+
+def on_github(server, name):
+    git(server, "pull", "-q", "--ff-only", "origin", "main")
+    return (server / name).read_bytes()
 
 
 def commits(path):
@@ -65,6 +114,193 @@ def test_changed_offers_are_committed_alone(repo):
     assert subject.startswith("Oferty z gazetek ") and subject.endswith(": Lidl 2")
     assert git(path, "show", "--name-only", "--format=", "HEAD").stdout.split() == ["app/data/offers.json"]
     assert "A  notatki.txt" in git(path, "status", "--porcelain").stdout
+
+
+def test_reading_time_of_stores_does_not_count_as_a_change(repo):
+    path, f = repo
+    f.write_text(json.dumps(dict(BASE, stores={"lidl": {"name": "Lidl", "checked": "2026-12-10T09:30"}})), encoding="utf-8")
+    assert du.publish(push=False) == 0
+    assert commits(path) == 1
+
+
+def test_names_are_committed_even_without_new_offers(github):
+    path, f, _ = github
+    (path / "pipeline" / "nazwy.json").write_text('{\n"maslo": true,\n"petarda": false\n}', encoding="utf-8")
+    save(f, offers(*[f"Produkt {i}" for i in range(40)]))  # te same oferty, nowy czas
+    assert du.publish(push=False) == 0
+    assert git(path, "show", "--name-only", "--format=%s", "HEAD").stdout.split("\n")[0].startswith("Nazwy produktów")
+    assert git(path, "show", "--name-only", "--format=", "HEAD").stdout.split() == ["pipeline/nazwy.json"]
+
+
+def test_update_made_by_github_is_taken_before_reading(github):
+    path, f, server = github
+    (path / "README.md").write_text("Opis w trakcie pisania\n", encoding="utf-8")
+    server_commit(server, "app/data/offers.json", offers("Świeże z Netto"))
+    du.sync()
+    assert json.loads(f.read_text(encoding="utf-8"))["offers"][0]["name"] == "Świeże z Netto"
+    assert (path / "README.md").read_text(encoding="utf-8") == "Opis w trakcie pisania\n"  # cudze zmiany zostają
+    du.sync()  # nic nowego: bez zmian i bez błędu
+    assert commits(path) == 3
+
+
+def test_our_fuller_data_win_when_github_saved_the_same_file(github):
+    """GitHub zmienił początek listy, laptop koniec: scalenie linia po linii dałoby mieszankę dwóch plików."""
+    path, f, server = github
+    names = [f"Produkt {i}" for i in range(40)]
+    server_commit(server, "app/data/offers.json", offers("Z GitHuba", *names[1:]))
+    server_commit(server, "README.md", "Opis poprawiony na GitHubie\n")
+    save(f, offers(*names[:-1], "Z laptopa"))
+    (path / "pipeline" / "nazwy.json").write_text('{\n"maslo": true,\n"kalendarz": false\n}', encoding="utf-8")
+    mine = f.read_bytes()
+    assert du.publish(push=True) == 0
+    assert f.read_bytes() == mine == on_github(server, "app/data/offers.json")
+    assert b"kalendarz" in on_github(server, "pipeline/nazwy.json")
+    assert on_github(server, "README.md").decode("utf-8").strip() == "Opis poprawiony na GitHubie"
+    assert commits(path) == 5 and git(path, "status", "--porcelain").stdout == ""
+
+
+def test_two_days_without_a_push_are_also_joined(github):
+    path, f, server = github
+    for day in ("Dzień 1", "Dzień 2"):
+        save(f, offers(day))
+        assert du.publish(push=False) == 0
+    server_commit(server, "app/data/offers.json", offers("Z GitHuba"))
+    save(f, offers("Dzień 3"))
+    assert du.publish(push=True) == 0
+    assert "Dzień 3".encode() in on_github(server, "app/data/offers.json")
+
+
+def test_conflict_in_another_file_is_left_for_a_human(github):
+    path, f, server = github
+    server_commit(server, "README.md", "Opis z GitHuba\n")
+    (path / "README.md").write_text("Opis z laptopa\n", encoding="utf-8")
+    git(path, "commit", "-q", "-am", "opis")
+    save(f, offers("Z laptopa"))
+    assert du.publish(push=True) == 1
+    assert "Nie udało się połączyć" in du._log.getvalue()
+    assert on_github(server, "README.md").decode("utf-8").strip() == "Opis z GitHuba"
+    assert "rebase" not in git(path, "status").stdout and "Opis z laptopa" in (path / "README.md").read_text(encoding="utf-8")
+
+
+# ------------------------------------------------------------------ zapasowa aktualizacja na serwerze GitHuba
+NOW = dt.datetime.now().isoformat(timespec="minutes")
+
+
+def store(name, checked=None, **kw):
+    return {"name": name, "leaflets": [], "error": None, "checked": checked, **kw}
+
+
+@pytest.fixture
+def server(github, monkeypatch):
+    """Serwer GitHuba: gu działa w klonie, a odczyt gazetek i start publikacji strony są udawane."""
+    laptop, _, clone = github
+    f = clone / "app" / "data" / "offers.json"
+    git(laptop, "config", "user.name", "laptop")
+    monkeypatch.setattr(du, "ROOT", clone)
+    calls = {"read": [], "site": 0}
+
+    def serve(before, after, meanwhile=lambda: None, rc=0):
+        save(f, before)
+        git(clone, "commit", "-q", "-am", "stan przed")
+        git(clone, "push", "-q", "origin", "main")
+        git(laptop, "pull", "-q", "--ff-only", "origin", "main")
+
+        def read(stores):
+            calls["read"].append(stores)
+            if rc == 0:
+                save(f, after)
+            meanwhile()
+            return rc, "przebieg odczytu"
+        monkeypatch.setattr(gu, "read", read)
+        monkeypatch.setattr(gu, "publish_site", lambda: calls.__setitem__("site", calls["site"] + 1))
+        return calls
+    return serve, laptop, clone
+
+
+def remote_main(laptop):
+    git(laptop, "fetch", "-q", "origin")
+    data = json.loads(git(laptop, "show", "origin/main:app/data/offers.json").stdout)
+    return data, git(laptop, "log", "-1", "--format=%an: %s", "origin/main").stdout.strip()
+
+
+def test_github_stays_idle_after_the_laptop(server):
+    serve, laptop, _ = server
+    calls = serve(offers("A", netto=store("Netto", NOW), aldi=store("Aldi", NOW), dino=store("Dino", NOW)), offers("B"))
+    assert gu.main([]) == 0
+    assert calls == {"read": [], "site": 0} and remote_main(laptop)[1].endswith("stan przed")
+
+
+def test_github_reads_only_stores_nobody_checked_today(server):
+    serve, laptop, _ = server
+    old = "2026-12-09T09:38"
+    calls = serve(offers("A", netto=store("Netto", NOW), aldi=store("Aldi", old), dino=store("Dino"), lidl=store("Lidl", old)),
+                  offers("B", netto=store("Netto", NOW), aldi=store("Aldi", NOW), dino=store("Dino", NOW), lidl=store("Lidl", old)))
+    assert gu.main([]) == 0
+    assert calls == {"read": [["aldi", "dino"]], "site": 1}
+    data, commit = remote_main(laptop)
+    assert data["offers"][0]["name"] == "B" and commit.startswith("github-actions[bot]: Oferty z gazetek ")
+    assert commit.endswith("(GitHub: aldi, dino)")
+    assert gu.main([]) == 0 and len(calls["read"]) == 1  # drugie uruchomienie tego dnia nie ma już nic do zrobienia
+
+
+def test_check_tells_the_workflow_what_is_left(server, monkeypatch, tmp_path):
+    serve, _, _ = server
+    out = tmp_path / "output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    calls = serve(offers("A", netto=store("Netto", NOW), aldi=store("Aldi", "2026-12-09T09:38"), dino=store("Dino")), offers("B"))
+    assert gu.main(["--sprawdz"]) == 0 and out.read_text() == "sklepy=aldi,dino\n"
+    serve(offers("A2", **{s: store(s, NOW) for s in gu.STORES}), offers("B"))
+    out.unlink()
+    assert gu.main(["--sprawdz"]) == 0 and out.read_text() == "sklepy=\n"  # pusta lista: dalsze kroki się nie uruchomią
+    assert calls == {"read": [], "site": 0}
+
+
+def test_laptop_wins_when_it_saves_during_reading(server):
+    serve, laptop, _ = server
+    f = laptop / "app" / "data" / "offers.json"
+
+    def meanwhile():
+        save(f, offers("Z laptopa", netto=store("Netto", NOW)))
+        git(laptop, "commit", "-q", "-am", "Oferty z laptopa")
+        git(laptop, "push", "-q", "origin", "main")
+    calls = serve(offers("A", netto=store("Netto")), offers("B", netto=store("Netto", NOW)), meanwhile)
+    assert gu.main([]) == 0
+    data, commit = remote_main(laptop)
+    assert data["offers"][0]["name"] == "Z laptopa" and commit == "laptop: Oferty z laptopa" and calls["site"] == 0
+
+
+def test_other_change_during_reading_is_kept(server):
+    serve, laptop, _ = server
+
+    def meanwhile():
+        (laptop / "README.md").write_text("Nowy opis\n", encoding="utf-8")
+        git(laptop, "commit", "-q", "-am", "opis")
+        git(laptop, "push", "-q", "origin", "main")
+    calls = serve(offers("A", netto=store("Netto")), offers("B", netto=store("Netto", NOW)), meanwhile)
+    assert gu.main([]) == 0
+    data, _ = remote_main(laptop)
+    assert data["offers"][0]["name"] == "B" and calls["site"] == 1
+    assert git(laptop, "show", "origin/main:README.md").stdout.strip() == "Nowy opis"
+
+
+def test_no_answer_from_stores_is_an_error_without_a_commit(server):
+    serve, laptop, _ = server
+    failed = {s: store(s, "2026-12-09T09:38", error="HTTPError: 403", stale=True) for s in gu.STORES}
+    calls = serve(offers("A", **{s: store(s, "2026-12-09T09:38") for s in gu.STORES}), offers("A", **failed))
+    assert gu.main([]) == 1
+    assert calls["site"] == 0 and remote_main(laptop)[1].endswith("stan przed")
+    calls = serve(offers("A2", netto=store("Netto")), offers("B"), rc=1)
+    assert gu.main([]) == 1 and remote_main(laptop)[1].endswith("stan przed")
+
+
+def test_trial_goes_to_its_own_branch(server):
+    serve, laptop, _ = server
+    every = {s: store(s, NOW) for s in gu.STORES}
+    calls = serve(offers("A", **every), offers("B", **every))
+    assert gu.main(["--proba", "testy/oferty-7"]) == 0
+    assert calls["read"] == [["netto", "aldi", "dino"]]
+    assert remote_main(laptop)[1].endswith("stan przed")
+    assert "przebieg odczytu" in git(laptop, "log", "-1", "--format=%B", "origin/testy/oferty-7").stdout
 
 
 def test_other_branch_is_not_used(repo):

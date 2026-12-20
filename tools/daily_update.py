@@ -2,8 +2,10 @@
 
 1. Sprawdza, czy model (lokalny OmniRoute) odpowiada; jeśli nie, uruchamia go (start-omniroute.cmd) i czeka.
    Gdy model nie wstanie, odczyt idzie tylko z pamięci (--cache-only): nowe strony poczekają do następnego dnia.
-2. Odczytuje gazetki: python -m pipeline.run (model czyta tylko nowe strony, reszta jest w cache).
-3. Jeśli oferty się zmieniły (nie tylko znacznik czasu): commit samego app/data/offers.json i git push,
+2. Pobiera zmiany z GitHuba: gdy laptop był wyłączony, oferty Netto, Aldi i Dino mógł odświeżyć GitHub
+   (tools/github_update.py).
+3. Odczytuje gazetki: python -m pipeline.run (model czyta tylko nowe strony, reszta jest w cache).
+4. Jeśli oferty się zmieniły (nie tylko znacznik czasu): commit samych plików z FILES i git push,
    a GitHub Actions publikuje stronę.
 
 Uruchamia go zadanie Harmonogramu zadań "Obiad z Promki - oferty" (tools/install_daily_task.ps1) przez pythonw.exe,
@@ -30,6 +32,8 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OFFERS = "app/data/offers.json"
+NAMES = "pipeline/nazwy.json"  # oceny nazw (pipeline/food.py): bez nich GitHub nie odróżniłby fajerwerków od jedzenia
+FILES = (OFFERS, NAMES)
 LOG_DIR = ROOT / "logs"
 KEEP_LOGS = 30
 LLM_WAIT_S = 240
@@ -120,7 +124,7 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
 
 
 def only_timestamp_changed() -> bool:
-    """True, gdy nowy plik różni się od zapisanego w repo tylko polami generated_at i today."""
+    """True, gdy nowy plik różni się od zapisanego w repo tylko czasem odczytu (generated_at, today, checked sklepów)."""
     r = git("show", f"HEAD:{OFFERS}", check=False)
     if r.returncode != 0:
         return False
@@ -132,6 +136,8 @@ def only_timestamp_changed() -> bool:
     for d in (old, new):
         d.pop("generated_at", None)
         d.pop("today", None)
+        for st in d.get("stores", {}).values():
+            st.pop("checked", None)
     return old == new
 
 
@@ -148,22 +154,68 @@ def summary() -> str:
     return ", ".join(f"{names.get(s, s)} {n}" for s, n in sorted(counts.items(), key=lambda kv: -kv[1]))
 
 
-def publish(push: bool) -> int:
-    if not git("status", "--porcelain", "--", OFFERS).stdout.strip():
-        log("Oferty bez zmian - nic do wysłania")
-        return 0
-    if only_timestamp_changed():
+def changed_files() -> list[str]:
+    """Pliki z FILES z prawdziwymi zmianami; oferty ze zmienionym samym czasem odczytu wracają do wersji z repo."""
+    changed = [f for f in FILES if git("status", "--porcelain", "--", f).stdout.strip()]
+    if OFFERS in changed and only_timestamp_changed():
         git("checkout", "--", OFFERS)
-        log("Zmienił się tylko znacznik czasu - oferty bez zmian, nic do wysłania")
+        log("Zmienił się tylko znacznik czasu - oferty bez zmian")
+        changed.remove(OFFERS)
+    return changed
+
+
+def message(changed: list[str]) -> str:
+    """Opis commita, np. 'Oferty z gazetek 2026-12-20: Netto 599, Lidl 344'."""
+    if OFFERS not in changed:
+        return f"Nazwy produktów z gazetek {dt.date.today():%Y-%m-%d}"
+    s = summary()
+    return f"Oferty z gazetek {dt.date.today():%Y-%m-%d}" + (f": {s}" if s else "")
+
+
+def sync() -> None:
+    """Dołącza commity z GitHuba przed odczytem. Samo przewinięcie: niewysłanych zmian w plikach nie rusza."""
+    r = git("fetch", "origin", "main", check=False)
+    if r.returncode != 0:
+        log("Nie udało się sprawdzić zmian na GitHubie: " + (r.stderr or "").strip()[:300])
+        return
+    n = git("rev-list", "--count", "HEAD..origin/main").stdout.strip()
+    if n == "0" or git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
+        return
+    r = git("merge", "--ff-only", "origin/main", check=False)
+    if r.returncode == 0:
+        log(f"Dołączono zmiany z GitHuba (commity: {n}): " + git("log", "-1", "--format=%h %s").stdout.strip())
+    else:
+        log("Zmian z GitHuba nie da się teraz dołączyć, spróbuję przy wysyłce: " + (r.stderr or r.stdout).strip()[:300])
+
+
+def rebase_on_remote() -> bool:
+    """Nakłada nasze commity na zmiany z GitHuba. Gdy ten sam plik z FILES zapisał tam ktoś inny (zapasowa aktualizacja
+    bez modelu), zostaje nasza wersja, bo jest pełniejsza. Konflikt w innym pliku przerywa: to decyzja dla człowieka."""
+    r = git("pull", "--rebase", "--autostash", "origin", "main", check=False)
+    for _ in range(30):  # najwyżej jeden konflikt na każdy niewysłany commit
+        if r.returncode == 0:
+            return True
+        conflict = git("diff", "--name-only", "--diff-filter=U").stdout.split()
+        if not conflict or not set(conflict) <= set(FILES):
+            break
+        git("checkout", "--theirs", "--", *conflict)  # przy rebase "theirs" to nakładany, czyli nasz commit
+        git("add", "--", *conflict)
+        r = git("-c", "core.editor=true", "rebase", "--continue", check=False)
+    git("rebase", "--abort", check=False)
+    log("Nie udało się połączyć ze zmianami z GitHuba: " + (r.stderr or r.stdout).strip()[:500])
+    return False
+
+
+def publish(push: bool) -> int:
+    changed = changed_files()
+    if not changed:
+        log("Nic do wysłania")
         return 0
     branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if branch != "main":
         log(f"Bieżąca gałąź to {branch}, nie main - nie commituję ofert")
         return 1
-    msg = f"Oferty z gazetek {dt.date.today():%Y-%m-%d}"
-    if s := summary():
-        msg += f": {s}"
-    git("commit", "-m", msg, "--", OFFERS)
+    git("commit", "-m", message(changed), "--", *changed)
     log("Commit: " + git("log", "-1", "--format=%h %s").stdout.strip())
     if not push:
         log("--no-push: bez wysyłki na GitHuba")
@@ -171,10 +223,7 @@ def publish(push: bool) -> int:
     r = git("push", "origin", "main", check=False)
     if r.returncode != 0:
         log("Push odrzucony, pobieram zmiany z GitHuba i próbuję jeszcze raz: " + (r.stderr or "").strip()[:300])
-        r2 = git("pull", "--rebase", "--autostash", "origin", "main", check=False)
-        if r2.returncode != 0:
-            git("rebase", "--abort", check=False)
-            log("Nie udało się połączyć ze zmianami z GitHuba: " + (r2.stderr or r2.stdout).strip()[:500])
+        if not rebase_on_remote():
             return 1
         git("push", "origin", "main")
     log("Wysłano na GitHuba - strona odświeży się w ciągu ok. minuty")
@@ -217,6 +266,7 @@ def main(argv=None) -> int:
         up = ensure_llm(cfg["llm"]["base_url"])
         if not up:
             log("Czytam tylko z pamięci (--cache-only): nowe strony gazetek poczekają do następnego razu")
+        sync()
         rc = run_pipeline(cache_only=not up)
         if rc == 3:
             log("Brak nowych ofert - zostały poprzednie (szczegóły wyżej)")
