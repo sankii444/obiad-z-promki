@@ -13,18 +13,21 @@ env:
 jobs:
   proba:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -q -r requirements.txt
+      - run: pip install -q -r requirements.txt rapidocr-onnxruntime==1.4.4
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends tesseract-ocr tesseract-ocr-pol > /dev/null
+          tesseract --version | head -1
       - name: Próba
         run: |
           mkdir -p wynik
-          python -X utf8 proba.py 2>&1 | tee wynik/log.txt
+          python -X utf8 proba_ocr.py 2>&1 | tee wynik/log.txt
       - name: Wynik na gałąź
         if: ${{ !cancelled() }}
         run: bash mobile/testy/wyslij_wyniki.sh "$PWD/wynik" oferty
