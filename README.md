@@ -212,7 +212,8 @@ włączeniu. Log: `logs/daily-RRRR-MM-DD.log`. Wyłączenie:
 **Dni bez laptopa.** Zadanie GitHuba „Promocje (zapas)” (`.github/workflows/oferty.yml`) rusza codziennie o 11:23
 i 15:23 (latem godzinę później; GitHub bywa spóźniony). Patrzy na pole `checked` sklepów w `offers.json`: jeśli
 Netto, Aldi albo Dino nikt dziś jeszcze nie sprawdził, czyta je na serwerze, zapisuje zmiany w repozytorium
-i publikuje stronę (`tools/github_update.py`). Po aktualizacji laptopa kończy od razu. Różnice wobec laptopa:
+i publikuje stronę (`tools/github_update.py`). Po aktualizacji laptopa kończy od razu; sprawdza tylko, czy strona
+pokazuje najnowsze oferty, a jeśli publikacja się nie udała, uruchamia ją jeszcze raz. Różnice wobec laptopa:
 
 - Biedronka, Lidl i Żabka wymagają modelu czytającego obrazy, więc zostają z ostatniego odczytu na laptopie, dopóki
   ich promocje trwają. Aplikacja pisze wtedy w zakładce Info, kiedy ostatnio sprawdzono sklep.

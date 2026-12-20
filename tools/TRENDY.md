@@ -118,7 +118,8 @@ i odrzucone) są w `tools/trendy_rejestr.md` — przeczytaj go przed szukaniem i
 10. **Publikacja.**
     - Jeszcze raz sprawdź, czy nie ma `logs/daily.lock`.
     - `git add` tylko zmienionych plików, commit po polsku (np. „Nowe dania z trendów: …”), `git push -q origin
-      main` bez `--force`.
+      main` bez `--force`. Gdy push jest odrzucony, bo w tym czasie oferty zapisał GitHub (`oferty.yml`):
+      `git pull --rebase` i jeszcze raz; przy konflikcie `git rebase --abort` i nie publikuj (krok 11).
     - Po 1–2 minutach sprawdź stronę: `curl -s "https://sankii444.github.io/obiad-z-promki/data/recipes.json?t=$RANDOM"`
       ma pokazać nową liczbę przepisów i dań z `trend`.
 11. **Gdy coś poszło źle** i nie publikujesz:

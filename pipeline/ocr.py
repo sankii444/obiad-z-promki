@@ -134,7 +134,7 @@ class PageText:
                 continue
             unit = re.search(r"(?:(\d{1,3}),(\d\d)x)?" + MONEY, ln.t[m.end():])
             unit = unit and (money(unit, 1) if unit[1] else money(unit, 3), money(unit, 3))
-            above = self.column(ln, up=True, steps=3)
+            above = self.column(ln, up=True, steps=4)  # w wąskiej kolumnie: przy zakupie / Cena za szt. / (zł/kg) / 1 szt.
             one = next((money(k, 2) for o in above for k in SET.finditer(o.t) if int(k[1]) == 1), None)
             sure = "zakup" in ln.t[:m.start()] or any("zakup" in o.t for o in above[:1])
             yield Set(int(m[1]) if sure else None, money(m, 2), unit, one, ln)
@@ -233,17 +233,20 @@ def old_prices(offer: dict, found: Set | None, pg: PageText) -> tuple[float | No
     price, unit = num(offer["price"]), unit_price(offer)
     if found:
         anchors = [found.line]
-    elif offer.get("price_per") == "kg":  # na wagę: akapit zaczyna się od "1 kg" pod dużą ceną
+    elif offer.get("price_per") == "kg":  # na wagę: akapit zaczyna się od "1 kg" pod dużą ceną albo obok niej
         anchors = [ln for t in pg.tags if near(t.price, price, 0.001) for ln in pg.lines
-                   if ln.t.startswith("1kg") and 0 < ln.y0 - t.line.y1 < 7 * pg.typical
+                   if ln.t.startswith("1kg") and t.line.y0 < ln.y0 < t.line.y1 + 7 * pg.typical
                    and ln.x0 < t.line.x1 + 2 * pg.typical and ln.x1 > t.line.x0 - 2 * pg.typical]
     else:
         anchors = pg.unit_alone(unit)
+    answers = set()
     for ln in anchors:
         below = pg.column(ln)
         got = {low: x for x, low, at in reversed(pg.old) if any(at is o for o in below)}
         if got:
-            return got.get(False), got.get(True)
+            answers.add((got.get(False), got.get(True)))
+    if answers:  # dwa różne akapity przy tej samej cenie: nie wiadomo, który jest tego produktu
+        return answers.pop() if len(answers) == 1 else (None, None)
     percents = {t.percent for t in pg.tags if near(t.price, price, 0.001) and t.percent}
     if len(percents) == 1:
         pct = percents.pop()

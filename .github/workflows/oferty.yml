@@ -6,8 +6,7 @@ on:
   schedule: # czas UTC: zimą 11:23 i 15:23, latem godzinę później; drugie podejście na wypadek awarii sklepu
     - cron: "23 10 * * *"
     - cron: "23 14 * * *"
-    - cron: "52 15 20 12 *" # próba harmonogramu 20.12 (16:52 i 17:12), do usunięcia
-    - cron: "12 16 20 12 *"
+    - cron: "*/10 16-21 20 12 *" # próba harmonogramu 20.12 wieczorem, do usunięcia
   workflow_dispatch:
   push: # zmiana zadania: próba na gałęzi testy/promocje-<numer>, strona zostaje bez zmian
     branches: [main]

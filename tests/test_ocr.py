@@ -114,6 +114,33 @@ def test_unit_price_printed_under_the_set_is_not_a_price_without_condition():
     assert [(a["min_qty"], a["before_price"]) for a in ocr.read([baton], plain)] == [(1, 2.49)]
 
 
+@pytest.mark.parametrize("name, price, old, boxes", [  # fragmenty str. 43 i 66
+    ("Parówki delikatesowe kg", 27.99, 30.99, [
+        (1083, 119, 1372, 302, "2799"), (1377, 134, 1555, 177, "Parowki"), (1378, 183, 1671, 224, "delikatesowe"),
+        (1371, 223, 1449, 267, "1 kg"), (1373, 264, 1564, 303, "Cena przed"), (1373, 302, 1666, 342, "obnizkq:30,99zt")]),
+    ("Twaróg półtłusty próżnia kg", 13.49, 14.99, [
+        (754, 915, 1026, 1089, "1349"), (327, 930, 698, 984, "Twarog potttusty"), (624, 976, 702, 1018, "1kg"),
+        (227, 1020, 702, 1053, "Cenaprzed obnizkq:14,99zt"), (326, 1058, 701, 1092, "Najnizszacenaz30dni"),
+        (316, 1095, 701, 1133, "przed obnizkq:14,99zt")]),
+])
+def test_old_price_printed_beside_the_price(name, price, old, boxes):
+    # "1 kg / Cena przed obniżką" stoi na prawo albo na lewo od dużej ceny, a nie pod nią
+    text = [([[a, b], [c, b], [c, d], [a, d]], t) for a, b, c, d, t in boxes]
+    got = ocr.read([raw(name, price)], text)[0]
+    assert (got["min_qty"], got["before_price"]) == (1, old)
+    if price == 13.49:  # drugi opis "1 kg" z drugiej strony ceny: nie wiadomo, który jest tego produktu
+        got = ocr.read([raw(name, price)], text + column(1040, 930, "1 kg", "Cena przed obnizkq:19,99zt"))[0]
+        assert (got["min_qty"], got["before_price"]) == (1, None)
+
+
+def test_single_price_in_a_narrow_column():
+    # str. 55: każda część opisu w osobnej linii, więc "1 szt. - 2,99 zł" jest cztery linie nad zestawem
+    text = column(688, 2073, "Bagietka", "Cena przy zakupie", "1szt.-2,99zt", "(18,12zt/kg)", "Cena za szt.", "przyzakupie",
+                  "2szt.-2,69zt", "(16,30zt/kg)")
+    got = ocr.read([raw("Bagietka z masłem i czosnkiem 165g", 2.69)], text)[0]
+    assert (got["min_qty"], got["single_price"]) == (2, 2.99)
+
+
 def test_contradictory_numbers_give_no_answer():
     changed = [(b, t.replace("2SZTUK", "3SZTUK")) for b, t in rows("41")]
     assert ocr.read([raw("Brokuł róża Mroźny Ogród 600g", 4.49)], changed) == [None]  # zakładka: 3, opis: 2
