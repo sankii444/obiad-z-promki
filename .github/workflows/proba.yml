@@ -1,32 +1,18 @@
+# Próba: ręczny start zadania „Promocje (zapas)” na main, jak przycisk „Run workflow” na GitHubie.
 name: Próba ofert
 
 on:
   push:
-    branches: ["proba/oferty"]
+    branches: [proba/oferty]
 
 permissions:
-  contents: write # wynik trafia na gałąź testy/oferty-<numer>
-
-env:
-  TZ: Europe/Warsaw
+  actions: write
 
 jobs:
-  proba:
+  start:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -q -r requirements.txt rapidocr-onnxruntime==1.4.4
-      - name: Próba
-        run: |
-          mkdir -p wynik
-          python -X utf8 proba_ocr.py 2>&1 | tee wynik/log.txt
-      - name: Wynik na gałąź
-        if: ${{ !cancelled() }}
-        run: bash mobile/testy/wyslij_wyniki.sh "$PWD/wynik" oferty
+      - run: gh workflow run oferty.yml --ref main -R "$GITHUB_REPOSITORY"
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
