@@ -51,7 +51,7 @@ def squeeze(text: str) -> str:
 
 
 def money(m: re.Match, at: int) -> float:
-    return int(m[at]) + int(m[at + 1]) / 100
+    return round(int(m[at]) + int(m[at + 1]) / 100, 2)
 
 
 @dataclass

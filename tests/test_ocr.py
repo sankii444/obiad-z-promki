@@ -139,6 +139,8 @@ def test_single_price_in_a_narrow_column():
                   "2szt.-2,69zt", "(16,30zt/kg)")
     got = ocr.read([raw("Bagietka z masłem i czosnkiem 165g", 2.69)], text)[0]
     assert (got["min_qty"], got["single_price"]) == (2, 2.99)
+    text = column(1375, 966, "Cena przy zakupie", "1szt.-1,14zt", "(14,25zt/kg)", "Cena za szt.", "przyzakupie", "5szt.-0,99zt")
+    assert ocr.read([raw("Bułka ziemniaczana 80g", 0.99)], text)[0]["single_price"] == 1.14  # nie 1.1400000000000001
 
 
 def test_contradictory_numbers_give_no_answer():

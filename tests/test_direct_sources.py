@@ -116,12 +116,12 @@ def test_netto_catalogs_and_paging():
         {"id": "xmas", "label": "Katalog Xmass 2026", "run_from": "2026-12-02T23:00:00+0000",
          "run_till": "2026-12-23T22:59:59+0000", "offer_count": 1},
     ]
-    food = [dict(KEFIR, heading=f"Kefir {i}", catalog_page=1 + i % 3) for i in range(150)]
+    food = [dict(KEFIR, id=f"k{i}", heading=f"Kefir {i}", catalog_page=1 + i % 3) for i in range(150)]
 
     def offers(url):
         cid = url.split("catalog_ids=")[1].split("&")[0]
         off = int(url.split("offset=")[1])
-        data = {"food1": food, "xmas": [WODA]}[cid]
+        data = {"food1": food, "xmas": [dict(WODA, id="w")]}[cid]
         return data[off:off + 100]
 
     net = FakeNet({"/catalogs?": cats, "/offers?": offers})
@@ -132,7 +132,23 @@ def test_netto_catalogs_and_paging():
     assert (lf.valid_from, lf.valid_to) == (dt.date(2026, 12, 10), dt.date(2026, 12, 13))
     assert [p.number for p in lf.pages] == [1, 2, 3] and sum(len(p.offers) for p in lf.pages) == 150
     assert lf.pages[1].view_url == "https://www.netto.pl/gazetka-netto/?leafletid=food1&page=2"
-    assert sum("catalog_ids=food1" in u for u in net.asked) == 2  # 100 + 50
+    assert sum("catalog_ids=food1" in u for u in net.asked) == 2  # 1-100 i 71-150
+
+
+def test_netto_product_between_two_batches_is_not_lost():
+    # 20.12: kolejność ofert zmienia się między zapytaniami, więc jeden produkt był w dwóch porcjach, a inny w żadnej
+    cat = {"id": "x", "label": "Katalog Xmass 2026", "run_from": "2026-12-02T23:00:00+0000",
+           "run_till": "2026-12-23T22:59:59+0000", "offer_count": 175}
+    order = [dict(KEFIR, id=f"k{i}", heading=f"Kefir {i}") for i in range(163)]
+
+    def offers(url):
+        off = int(url.split("offset=")[1])
+        batch = order[off:off + 100]
+        order[99], order[101] = order[101], order[99]
+        return batch
+
+    lf = tjek.netto(FakeNet({"/catalogs?": [cat], "/offers?": offers}), {}, TODAY)[0]
+    assert sorted(o["name"] for p in lf.pages for o in p.offers) == sorted(f"Kefir {i}" for i in range(163))
 
 
 # ------------------------------------------------------------------ Aldi

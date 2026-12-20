@@ -16,6 +16,9 @@ from ..textnorm import looks_non_food
 API = "https://squid-api.tjek.com/v2"
 NETTO_DEALER = "acc54D"
 VIEW = "https://www.netto.pl/gazetka-netto/?leafletid={id}&page={page}"
+# API oddaje maks. 100 ofert naraz, a ich kolejność zmienia się między zapytaniami (zmierzone: do 10 miejsc).
+# Bez zakładki jeden produkt ze styku porcji bywał dwa razy, a inny wcale.
+BATCH, STEP = 100, 70
 # Katalogi bez jedzenia do obiadu: chemia i dom, alkohole, zabawki. Świąteczny "Katalog Xmass" to głównie jedzenie.
 SKIP = re.compile(r"non\s*food|wina|wino|mocne|alkohol|zabawk", re.I)
 UNIT = re.compile(r"(\d+(?:,\d+)?(?:\s*[-–]\s*\d+(?:,\d+)?)?)\s*/\s*1\s*(kg|l|szt)\b", re.I)
@@ -148,13 +151,13 @@ def netto(net, cfg: dict, today: dt.date) -> list[Leaflet]:
         start, end = local_date(cat.get("run_from")), local_date(cat.get("run_till"))
         if SKIP.search(cat.get("label") or "") or not start or not end or end < today or start > today + dt.timedelta(days=7):
             continue
-        offers, total = [], cat.get("offer_count")
-        while len(offers) < 2000:  # API oddaje maks. 100 ofert naraz
-            batch = net.json(f"{API}/offers?catalog_ids={cat['id']}&limit=100&offset={len(offers)}")
-            offers += batch
-            if len(batch) < 100 or (total and len(offers) >= total):
+        offers = {}
+        for offset in range(0, 2000, STEP):
+            batch = net.json(f"{API}/offers?catalog_ids={cat['id']}&limit={BATCH}&offset={offset}")
+            offers.update((o["id"], o) for o in batch)
+            if len(batch) < BATCH:
                 break
-        lf = catalog_leaflet(cat, offers, today)
+        lf = catalog_leaflet(cat, list(offers.values()), today)
         if lf:
             out.append(lf)
     return out
