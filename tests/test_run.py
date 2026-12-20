@@ -70,7 +70,14 @@ def test_new_products_get_conditions_from_ocr_and_unsure_ones_wait(server, capsy
     assert (brokul["price"], brokul["min_qty"], brokul["regular_price"], brokul["promo"]) == (4.49, 2, 6.09, True)
     assert "Kasza jęczmienna" not in d  # na stronie jej nie widać, więc nie wiadomo, czy cena nie wymaga kilku sztuk
     assert d["Pizza na ostro z boczkiem Proste Historie"]["min_qty"] == 1
-    assert "1 nowych produktów do przepisów czeka" in capsys.readouterr().out
+    assert "1 nowych produktów czeka na odczyt" in capsys.readouterr().out
+
+
+def test_unsure_product_outside_recipes_waits_every_day(server, monkeypatch):
+    page = [BROKUL, ("Pizza na ostro z boczkiem Proste Historie 400g", 8.88)]  # takiej ceny na stronie nie ma
+    assert list(names(server(dino=[leaflet("dino", *page)]))) == ["Brokuł róża Mroźny Ogród"]
+    monkeypatch.setattr(conditions.ocr, "recognize", lambda jpeg: pytest.fail("strona jest już znana"))
+    assert list(names(server(dino=[leaflet("dino", *page)]))) == ["Brokuł róża Mroźny Ogród"]
 
 
 def test_conditions_read_by_the_laptop_stay(server, monkeypatch):
@@ -96,7 +103,9 @@ def test_checked_tells_which_stores_were_really_read(server):
     first = server(dino=[leaflet("dino", BROKUL)], netto=[leaflet("netto", BROKUL)], aldi=[leaflet("aldi", BROKUL)])
     assert {s["checked"][:10] for s in first["stores"].values()} == {TODAY.isoformat()}
     server.age(dino=OLD, netto=OLD, aldi=OLD)
-    after = server(dino=[leaflet("dino", BROKUL, PIZZA)], netto=ConnectionError("brak sieci"))
+    new = leaflet("dino", BROKUL)
+    new.pages.append(Page(2, image_url=None, offers=leaflet("dino", PIZZA).pages[0].offers))
+    after = server(dino=[new], netto=ConnectionError("brak sieci"))
     checked = {s: v["checked"] for s, v in after["stores"].items()}
     assert checked["dino"] == after["generated_at"]
     assert checked["netto"] == OLD and after["stores"]["netto"]["error"]  # nie odpowiedział

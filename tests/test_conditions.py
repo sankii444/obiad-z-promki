@@ -198,8 +198,9 @@ def test_without_model_ocr_reads_only_pages_with_new_products(monkeypatch):
     assert st == {"dino": {"pages": 3, "read": 0, "ocr": 1, "known": 1, "changed": 1, "errors": 1, "left": 0}}
     mleko, maslo = two.offers
     assert (mleko["min_qty"], mleko["conditions_from"]) == (3, "ocr")
-    assert "conditions_from" not in maslo  # OCR nie był pewien: produkt czeka na odczyt
-    assert all("conditions_from" not in o for o in one.offers + p3.offers)
+    assert (maslo["min_qty"], maslo["conditions_from"]) == (1, "unsure")  # czeka na odczyt modelem
+    assert {o["conditions_from"] for o in one.offers} == {"unsure"}  # strona znana: czego brak w pliku, nadal czeka
+    assert all("conditions_from" not in o for o in p3.offers)
 
 
 def test_the_model_goes_before_ocr(monkeypatch):
@@ -218,5 +219,10 @@ def test_offers_not_read_by_the_model_keep_earlier_conditions_or_wait():
     assert before["id"] == now["id"] and before["min_qty"] == 3
     assert C.without_model(now, {before["id"]: before}) == before
     assert C.without_model(now, {}) is None            # nowy produkt do przepisów: "2,49 zł" bez warunku by kłamało
-    assert C.without_model(now, {}, by_ocr=True) == now
-    assert C.without_model(other, {}) == other         # poza przepisami: sama cena, jak dotąd
+    assert C.without_model(now, {}, "ocr") == now
+    assert C.without_model(other, {}) == other         # poza przepisami, strony nikt nie czytał: sama cena, jak dotąd
+    assert C.without_model(other, {}, "unsure") is None  # OCR widziało stronę i nie wie, czy to cena za 1 sztukę
+    assert C.without_model(now, {before["id"]: before}, "unsure") == before
+    by_ocr = {**now, "min_qty": 2, "mechanic": "przy zakupie 2 szt."}
+    assert C.without_model(by_ocr, {before["id"]: before}, "ocr") == before  # odczyt modelu z laptopa zostaje
+    assert C.without_model(by_ocr, {now["id"]: now}, "ocr") == by_ocr  # strony nie odczytał wtedy nikt: sama cena

@@ -34,12 +34,13 @@ gazetki sklepów ──► pipeline (Python) ──► app/data/offers.json ─�
    Dino podaje produkty i ceny wprost, ale warunki są tylko na obrazie strony: po zwykłym odczycie model dostaje
    stronę z listą jej produktów i zwraca „przy zakupie N szt.”, cenę 1 sztuki, cenę przed obniżką i najniższą cenę
    z 30 dni (`pipeline/conditions.py`). Tylko strony z produktami do przepisów (ok. 30 na tydzień), najwyżej
-   `stores.dino.conditions_max_calls` nowych odczytów na uruchomienie; bez odpowiedzi oferta zostaje z samą ceną.
+   `stores.dino.conditions_max_calls` nowych odczytów na uruchomienie. Bez odpowiedzi zostają warunki z poprzedniej
+   aktualizacji, a nowy produkt do przepisów czeka na następną.
 4. **Normalizacja** (`pipeline/offers.py`): cena efektywna z mechaniki, cena za g/ml/szt., daty („tylko w czwartek
    10.12”, „od piątku”, „tylko w środy 2.12, 9.12”), dopasowanie do 85 składników z `app/data/ingredients.json`
    (słowa kluczowe + wykluczenia; gotowe dania typu „Pierogi po zbóju” są pomijane). Alkoholu (także piwa 0%) aplikacja
    nie pokazuje. Gazetki Netto, Dino i Aldi mają też chemię, kwiaty i fajerwerki, więc nazwy bez składnika ocenia model
-   (sam tekst, 150 na pytanie; odpowiedzi w `cache/nazwy.json`, codziennie pyta tylko o nowe): `pipeline/food.py`.
+   (sam tekst, 150 na pytanie; odpowiedzi w `pipeline/nazwy.json`, codziennie pyta tylko o nowe): `pipeline/food.py`.
 5. **Ranking przepisów** (`app/engine.js`, zakładka Przepisy): dla wybranego dnia i sklepów liczy koszt każdego przepisu w każdym sklepie
    („Najtaniej” = mieszane zakupy tylko gdy wychodzi ≥2 zł taniej), układa ranking (oszczędność, liczba promocji,
    koszt porcji, kwota przy kasie ponad koszt dania, czas + odrobina losowości; wagi w `SCORE`) i pokazuje
@@ -203,9 +204,26 @@ w `app/` na gałęzi `main`. Oferty odświeża ten komputer:
 .\tools\install_daily_task.ps1                         # zadanie w Harmonogramie zadań: codziennie 9:30 (inna: -At '07:00')
 ```
 
-Skrypt commituje tylko `app/data/offers.json` i tylko wtedy, gdy zmieniły się oferty (nie sam znacznik czasu).
-Zadanie działa, gdy jesteś zalogowany na komputerze; jeśli komputer był wyłączony o 9:30, rusza po włączeniu.
-Log: `logs/daily-RRRR-MM-DD.log`. Wyłączenie: `Unregister-ScheduledTask -TaskName 'Obiad z Promki - oferty'`.
+Skrypt commituje tylko `app/data/offers.json` i `pipeline/nazwy.json`, i tylko wtedy, gdy coś się w nich zmieniło
+(nie sam znacznik czasu). Zadanie działa, gdy jesteś zalogowany na komputerze; jeśli komputer był wyłączony o 9:30,
+rusza po włączeniu. Log: `logs/daily-RRRR-MM-DD.log`. Wyłączenie:
+`Unregister-ScheduledTask -TaskName 'Obiad z Promki - oferty'`.
+
+**Dni bez laptopa.** Zadanie GitHuba „Promocje (zapas)” (`.github/workflows/oferty.yml`) rusza codziennie o 11:23
+i 15:23 (latem godzinę później; GitHub bywa spóźniony). Patrzy na pole `checked` sklepów w `offers.json`: jeśli
+Netto, Aldi albo Dino nikt dziś jeszcze nie sprawdził, czyta je na serwerze, zapisuje zmiany w repozytorium
+i publikuje stronę (`tools/github_update.py`). Po aktualizacji laptopa kończy od razu. Różnice wobec laptopa:
+
+- Biedronka, Lidl i Żabka wymagają modelu czytającego obrazy, więc zostają z ostatniego odczytu na laptopie, dopóki
+  ich promocje trwają. Aplikacja pisze wtedy w zakładce Info, kiedy ostatnio sprawdzono sklep.
+- Warunki cen nowych produktów Dino czyta zwykłe OCR (`pipeline/ocr.py`, biblioteka `rapidocr-onnxruntime` tylko na
+  serwerze). Produkt, którego nie jest pewne, czeka na laptop. Warunki odczytane wcześniej przez model zostają.
+- Nowa nazwa bez składnika (może to być fajerwerk albo kwiat) czeka na ocenę modelu.
+
+Laptop przed odczytem dołącza zmiany z GitHuba, a gdy obie strony zapisały oferty, zostaje jego pełniejsza wersja.
+Ręczny start: na GitHubie Actions → „Promocje (zapas)” → Run workflow; wyłączenie: tamże menu „…” → Disable workflow.
+Zmiana `oferty.yml`, `tools/github_update.py` albo `pipeline/ocr.py` uruchamia próbę, która strony nie rusza: oferty
+i przebieg odczytu (w opisie commita) są na gałęzi `testy/promocje-<numer>`.
 
 Podgląd aplikacji na komputerze:
 
@@ -316,6 +334,8 @@ node tests/kontrast.mjs                # czy każdy tekst i ikona są czytelne w
 - „Mam w domu” zakłada typową ilość (1 kg ryżu, 10 jajek, 500 g kurczaka), a mięso i mleko z domu traktuje jak
   świeże zakupy z dziś; lista zakupów pokazuje, ile wziąć z domu, żeby to sprawdzić.
 - Dino: warunki („przy zakupie 3 szt.”) i cenę przed obniżką czyta model z obrazu strony, tylko na stronach
-  z produktami do przepisów. Gdy odczyt się nie uda (np. skończy się darmowy limit), oferta ma samą cenę do
-  następnej aktualizacji. Strony bez oznaczonych produktów (ok. 10%) pomijamy.
+  z produktami do przepisów; reszta produktów ma w Promocjach samą cenę. Gdy odczyt się nie uda (np. skończy się
+  darmowy limit), nowy produkt do przepisów pojawia się dopiero po następnej aktualizacji. Strony bez oznaczonych
+  produktów (ok. 10%) pomijamy.
+- Dni bez laptopa: GitHub odświeża tylko Netto, Aldi i Dino (wyżej: „Dni bez laptopa”).
 - Gazetki mogą różnić się regionalnie. Aplikacja nie jest powiązana z żadną siecią handlową.

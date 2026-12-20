@@ -82,18 +82,20 @@ def apply(page, answers: list) -> int:
     return changed
 
 
-def without_model(offer: dict, known: dict, by_ocr: bool = False) -> dict | None:
+def without_model(offer: dict, known: dict, source: str | None = None) -> dict | None:
     """Oferta ze strony, której warunków tym razem nie odczytał model (nie ma go, błąd, limit wywołań).
 
     Warunki tej samej oferty z poprzedniej aktualizacji (known: id -> oferta; id to sklep, nazwa, cena i początek
-    ważności) zostają. Nowy produkt do przepisów bez odczytu OCR (by_ocr) czeka na następną aktualizację (None):
-    "4,49 zł" bez dopisku "przy zakupie 2 szt." dałoby w planie kwotę, której przy kasie nie będzie. Reszta zostaje
-    z samą ceną, jak strony, których nie czytamy.
+    ważności) zostają, chyba że nie było żadnych, a teraz odczytało je OCR (source "ocr"). Nowa oferta wchodzi z tym,
+    co odczytało OCR, a gdy nie było ono pewne ("unsure"), czeka na następną aktualizację (None): "4,49 zł" bez dopisku
+    "przy zakupie 2 szt." to kwota, której przy kasie nie będzie. Z tego samego powodu czekają produkty do przepisów ze
+    strony, której nikt nie czytał (source None); reszta takich stron zostaje z samą ceną, jak strony bez produktów do
+    przepisów, których nigdy nie czytamy.
     """
     old = known.get(offer["id"])
-    if old:
+    if old and (source != "ocr" or old["mechanic"] or old["regular_price"]):
         return {**offer, **{k: old[k] for k in FROM_IMAGE}}
-    return offer if by_ocr or not offer["ingredient"] else None
+    return offer if source == "ocr" or (source is None and not offer["ingredient"]) else None
 
 
 def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: dict, *, workers: int = 3,
@@ -103,8 +105,9 @@ def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: d
     Najpierw strony z największą liczbą produktów do przepisów. Strony odczytane wcześniej biorą odpowiedź
     z pamięci; nowych wywołań modelu jest najwyżej conditions_max_calls na uruchomienie, a resztę stron
     odczyta następna aktualizacja. Bez modelu (llm.offline) zastępuje go OCR, o ile jest zainstalowany, i tylko na
-    stronach z produktami, których nie było w poprzednim pliku (is_known). Odczytane oferty dostają w danych
-    "conditions_from": "model" albo "ocr"; pozostałe przechodzą potem przez without_model.
+    stronach z produktami, których nie było w poprzednim pliku (is_known). Oferty z odczytanych stron dostają w danych
+    "conditions_from": "model", "ocr" albo "unsure" (OCR nie było pewne); wszystkie poza "model" przechodzą potem
+    przez without_model.
     Zwraca {sklep: {"pages", "read", "ocr", "known", "changed", "errors", "left"}}.
     """
     stats = {}
@@ -121,6 +124,8 @@ def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: d
         for lf, p in pages:
             if use_ocr and is_known(lf, p):
                 st["known"] += 1
+                for o in food(p):  # czego nie ma w poprzednim pliku, tego OCR już wtedy nie było pewne
+                    o["conditions_from"] = "unsure"
                 continue
             try:
                 jpeg = load_jpeg(p)
@@ -144,8 +149,7 @@ def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: d
                 st["ocr"] += 1
                 st["changed"] += apply(p, answers)
                 for o, a in zip(food(p), answers):
-                    if a:
-                        o["conditions_from"] = "ocr"
+                    o["conditions_from"] = "ocr" if a else "unsure"
             else:
                 st["left"] += 1
         with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:

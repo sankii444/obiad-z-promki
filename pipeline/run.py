@@ -226,7 +226,7 @@ def main(argv=None):
                     continue
                 oid = o["id"]
                 if lf.store in cond and raw.get("conditions_from") != "model":
-                    o = conditions.without_model(o, known, by_ocr=raw.get("conditions_from") == "ocr")
+                    o = conditions.without_model(o, known, raw.get("conditions_from"))
                     if not o:
                         waiting.add(oid)
                         continue
@@ -234,7 +234,7 @@ def main(argv=None):
                 offers.append(o)
     waiting -= seen  # ten sam produkt bywa na dwóch stronach, a odczytana jest jedna
     if waiting:
-        log(f"  {len(waiting)} nowych produktów do przepisów czeka na odczyt warunków ceny z obrazu strony")
+        log(f"  {len(waiting)} nowych produktów czeka na odczyt warunków ceny z obrazu strony")
     offers = dedupe(offers)
 
     # checked: kiedy ostatnio udało się przejrzeć gazetki sklepu. Aplikacja pokazuje to przy sklepach, które zostały
