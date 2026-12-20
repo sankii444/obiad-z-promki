@@ -997,8 +997,115 @@ Prośby: „dodaj mam w domu oraz kalorie”, potem „Tak, dokończ” (ten wpi
 - **Podgląd** (375 px, jasny i ciemny): ryż i jajka z domu → „Ryż smażony z jajkiem” pierwszego dnia, oba poza
   listą zakupów; „Dużo białka” = 89 przepisów; bez błędów w konsoli. Na żywo od commitu 928d359.
 
+## 2026-12-19 — aplikacje do App Store i Google Play, reklamy
+
+Prośba: przygotować aplikację pod App Store, sklep Androida i reklamy. Ustalenia: reklamy to filmy i grafiki
+promujące aplikację (w samej aplikacji reklam nie ma), kont programisty jeszcze nie ma.
+
+- **Opakowanie** (`mobile/`, Capacitor 9.2, id `pl.obiadzpromki.app`, wersja 1.0.0, iOS 16+, Android 8+): ten sam
+  kod co strona. Różnice są w jednym pliku: strona ładuje `app/platform.js`, paczka `mobile/src/platform.js`.
+  Natywnie działają przypomnienia (dzień zakupów, co dziś w planie, koniec planu), skróty z ikony, systemowe
+  udostępnianie, wibracje, gazetki w przeglądarce wewnątrz aplikacji i kopia ustawień w pamięci systemu (przetrwa
+  wyczyszczenie pamięci strony). Wersja plików 14. Paczki: AAB 1,8 MB, APK 1,2 MB, iPhone 3,1 MB.
+- **Dane w telefonie**: paczka ma przepisy, składniki i oferty, więc działa bez internetu od pierwszego
+  uruchomienia, a nowsze pliki bierze ze strony. Najpierw start czekał na sieć do 6 s nawet przy świeżych danych
+  (iPhone: plan po 6,3 s), a przy bardzo wolnej sieci spóźnione dane wywoływały kolejne pobieranie, w kółko. Teraz
+  dane młodsze niż 72 h widać najpóźniej po 1,2 s, nowsze wchodzą, gdy dotrą, a na starsze aplikacja czeka do 6 s;
+  plan ułożony z nich i jeszcze nieruszony układa się od nowa. Nieudane pobieranie jest powtarzane (po 5, 10, 20, 40
+  i dalej co 60 s): wcześniej urwana pierwsza próba zostawiała stare promocje do następnego uruchomienia. Na zdarzenie
+  `online` nie ma co liczyć: Android go nie wysyła, a `navigator.onLine` ma tam `true` także w trybie samolotowym.
+  `testy/paczka.mjs`: 16 przypadków w Chrome, pięć z udawaną częścią natywną (całość ok. 12 s, więc to pierwszy test po
+  zmianie w `mobile/src`).
+- **Zgodność w przód**: telefony czytają te same `data/*.json` co strona, także po latach. Ofertę składnika, którego
+  starsza wersja nie zna, pokazuje jako zwykłą promocję (wcześniej Promocje się wywracały), a przy nowszym formacie
+  przepisów zostaje przy swoich. Dlatego w `offers.json` wolno tylko dodawać pola.
+- **Przypomnienia na Androidzie** nie działały wcale, co wyszło dopiero w emulatorze: wtyczka domyślnie żąda dokładnych
+  budzików i zamiast zaplanować powiadomienie otwierała systemowe „Alarmy i przypomnienia”. Teraz planujemy je z
+  `isExactNotification: false`; system może pokazać przypomnienie do godziny później, o czym mówi strona pomocy.
+  Drugi błąd: przełącznik włączony, zanim przyszła odpowiedź o zgodzie, kasował poprzedni (z trzech zostawał jeden).
+  Trzeci: wtyczka przy planowaniu bez zgody sama o nią pyta, na pytanie zadane w trakcie innego Android odpowiada odmową
+  bez okna, a odpowiedź dostaje zawsze najstarsze wywołanie. Przełącznik gasł więc mimo „Zezwól”, a po przeniesieniu
+  ustawień na nowy telefon nic nie było zaplanowane. Teraz pytamy raz naraz (wszystkie przełączniki czekają na tę samą
+  odpowiedź), a bez zgody nic nie planujemy.
+- **Ustawienia po zamknięciu**: strona utrwala `localStorage` z opóźnieniem, więc zmiana tuż przed zamknięciem mogła
+  zginąć, a kopia w ustawieniach telefonu służyła tylko do pustej pamięci. Teraz przy starcie rozstrzyga kopia
+  (`Preferences`, system utrwala ją przy wyjściu z aplikacji), o ile przyjdzie w 1,5 s.
+- **Budowanie i testy** na GitHubie (tu nie ma Maca, Javy ani Android SDK): `aplikacje-test.yml` przechodzi aplikację
+  w emulatorze i symulatorze, wyniki i zrzuty są na gałęziach `testy/<system>-<numer>`. Przebieg 27 (20.12,
+  ostateczna wersja): Android 26 z 26, iPhone 24 z 24.
+  Pułapki: `--` w komentarzu XML Androida; `yes | sdkmanager` pod `pipefail` kończy blok przed startem emulatora;
+  `avdmanager` zapisuje telefon w `~/.config`, a emulator szuka w `~/.android` (`ANDROID_AVD_HOME`); język
+  symulatora działa dopiero po jego ponownym uruchomieniu; na Macu nie ma `head -n -2`; Maven Central odmawia
+  GitHubowi (429), gdy każdy przebieg pobiera wszystko, stąd pamięć podręczna bibliotek i `skrypty/gradle.sh`;
+  symulator potrafi robić zrzut prawie minutę, więc zrzuty idą w tle, a strona pyta, czy już; `am force-stop` od razu
+  po zapisie gubi go (zapis na dysk trwa w emulatorze do sekundy), przez co test kręcił się w kółko 20 razy: teraz
+  najpierw wychodzi na ekran główny, a powtórzone sprawdzenie kończy test; kolejka (`concurrency`) musi być jedna na cały
+  przebieg, bo przy osobnych dla Androida i iPhone'a po przerwaniu testu startował poprzedni czekający, a nie najnowszy;
+  kroki po teście mają `!cancelled()`, bo przy `always()` przerwany przebieg budował jeszcze wydanie i zastępował
+  ostatnie dobre wyniki pustymi; kopiować wolno tylko po dotknięciu, więc kliknięcie ze skryptu niczego nie dowodzi:
+  Android dostaje prawdziwy Enter z `adb` (podgląd schowka jest na zrzucie), a na iPhonie schowek czyta
+  `simctl pbpaste`; Gradle zajmuje procesor, gdy emulator startuje, więc okno „System UI isn't responding” wisiało już
+  przed testem i przejmowało klawisze: `hide_error_dialogs` trzeba ustawić od razu po starcie i zmienić konfigurację;
+  otwarcie systemowego okna poznajemy po `pause`/`resume`, bo `document.hasFocus()` zostaje `true`; pierwsze „Wstecz”
+  w oknie Chrome'a zamyka czasem tylko jego podpowiedź.
+- **Przypomnienia w teście**: Android sprawdza całą drogę, jak w życiu: w prawdziwym oknie systemu najpierw odmowa, potem
+  zgoda (wcześniej nadawał ją `pm grant`, więc błąd z odpowiedziami był niewidoczny), system zamyka aplikację (`am kill`, bo
+  `force-stop` kasuje też budziki), przychodzi przypomnienie, a dotknięcie uruchamia aplikację z otwartą listą. Na
+  iPhonie test nie dotknie okna z pytaniem o zgodę, więc wersja DEBUG z argumentem `-zgoda` prosi system o cichą
+  (`.provisional`), o którą nie pyta; dotknięcia powiadomienia na iPhonie test nie sprawdza.
+- **Duża czcionka telefonu**: Android powiększa każdy tekst aplikacji razem z czcionką systemu. Przy 130% na ekranie
+  360 px przełącznik diety rozpychał ustawienia poza ekran, a nagłówek po przewinięciu zasłaniał pasek dni (położenie
+  pasków było wpisane na sztywno). Teraz wiersze się łamią, a `measureBars()` w `app.js` podaje stylom zmierzone
+  wysokości (`--top-h`, `--dates-h`). Sprawdzone do 200%; przypadek 130% jest w `testy/paczka.mjs`. iPhone sam tekstu
+  aplikacji nie powiększa, więc `mobile/src/platform.js` mierzy czcionkę systemu (`-apple-system-body`) i w tej samej
+  proporcji ustawia `-webkit-text-size-adjust` (85–200%), także od razu po zmianie w telefonie.
+- **Czytelność**: pomiar każdego tekstu w działającej aplikacji znalazł 58 miejsc z kontrastem poniżej 4,5 (WCAG): biały
+  tekst na zieleni ciemnego motywu (3,5), odhaczone zakupy (2,1) i minione dni planu (2,3) przygaszone przez `opacity`.
+  Teraz odhaczone i minione to szary tekst (`--muted`) na płaskiej karcie, a zieleń ciemnego motywu jest ciemniejsza.
+  `tests/kontrast.mjs` sprawdza oba motywy w 15 s. Tekstu do czytania nie przygaszamy przezroczystością.
+- **Dotknięcia bez skutku**: przycisk ustawień w nagłówku otwierał panel na górze strony bez przewijania, więc w połowie
+  planu nie było widać nic, a „Gotowe” zostawiało w środku planu; „Skopiowano listę zakupów” pojawiało się pod oknem
+  listy (`showModal` przykrywa całą stronę). Teraz przycisk pokazuje panel (`filtersSeen`), „Gotowe” wraca na początek,
+  a komunikaty trafiają do otwartego okna (`onTop`). Oba przypadki są w `testy/paczka.mjs`. „Skopiowano” było widać
+  nawet po nieudanym kopiowaniu, a odmowa systemowego „Udostępnij” (przeglądarki wbudowane w inne aplikacje) kończyła
+  się ciszą: teraz komunikat mówi prawdę, a link się kopiuje (`tests/platform.test.mjs`). Linki „gazetka” i „16
+  przepisów” mają pole dotyku 31 px zamiast 19. Dwa szybkie dotknięcia linku na iPhonie otwierały
+  jednocześnie okno nad aplikacją i osobne Safari (wtyczka odrzuca drugie, a wtedy działał wariant zapasowy): teraz
+  drugie w ciągu sekundy jest pomijane. Komunikaty mają stałe miejsca `role="status"` (na stronie i w oknie
+  listy), bo miejsca tworzonego razem z tekstem czytnik ekranu może nie przeczytać, a po otwarciu listy fokus dostaje
+  jej tytuł zamiast „×”.
+- **Sklepy**: `mobile/INSTRUKCJA.md` (konta, klucze, wysyłka), `mobile/sklep/` (teksty z licznikiem znaków, odpowiedzi
+  do formularzy z powodami, także dobrowolne „App Accessibility”), `wydanie.yml` (podpisany AAB, wysyłka do TestFlight), polityka prywatności i pomoc na
+  stronie. Grafiki: `skrypty/grafiki.mjs --pobierz` z prawdziwych zrzutów. Podpis i wysyłka na iPhone'a są
+  niesprawdzone, bo wymagają konta Apple.
+- **Reklamy** (`mobile/reklamy/`): trzy filmy 1080×1920 (17–22 s, lektor, muzyka z kodu) i osiem grafik z działającej
+  aplikacji i dzisiejszych promocji. Cena w reklamie to środkowy z 15 planów (131,72 zł; od 117,55 do 148,15 za 5 dni
+  dla 2 osób; losowania są za każdym razem inne), obiadów poniżej 5 zł za porcję jest 147 z 210. Film bierze dane tylko
+  z paczki: raz pobrał starsze ze strony i pokazał słoik jako mrożonkę. Film „Nie masz piekarnika?” losuje plan bez dań
+  „zapiekanych” w nazwie.
+- **Dopasowanie ofert** (błędy wyszły na klatkach filmu i zrzutach): do szynki trafiała surowa szynka i polędwica
+  z mintaja, do mrożonych warzyw słoiki, do makaronu sos, do fasoli z puszki sucha, a do wegetariańskiego dania
+  z pierogami ruskimi pierogi z grzybami. Nowe wykluczenia w `ingredients.json` i 47 przypadków w testach. Oferta
+  dostaje `contains`, gdy nazwa zdradza skład („Makaron 4-jajeczny” → jajka), i nie wchodzi do liczenia u osób,
+  które zaznaczyły to w „Nie jem”.
+- **Żabka bez promocji od 16 grudnia**: po zmianie gazetki strona podaje dwie, starą (usuniętą, 404) i nową, a kod brał
+  pierwszą. Teraz czyta każdą, która się otwiera: 106 ofert zamiast 5. Cen „dobierz do zakupów za min. 10 zł” plan
+  nie liczy, bo nie wie, czy warunek będzie spełniony.
+- **Promocje tylko z jedzeniem**: formularze sklepów mówią „brak alkoholu”, a w „wszystkie spożywcze” były 42 oferty
+  alkoholu oraz petardy, choinki i odkurzacz (gotowe dane Netto, Dino i Aldi obejmują całą gazetkę). Alkohol odpada po
+  nazwie (`is_alcohol`), a nazwy bez składnika ocenia model, raz na nazwę (`pipeline/food.py`, `cache/nazwy.json`);
+  odpowiedź, w której odpada ponad połowa dużej grupy, jest odrzucana (pamięć jest na stałe).
+  Z 1850 ofert zostało 1666, te używane w przepisach bez zmian. Ten sam produkt z okładki i ze środka gazetki (raz
+  z marką w nazwie, raz obok) liczy się raz: `dedupe` porównuje zestaw słów z nazwy i marki.
+- **Strona**: lista zakupów ma na górze stały pasek z zamknięciem i licznikiem; w ustawieniach przycisk mają tylko
+  sieci, z których są dziś promocje (Kaufland, Stokrotka i Auchan wrócą same z pierwszą gazetką). Opakowania na wagę
+  mają rozmiar z etykiety („500 g” cytryn zamiast „4,2 szt.”), a „42% taniej” z gazetki nie powtarza znaczka „−43%”.
+
 ## Do zrobienia / pomysły
 
+- Świeże oferty zależą od włączonego laptopa (zadanie codziennie o 9:30). Dla aplikacji w sklepach lepiej przenieść aktualizację
+  na GitHub Actions; model do obrazów potrzebuje wtedy własnego klucza w sekretach.
+- Przed wysyłką do sklepów: publiczny e-mail kontaktowy w `app/pomoc.html` i `app/prywatnosc.html` (dziś GitHub Issues).
 - Planer: liczba wyjść na zakupy w ocenie dania; mrożenie mięsa z dwupaków.
 - Planer: resztka z otwartej puszki liczy się jak zamknięta (`WASTE.puszki` = 0.08), choć np. mleczko kokosowe
   po otwarciu wytrzymuje 3 dni (`KEEP_ING`). Liczone jak nabiał (0.45) dało na 60 planach 7-dniowych −1,2 zł

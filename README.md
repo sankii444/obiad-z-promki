@@ -250,7 +250,7 @@ W folderze `mobile` (pierwszy raz: `npm ci`):
 
 ```powershell
 node skrypty/zbuduj_www.mjs           # paczka strony do mobile/www
-node testy/paczka.mjs                 # start paczki w Chrome: szybka, wolna i żadna sieć, stare dane (ok. 15 s)
+node testy/paczka.mjs                 # paczka w Chrome: szybka, wolna, urwana i żadna sieć, przypomnienia (ok. 15 s)
 node skrypty/sprawdz_teksty.mjs       # limity znaków tekstów do sklepów
 node skrypty/grafiki.mjs --pobierz    # grafiki do sklepów ze zrzutów z ostatniego testu
 node reklamy/reklamy.mjs dane         # świeże promocje do reklam; potem „film” i „grafiki”
