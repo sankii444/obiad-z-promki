@@ -1,0 +1,4 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-20 15:41:27.534 Df App[21901:0] [com.apple.libsystem.libdispatch:] BUG in libdispatch: 26A434 24B8117 - 653 - 0x4
+2026-12-20 15:44:20.208 Df App[30914:0] [com.apple.libsystem.libdispatch:] BUG in libdispatch: 26A434 24B8117 - 653 - 0x4
+2026-12-20 15:44:33.942 Df App[31619:0] [com.apple.libsystem.libdispatch:] BUG in libdispatch: 26A434 24B8117 - 653 - 0x4

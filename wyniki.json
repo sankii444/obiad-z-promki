@@ -1,0 +1,146 @@
+[
+ {
+  "name": "pierwszy start",
+  "ok": true,
+  "info": "plan po 4400 ms, 62 składniki dziś taniej · do 60 min",
+  "ms": 760
+ },
+ {
+  "name": "część natywna",
+  "ok": true,
+  "info": "ios, OS 18_7, 15:00",
+  "ms": 4
+ },
+ {
+  "name": "świeże dane ze strony w pamięci telefonu",
+  "ok": true,
+  "info": "287 przepisów, 1648 ofert z 2026-12-20T09:38; pobieranie (start + czas, ms): 3542+470, 3559+450, 3559+451",
+  "ms": 24
+ },
+ {
+  "name": "marginesy ekranu",
+  "ok": true,
+  "info": "ekran 440×956 @3, góra 62px, dół 34px",
+  "ms": 6
+ },
+ {
+  "name": "lista zakupów i zapis w ustawieniach aplikacji",
+  "ok": true,
+  "info": "21 rzeczy, 1 z 21 w koszyku, kopia 828 B",
+  "ms": 117
+ },
+ {
+  "name": "kopiowanie listy",
+  "ok": true,
+  "info": "Skopiowano listę zakupów, 53 wierszy w schowku",
+  "ms": 1561
+ },
+ {
+  "name": "„Wstecz” zamyka listę",
+  "ok": true,
+  "info": "",
+  "ms": 103
+ },
+ {
+  "name": "przepisy i ulubione",
+  "ok": true,
+  "info": "287 przepisów · 276 z promocjami; ulubione: [\"seafood-boil-z-krewetkami-kielbasa-i-ziemniakami\"]",
+  "ms": 482
+ },
+ {
+  "name": "promocje",
+  "ok": true,
+  "info": "Mięso i wędliny | 72 | Kiełbasa śląska, duża paczka Morliny",
+  "ms": 349
+ },
+ {
+  "name": "„Wstecz” wraca do planu",
+  "ok": true,
+  "info": "tylko Android",
+  "ms": 1
+ },
+ {
+  "name": "informacje",
+  "ok": true,
+  "info": "Wersja 1.0.0 (28)",
+  "ms": 309
+ },
+ {
+  "name": "polityka prywatności w oknie nad aplikacją",
+  "ok": true,
+  "info": "strona wczytana 11.4 s, zrzut 115.8 s, powrót 126.6 s",
+  "ms": 126672
+ },
+ {
+  "name": "zgoda na powiadomienia",
+  "ok": true,
+  "info": "aplikacja nie pyta przed włączeniem przypomnień",
+  "ms": 574
+ },
+ {
+  "name": "tryb ciemny",
+  "ok": true,
+  "info": "",
+  "ms": 3435
+ },
+ {
+  "name": "większa czcionka telefonu",
+  "ok": true,
+  "info": "100% → 135% → 100%, wszystko mieści się w ekranie",
+  "ms": 7189
+ },
+ {
+  "name": "zimny start bez internetu",
+  "ok": true,
+  "info": "plan po 653 ms, 62 składniki dziś taniej · do 60 min",
+  "ms": 285
+ },
+ {
+  "name": "zmiana tuż przed zamknięciem aplikacji",
+  "ok": true,
+  "info": "odhaczone 2 rzeczy",
+  "ms": 0
+ },
+ {
+  "name": "internet wraca przy otwartej aplikacji: dane same",
+  "ok": true,
+  "info": "po 3 s; navigator.onLine bez sieci: true; 287 przepisów, 1648 ofert z 2026-12-20T09:38; pobieranie (start + czas, ms): 5523+168, 5524+168, 5524+167",
+  "ms": 3140
+ },
+ {
+  "name": "ustawienia wracają po wyczyszczeniu pamięci strony",
+  "ok": true,
+  "info": "ulubione seafood-boil-z-krewetkami-kielbasa-i-ziemniakami, odhaczone zostało",
+  "ms": 209
+ },
+ {
+  "name": "zimny start skrótem z ikony",
+  "ok": true,
+  "info": "lista po 929 ms",
+  "ms": 613
+ },
+ {
+  "name": "przypomnienia po zgodzie",
+  "ok": true,
+  "info": "101 2026-12-21T15:00:00Z Dziś zakupy: Biedronka: 2 rzeczy, ok. 16,48 zł. Lista czeka w aplikacji. || 201 2026-12-21T08:00:00Z Dziś w planie: Śniadanie: Owsianka bananowa na mleku / Obiad: Makaron z krewetkami, czosnkiem i natką / Kolacja: Domowe burgery z mięsa mielonego || 202 2026-12-22T08:00:00Z Dziś w planie: Śniadanie: Owsianka z jabłkiem i cynamonem / Obiad: Krewetki w sosie pomidorowym z czosnkiem i ryżem / Kolacja: Krewetki w maśle czosnkowym z mikrofalówki, z pieczywem || 203 2026-12-23T08:00:00Z Dziś w planie: Śniadanie: Kanapki z szynką, serem i pomidorem / Obiad: Zapiekanka ziemniaczana z mięsem mielonym i warzywami (shepherd's pie) / Kolacja: Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym || 204 2026-12-24T08:00:00Z Dziś w planie: Śniadanie: Jajecznica ze szpinakiem i pomidorem z mikrofalówki / Obiad: Pulpety w sosie pomidorowym z kaszą / Kolacja: Krewetki smażone z czosnkiem i masłem, z bagietką || 300 2026-12-24T17:00:00Z Plan się dziś kończy: Zobacz nowe promocje i ułóż kolejny.",
+  "ms": 1035
+ },
+ {
+  "name": "zrzuty do sklepów",
+  "ok": true,
+  "info": "15 posiłków, TWÓJ PLAN · 20.12–24.12 Zmień 5 dni · śniadanie, obiad, kolacja 2 porcje do 60 min kuchenka, piekarnik, mikrofalówka 178,29 zł przy kasie −88,09 zł dzięki promo",
+  "ms": 21352
+ },
+ {
+  "name": "powiadomienie przychodzi",
+  "ok": true,
+  "info": "po 10098 ms od zaplanowania na za 10 s; w Centrum powiadomień: tak",
+  "ms": 10103
+ },
+ {
+  "name": "systemowe okno „Udostępnij”",
+  "ok": true,
+  "info": "do obejrzenia na zrzucie",
+  "ms": 15077
+ }
+]
