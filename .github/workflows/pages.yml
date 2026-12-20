@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main # najnowszy stan: przebieg, który utknął w kolejce, nie cofnie strony do starszych ofert
       - uses: actions/upload-pages-artifact@v5
         with:
           path: app
