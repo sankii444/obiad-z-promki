@@ -293,12 +293,17 @@ def test_no_answer_from_stores_is_an_error_without_a_commit(server):
     assert gu.main([]) == 1 and remote_main(laptop)[1].endswith("stan przed")
 
 
-def test_trial_goes_to_its_own_branch(server):
+def test_trial_goes_to_its_own_branch(server, monkeypatch):
     serve, laptop, _ = server
     every = {s: store(s, NOW) for s in gu.STORES}
-    calls = serve(offers("A", **every), offers("B", **every))
+    before = offers("A", **every)
+    before["offers"].append({"store": "dino", "name": "Z Dino", "price": 1.0})
+    calls = serve(before, offers("B", **every))
+    read, seen = gu.read, []
+    monkeypatch.setattr(gu, "read", lambda stores: seen.extend(o["name"] for o in gu.load()["offers"]) or read(stores))
     assert gu.main(["--proba", "testy/oferty-7"]) == 0
     assert calls["read"] == [["netto", "aldi", "dino"]]
+    assert seen == ["A"]  # produkty Dino udają nowe: próba ma sprawdzić też OCR
     assert remote_main(laptop)[1].endswith("stan przed")
     assert "przebieg odczytu" in git(laptop, "log", "-1", "--format=%B", "origin/testy/oferty-7").stdout
 

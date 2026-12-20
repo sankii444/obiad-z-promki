@@ -11,7 +11,8 @@ zwykłe OCR (pipeline/ocr.py). Biedronka, Lidl i Żabka zostają z ostatniego od
 
 Czy jest co robić (sama biblioteka standardowa; zadanie GitHuba instaluje resztę dopiero, gdy trzeba):
     python tools/github_update.py --sprawdz
-Próba, która niczego nie zmienia na stronie (wynik na podanej gałęzi, przebieg odczytu w opisie commita):
+Próba, która niczego nie zmienia na stronie (wynik na podanej gałęzi, przebieg odczytu w opisie commita); produkty Dino
+udają w niej nowe, żeby sprawdzić też OCR:
     python tools/github_update.py --proba testy/promocje-1
 Kody wyjścia: 0 = w porządku (także "nic do zrobienia"), 1 = błąd (GitHub wyśle wtedy e-mail do właściciela).
 """
@@ -38,6 +39,13 @@ def load() -> dict:
 def checked_today(data: dict, stores=STORES) -> list[str]:
     today = dt.date.today().isoformat()
     return [s for s in stores if (data["stores"].get(s, {}).get("checked") or "")[:10] == today]
+
+
+def forget(store: str) -> None:
+    """Tylko w próbie: sklep bez zapisanych ofert, więc wszystkie warunki jego cen trzeba odczytać od nowa (OCR)."""
+    data = load()
+    data["offers"] = [o for o in data["offers"] if o["store"] != store]
+    (du.ROOT / du.OFFERS).write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8", newline="\r\n")
 
 
 def read(stores: list[str]) -> tuple[int, str]:
@@ -85,6 +93,8 @@ def main(argv=None) -> int:
     if not todo:
         du.log("Dzisiejsza aktualizacja już jest - nic do zrobienia")
         return 0
+    if args.proba:
+        forget("dino")
     rc, out = read(todo)
     fresh = checked_today(load(), todo) if rc == 0 else []
     if not fresh:
