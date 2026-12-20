@@ -1,47 +1,7 @@
 {
-"generated_at": "2026-12-20T17:44",
+"generated_at": "2026-12-20T17:52",
 "today": "2026-12-20",
 "stores": {
-"biedronka": {
-"name": "Biedronka",
-"mode": "auto",
-"leaflets": [
-{
-"id": "biedronka-j49a3b7f7",
-"title": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
-"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
-"pages": 96
-}
-],
-"error": null,
-"checked": "2026-12-20T17:44"
-},
-"lidl": {
-"name": "Lidl",
-"mode": "auto",
-"leaflets": [
-{
-"id": "lidl-01a27a50-a835-7ecd-b4d1-5a2e28b01a43",
-"title": "Gazetka Lidl od 17.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/1",
-"valid_from": "2026-12-17",
-"valid_to": "2026-12-20",
-"pages": 125
-},
-{
-"id": "lidl-01a289b8-58f8-7417-a263-73e61b9658bc",
-"title": "Gazetka Lidl od 21.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-21-12-pon-kw52/view/flyer/page/1",
-"valid_from": "2026-12-21",
-"valid_to": "2026-12-24",
-"pages": 99
-}
-],
-"error": null,
-"checked": "2026-12-20T17:44"
-},
 "aldi": {
 "name": "Aldi",
 "mode": "auto",
@@ -112,7 +72,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:52"
 },
 "netto": {
 "name": "Netto",
@@ -168,7 +128,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:44"
+"checked": "2026-12-20T17:52"
 },
 "dino": {
 "name": "Dino",
@@ -197,6 +157,46 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "pages": 113
+}
+],
+"error": null,
+"checked": "2026-12-20T17:52"
+},
+"biedronka": {
+"name": "Biedronka",
+"mode": "auto",
+"leaflets": [
+{
+"id": "biedronka-j49a3b7f7",
+"title": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"pages": 96
+}
+],
+"error": null,
+"checked": "2026-12-20T17:44"
+},
+"lidl": {
+"name": "Lidl",
+"mode": "auto",
+"leaflets": [
+{
+"id": "lidl-01a27a50-a835-7ecd-b4d1-5a2e28b01a43",
+"title": "Gazetka Lidl od 17.12",
+"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/1",
+"valid_from": "2026-12-17",
+"valid_to": "2026-12-20",
+"pages": 125
+},
+{
+"id": "lidl-01a289b8-58f8-7417-a263-73e61b9658bc",
+"title": "Gazetka Lidl od 21.12",
+"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-21-12-pon-kw52/view/flyer/page/1",
+"valid_from": "2026-12-21",
+"valid_to": "2026-12-24",
+"pages": 99
 }
 ],
 "error": null,
@@ -11296,33 +11296,6 @@
 "page": 19
 },
 {
-"id": "dino-49cafc93b0",
-"store": "dino",
-"name": "Croissant z masłem",
-"brand": null,
-"package": "60 g",
-"price": 1.39,
-"price_per": "szt",
-"regular_price": null,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-16",
-"valid_to": "2026-12-22",
-"days": null,
-"promo": false,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Dino: Gazetka 51 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_56_993f5f92_twxpsMj.webp",
-"page": 56
-},
-{
 "id": "dino-bcc571ecfc",
 "store": "dino",
 "name": "Cukier puder Diamant",
@@ -11735,7 +11708,7 @@
 "package": "125 g",
 "price": 4.49,
 "price_per": "szt",
-"regular_price": 4.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -11744,12 +11717,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 10,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_61_e4a3f2b5_H4EpRu7.webp",
 "page": 61
@@ -11897,21 +11870,21 @@
 "package": "100 g",
 "price": 0.99,
 "price_per": "szt",
-"regular_price": null,
+"regular_price": 1.29,
 "estimated": false,
-"mechanic": null,
+"mechanic": "przy zakupie 3 szt.",
 "factor": null,
-"min_qty": 1,
+"min_qty": 3,
 "requires": null,
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": false,
+"promo": true,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": null,
+"discount": 23,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_62_d383261b_9DHR6gj.webp",
 "page": 62
@@ -12052,33 +12025,6 @@
 "page": 3
 },
 {
-"id": "dino-8f64279c72",
-"store": "dino",
-"name": "Filet maślany z indyka",
-"brand": null,
-"package": null,
-"price": 32.99,
-"price_per": "kg",
-"regular_price": null,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-16",
-"valid_to": "2026-12-22",
-"days": null,
-"promo": false,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Dino: Gazetka 51 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_45_58dfe8c2_u2GIoSF.webp",
-"page": 45
-},
-{
 "id": "dino-899b8e9dac",
 "store": "dino",
 "name": "Filet nacinany z karpia Polski Karp",
@@ -12113,7 +12059,7 @@
 "package": "170 g",
 "price": 8.99,
 "price_per": "szt",
-"regular_price": 9.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -12122,12 +12068,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 10,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_36_e473ae87_Lq7kGdZ.webp",
 "page": 36
@@ -15569,7 +15515,7 @@
 "package": "500 g",
 "price": 7.49,
 "price_per": "szt",
-"regular_price": 8.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -15578,12 +15524,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 17,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_37_cd9f29a4_o0CwlDC.webp",
 "page": 37
@@ -15650,21 +15596,21 @@
 "package": "550 g",
 "price": 4.75,
 "price_per": "szt",
-"regular_price": null,
+"regular_price": 5.99,
 "estimated": false,
-"mechanic": null,
+"mechanic": "przy zakupie 2 szt.",
 "factor": null,
-"min_qty": 1,
+"min_qty": 2,
 "requires": null,
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": false,
+"promo": true,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": null,
+"discount": 21,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_70_5d3b3161_0rUM9h6.webp",
 "page": 70
@@ -16109,7 +16055,7 @@
 "package": "1 kg",
 "price": 4.99,
 "price_per": "szt",
-"regular_price": 9.79,
+"regular_price": 6.99,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -16123,7 +16069,7 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 49,
+"discount": 29,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_66_e3ede49c_A0hDwKL.webp",
 "page": 66
@@ -16757,7 +16703,7 @@
 "package": "300 g",
 "price": 7.95,
 "price_per": "szt",
-"regular_price": 8.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -16766,12 +16712,12 @@
 "valid_from": "2026-12-16",
 "valid_to": "2026-12-22",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 12,
+"discount": null,
 "leaflet": "Dino: Gazetka 51 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_383_22_15c1b0b3_tDrdoDl.webp",
 "page": 22
@@ -37118,6 +37064,33 @@
 "leaflet": "Netto: Gazetka T51A 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=K47SC76U&page=32",
 "page": 32
+},
+{
+"id": "netto-3044a088ad",
+"store": "netto",
+"name": "Orzechy tarte BackMit",
+"brand": null,
+"package": "200 g",
+"price": 13.99,
+"price_per": "szt",
+"regular_price": null,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-03",
+"valid_to": "2026-12-23",
+"days": null,
+"promo": false,
+"day_text": "od 03.12 do 23.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": null,
+"leaflet": "Netto: Katalog Xmass 2026",
+"url": "https://www.netto.pl/gazetka-netto/?leafletid=FJ5WrG6B&page=11",
+"page": 11
 },
 {
 "id": "netto-75b36ebe72",
