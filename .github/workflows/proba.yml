@@ -21,9 +21,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt rapidocr-onnxruntime==1.4.4
-      - run: |
-          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends tesseract-ocr tesseract-ocr-pol > /dev/null
-          tesseract --version | head -1
       - name: Próba
         run: |
           mkdir -p wynik
