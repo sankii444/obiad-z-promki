@@ -1,0 +1,158 @@
+[
+ {
+  "name": "pierwszy start",
+  "ok": true,
+  "info": "plan po 7641 ms, 62 składniki dziś taniej · do 60 min",
+  "ms": 2040
+ },
+ {
+  "name": "część natywna",
+  "ok": true,
+  "info": "android, Version/4.0,Chrome/133.0.6943.137, 15:00",
+  "ms": 7
+ },
+ {
+  "name": "świeże dane ze strony w pamięci telefonu",
+  "ok": true,
+  "info": "287 przepisów, 1648 ofert z 2026-12-20T09:38; pobieranie (start + czas, ms): 1692+5540, 1692+4445, 1692+4511",
+  "ms": 58
+ },
+ {
+  "name": "marginesy ekranu",
+  "ok": true,
+  "info": "ekran 412×839 @2.625, góra 0px, dół 0px",
+  "ms": 1
+ },
+ {
+  "name": "lista zakupów i zapis w ustawieniach aplikacji",
+  "ok": true,
+  "info": "21 rzeczy, 1 z 21 w koszyku, kopia 816 B",
+  "ms": 96
+ },
+ {
+  "name": "kopiowanie listy",
+  "ok": true,
+  "info": "Skopiowano listę zakupów; podgląd schowka na zrzucie",
+  "ms": 1481
+ },
+ {
+  "name": "„Wstecz” zamyka listę",
+  "ok": true,
+  "info": "",
+  "ms": 154
+ },
+ {
+  "name": "przepisy i ulubione",
+  "ok": true,
+  "info": "287 przepisów · 276 z promocjami; ulubione: [\"seafood-boil-z-krewetkami-kielbasa-i-ziemniakami\"]",
+  "ms": 2276
+ },
+ {
+  "name": "promocje",
+  "ok": true,
+  "info": "Mięso i wędliny | 72 | Kiełbasa śląska, duża paczka Morliny",
+  "ms": 653
+ },
+ {
+  "name": "„Wstecz” wraca do planu",
+  "ok": true,
+  "info": "",
+  "ms": 188
+ },
+ {
+  "name": "informacje",
+  "ok": true,
+  "info": "Wersja 1.0.0 (1)",
+  "ms": 371
+ },
+ {
+  "name": "polityka prywatności w oknie nad aplikacją",
+  "ok": true,
+  "info": "strona wczytana 3.6 s, zrzut 7.6 s, powrót 8.3 s",
+  "ms": 8280
+ },
+ {
+  "name": "zgoda na powiadomienia",
+  "ok": true,
+  "info": "odmowa wyłącza przełącznik i mówi dlaczego, zgoda go włącza",
+  "ms": 10328
+ },
+ {
+  "name": "przypomnienia",
+  "ok": true,
+  "info": "202 Tue Dec 22 08:00:00 UTC 2026 Dziś w planie: Śniadanie: Tosty z szynką i serem z sałatką z pomidorów / Obiad: Makaron z krewetkami, czosnkiem i natką / Kolacja: Pizza margherita na gotowym cieście || 201 Mon Dec 21 08:00:00 UTC 2026 Dziś w planie: Śniadanie: Jogurt z płatkami owsianymi, bananem i miodem / Obiad: Zupa fasolowa z kiełbasą / Kolacja: Krewetki czosnkowe z papryką i bagietką || 300 Tue Dec 22 17:00:00 UTC 2026 Plan się dziś kończy: Zobacz nowe promocje i ułóż kolejny.",
+  "ms": 1054
+ },
+ {
+  "name": "powiadomienie przychodzi",
+  "ok": true,
+  "info": "po 5126 ms od zaplanowania na za 3 s",
+  "ms": 9707
+ },
+ {
+  "name": "dotknięte powiadomienie otwiera listę",
+  "ok": true,
+  "info": "",
+  "ms": 2915
+ },
+ {
+  "name": "skrót z ikony otwiera listę",
+  "ok": true,
+  "info": "",
+  "ms": 1169
+ },
+ {
+  "name": "tryb ciemny",
+  "ok": true,
+  "info": "",
+  "ms": 2408
+ },
+ {
+  "name": "zimny start bez internetu",
+  "ok": true,
+  "info": "plan po 1383 ms, 62 składniki dziś taniej · do 60 min",
+  "ms": 2263
+ },
+ {
+  "name": "zmiana tuż przed zamknięciem aplikacji",
+  "ok": true,
+  "info": "odhaczone 2 rzeczy, trzy przypomnienia włączone",
+  "ms": 0
+ },
+ {
+  "name": "internet wraca przy otwartej aplikacji: dane same",
+  "ok": true,
+  "info": "po 11 s; navigator.onLine bez sieci: true; 287 przepisów, 1648 ofert z 2026-12-20T09:38; pobieranie (start + czas, ms): 1094+29, 1094+29, 1094+29, 1384+1914, 6172+14, 6175+12, 6175+12, 16186+418, 16187+411, 16187+419",
+  "ms": 10627
+ },
+ {
+  "name": "ustawienia wracają po wyczyszczeniu pamięci strony",
+  "ok": true,
+  "info": "ulubione seafood-boil-z-krewetkami-kielbasa-i-ziemniakami, odhaczone zostało",
+  "ms": 151
+ },
+ {
+  "name": "zimny start skrótem z ikony",
+  "ok": true,
+  "info": "lista po 4989 ms",
+  "ms": 4152
+ },
+ {
+  "name": "zrzuty do sklepów",
+  "ok": true,
+  "info": "15 posiłków, TWÓJ PLAN · 20.12–24.12 Zmień 5 dni · śniadanie, obiad, kolacja 2 porcje do 60 min kuchenka, piekarnik, mikrofalówka 177,00 zł przy kasie −85,45 zł dzięki promo",
+  "ms": 17346
+ },
+ {
+  "name": "systemowe okno „Udostępnij”",
+  "ok": true,
+  "info": "otwarte, „Wstecz” wraca do listy",
+  "ms": 5374
+ },
+ {
+  "name": "przypomnienie przy zamkniętej aplikacji",
+  "ok": true,
+  "info": "dotknięcie otworzyło listę po 3855 ms",
+  "ms": 2501
+ }
+]

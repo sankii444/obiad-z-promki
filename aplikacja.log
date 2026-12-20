@@ -1,0 +1,300 @@
+12-20 15:29:26.909  5806  5819 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-20 15:29:26.910  5806  5819 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-20 15:29:26.910  5806  5819 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-20 15:29:26.918  5772  5798 D Capacitor: Handling local request: https://localhost/
+12-20 15:29:27.107  5772  5797 D Capacitor: Handling local request: https://localhost/styles.css
+12-20 15:29:27.113  5772  5798 D Capacitor: Handling local request: https://localhost/native.css
+12-20 15:29:27.115  5772  5796 D Capacitor: Handling local request: https://localhost/app.js
+12-20 15:29:27.120  5772  5799 D Capacitor: Handling local request: https://localhost/e2e.js
+12-20 15:29:27.120  5772  5802 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:27.554  5772  5796 D Capacitor: Handling local request: https://localhost/engine.js
+12-20 15:29:27.555  5772  5796 D Capacitor: Handling local request: https://localhost/planner.js
+12-20 15:29:27.558  5772  5797 D Capacitor: Handling local request: https://localhost/platform.js
+12-20 15:29:27.558  5772  5797 D Capacitor: Handling local request: https://localhost/vendor/capacitor-core.js
+12-20 15:29:27.626  5772  5796 D Capacitor: Handling local request: https://localhost/przypomnienia.js
+12-20 15:29:27.641  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:27.642  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:27.642  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:27.642  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:27.643  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537146, pluginId: Preferences, methodName: get
+12-20 15:29:27.644  5772  5772 V Capacitor: callback: 6537146, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-prefs-v1"}
+12-20 15:29:27.644  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537147, pluginId: Preferences, methodName: get
+12-20 15:29:27.644  5772  5772 V Capacitor: callback: 6537147, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-plan-v1"}
+12-20 15:29:27.644  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537148, pluginId: Preferences, methodName: get
+12-20 15:29:27.644  5772  5772 V Capacitor: callback: 6537148, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-fav-v1"}
+12-20 15:29:27.644  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537149, pluginId: Preferences, methodName: get
+12-20 15:29:27.644  5772  5772 V Capacitor: callback: 6537149, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-przypomnienia-v1"}
+12-20 15:29:27.645  5772  5772 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "Preferences" already registered. Cannot register plugins twice.
+12-20 15:29:27.647  5772  5772 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "LocalNotifications" already registered. Cannot register plugins twice.
+12-20 15:29:27.647  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:27.648  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537150, pluginId: Preferences, methodName: get
+12-20 15:29:27.648  5772  5772 V Capacitor: callback: 6537150, pluginId: Preferences, methodName: get, methodData: {"key":"e2e"}
+12-20 15:29:27.686  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"{\"days\":5,\"servings\":2}"}
+12-20 15:29:27.686  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"null"}
+12-20 15:29:27.688  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"[]"}
+12-20 15:29:27.688  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"{\"zakupy\":true,\"rano\":true,\"koniec\":true,\"hZakupy\":\"15:00\",\"hRano\":\"08:00\"}"}
+12-20 15:29:27.694  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:27.694  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537151, pluginId: App, methodName: getInfo
+12-20 15:29:27.694  5772  5772 V Capacitor: callback: 6537151, pluginId: App, methodName: getInfo, methodData: {}
+12-20 15:29:27.704  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"3"}
+12-20 15:29:27.723  5772  5797 D Capacitor: Handling local request: https://localhost/data/recipes.json
+12-20 15:29:27.724  5772  5797 D Capacitor: Handling local request: https://localhost/data/ingredients.json
+12-20 15:29:27.725  5772  5796 D Capacitor: Handling local request: https://localhost/data/offers.json
+12-20 15:29:27.728  5772  5802 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:30.355  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"name":"Obiad z Promki","id":"pl.obiadzpromki.app","build":"1","version":"1.0.0"}
+12-20 15:29:30.356  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.359  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.359  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.359  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.359  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.359  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.359  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.360  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.369  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537152, pluginId: Preferences, methodName: set
+12-20 15:29:30.369  5772  5772 V Capacitor: callback: 6537152, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-plan-v1","value":"{\"v\":1,\"start\":\"2026-12-20\",\"seed\":426679466,\"sig\":\"[5,[\\\"sniadanie\\\",\\\"obiad\\\",\\\"kolacja\\\"],\\\"\\\",[\\\"kuchenka\\\",\\\"piekarnik\\\",\\\"mikrofalowka\\\"],60,0]\",\"slots\":{\"2026-12-20|sniadanie\":\"jogurt-z-platkami-bananem-i-miodem\",\"2026-12-20|obiad\":\"krewetki-w-sosie-pomidorowym-z-czosnkiem-i-ryzem\",\"2026-12-20|kolacja\":\"salatka-makaronowa-z-szynka-groszkiem-i-kukurydza\",\"2026-12-21|sniadanie\":\"owsianka-bananowa-na-mleku\",\"2026-12-21|obiad\":\"seafood-boil-z-krewetkami-kielbasa-i-ziemniakami\",\"2026-12-21|kolacja\":\"kielbaski-smazone-z-cebula-i-musztarda-z-pieczywem\",\"2026-12-22|sniadanie\":\"owsianka-z-jablkiem-i-cynamonem\",\"2026-12-22|obiad\":\"kuskus-z-krewetkami-cukinia-i-papryka\",\"2026-12-22|kolacja\":\"leczo-z-kielbasa-i-cukinia\",\"2026-12-23|sniadanie\":\"ryz-kokosowy-z-bananem\",\"2026-12-23|obiad\":\"makaron-z-krewetkami-czosnkiem-i-natka\",\"2026-12-23|kolacja\":\"krewetki-smazone-z-czosnkiem-i-maslem-z-bagietka\",\"2026-12-24|sniadanie\":\"kanapki-z-pasta-z-tunczyka-i-kukurydzy\",\"2026-12-24|obiad\":\"gnocchi-z-krewetkami-i-szpinakiem-w-sosie-maslanym\",\"2026-12-24|kolacja\":\"pizza-margherita-na-gotowym-ciescie\"},\"skip\":{},\"checked\":{},\"created\":\"2026-12-20\"}"}
+12-20 15:29:30.369  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537153, pluginId: App, methodName: addListener
+12-20 15:29:30.369  5772  5772 V Capacitor: callback: 6537153, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-20 15:29:30.370  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537154, pluginId: LocalNotifications, methodName: createChannel
+12-20 15:29:30.370  5772  5772 V Capacitor: callback: 6537154, pluginId: LocalNotifications, methodName: createChannel, methodData: {"id":"plan","name":"Plan i zakupy","description":"Dzień zakupów, posiłki na dziś i koniec planu","importance":3}
+12-20 15:29:30.370  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537155, pluginId: App, methodName: addListener
+12-20 15:29:30.370  5772  5772 V Capacitor: callback: 6537155, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+12-20 15:29:30.370  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537156, pluginId: App, methodName: getLaunchUrl
+12-20 15:29:30.370  5772  5772 V Capacitor: callback: 6537156, pluginId: App, methodName: getLaunchUrl, methodData: {}
+12-20 15:29:30.370  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537157, pluginId: LocalNotifications, methodName: addListener
+12-20 15:29:30.370  5772  5772 V Capacitor: callback: 6537157, pluginId: LocalNotifications, methodName: addListener, methodData: {"eventName":"localNotificationActionPerformed"}
+12-20 15:29:30.370  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537158, pluginId: LocalNotifications, methodName: checkPermissions
+12-20 15:29:30.370  5772  5772 V Capacitor: callback: 6537158, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-20 15:29:30.370  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537159, pluginId: LocalNotifications, methodName: checkPermissions
+12-20 15:29:30.370  5772  5772 V Capacitor: callback: 6537159, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-20 15:29:30.373  5772  5826 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+12-20 15:29:30.447  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:30.448  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:30.448  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"url":"obiadzpromki://lista"}
+12-20 15:29:30.504  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"url":"obiadzpromki://lista"}
+12-20 15:29:30.504  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-20 15:29:30.504  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-20 15:29:30.504  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:30.531  5772  5797 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:31.785  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537160, pluginId: LocalNotifications, methodName: getPending
+12-20 15:29:31.789  5772  5772 V Capacitor: callback: 6537160, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-20 15:29:31.838  5772  5796 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:32.256  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":202,"title":"Dziś w planie","body":"Śniadanie: Tosty z szynką i serem z sałatką z pomidorów\nObiad: Makaron z krewetkami, czosnkiem i natką\nKolacja: Pizza margherita na gotowym cieście","schedule":{"at":"Tue Dec 22 08:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false},{"id":201,"title":"Dziś w planie","body":"Śniadanie: Jogurt z płatkami owsianymi, bananem i miodem\nObiad: Zupa fasolowa z kiełbasą\nKolacja: Krewetki czosnkowe z papryką i bagietką","schedule":{"at":"Mon Dec 21 08:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false},{"id":300,"title":"Plan się dziś kończy","body":"Zobacz nowe promocje i ułóż kolejny.","schedule":{"at":"Tue Dec 22 17:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false}]}
+12-20 15:29:32.256  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:32.262  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537161, pluginId: LocalNotifications, methodName: cancel
+12-20 15:29:32.262  5772  5772 V Capacitor: callback: 6537161, pluginId: LocalNotifications, methodName: cancel, methodData: {"notifications":[{"id":202},{"id":201},{"id":300}]}
+12-20 15:29:32.273  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:32.273  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:32.274  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537162, pluginId: LocalNotifications, methodName: schedule
+12-20 15:29:32.274  5772  5772 V Capacitor: callback: 6537162, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":101,"title":"Dziś zakupy","body":"Netto: 2 rzeczy, ok. 9,79 zł. Lista czeka w aplikacji.","largeBody":"Netto: 2 rzeczy, ok. 9,79 zł. Lista czeka w aplikacji.","channelId":"plan","extra":{"open":"lista"},"schedule":{"at":"2026-12-22T15:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":201,"title":"Dziś w planie","body":"Śniadanie: Owsianka bananowa na mleku\nObiad: Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym\nKolacja: Kiełbaski smażone z cebulą i musztardą z pieczywem","largeBody":"Śniadanie: Owsianka bananowa na mleku\nObiad: Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym\nKolacja: Kiełbaski smażone z cebulą i musztardą z pieczywem","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-21T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":202,"title":"Dziś w planie","body":"Śniadanie: Owsianka z jabłkiem i cynamonem\nObiad: Kuskus z krewetkami, cukinią i papryką\nKolacja: Leczo z kiełbasą i cukinią","largeBody":"Śniadanie: Owsianka z jabłkiem i cynamonem\nObiad: Kuskus z krewetkami, cukinią i papryką\nKolacja: Leczo z kiełbasą i cukinią","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-22T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":203,"title":"Dziś w planie","body":"Śniadanie: Ryż na mleczku kokosowym z bananem i cynamonem\nObiad: Makaron z krewetkami, czosnkiem i natką\nKolacja: Krewetki smażone z czosnkiem i masłem, z bagietką","largeBody":"Śniadanie: Ryż na mleczku kokosowym z bananem i cynamonem\nObiad: Makaron z krewetkami, czosnkiem i natką\nKolacja: Krewetki smażone z czosnkiem i masłem, z bagietką","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-23T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":204,"title":"Dziś w planie","body":"Śniadanie: Kanapki z pastą z tuńczyka i kukurydzy\nObiad: Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym\nKolacja: Pizza margherita na gotowym cieście","largeBody":"Śniadanie: Kanapki z pastą z tuńczyka i kukurydzy\nObiad: Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym\nKolacja: Pizza margherita na gotowym cieście","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-24T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":300,"title":"Plan się dziś kończy","body":"Zobacz nowe promocje i ułóż kolejny.","largeBody":"Zobacz nowe promocje i ułóż kolejny.","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-24T17:00:00.000Z","allowWhileIdle":true},"isExactNotification":false}]}
+12-20 15:29:32.291  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":101},{"id":201},{"id":202},{"id":203},{"id":204},{"id":300}]}
+12-20 15:29:36.067  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:36.067  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:36.068  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537163, pluginId: Preferences, methodName: set
+12-20 15:29:36.068  5772  5772 V Capacitor: callback: 6537163, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-plan-v1","value":"{\"v\":1,\"start\":\"2026-12-20\",\"seed\":426679466,\"sig\":\"[5,[\\\"sniadanie\\\",\\\"obiad\\\",\\\"kolacja\\\"],\\\"\\\",[\\\"kuchenka\\\",\\\"piekarnik\\\",\\\"mikrofalowka\\\"],60,0]\",\"slots\":{\"2026-12-20|sniadanie\":\"jogurt-z-platkami-bananem-i-miodem\",\"2026-12-20|obiad\":\"krewetki-w-sosie-pomidorowym-z-czosnkiem-i-ryzem\",\"2026-12-20|kolacja\":\"salatka-makaronowa-z-szynka-groszkiem-i-kukurydza\",\"2026-12-21|sniadanie\":\"owsianka-bananowa-na-mleku\",\"2026-12-21|obiad\":\"seafood-boil-z-krewetkami-kielbasa-i-ziemniakami\",\"2026-12-21|kolacja\":\"kielbaski-smazone-z-cebula-i-musztarda-z-pieczywem\",\"2026-12-22|sniadanie\":\"owsianka-z-jablkiem-i-cynamonem\",\"2026-12-22|obiad\":\"kuskus-z-krewetkami-cukinia-i-papryka\",\"2026-12-22|kolacja\":\"leczo-z-kielbasa-i-cukinia\",\"2026-12-23|sniadanie\":\"ryz-kokosowy-z-bananem\",\"2026-12-23|obiad\":\"makaron-z-krewetkami-czosnkiem-i-natka\",\"2026-12-23|kolacja\":\"krewetki-smazone-z-czosnkiem-i-maslem-z-bagietka\",\"2026-12-24|sniadanie\":\"kanapki-z-pasta-z-tunczyka-i-kukurydzy\",\"2026-12-24|obiad\":\"gnocchi-z-krewetkami-i-szpinakiem-w-sosie-maslanym\",\"2026-12-24|kolacja\":\"pizza-margherita-na-gotowym-ciescie\"},\"skip\":{},\"checked\":{\"kielbasa|biedronka-afdfd58f1f|2026-12-20\":true},\"created\":\"2026-12-20\"}"}
+12-20 15:29:36.068  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537164, pluginId: Haptics, methodName: impact
+12-20 15:29:36.068  5772  5772 V Capacitor: callback: 6537164, pluginId: Haptics, methodName: impact, methodData: {"style":"LIGHT"}
+12-20 15:29:36.073  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:36.073  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:36.073  5772  5796 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:37.790  5772  5796 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:47.552  5772  5796 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:49.637  5772  5797 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:49.686  5772  5772 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "App" already registered. Cannot register plugins twice.
+12-20 15:29:49.686  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:49.687  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537165, pluginId: App, methodName: addListener
+12-20 15:29:49.687  5772  5772 V Capacitor: callback: 6537165, pluginId: App, methodName: addListener, methodData: {"eventName":"pause"}
+12-20 15:29:49.687  5772  5772 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "App" already registered. Cannot register plugins twice.
+12-20 15:29:49.689  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:49.689  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537166, pluginId: App, methodName: addListener
+12-20 15:29:49.689  5772  5772 V Capacitor: callback: 6537166, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-20 15:29:49.691  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:49.691  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537167, pluginId: Share, methodName: share
+12-20 15:29:49.692  5772  5772 V Capacitor: callback: 6537167, pluginId: Share, methodName: share, methodData: {"title":"Lista zakupów — Obiad z Promki","text":"🛒 Plan 20.12–24.12 (5 dni, 2 porcje)\nPrzy kasie ok. 177,00 zł · 15 posiłków\n\n1. zakupy dziś (ok. 167,22 zł):\nBiedronka:\n✓ Kiełbasa — 680 g (8,77 zł)\n   ↳ Kiełbasa Podwawelska Kraina Wędlin — 12,90 zł\/kg (karta lub apka Moja Biedronka, do 23.12)\n• Szynka — 120 g (2,39 zł)\n   ↳ Szynka klasyczna Kraina Wędlin — 19,90 zł\/kg (karta lub aplikacja Moja Biedronka, do 23.12)\n• Ciasto francuskie — 2 × 300 g (6,98 zł)\n   ↳ Ciasto francuskie Bakello — 3,49 zł za 300 g (przy zakupie 2 szt., do 26.12)\n• Kopytka — 500 g (5,75 zł)\n   ↳ Kopytka Nasze Smaki — 5,75 zł za 500 g (bez promocji, 4,99 zł dopiero przy 2 szt., do 26.12)\n• Jogurt naturalny — 2 × 200 g (1,98 zł)\n   ↳ Jogurt naturalny wzbogacany Fruvita — 0,99 zł za 200 g (do 23.12)\n• Masło — 3 × 200 g (5,97 zł)\n   ↳ Masło ekstra Polskie Mlekovita — 1,99 zł za 200 g (przy zakupie 3 szt., karta lub aplikacja Moja Biedronka, do 21.12)\n• Bułki pszenne — 2 szt. (0,40 zł)\n   ↳ Bułka grahamka ze słonecznikiem długa fermentacja — 0,20 zł za 75 g (karta\/aplikacja Moja Biedronka, do 23.12)\n• Kukurydza — 340 g (3,99 zł)\n   ↳ Kukurydza słodka Nasza Spiżarnia — 3,99 zł za 340 g (do 23.12)\n• Krewetki — 6 × 225 g (59,94 zł)\n   ↳ Krewetki białe blanszowane Marinero — 9,99 zł za 225 g (przy zakupie 2 szt., karta\/aplikacja Moja Biedronka, do 23.12)\n• Banany — 2 szt. (1,08 zł)\n   ↳ Banan na wagę — 2,99 zł\/kg (aplikacja Moja Biedronka, do 21.12)\n• Ziemniaki — 500 g (0,50 zł)\n   ↳ Ziemniaki jadalne na wagę — 0,99 zł\/kg (do 21.12)\nNetto:\n• Majonez — 400 ml (5,49 zł)\n   ↳ Majonez — 5,49 zł za 400 ml (do 23.12)\n• Mleczko kokosowe — 400 ml (4,99 zł)\n   ↳ Mleko kokosowe House of Asia — 4,99 zł za 400 ml (do 23.12)\n• Pomidory z puszki — 2 × 500 g (5,98 zł)\n   ↳ Passata La Campagna — 2,99 zł za 500 g (przy zakupie 2 szt., do 20.12)\n• Cukinia — 2 szt. (4,19 zł)\n   ↳ Cukinia — 6,99 zł\/kg (do 23.12)\n• Cytryna — 1,5 szt. (0,90 zł)\n   ↳ Cytryna — 4,99 zł\/kg (do 23.12)\n• Jabłka — 1 szt. (0,54 zł)\n   ↳ Jabłko — 2,99 zł\/kg (do 23.12)\n• Makaron — 500 g (2,19 zł)\n   ↳ Makaron Pasta Gussta — 2,19 zł za 500 g (do 20.12)\n• Płatki owsiane — 500 g (2,99 zł)\n   ↳ Płatki owsiane Breakfast from Bell’s — 2,99 zł za 500 g (do 20.12)\n• Ryż — 400 g (2,29 zł)\n   ↳ Ryż biały długoziarnisty parboiled Rice Market — 2,29 zł za 400 g (do 20.12)\nDowolny sklep:\n• Groszek — 450 g (5,49 zł)\n• Mleko — 1 l (3,79 zł)\n• Mozzarella — 125 g (3,79 zł)\n• Bagietka — 1 szt. (3,49 zł)\n• Tuńczyk w puszce — 170 g (7,49 zł)\n• Banany — 2 szt. (1,98 zł)\n• Cebula — 2 szt. (0,96 zł)\n• Cytryna — 1 szt. (1,29 zł)\n• Czosnek — 2 szt. (2,66 zł)\n• Szpinak — 450 g (4,99 zł)\n• Kuskus — 400 g (3,99 zł)\n\n2. zakupy wt 22.12 (ok. 9,79 zł):\nNetto:\n• Papryka świeża — 2 szt. (4,80 zł)\n   ↳ Papryka czerwona słodka — 11,99 zł\/kg (do 23.12)\nDowolny sklep:\n• Chleb — 500 g (4,99 zł)\n\nZ szafki (sprawdź): miód, olej, sól, pieprz, chili, woda, cynamon, papryka mielona, oregano, musztarda, oliwa, majeranek, cukier, natka suszona, natka\/koperek suszony\n\nJadłospis:\ndziś: śniadanie — Jogurt z płatkami owsianymi, bananem i miodem; obiad — Krewetki w sosie pomidorowym z czosnkiem i ryżem; kolacja — Sałatka makaronowa z szynką, groszkiem i kukurydzą\njutro: śniadanie — Owsianka bananowa na mleku; obiad — Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym; kolacja — Kiełbaski smażone z cebulą i musztardą z pieczywem\nwt 22.12: śniadanie — Owsianka z jabłkiem i cynamonem; obiad — Kuskus z krewetkami, cukinią i papryką; kolacja — Leczo z kiełbasą i cukinią\nśr 23.12: śniadanie — 
+12-20 15:29:49.707  5772  5796 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:29:50.101  5772  5772 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-20 15:29:50.107  5772  5772 D Capacitor: App paused
+12-20 15:29:50.248  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:54.952  5772  5772 D Capacitor: Unable to find a Capacitor plugin to handle requestCode, trying Cordova plugins 1058174785
+12-20 15:29:54.954  5772  5772 D Capacitor: Sending plugin error: {"save":false,"callbackId":"6537167","pluginId":"Share","methodName":"share","success":false,"error":{"message":"Share canceled"}}
+12-20 15:29:54.955  5772  5772 D Capacitor/AppPlugin: Firing change: true
+12-20 15:29:54.955  5772  5772 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-20 15:29:54.955  5772  5772 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-20 15:29:54.955  5772  5772 V Capacitor/AppPlugin: Notifying listeners for event resume
+12-20 15:29:54.990  5772  5772 D Capacitor: App resumed
+12-20 15:29:54.995  5772  5772 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-20 15:29:54.996  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:55.341  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:55.343  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537168, pluginId: LocalNotifications, methodName: schedule
+12-20 15:29:55.343  5772  5772 V Capacitor: callback: 6537168, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":900,"title":"Dziś zakupy","body":"Test: lista czeka w aplikacji.","channelId":"plan","extra":{"open":"lista"},"schedule":{"at":"2026-12-20T15:30:10.338Z","allowWhileIdle":true},"isExactNotification":false}]}
+12-20 15:29:55.352  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":900}]}
+12-20 15:29:55.352  5772  5772 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:29:55.352  5772  5772 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 6537169, pluginId: Preferences, methodName: set
+12-20 15:29:55.352  5772  5772 V Capacitor: callback: 6537169, pluginId: Preferences, methodName: set, methodData: {"key":"e2e","value":"4"}
+12-20 15:29:55.364  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:55.606  5772  5772 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-20 15:29:55.614  5772  5772 D Capacitor: App paused
+12-20 15:29:55.615  5772  5772 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:29:57.094  5772  5772 D Capacitor/AppPlugin: Firing change: false
+12-20 15:29:57.094  5772  5772 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-20 15:29:57.094  5772  5772 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-20 15:29:57.100  5772  5772 D Capacitor: App stopped
+12-20 15:29:57.101  5772  5772 D Capacitor: Saving instance state!
+12-20 15:29:57.101  5772  5772 E Capacitor: Couldn't save last Share's Plugin share call
+12-20 15:29:59.616   672   691 I ActivityManager: Killing 5806:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a216i3 (adj 0): isolated not needed
+12-20 15:30:00.740  6302  6302 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 15:30:00.756  6302  6302 I AndroidRuntime: Using default boot image
+12-20 15:30:00.756  6302  6302 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:30:01.104  6302  6302 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:30:01.212  6302  6302 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 15:30:02.612  6302  6302 D AndroidRuntime: Shutting down VM
+12-20 15:30:05.619   672   886 D ActivityManager: freezing 4737 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1
+12-20 15:30:06.498  6347  6347 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 15:30:06.500  6347  6347 I AndroidRuntime: Using default boot image
+12-20 15:30:06.500  6347  6347 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:30:06.540  6347  6347 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:30:06.560  6347  6347 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 15:30:07.606  6347  6347 D AndroidRuntime: Shutting down VM
+12-20 15:30:11.505  6369  6369 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 15:30:11.507  6369  6369 I AndroidRuntime: Using default boot image
+12-20 15:30:11.507  6369  6369 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:30:11.547  6369  6369 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:30:11.565  6369  6369 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 15:30:12.591  6369  6369 D AndroidRuntime: Shutting down VM
+12-20 15:30:15.063   672   886 D ActivityManager: freezing 5346 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-20 15:30:16.478  6389  6389 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 15:30:16.480  6389  6389 I AndroidRuntime: Using default boot image
+12-20 15:30:16.480  6389  6389 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:30:16.520  6389  6389 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:30:16.542  6389  6389 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 15:30:17.587  6389  6389 D AndroidRuntime: Shutting down VM
+12-20 15:30:21.471  6409  6409 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 15:30:21.473  6409  6409 I AndroidRuntime: Using default boot image
+12-20 15:30:21.473  6409  6409 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:30:21.512  6409  6409 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 15:30:21.529  6409  6409 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 15:30:23.783  6409  6409 D AndroidRuntime: Shutting down VM
+12-20 15:30:25.007  6422  6422 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~PQjuRFqMA9MCsUXIb4ilJQ==/com.google.android.webview-WpyGIVjtAJOn1Qsi1t4zSw==/WebViewGoogle.apk): ok
+12-20 15:30:25.014  6422  6463 E chromium: [1220/153025.013904:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-20 15:30:25.015  6422  6463 I chromium: [1220/153025.015521:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-20 15:30:25.141  6422  6475 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-20 15:30:25.176   672   854 I ActivityManager: Start proc 6467:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {pl.obiadzpromki.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 15:30:25.272  6467  6467 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-20 15:30:25.350  6422  6470 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/pl.obiadzpromki.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-20 15:30:25.351  6422  6470 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-20 15:30:25.351  6422  6470 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/pl.obiadzpromki.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-20 15:30:25.351  6422  6470 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-20 15:30:25.383  6422  6422 D Capacitor: Starting BridgeActivity
+12-20 15:30:25.406  6422  6422 D Capacitor: Registering plugin instance: CapacitorCookies
+12-20 15:30:25.441  6422  6422 D Capacitor: Registering plugin instance: WebView
+12-20 15:30:25.442  6422  6422 D Capacitor: Registering plugin instance: CapacitorHttp
+12-20 15:30:25.448  6422  6422 D Capacitor: Registering plugin instance: SystemBars
+12-20 15:30:25.450  6422  6422 D Capacitor: Registering plugin instance: App
+12-20 15:30:25.466  6422  6422 D Capacitor: Registering plugin instance: Browser
+12-20 15:30:25.467  6422  6422 D Capacitor: Registering plugin instance: Haptics
+12-20 15:30:25.483  6422  6422 D Capacitor: Registering plugin instance: LocalNotifications
+12-20 15:30:25.542  6422  6422 D Capacitor: Registering plugin instance: Preferences
+12-20 15:30:25.545  6422  6422 D Capacitor: Registering plugin instance: Share
+12-20 15:30:25.577  6422  6422 W Capacitor: Unable to read file at path public/plugins
+12-20 15:30:25.600  6422  6422 D Capacitor: Loading app at https://localhost
+12-20 15:30:25.657  6467  6491 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-20 15:30:25.659  6467  6491 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-20 15:30:25.660  6467  6491 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-20 15:30:25.689  6422  6422 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+12-20 15:30:25.689  6422  6422 D Capacitor/AppPlugin: No listeners found for event appUrlOpen
+12-20 15:30:25.737  6422  6422 D Capacitor: App started
+12-20 15:30:25.748  6422  6422 D Capacitor/LN: LocalNotification received: null
+12-20 15:30:25.756  6422  6422 V Capacitor/LocalNotificationsPlugin: Notifying listeners for event localNotificationActionPerformed
+12-20 15:30:25.756  6422  6422 D Capacitor/LocalNotificationsPlugin: No listeners found for event localNotificationActionPerformed
+12-20 15:30:25.756  6422  6422 D Capacitor/AppPlugin: Firing change: true
+12-20 15:30:25.756  6422  6422 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-20 15:30:25.756  6422  6422 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-20 15:30:25.784   672   854 D ActivityManager: sync unfroze 4737 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1 for 6
+12-20 15:30:25.784  6422  6422 D Capacitor: App resumed
+12-20 15:30:25.799  6422  6469 D Capacitor: Handling local request: https://localhost/
+12-20 15:30:26.037  6422  6468 D Capacitor: Handling local request: https://localhost/styles.css
+12-20 15:30:26.038  6422  6475 D Capacitor: Handling local request: https://localhost/native.css
+12-20 15:30:26.039  6422  6502 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-20 15:30:26.040  6422  6469 D Capacitor: Handling local request: https://localhost/app.js
+12-20 15:30:26.040  6422  6470 D Capacitor: Handling local request: https://localhost/e2e.js
+12-20 15:30:26.061  6422  6476 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:30:26.299  6422  6469 D Capacitor: Handling local request: https://localhost/engine.js
+12-20 15:30:26.302  6422  6470 D Capacitor: Handling local request: https://localhost/platform.js
+12-20 15:30:26.302  6422  6470 D Capacitor: Handling local request: https://localhost/vendor/capacitor-core.js
+12-20 15:30:26.303  6422  6469 D Capacitor: Handling local request: https://localhost/planner.js
+12-20 15:30:26.917  6422  6468 D Capacitor: Handling local request: https://localhost/przypomnienia.js
+12-20 15:30:26.945  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:26.946  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:26.946  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:26.946  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:26.947  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358943, pluginId: Preferences, methodName: get
+12-20 15:30:26.948  6422  6422 V Capacitor: callback: 91358943, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-prefs-v1"}
+12-20 15:30:26.948  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358944, pluginId: Preferences, methodName: get
+12-20 15:30:26.948  6422  6422 V Capacitor: callback: 91358944, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-plan-v1"}
+12-20 15:30:26.948  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358945, pluginId: Preferences, methodName: get
+12-20 15:30:26.948  6422  6422 V Capacitor: callback: 91358945, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-fav-v1"}
+12-20 15:30:26.948  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358946, pluginId: Preferences, methodName: get
+12-20 15:30:26.948  6422  6422 V Capacitor: callback: 91358946, pluginId: Preferences, methodName: get, methodData: {"key":"ozp-przypomnienia-v1"}
+12-20 15:30:26.955  6422  6422 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "Preferences" already registered. Cannot register plugins twice.
+12-20 15:30:26.955  6422  6422 W Capacitor/Console: File: https://localhost/vendor/capacitor-core.js - Line 67 - Msg: Capacitor plugin "LocalNotifications" already registered. Cannot register plugins twice.
+12-20 15:30:26.955  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:26.955  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358947, pluginId: Preferences, methodName: get
+12-20 15:30:26.955  6422  6422 V Capacitor: callback: 91358947, pluginId: Preferences, methodName: get, methodData: {"key":"e2e"}
+12-20 15:30:26.959  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"{\"days\":5,\"servings\":2}"}
+12-20 15:30:26.962  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"{\"v\":1,\"start\":\"2026-12-20\",\"seed\":426679466,\"sig\":\"[5,[\\\"sniadanie\\\",\\\"obiad\\\",\\\"kolacja\\\"],\\\"\\\",[\\\"kuchenka\\\",\\\"piekarnik\\\",\\\"mikrofalowka\\\"],60,0]\",\"slots\":{\"2026-12-20|sniadanie\":\"jogurt-z-platkami-bananem-i-miodem\",\"2026-12-20|obiad\":\"krewetki-w-sosie-pomidorowym-z-czosnkiem-i-ryzem\",\"2026-12-20|kolacja\":\"salatka-makaronowa-z-szynka-groszkiem-i-kukurydza\",\"2026-12-21|sniadanie\":\"owsianka-bananowa-na-mleku\",\"2026-12-21|obiad\":\"seafood-boil-z-krewetkami-kielbasa-i-ziemniakami\",\"2026-12-21|kolacja\":\"kielbaski-smazone-z-cebula-i-musztarda-z-pieczywem\",\"2026-12-22|sniadanie\":\"owsianka-z-jablkiem-i-cynamonem\",\"2026-12-22|obiad\":\"kuskus-z-krewetkami-cukinia-i-papryka\",\"2026-12-22|kolacja\":\"leczo-z-kielbasa-i-cukinia\",\"2026-12-23|sniadanie\":\"ryz-kokosowy-z-bananem\",\"2026-12-23|obiad\":\"makaron-z-krewetkami-czosnkiem-i-natka\",\"2026-12-23|kolacja\":\"krewetki-smazone-z-czosnkiem-i-maslem-z-bagietka\",\"2026-12-24|sniadanie\":\"kanapki-z-pasta-z-tunczyka-i-kukurydzy\",\"2026-12-24|obiad\":\"gnocchi-z-krewetkami-i-szpinakiem-w-sosie-maslanym\",\"2026-12-24|kolacja\":\"pizza-margherita-na-gotowym-ciescie\"},\"skip\":{},\"checked\":{\"kielbasa|biedronka-afdfd58f1f|2026-12-20\":true},\"created\":\"2026-12-20\"}"}
+12-20 15:30:26.962  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"[]"}
+12-20 15:30:26.962  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"{\"zakupy\":true,\"rano\":true,\"koniec\":true,\"hZakupy\":\"15:00\",\"hRano\":\"08:00\"}"}
+12-20 15:30:26.962  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:26.962  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"value":"4"}
+12-20 15:30:26.963  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358948, pluginId: App, methodName: getInfo
+12-20 15:30:26.963  6422  6422 V Capacitor: callback: 91358948, pluginId: App, methodName: getInfo, methodData: {}
+12-20 15:30:26.965  6422  6479 D Capacitor: Handling local request: https://localhost/data/recipes.json
+12-20 15:30:26.966  6422  6479 D Capacitor: Handling local request: https://localhost/data/ingredients.json
+12-20 15:30:26.966  6422  6479 D Capacitor: Handling local request: https://localhost/data/offers.json
+12-20 15:30:26.966  6422  6479 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:30:26.973  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"name":"Obiad z Promki","id":"pl.obiadzpromki.app","build":"1","version":"1.0.0"}
+12-20 15:30:29.288  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.288  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.289  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.289  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.289  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.289  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.289  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.290  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:29.338  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358949, pluginId: Preferences, methodName: set
+12-20 15:30:29.339  6422  6422 V Capacitor: callback: 91358949, pluginId: Preferences, methodName: set, methodData: {"key":"ozp-plan-v1","value":"{\"v\":1,\"start\":\"2026-12-20\",\"seed\":426679466,\"sig\":\"[5,[\\\"sniadanie\\\",\\\"obiad\\\",\\\"kolacja\\\"],\\\"\\\",[\\\"kuchenka\\\",\\\"piekarnik\\\",\\\"mikrofalowka\\\"],60,0]\",\"slots\":{\"2026-12-20|sniadanie\":\"jogurt-z-platkami-bananem-i-miodem\",\"2026-12-20|obiad\":\"krewetki-w-sosie-pomidorowym-z-czosnkiem-i-ryzem\",\"2026-12-20|kolacja\":\"salatka-makaronowa-z-szynka-groszkiem-i-kukurydza\",\"2026-12-21|sniadanie\":\"owsianka-bananowa-na-mleku\",\"2026-12-21|obiad\":\"seafood-boil-z-krewetkami-kielbasa-i-ziemniakami\",\"2026-12-21|kolacja\":\"kielbaski-smazone-z-cebula-i-musztarda-z-pieczywem\",\"2026-12-22|sniadanie\":\"owsianka-z-jablkiem-i-cynamonem\",\"2026-12-22|obiad\":\"kuskus-z-krewetkami-cukinia-i-papryka\",\"2026-12-22|kolacja\":\"leczo-z-kielbasa-i-cukinia\",\"2026-12-23|sniadanie\":\"ryz-kokosowy-z-bananem\",\"2026-12-23|obiad\":\"makaron-z-krewetkami-czosnkiem-i-natka\",\"2026-12-23|kolacja\":\"krewetki-smazone-z-czosnkiem-i-maslem-z-bagietka\",\"2026-12-24|sniadanie\":\"kanapki-z-pasta-z-tunczyka-i-kukurydzy\",\"2026-12-24|obiad\":\"gnocchi-z-krewetkami-i-szpinakiem-w-sosie-maslanym\",\"2026-12-24|kolacja\":\"pizza-margherita-na-gotowym-ciescie\"},\"skip\":{},\"checked\":{\"kielbasa|biedronka-afdfd58f1f|2026-12-20\":true},\"created\":\"2026-12-20\"}"}
+12-20 15:30:29.339  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358950, pluginId: App, methodName: addListener
+12-20 15:30:29.339  6422  6422 V Capacitor: callback: 91358950, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-20 15:30:29.342  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358951, pluginId: LocalNotifications, methodName: createChannel
+12-20 15:30:29.342  6422  6422 V Capacitor: callback: 91358951, pluginId: LocalNotifications, methodName: createChannel, methodData: {"id":"plan","name":"Plan i zakupy","description":"Dzień zakupów, posiłki na dziś i koniec planu","importance":3}
+12-20 15:30:29.342  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:30:29.342  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358952, pluginId: App, methodName: addListener
+12-20 15:30:29.342  6422  6422 V Capacitor: callback: 91358952, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+12-20 15:30:29.342  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358953, pluginId: App, methodName: getLaunchUrl
+12-20 15:30:29.342  6422  6422 V Capacitor: callback: 91358953, pluginId: App, methodName: getLaunchUrl, methodData: {}
+12-20 15:30:29.342  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358954, pluginId: LocalNotifications, methodName: addListener
+12-20 15:30:29.342  6422  6422 V Capacitor: callback: 91358954, pluginId: LocalNotifications, methodName: addListener, methodData: {"eventName":"localNotificationActionPerformed"}
+12-20 15:30:29.343  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358955, pluginId: LocalNotifications, methodName: checkPermissions
+12-20 15:30:29.343  6422  6422 V Capacitor: callback: 91358955, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-20 15:30:29.343  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358956, pluginId: LocalNotifications, methodName: checkPermissions
+12-20 15:30:29.343  6422  6422 V Capacitor: callback: 91358956, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-20 15:30:29.353  6422  6501 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+12-20 15:30:29.354  6422  6501 V Capacitor/LocalNotificationsPlugin: Notifying listeners for event localNotificationActionPerformed
+12-20 15:30:30.486  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:30:30.487  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"url":"obiadzpromki://lista"}
+12-20 15:30:30.488  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"url":"obiadzpromki://lista"}
+12-20 15:30:30.488  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"actionId":"tap","notification":{"id":900,"title":"Dziś zakupy","body":"Test: lista czeka w aplikacji.","channelId":"plan","extra":{"open":"lista"},"schedule":{"at":"2026-12-20T15:30:10.338Z","allowWhileIdle":true},"isExactNotification":false}}
+12-20 15:30:30.489  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-20 15:30:30.489  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-20 15:30:30.491  6422  6468 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+12-20 15:30:30.492  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:30.545  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358957, pluginId: LocalNotifications, methodName: getPending
+12-20 15:30:30.546  6422  6422 V Capacitor: callback: 91358957, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-20 15:30:31.378  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":101,"title":"Dziś zakupy","body":"Netto: 2 rzeczy, ok. 9,79 zł. Lista czeka w aplikacji.","schedule":{"at":"Tue Dec 22 15:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"lista"},"isExactNotification":false,"isExactMandatory":false},{"id":201,"title":"Dziś w planie","body":"Śniadanie: Owsianka bananowa na mleku\nObiad: Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym\nKolacja: Kiełbaski smażone z cebulą i musztardą z pieczywem","schedule":{"at":"Mon Dec 21 08:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false},{"id":300,"title":"Plan się dziś kończy","body":"Zobacz nowe promocje i ułóż kolejny.","schedule":{"at":"Thu Dec 24 17:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false},{"id":202,"title":"Dziś w planie","body":"Śniadanie: Owsianka z jabłkiem i cynamonem\nObiad: Kuskus z krewetkami, cukinią i papryką\nKolacja: Leczo z kiełbasą i cukinią","schedule":{"at":"Tue Dec 22 08:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false},{"id":203,"title":"Dziś w planie","body":"Śniadanie: Ryż na mleczku kokosowym z bananem i cynamonem\nObiad: Makaron z krewetkami, czosnkiem i natką\nKolacja: Krewetki smażone z czosnkiem i masłem, z bagietką","schedule":{"at":"Wed Dec 23 08:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false},{"id":204,"title":"Dziś w planie","body":"Śniadanie: Kanapki z pastą z tuńczyka i kukurydzy\nObiad: Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym\nKolacja: Pizza margherita na gotowym cieście","schedule":{"at":"Thu Dec 24 08:00:00 UTC 2026","count":1,"repeats":false},"extra":{"open":"plan"},"isExactNotification":false,"isExactMandatory":false}]}
+12-20 15:30:31.378  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:31.378  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358958, pluginId: LocalNotifications, methodName: cancel
+12-20 15:30:31.379  6422  6422 V Capacitor: callback: 91358958, pluginId: LocalNotifications, methodName: cancel, methodData: {"notifications":[{"id":101},{"id":201},{"id":300},{"id":202},{"id":203},{"id":204}]}
+12-20 15:30:31.389  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-20 15:30:31.389  6422  6422 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-20 15:30:31.389  6422  6422 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 91358959, pluginId: LocalNotifications, methodName: schedule
+12-20 15:30:31.389  6422  6422 V Capacitor: callback: 91358959, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":101,"title":"Dziś zakupy","body":"Netto: 2 rzeczy, ok. 9,79 zł. Lista czeka w aplikacji.","largeBody":"Netto: 2 rzeczy, ok. 9,79 zł. Lista czeka w aplikacji.","channelId":"plan","extra":{"open":"lista"},"schedule":{"at":"2026-12-22T15:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":201,"title":"Dziś w planie","body":"Śniadanie: Owsianka bananowa na mleku\nObiad: Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym\nKolacja: Kiełbaski smażone z cebulą i musztardą z pieczywem","largeBody":"Śniadanie: Owsianka bananowa na mleku\nObiad: Seafood boil z krewetkami, kiełbasą i ziemniakami w maśle czosnkowym\nKolacja: Kiełbaski smażone z cebulą i musztardą z pieczywem","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-21T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":202,"title":"Dziś w planie","body":"Śniadanie: Owsianka z jabłkiem i cynamonem\nObiad: Kuskus z krewetkami, cukinią i papryką\nKolacja: Leczo z kiełbasą i cukinią","largeBody":"Śniadanie: Owsianka z jabłkiem i cynamonem\nObiad: Kuskus z krewetkami, cukinią i papryką\nKolacja: Leczo z kiełbasą i cukinią","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-22T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":203,"title":"Dziś w planie","body":"Śniadanie: Ryż na mleczku kokosowym z bananem i cynamonem\nObiad: Makaron z krewetkami, czosnkiem i natką\nKolacja: Krewetki smażone z czosnkiem i masłem, z bagietką","largeBody":"Śniadanie: Ryż na mleczku kokosowym z bananem i cynamonem\nObiad: Makaron z krewetkami, czosnkiem i natką\nKolacja: Krewetki smażone z czosnkiem i masłem, z bagietką","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-23T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":204,"title":"Dziś w planie","body":"Śniadanie: Kanapki z pastą z tuńczyka i kukurydzy\nObiad: Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym\nKolacja: Pizza margherita na gotowym cieście","largeBody":"Śniadanie: Kanapki z pastą z tuńczyka i kukurydzy\nObiad: Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym\nKolacja: Pizza margherita na gotowym cieście","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-24T08:00:00.000Z","allowWhileIdle":true},"isExactNotification":false},{"id":300,"title":"Plan się dziś kończy","body":"Zobacz nowe promocje i ułóż kolejny.","largeBody":"Zobacz nowe promocje i ułóż kolejny.","channelId":"plan","extra":{"open":"plan"},"schedule":{"at":"2026-12-24T17:00:00.000Z","allowWhileIdle":true},"isExactNotification":false}]}
+12-20 15:30:31.408  6422  6422 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":101},{"id":201},{"id":202},{"id":203},{"id":204},{"id":300}]}
