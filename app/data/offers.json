@@ -1,7 +1,47 @@
 {
-"generated_at": "2026-12-20T17:38",
+"generated_at": "2026-12-20T17:44",
 "today": "2026-12-20",
 "stores": {
+"biedronka": {
+"name": "Biedronka",
+"mode": "auto",
+"leaflets": [
+{
+"id": "biedronka-j49a3b7f7",
+"title": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"pages": 96
+}
+],
+"error": null,
+"checked": "2026-12-20T17:44"
+},
+"lidl": {
+"name": "Lidl",
+"mode": "auto",
+"leaflets": [
+{
+"id": "lidl-01a27a50-a835-7ecd-b4d1-5a2e28b01a43",
+"title": "Gazetka Lidl od 17.12",
+"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/1",
+"valid_from": "2026-12-17",
+"valid_to": "2026-12-20",
+"pages": 125
+},
+{
+"id": "lidl-01a289b8-58f8-7417-a263-73e61b9658bc",
+"title": "Gazetka Lidl od 21.12",
+"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-21-12-pon-kw52/view/flyer/page/1",
+"valid_from": "2026-12-21",
+"valid_to": "2026-12-24",
+"pages": 99
+}
+],
+"error": null,
+"checked": "2026-12-20T17:44"
+},
 "aldi": {
 "name": "Aldi",
 "mode": "auto",
@@ -72,7 +112,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:38"
+"checked": "2026-12-20T17:44"
 },
 "netto": {
 "name": "Netto",
@@ -128,7 +168,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:38"
+"checked": "2026-12-20T17:44"
 },
 "dino": {
 "name": "Dino",
@@ -160,66 +200,31 @@
 }
 ],
 "error": null,
-"checked": "2026-12-20T17:38"
-},
-"biedronka": {
-"name": "Biedronka",
-"mode": "auto",
-"leaflets": [
-{
-"id": "biedronka-j49a3b7f7",
-"title": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
-"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
-"pages": 94
-}
-],
-"error": null
-},
-"lidl": {
-"name": "Lidl",
-"mode": "auto",
-"leaflets": [
-{
-"id": "lidl-01a27a50-a835-7ecd-b4d1-5a2e28b01a43",
-"title": "Gazetka Lidl od 17.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-17-12-czw-kw51/view/flyer/page/1",
-"valid_from": "2026-12-17",
-"valid_to": "2026-12-20",
-"pages": 125
-},
-{
-"id": "lidl-01a289b8-58f8-7417-a263-73e61b9658bc",
-"title": "Gazetka Lidl od 21.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-21-12-pon-kw52/view/flyer/page/1",
-"valid_from": "2026-12-21",
-"valid_to": "2026-12-24",
-"pages": 99
-}
-],
-"error": null
+"checked": "2026-12-20T17:44"
 },
 "kaufland": {
 "name": "Kaufland",
 "mode": "manual",
 "leaflets": [],
 "error": null,
-"note": "Strona Kauflandu blokuje roboty. Wklej link do gazetki (leaflets.kaufland.com) w config.json albo wrzuć PDF do inbox/kaufland."
+"note": "Strona Kauflandu blokuje roboty. Wklej link do gazetki (leaflets.kaufland.com) w config.json albo wrzuć PDF do inbox/kaufland.",
+"checked": "2026-12-20T17:44"
 },
 "stokrotka": {
 "name": "Stokrotka",
 "mode": "manual",
 "leaflets": [],
 "error": null,
-"note": "Pliki gazetek Stokrotki są wyłączone dla robotów (robots.txt). Pobierz PDF ze stokrotka.pl i wrzuć do inbox/stokrotka."
+"note": "Pliki gazetek Stokrotki są wyłączone dla robotów (robots.txt). Pobierz PDF ze stokrotka.pl i wrzuć do inbox/stokrotka.",
+"checked": "2026-12-20T17:44"
 },
 "auchan": {
 "name": "Auchan",
 "mode": "manual",
 "leaflets": [],
 "error": null,
-"note": "Auchan udostępnia gazetki tylko przez prywatne API. Wrzuć PDF lub zdjęcia stron do inbox/auchan."
+"note": "Auchan udostępnia gazetki tylko przez prywatne API. Wrzuć PDF lub zdjęcia stron do inbox/auchan.",
+"checked": "2026-12-20T17:44"
 },
 "zabka": {
 "name": "Żabka",
@@ -242,7 +247,8 @@
 "pages": 24
 }
 ],
-"error": null
+"error": null,
+"checked": "2026-12-20T17:44"
 }
 },
 "offers": [
@@ -2407,6 +2413,33 @@
 "page": 1
 },
 {
+"id": "biedronka-42bea088f6",
+"store": "biedronka",
+"name": "Banany",
+"brand": null,
+"package": "kg",
+"price": 2.99,
+"price_per": "kg",
+"regular_price": 6.99,
+"estimated": false,
+"mechanic": "-57%",
+"factor": 0.43000000000000005,
+"min_qty": 1,
+"requires": "karta/aplikacja Moja Biedronka",
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-21",
+"days": null,
+"promo": true,
+"day_text": "20.12-21.12",
+"ingredient": "banany",
+"unit_price": 0.00299,
+"pack_qty": null,
+"discount": 57,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 8
+},
+{
 "id": "biedronka-5a80158798",
 "store": "biedronka",
 "name": "Banany na wagę",
@@ -2431,7 +2464,7 @@
 "discount": 57,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 32
+"page": 34
 },
 {
 "id": "biedronka-54be48eafe",
@@ -2458,7 +2491,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 38
+"page": 40
 },
 {
 "id": "biedronka-4d2a357c93",
@@ -2485,7 +2518,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-295957c55a",
@@ -2512,7 +2545,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 47
+"page": 49
 },
 {
 "id": "biedronka-179ce18e16",
@@ -2539,7 +2572,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 47
+"page": 49
 },
 {
 "id": "biedronka-054b8faec8",
@@ -2566,7 +2599,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 47
+"page": 49
 },
 {
 "id": "biedronka-7d0817298b",
@@ -2593,7 +2626,7 @@
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
 },
 {
 "id": "biedronka-eef0fae829",
@@ -2610,17 +2643,17 @@
 "min_qty": 2,
 "requires": null,
 "valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
+"valid_to": "2026-12-23",
 "days": null,
 "promo": true,
-"day_text": null,
+"day_text": "20.12-23.12",
 "ingredient": "chleb",
 "unit_price": 0.014967,
 "pack_qty": 300.0,
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 44
+"page": 46
 },
 {
 "id": "biedronka-7f03732c44",
@@ -2647,7 +2680,7 @@
 "discount": 11,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
 },
 {
 "id": "biedronka-946dfc285d",
@@ -2664,17 +2697,17 @@
 "min_qty": 2,
 "requires": null,
 "valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
+"valid_to": "2026-12-23",
 "days": null,
 "promo": true,
-"day_text": null,
+"day_text": "20.12-23.12",
 "ingredient": "chleb",
 "unit_price": 0.008756,
 "pack_qty": 410.0,
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 44
+"page": 46
 },
 {
 "id": "biedronka-27fb53b629",
@@ -2701,7 +2734,7 @@
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
 },
 {
 "id": "biedronka-d1c390c811",
@@ -2718,17 +2751,17 @@
 "min_qty": 2,
 "requires": null,
 "valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
+"valid_to": "2026-12-23",
 "days": null,
 "promo": true,
-"day_text": null,
+"day_text": "20.12-23.12",
 "ingredient": "chleb",
 "unit_price": 0.007188,
 "pack_qty": 480.0,
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 44
+"page": 46
 },
 {
 "id": "biedronka-ec338b08d7",
@@ -2755,7 +2788,7 @@
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
 },
 {
 "id": "biedronka-114c4bbd77",
@@ -2772,17 +2805,17 @@
 "min_qty": 2,
 "requires": null,
 "valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
+"valid_to": "2026-12-23",
 "days": null,
 "promo": true,
-"day_text": null,
+"day_text": "20.12-23.12",
 "ingredient": "chleb",
 "unit_price": 0.00838,
 "pack_qty": 500.0,
 "discount": 11,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 44
+"page": 46
 },
 {
 "id": "biedronka-e30d0cbb39",
@@ -2794,22 +2827,22 @@
 "price_per": "szt",
 "regular_price": null,
 "estimated": false,
-"mechanic": "SUPERCENA",
+"mechanic": null,
 "factor": null,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
+"valid_to": "2026-12-23",
 "days": null,
 "promo": false,
-"day_text": null,
+"day_text": "20.12-23.12",
 "ingredient": "chleb",
 "unit_price": 0.013725,
 "pack_qty": 400.0,
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 44
+"page": 46
 },
 {
 "id": "biedronka-c2919c1402",
@@ -2836,7 +2869,7 @@
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
 },
 {
 "id": "biedronka-a9e6596fc9",
@@ -2848,22 +2881,22 @@
 "price_per": "szt",
 "regular_price": 4.69,
 "estimated": false,
-"mechanic": "15% taniej",
+"mechanic": "-15%",
 "factor": 0.85,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
+"valid_to": "2026-12-23",
 "days": null,
 "promo": true,
-"day_text": null,
+"day_text": "20.12-23.12",
 "ingredient": "chleb",
 "unit_price": 0.009975,
 "pack_qty": 400.0,
 "discount": 15,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 44
+"page": 46
 },
 {
 "id": "biedronka-b358809c2e",
@@ -2890,7 +2923,7 @@
 "discount": 17,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-4eb577fc34",
@@ -2917,7 +2950,7 @@
 "discount": 27,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-bf6dfdaebf",
@@ -2944,7 +2977,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-41f72c20ec",
@@ -2971,7 +3004,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-cfb2c4e2bc",
@@ -2998,7 +3031,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-d3e00f285c",
@@ -3025,7 +3058,7 @@
 "discount": 42,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 43
+"page": 45
 },
 {
 "id": "biedronka-93c4725326",
@@ -3040,7 +3073,7 @@
 "mechanic": "-47%",
 "factor": 0.53,
 "min_qty": 1,
-"requires": "z kartą lub apką Moja Biedronka",
+"requires": "karta lub aplikacja Moja Biedronka",
 "valid_from": "2026-12-20",
 "valid_to": "2026-12-21",
 "days": null,
@@ -3052,7 +3085,7 @@
 "discount": 48,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 40
+"page": 9
 },
 {
 "id": "biedronka-2e547fa086",
@@ -3079,7 +3112,7 @@
 "discount": 67,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 39
+"page": 41
 },
 {
 "id": "biedronka-999d11c543",
@@ -3160,7 +3193,7 @@
 "discount": 45,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 88
+"page": 90
 },
 {
 "id": "biedronka-afdfd58f1f",
@@ -3187,7 +3220,7 @@
 "discount": 46,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 8
+"page": 10
 },
 {
 "id": "biedronka-4bc7953aca",
@@ -3214,7 +3247,7 @@
 "discount": 17,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 42
+"page": 44
 },
 {
 "id": "biedronka-8543cd6ff3",
@@ -3241,7 +3274,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
 },
 {
 "id": "biedronka-18532d4e00",
@@ -3268,7 +3301,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
 },
 {
 "id": "biedronka-8c05ab5993",
@@ -3295,7 +3328,7 @@
 "discount": 13,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-bb442daabc",
@@ -3322,7 +3355,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-f975cabc7c",
@@ -3349,7 +3382,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-a306864072",
@@ -3376,7 +3409,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-b8c4cf8af8",
@@ -3403,7 +3436,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 60
+"page": 62
 },
 {
 "id": "biedronka-cb7cbcad15",
@@ -3430,7 +3463,7 @@
 "discount": 22,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 14
+"page": 16
 },
 {
 "id": "biedronka-85b676cf29",
@@ -3457,7 +3490,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 47
+"page": 49
 },
 {
 "id": "biedronka-50ccf67432",
@@ -3484,7 +3517,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-42daededd4",
@@ -3511,7 +3544,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-c8120b5c5a",
@@ -3538,7 +3571,7 @@
 "discount": 30,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-596e26080a",
@@ -3565,7 +3598,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-eeacacffcf",
@@ -3646,7 +3679,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 42
+"page": 44
 },
 {
 "id": "biedronka-19a9c41495",
@@ -3727,7 +3760,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-4ebc6b380b",
@@ -3754,7 +3787,7 @@
 "discount": 26,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-b94198c1f5",
@@ -3781,7 +3814,7 @@
 "discount": 17,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-e2bbba1640",
@@ -3808,7 +3841,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 9
+"page": 11
 },
 {
 "id": "biedronka-09e68dbd01",
@@ -3835,7 +3868,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-ec2a08850c",
@@ -3862,7 +3895,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 18
+"page": 20
 },
 {
 "id": "biedronka-00206c220d",
@@ -3889,7 +3922,7 @@
 "discount": 32,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 32
+"page": 34
 },
 {
 "id": "biedronka-7dbc9eeb49",
@@ -3916,7 +3949,7 @@
 "discount": 44,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 33
+"page": 35
 },
 {
 "id": "biedronka-0005ce47c8",
@@ -3943,7 +3976,7 @@
 "discount": 57,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 32
+"page": 34
 },
 {
 "id": "biedronka-4e505f6bce",
@@ -3970,7 +4003,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 14
+"page": 16
 },
 {
 "id": "biedronka-62a7c62e6f",
@@ -3997,7 +4030,7 @@
 "discount": 14,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-2e9dbcd3c7",
@@ -4078,7 +4111,7 @@
 "discount": 36,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-383ac53d88",
@@ -4105,7 +4138,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 18
+"page": 20
 },
 {
 "id": "biedronka-8a2d39d4cb",
@@ -4132,7 +4165,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-4f2715451e",
@@ -4159,7 +4192,7 @@
 "discount": 22,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-b4fd7969f1",
@@ -4186,7 +4219,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-cef7264d12",
@@ -4213,7 +4246,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-4623182ea6",
@@ -4240,7 +4273,7 @@
 "discount": 13,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-f21cd85458",
@@ -4267,7 +4300,7 @@
 "discount": 24,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 10
+"page": 12
 },
 {
 "id": "biedronka-4162d621ba",
@@ -4294,7 +4327,7 @@
 "discount": 40,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 10
+"page": 12
 },
 {
 "id": "biedronka-5a6a67d03f",
@@ -4348,7 +4381,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 10
+"page": 12
 },
 {
 "id": "biedronka-2b82454dca",
@@ -4375,7 +4408,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
 },
 {
 "id": "biedronka-57c40a4e80",
@@ -4402,7 +4435,7 @@
 "discount": 31,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 10
+"page": 12
 },
 {
 "id": "biedronka-0dbb45e058",
@@ -4429,7 +4462,7 @@
 "discount": 17,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 10
+"page": 12
 },
 {
 "id": "biedronka-3203799a18",
@@ -4456,7 +4489,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 10
+"page": 12
 },
 {
 "id": "biedronka-2a1f50e19d",
@@ -4483,7 +4516,7 @@
 "discount": 21,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-43b191c74c",
@@ -4510,7 +4543,7 @@
 "discount": 52,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 40
+"page": 42
 },
 {
 "id": "biedronka-9000942865",
@@ -4537,7 +4570,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 43
+"page": 45
 },
 {
 "id": "biedronka-960e93e12d",
@@ -4591,7 +4624,7 @@
 "discount": 41,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 41
+"page": 43
 },
 {
 "id": "biedronka-357f2cdc38",
@@ -4618,7 +4651,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 32
+"page": 34
 },
 {
 "id": "biedronka-9435710df0",
@@ -4645,7 +4678,7 @@
 "discount": 18,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-83650f0f4d",
@@ -4672,7 +4705,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 38
+"page": 40
 },
 {
 "id": "biedronka-844de5fa0c",
@@ -4699,7 +4732,34 @@
 "discount": 21,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
+},
+{
+"id": "biedronka-d86fca8043",
+"store": "biedronka",
+"name": "Bake Rolls Pizza 7Days",
+"brand": "7Days",
+"package": "150 g",
+"price": 4.47,
+"price_per": "szt",
+"regular_price": 6.49,
+"estimated": false,
+"mechanic": "przy zakupie 2 szt.",
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 31,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
 },
 {
 "id": "biedronka-10d7f32601",
@@ -4726,7 +4786,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-105b700259",
@@ -4753,7 +4813,7 @@
 "discount": 14,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-e81e992def",
@@ -4780,7 +4840,7 @@
 "discount": 41,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 42
+"page": 44
 },
 {
 "id": "biedronka-2c649f7379",
@@ -4807,7 +4867,7 @@
 "discount": 22,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 36
+"page": 38
 },
 {
 "id": "biedronka-0f8d124e8d",
@@ -4834,7 +4894,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 36
+"page": 38
 },
 {
 "id": "biedronka-ca65277510",
@@ -4861,7 +4921,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 60
+"page": 62
 },
 {
 "id": "biedronka-a63ae140af",
@@ -4888,7 +4948,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-bc8f3a7b46",
@@ -4915,7 +4975,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-834e7709df",
@@ -4942,7 +5002,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-bf8781aa1d",
@@ -4969,7 +5029,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-2123563f4b",
@@ -4996,7 +5056,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-8210f8ca9c",
@@ -5023,7 +5083,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-e6ef5641f9",
@@ -5050,34 +5110,34 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
-"id": "biedronka-c79d4e1c05",
+"id": "biedronka-44ceb8680a",
 "store": "biedronka",
 "name": "Bułka paryska",
 "brand": null,
 "package": "240 g",
-"price": 2.69,
+"price": 2.59,
 "price_per": "szt",
 "regular_price": 2.99,
 "estimated": false,
-"mechanic": "drugi 20% taniej",
-"factor": 0.9,
+"mechanic": "drugi 26% taniej",
+"factor": 0.87,
 "min_qty": 2,
 "requires": null,
-"valid_from": "2026-12-20",
-"valid_to": "2026-12-26",
+"valid_from": "2026-12-21",
+"valid_to": "2026-12-23",
 "days": null,
 "promo": true,
-"day_text": null,
+"day_text": "od 21.12 do 23.12",
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 10,
+"discount": 13,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 44
+"page": 46
 },
 {
 "id": "biedronka-1e5c155e41",
@@ -5104,7 +5164,88 @@
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
+},
+{
+"id": "biedronka-adb8252896",
+"store": "biedronka",
+"name": "Chipsy Crunchips i Wiejskie Ziemniaczki",
+"brand": "Lorenz",
+"package": null,
+"price": null,
+"price_per": null,
+"regular_price": null,
+"estimated": false,
+"mechanic": "Drugi 50% taniej",
+"factor": 0.75,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 25,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
+},
+{
+"id": "biedronka-8ea852de52",
+"store": "biedronka",
+"name": "Chrupki ketchupowe Maczugi Star",
+"brand": "Star",
+"package": "130 g",
+"price": 4.49,
+"price_per": "szt",
+"regular_price": 5.99,
+"estimated": false,
+"mechanic": "Drugi 50% taniej",
+"factor": 0.75,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 25,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
+},
+{
+"id": "biedronka-ac0b3ad889",
+"store": "biedronka",
+"name": "Ciasta niechłodzone (Babka, Makowiec, Piernik)",
+"brand": "Słodka Kraina, Dakri",
+"package": null,
+"price": null,
+"price_per": null,
+"regular_price": null,
+"estimated": false,
+"mechanic": "Drugi 50% taniej",
+"factor": 0.75,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 25,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
 },
 {
 "id": "biedronka-b62c6a434e",
@@ -5158,7 +5299,7 @@
 "discount": 10,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-ce5bc6a455",
@@ -5185,7 +5326,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-d6ab9513bf",
@@ -5212,7 +5353,7 @@
 "discount": 29,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-a8be28879d",
@@ -5239,7 +5380,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-3a56d5bd20",
@@ -5266,7 +5407,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-a5bf42c046",
@@ -5293,7 +5434,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 14
+"page": 16
 },
 {
 "id": "biedronka-8d0e657734",
@@ -5320,7 +5461,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 61
+"page": 63
 },
 {
 "id": "biedronka-7b67ad3df4",
@@ -5347,7 +5488,7 @@
 "discount": 19,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-b22fc0f0fa",
@@ -5374,7 +5515,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 47
+"page": 49
 },
 {
 "id": "biedronka-646a80441d",
@@ -5401,7 +5542,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
 },
 {
 "id": "biedronka-84f987ba93",
@@ -5428,7 +5569,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 15
+"page": 17
 },
 {
 "id": "biedronka-978b8b7c08",
@@ -5455,7 +5596,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 13
+"page": 15
 },
 {
 "id": "biedronka-15fdb5fd7f",
@@ -5482,7 +5623,7 @@
 "discount": 29,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-e41c1aa246",
@@ -5509,7 +5650,7 @@
 "discount": 19,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-3860710cbc",
@@ -5536,7 +5677,7 @@
 "discount": 23,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-d6b3785d1f",
@@ -5563,7 +5704,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-ffeb341145",
@@ -5590,7 +5731,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-ede0cf40bd",
@@ -5617,7 +5758,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-27940787dd",
@@ -5644,7 +5785,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-a1095b7454",
@@ -5671,7 +5812,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-397b0261c0",
@@ -5698,7 +5839,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 13
+"page": 15
 },
 {
 "id": "biedronka-f939a63a6a",
@@ -5725,7 +5866,7 @@
 "discount": 41,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 42
+"page": 44
 },
 {
 "id": "biedronka-64e6692342",
@@ -5752,7 +5893,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 33
+"page": 35
 },
 {
 "id": "biedronka-f87951c0d4",
@@ -5779,7 +5920,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 12
+"page": 14
 },
 {
 "id": "biedronka-b0b76a18dd",
@@ -5833,7 +5974,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
 },
 {
 "id": "biedronka-a9d1fac8f8",
@@ -5860,7 +6001,7 @@
 "discount": 29,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 38
+"page": 40
 },
 {
 "id": "biedronka-2033f35d94",
@@ -5887,7 +6028,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-2b60422966",
@@ -5914,7 +6055,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 60
+"page": 62
 },
 {
 "id": "biedronka-847947feb3",
@@ -5941,7 +6082,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-2b9f029e8f",
@@ -5968,7 +6109,7 @@
 "discount": 18,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-0b33b6c21e",
@@ -5995,7 +6136,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-d3ae174148",
@@ -6022,7 +6163,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-588e6789d9",
@@ -6049,7 +6190,34 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 36
+"page": 38
+},
+{
+"id": "biedronka-4686cac3b8",
+"store": "biedronka",
+"name": "Mandarynka",
+"brand": null,
+"package": "kg",
+"price": 3.99,
+"price_per": "kg",
+"regular_price": 9.99,
+"estimated": false,
+"mechanic": "-60%",
+"factor": 0.4,
+"min_qty": 1,
+"requires": "karta/aplikacja Moja Biedronka",
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-21",
+"days": null,
+"promo": true,
+"day_text": "20.12-21.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 60,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 8
 },
 {
 "id": "biedronka-767a88b430",
@@ -6076,7 +6244,7 @@
 "discount": 67,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 36
+"page": 38
 },
 {
 "id": "biedronka-b435e660ce",
@@ -6103,7 +6271,7 @@
 "discount": 60,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 36
+"page": 38
 },
 {
 "id": "biedronka-e359c52050",
@@ -6130,7 +6298,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 37
+"page": 39
 },
 {
 "id": "biedronka-950850f70f",
@@ -6157,7 +6325,7 @@
 "discount": 44,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-e93cad168e",
@@ -6184,7 +6352,7 @@
 "discount": 31,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 38
+"page": 40
 },
 {
 "id": "biedronka-60203fb815",
@@ -6211,7 +6379,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 60
+"page": 62
 },
 {
 "id": "biedronka-7cfc97d1a6",
@@ -6238,7 +6406,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 42
+"page": 44
 },
 {
 "id": "biedronka-44f9a217e3",
@@ -6265,7 +6433,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 46
+"page": 48
 },
 {
 "id": "biedronka-ef65d74c80",
@@ -6292,7 +6460,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 60
+"page": 62
 },
 {
 "id": "biedronka-c66840cd41",
@@ -6319,7 +6487,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-07cafee50e",
@@ -6346,7 +6514,7 @@
 "discount": 44,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-dbebdae5d3",
@@ -6373,7 +6541,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-6d3b737bf9",
@@ -6400,7 +6568,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-2ec9824f73",
@@ -6427,7 +6595,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 60
+"page": 62
 },
 {
 "id": "biedronka-845bc14eb4",
@@ -6454,7 +6622,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-66b61bb5a0",
@@ -6481,7 +6649,7 @@
 "discount": 13,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
 },
 {
 "id": "biedronka-31f36965f7",
@@ -6508,7 +6676,7 @@
 "discount": 36,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-f23637427c",
@@ -6535,7 +6703,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
 },
 {
 "id": "biedronka-240bf9d21c",
@@ -6562,7 +6730,7 @@
 "discount": 26,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 58
+"page": 60
 },
 {
 "id": "biedronka-330722d5e4",
@@ -6589,7 +6757,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-1123e69eaa",
@@ -6616,7 +6784,7 @@
 "discount": 26,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-83183d5f62",
@@ -6643,7 +6811,7 @@
 "discount": 30,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 45
+"page": 47
 },
 {
 "id": "biedronka-595ebf8870",
@@ -6670,7 +6838,7 @@
 "discount": 28,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-1966069089",
@@ -6697,7 +6865,34 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 13
+"page": 15
+},
+{
+"id": "biedronka-d310842c1d",
+"store": "biedronka",
+"name": "Pinsa wielozbożowa o smaku oregano 33 Fine Foods",
+"brand": "33 Fine Foods",
+"package": "230 g",
+"price": 10.89,
+"price_per": "szt",
+"regular_price": 13.59,
+"estimated": false,
+"mechanic": "przy zakupie 2 szt.",
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 20,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
 },
 {
 "id": "biedronka-e4dc28e217",
@@ -6724,7 +6919,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-4b3e0dba23",
@@ -6751,7 +6946,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-3fb426be69",
@@ -6778,7 +6973,7 @@
 "discount": 18,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-aae31530b8",
@@ -6805,7 +7000,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 15
+"page": 17
 },
 {
 "id": "biedronka-53668e6fef",
@@ -6832,7 +7027,34 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
+},
+{
+"id": "biedronka-f91c836d7f",
+"store": "biedronka",
+"name": "Pomarańcze deserowe",
+"brand": null,
+"package": "kg",
+"price": 2.49,
+"price_per": "kg",
+"regular_price": 6.99,
+"estimated": false,
+"mechanic": "-64%",
+"factor": 0.36,
+"min_qty": 1,
+"requires": "karta/aplikacja Moja Biedronka",
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-21",
+"days": null,
+"promo": true,
+"day_text": "20.12-21.12",
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 64,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 8
 },
 {
 "id": "biedronka-c1ec571630",
@@ -6859,7 +7081,7 @@
 "discount": 64,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 33
+"page": 35
 },
 {
 "id": "biedronka-494e482507",
@@ -6886,7 +7108,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-9875fe0c73",
@@ -6913,7 +7135,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-f12003467c",
@@ -6940,7 +7162,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-1eb55a9273",
@@ -6967,7 +7189,7 @@
 "discount": 38,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-a984152dbd",
@@ -6994,7 +7216,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 14
+"page": 16
 },
 {
 "id": "biedronka-07430c3029",
@@ -7021,7 +7243,7 @@
 "discount": 15,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-eeb5e6a7b7",
@@ -7048,7 +7270,7 @@
 "discount": 39,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-c584984079",
@@ -7078,6 +7300,114 @@
 "page": 4
 },
 {
+"id": "biedronka-29a516a9df",
+"store": "biedronka",
+"name": "Płatki Nestlé (Cookie Crisp, Strawberry Minis, Cheerios, Nesquik, Cini Minis, Lion)",
+"brand": "Nestlé",
+"package": "375 g",
+"price": 9.73,
+"price_per": "szt",
+"regular_price": 11.29,
+"estimated": false,
+"mechanic": "przy zakupie 2 szt.",
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 14,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
+},
+{
+"id": "biedronka-39269e6784",
+"store": "biedronka",
+"name": "Płatki kukurydziane Corn Flakes Nestlé",
+"brand": "Nestlé",
+"package": "500 g",
+"price": 9.73,
+"price_per": "szt",
+"regular_price": 11.39,
+"estimated": false,
+"mechanic": "przy zakupie 2 szt.",
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 15,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
+},
+{
+"id": "biedronka-3e23e00f59",
+"store": "biedronka",
+"name": "Płatki śniadaniowe Nestlé (Kit Kat, Lion Triple Crunchy, Lion Wild)",
+"brand": "Nestlé",
+"package": "350 g",
+"price": 11.43,
+"price_per": "szt",
+"regular_price": 13.59,
+"estimated": false,
+"mechanic": "przy zakupie 2 szt.",
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 16,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
+},
+{
+"id": "biedronka-a4efb6c7d9",
+"store": "biedronka",
+"name": "Płatki śniadaniowe granola Fitness Nestlé",
+"brand": "Nestlé",
+"package": "300 g",
+"price": 8.94,
+"price_per": "szt",
+"regular_price": 9.99,
+"estimated": false,
+"mechanic": "przy zakupie 2 szt.",
+"factor": null,
+"min_qty": 2,
+"requires": null,
+"valid_from": "2026-12-20",
+"valid_to": "2026-12-26",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 11,
+"leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
+"url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
+"page": 65
+},
+{
 "id": "biedronka-d3b4bd8f4d",
 "store": "biedronka",
 "name": "Rzodkiewka",
@@ -7102,7 +7432,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 38
+"page": 40
 },
 {
 "id": "biedronka-edc872b83e",
@@ -7129,7 +7459,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 11
+"page": 13
 },
 {
 "id": "biedronka-d33c413804",
@@ -7156,7 +7486,7 @@
 "discount": 18,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-d65dc42323",
@@ -7183,7 +7513,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-930d8a557a",
@@ -7210,7 +7540,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 12
+"page": 14
 },
 {
 "id": "biedronka-7fcb245964",
@@ -7237,7 +7567,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-736c71a28c",
@@ -7264,7 +7594,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-b830550ec2",
@@ -7291,7 +7621,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-1dafa081a6",
@@ -7318,7 +7648,7 @@
 "discount": 21,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-e56a425715",
@@ -7345,7 +7675,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-fbbc041132",
@@ -7372,7 +7702,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-b84118b457",
@@ -7399,7 +7729,7 @@
 "discount": 21,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-603d8c9a9f",
@@ -7426,7 +7756,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 47
+"page": 49
 },
 {
 "id": "biedronka-254781f54d",
@@ -7453,7 +7783,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-d6bb277142",
@@ -7480,7 +7810,7 @@
 "discount": 52,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 38
+"page": 40
 },
 {
 "id": "biedronka-d7b209d11a",
@@ -7507,7 +7837,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-717b8f11f8",
@@ -7534,7 +7864,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-7a6bbffa9e",
@@ -7561,7 +7891,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-b8f3850fea",
@@ -7588,7 +7918,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-582dc76db9",
@@ -7615,7 +7945,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-7824116a67",
@@ -7642,19 +7972,19 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 61
+"page": 63
 },
 {
 "id": "biedronka-7167cfa4e0",
 "store": "biedronka",
-"name": "Szynka wieprzowa bez kości pakowana próżniowo",
+"name": "Szynka wieprzowa bez kości pakowana próżniowo Kraina Mięs",
 "brand": "Kraina Mięs",
 "package": "kg",
 "price": 7.99,
 "price_per": "kg",
 "regular_price": 15.49,
 "estimated": false,
-"mechanic": "48% TANIEJ",
+"mechanic": "-48%",
 "factor": 0.52,
 "min_qty": 1,
 "requires": "karta lub aplikacja Moja Biedronka",
@@ -7669,7 +7999,7 @@
 "discount": 48,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 41
+"page": 9
 },
 {
 "id": "biedronka-73b19fd544",
@@ -7696,7 +8026,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 12
+"page": 14
 },
 {
 "id": "biedronka-8343211635",
@@ -7723,7 +8053,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 36
+"page": 38
 },
 {
 "id": "biedronka-cf08d46cb0",
@@ -7750,7 +8080,7 @@
 "discount": 40,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 42
+"page": 44
 },
 {
 "id": "biedronka-5256aca659",
@@ -7777,7 +8107,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-9a59f6db0f",
@@ -7804,7 +8134,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 50
+"page": 52
 },
 {
 "id": "biedronka-47a258dfea",
@@ -7831,7 +8161,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 51
+"page": 53
 },
 {
 "id": "biedronka-d4bc5e2b34",
@@ -7858,7 +8188,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 13
+"page": 15
 },
 {
 "id": "biedronka-2f79254c13",
@@ -7885,7 +8215,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 42
+"page": 44
 },
 {
 "id": "biedronka-351f8ecae3",
@@ -7912,7 +8242,7 @@
 "discount": 50,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-51607eb6c2",
@@ -7939,7 +8269,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 32
+"page": 34
 },
 {
 "id": "biedronka-b97b1edf01",
@@ -7966,7 +8296,7 @@
 "discount": 20,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 33
+"page": 35
 },
 {
 "id": "biedronka-36176c42c5",
@@ -7993,7 +8323,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-2bf094625e",
@@ -8020,7 +8350,7 @@
 "discount": 30,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 9
+"page": 11
 },
 {
 "id": "biedronka-193b284d12",
@@ -8047,7 +8377,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 57
+"page": 59
 },
 {
 "id": "biedronka-71c34056de",
@@ -8074,7 +8404,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-886b001031",
@@ -8101,7 +8431,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 18
+"page": 20
 },
 {
 "id": "biedronka-7d7e8e1c85",
@@ -8128,7 +8458,7 @@
 "discount": 35,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 9
+"page": 11
 },
 {
 "id": "biedronka-c4a2cdb3dd",
@@ -8155,7 +8485,7 @@
 "discount": 25,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 9
+"page": 11
 },
 {
 "id": "biedronka-e720bb8671",
@@ -8182,7 +8512,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 59
+"page": 61
 },
 {
 "id": "biedronka-eec4087566",
@@ -8209,7 +8539,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 18
+"page": 20
 },
 {
 "id": "biedronka-f64c2479c8",
@@ -8236,7 +8566,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 18
+"page": 20
 },
 {
 "id": "biedronka-50c11fa6f8",
@@ -8263,7 +8593,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 8
+"page": 10
 },
 {
 "id": "biedronka-029d21aeef",
@@ -8290,7 +8620,7 @@
 "discount": 24,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-486df439b4",
@@ -8317,7 +8647,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 46
+"page": 48
 },
 {
 "id": "biedronka-7578c09f4d",
@@ -8344,7 +8674,7 @@
 "discount": 17,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 56
+"page": 58
 },
 {
 "id": "biedronka-77eea3094a",
@@ -8371,7 +8701,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "biedronka-90260b2606",
@@ -8398,7 +8728,7 @@
 "discount": 22,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 54
+"page": 56
 },
 {
 "id": "biedronka-f48215106b",
@@ -8425,7 +8755,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 60
+"page": 62
 },
 {
 "id": "biedronka-3be82fe328",
@@ -8452,7 +8782,7 @@
 "discount": 29,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 55
+"page": 57
 },
 {
 "id": "biedronka-30b8741f06",
@@ -8479,7 +8809,7 @@
 "discount": null,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 15
+"page": 17
 },
 {
 "id": "biedronka-c68ea503be",
@@ -8533,7 +8863,7 @@
 "discount": 17,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 36
+"page": 38
 },
 {
 "id": "biedronka-74dde913f8",
@@ -8560,7 +8890,7 @@
 "discount": 33,
 "leaflet": "Biedronka: Codziennie niskie ceny P - oferta od 20.12",
 "url": "https://www.biedronka.pl/pl/press,id,j49a3b7f7,title,codziennie-niskie-ceny-p-oferta-od-20-12",
-"page": 17
+"page": 19
 },
 {
 "id": "dino-7d1f194b3f",
@@ -36788,33 +37118,6 @@
 "leaflet": "Netto: Gazetka T51A 2026",
 "url": "https://www.netto.pl/gazetka-netto/?leafletid=K47SC76U&page=32",
 "page": 32
-},
-{
-"id": "netto-3044a088ad",
-"store": "netto",
-"name": "Orzechy tarte BackMit",
-"brand": null,
-"package": "200 g",
-"price": 13.99,
-"price_per": "szt",
-"regular_price": null,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-03",
-"valid_to": "2026-12-23",
-"days": null,
-"promo": false,
-"day_text": "od 03.12 do 23.12",
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": null,
-"leaflet": "Netto: Katalog Xmass 2026",
-"url": "https://www.netto.pl/gazetka-netto/?leafletid=FJ5WrG6B&page=11",
-"page": 11
 },
 {
 "id": "netto-75b36ebe72",
