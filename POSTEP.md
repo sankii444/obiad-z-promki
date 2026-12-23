@@ -1179,6 +1179,9 @@ Prośba: zapasowa aktualizacja ma czytać też gazetki-obrazy, z kluczem do mode
   odczycie dnia (później sklepy wracają już tylko po niedoczytane gazetki). 429 i 5xx mijają same.
 - **Próba**: `workflow_dispatch` ma pole `proba`. Z kluczem próba czyta modelem pierwsze 6 stron najnowszej gazetki
   każdej z trzech sieci (`forget_read`, `--max-pages`).
+- **Próba bez klucza** (przebieg 34, 23.12 18:10, po pełnym odczycie laptopa): jak dotąd tylko Netto, Aldi i Dino,
+  warunki Dino przez OCR (30 z 30 stron), kroki pamięci modelu pominięte, Biedronka, Lidl i Żabka z pliku, strona
+  bez zmian. Testy: Python 93 + 46, node 48 z 49 (planer na danych z 23.12, niżej: „Znane drobiazgi”).
 - **Niesprawdzone**: prawdziwe zapytanie do Gemini, bo klucza jeszcze nie ma (bez klucza adres odpowiada 400
   „Missing or invalid Authorization header”).
 
@@ -1202,6 +1205,9 @@ Prośba: zapasowa aktualizacja ma czytać też gazetki-obrazy, z kluczem do mode
 
 ## Znane drobiazgi
 
+- Mocna promocja może przeważyć zasadę „inne białko w ciągu dnia” (PLAN.sameDay = 6 to kara, nie zakaz). 23.12
+  krewetki w Biedronce po 9,99 zł „1+1 gratis” dały dwa dania z krewetkami jednego dnia w 15 z 80 planów od 23.12,
+  a test „plan na prawdziwych danych” (tydzień od 15.12) nie przechodził na tych danych. Promocja kończyła się 23.12.
 - Surowy boczek od 17.12 nie liczy się jako „boczek” (wędzony). Surowy bez żadnego znaku w nazwie (sam „Boczek”
   na wagę) nadal może się dopasować — zdradza go tylko cena za kilogram.
 - Model czasem podaje cenę bez opakowania → brak ceny jednostkowej → oferta widoczna w Promocjach, ale nie
