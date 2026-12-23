@@ -1,0 +1,158 @@
+[
+ {
+  "name": "pierwszy start",
+  "ok": true,
+  "info": "plan po 6668 ms, 59 składników dziś taniej · do 60 min",
+  "ms": 5098
+ },
+ {
+  "name": "część natywna",
+  "ok": true,
+  "info": "android, Version/4.0,Chrome/133.0.6943.137, 15:00",
+  "ms": 96
+ },
+ {
+  "name": "świeże dane ze strony w pamięci telefonu",
+  "ok": true,
+  "info": "287 przepisów, 1317 ofert z 2026-12-23T18:07; pobieranie (start + czas, ms): 1518+4120, 1520+4117, 1520+4118, 10697+2426, 10742+2251, 10742+2382",
+  "ms": 3927
+ },
+ {
+  "name": "marginesy ekranu",
+  "ok": true,
+  "info": "ekran 412×839 @2.625, góra 0px, dół 0px",
+  "ms": 20
+ },
+ {
+  "name": "lista zakupów i zapis w ustawieniach aplikacji",
+  "ok": true,
+  "info": "26 rzeczy, 1 z 26 w koszyku, kopia 814 B",
+  "ms": 72
+ },
+ {
+  "name": "kopiowanie listy",
+  "ok": true,
+  "info": "Skopiowano listę zakupów; podgląd schowka na zrzucie",
+  "ms": 1543
+ },
+ {
+  "name": "„Wstecz” zamyka listę",
+  "ok": true,
+  "info": "",
+  "ms": 80
+ },
+ {
+  "name": "przepisy i ulubione",
+  "ok": true,
+  "info": "287 przepisów · 257 z promocjami; ulubione: [\"tortille-z-krewetkami-salata-i-sosem-czosnkowym\"]",
+  "ms": 2150
+ },
+ {
+  "name": "promocje",
+  "ok": true,
+  "info": "Mięso i wędliny | 88 | Parówki z indyka, XXL Pikok Pure",
+  "ms": 831
+ },
+ {
+  "name": "„Wstecz” wraca do planu",
+  "ok": true,
+  "info": "",
+  "ms": 113
+ },
+ {
+  "name": "informacje",
+  "ok": true,
+  "info": "Wersja 1.0.0 (1)",
+  "ms": 365
+ },
+ {
+  "name": "polityka prywatności w oknie nad aplikacją",
+  "ok": true,
+  "info": "strona wczytana 3.6 s, zrzut 7.6 s, powrót 15.3 s",
+  "ms": 15263
+ },
+ {
+  "name": "zgoda na powiadomienia",
+  "ok": true,
+  "info": "odmowa wyłącza przełącznik i mówi dlaczego, zgoda go włącza",
+  "ms": 10822
+ },
+ {
+  "name": "przypomnienia",
+  "ok": true,
+  "info": "202 Fri Dec 25 08:00:00 UTC 2026 Dziś w planie: Śniadanie: Jogurt z płatkami owsianymi, bananem i miodem / Obiad: Pizza margherita na gotowym cieście / Kolacja: Makaron z krewetkami, czosnkiem i natką || 201 Thu Dec 24 08:00:00 UTC 2026 Dziś w planie: Śniadanie: Kanapki z twarogiem i dżemem / Obiad: Barszcz czerwony z ziemniakami i fasolą / Kolacja: Sałatka z buraków, fety i jabłka || 300 Fri Dec 25 17:00:00 UTC 2026 Plan się dziś kończy: Zobacz nowe promocje i ułóż kolejny.",
+  "ms": 1063
+ },
+ {
+  "name": "powiadomienie przychodzi",
+  "ok": true,
+  "info": "po 5046 ms od zaplanowania na za 3 s",
+  "ms": 9589
+ },
+ {
+  "name": "dotknięte powiadomienie otwiera listę",
+  "ok": true,
+  "info": "",
+  "ms": 2601
+ },
+ {
+  "name": "skrót z ikony otwiera listę",
+  "ok": true,
+  "info": "",
+  "ms": 1616
+ },
+ {
+  "name": "tryb ciemny",
+  "ok": true,
+  "info": "",
+  "ms": 2451
+ },
+ {
+  "name": "zimny start bez internetu",
+  "ok": true,
+  "info": "plan po 1622 ms, 59 składników dziś taniej · do 60 min",
+  "ms": 3354
+ },
+ {
+  "name": "zmiana tuż przed zamknięciem aplikacji",
+  "ok": true,
+  "info": "odhaczone 2 rzeczy, trzy przypomnienia włączone",
+  "ms": 0
+ },
+ {
+  "name": "internet wraca przy otwartej aplikacji: dane same",
+  "ok": true,
+  "info": "po 9 s; navigator.onLine bez sieci: true; 287 przepisów, 1317 ofert z 2026-12-23T18:07; pobieranie (start + czas, ms): 1229+41, 1230+40, 1230+40, 1623+2962, 6274+17, 6274+17, 6274+17, 16299+179, 16299+227, 16299+197",
+  "ms": 9059
+ },
+ {
+  "name": "ustawienia wracają po wyczyszczeniu pamięci strony",
+  "ok": true,
+  "info": "ulubione tortille-z-krewetkami-salata-i-sosem-czosnkowym, odhaczone zostało",
+  "ms": 1777
+ },
+ {
+  "name": "zimny start skrótem z ikony",
+  "ok": true,
+  "info": "lista po 4917 ms",
+  "ms": 4115
+ },
+ {
+  "name": "zrzuty do sklepów",
+  "ok": true,
+  "info": "15 posiłków, TWÓJ PLAN · 23.12–27.12 Zmień 5 dni · śniadanie, obiad, kolacja 2 porcje do 60 min kuchenka, piekarnik, mikrofalówka 159,94 zł przy kasie −42,52 zł dzięki promo",
+  "ms": 18098
+ },
+ {
+  "name": "systemowe okno „Udostępnij”",
+  "ok": true,
+  "info": "otwarte, „Wstecz” wraca do listy",
+  "ms": 5626
+ },
+ {
+  "name": "przypomnienie przy zamkniętej aplikacji",
+  "ok": true,
+  "info": "dotknięcie otworzyło listę po 5305 ms",
+  "ms": 3575
+ }
+]
