@@ -6,6 +6,10 @@ Uruchomienie (z folderu projektu):
     .venv\\Scripts\\python -m pipeline.run --max-pages 10  # test: tylko pierwsze strony gazetek
     .venv\\Scripts\\python -m pipeline.run --list          # tylko lista gazetek, bez modelu
     .venv\\Scripts\\python -m pipeline.run --cache-only    # przebudowa z już odczytanych stron (np. po zmianie słów kluczowych)
+
+Na serwerze GitHuba (tools/github_update.py): model z config.json llm_github (klucz w zmiennej GEMINI_API_KEY),
+gazetek odczytanych już w całości nie czytamy drugi raz, a warunki cen Dino czyta OCR:
+    python -m pipeline.run --github --only biedronka,dino
 """
 from __future__ import annotations
 
@@ -63,6 +67,24 @@ def select_pages(lf, matcher, llm, net, max_pages):
     return keep
 
 
+def note(status, lf, **fields):
+    """Dopisuje pola do opisu gazetki w pliku (np. read: czy odczytano wszystkie wybrane strony)."""
+    for meta in status.get(lf.store, {}).get("leaflets", []):
+        if meta["id"] == lf.id:
+            meta.update(fields)
+
+
+def read_before(prev: dict, lf, today) -> tuple[dict, list] | None:
+    """Gazetka odczytana w całości przy poprzedniej aktualizacji (laptop albo GitHub): jej opis i wciąż ważne oferty.
+    Pliki sprzed pola "read" go nie mają: wtedy za odczytaną uchodzi gazetka, z której są oferty."""
+    meta = next((m for m in prev.get("stores", {}).get(lf.store, {}).get("leaflets", []) if m.get("id") == lf.id), None)
+    if meta is None:
+        return None
+    kept = [o for o in prev.get("offers", []) if o["store"] == lf.store and o.get("leaflet") == lf.title
+            and o["valid_to"] >= today.isoformat()]
+    return (meta, kept) if meta.get("read", bool(kept)) else None
+
+
 def dedupe(offers):
     """Ten sam produkt z tej samej gazetki bywa na dwóch stronach (raz z ceną, raz bez; raz z marką w nazwie, raz obok):
     zostaw pełniejszy, a z równie pełnych ten z krótszą nazwą."""
@@ -94,6 +116,8 @@ def main(argv=None):
     ap.add_argument("--list", action="store_true", help="pokaż gazetki i wyjdź")
     ap.add_argument("--today", help="data odniesienia RRRR-MM-DD (domyślnie dziś)")
     ap.add_argument("--cache-only", action="store_true", help="bez wywołań modelu: tylko strony odczytane wcześniej")
+    ap.add_argument("--github", action="store_true",
+                    help="serwer GitHuba: model z llm_github, bez ponownego czytania gazetek, warunki cen przez OCR")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -104,9 +128,12 @@ def main(argv=None):
     ingredients = {i["id"]: i for i in ing_items}
     matcher = IngredientMatcher(ing_items)
     net = Net(cfg["user_agent"], ROOT / "cache" / "img", cfg.get("min_request_interval_s", 1.0))
-    llm = VisionLLM(cfg["llm"], ROOT / "cache" / "llm")
+    llm_cfg = {**cfg["llm"], **cfg.get("llm_github", {})} if args.github else cfg["llm"]
+    llm = VisionLLM(llm_cfg, ROOT / "cache" / "llm")
     llm.offline = args.cache_only
     max_pages = args.max_pages or cfg.get("max_pages_per_leaflet", 0)
+    prev_path = DATA / "offers.json"
+    prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.exists() else {}
 
     # ------------------------------------------------------------ 1. gazetki
     status, leaflets = {}, []
@@ -138,19 +165,27 @@ def main(argv=None):
         return 0
 
     # ------------------------------------------------------------ 2. wybór stron i odczyt
-    tasks, results = [], {}
+    tasks, results, selected, reused = [], {}, [], []
     for lf in leaflets:
         if lf.direct:  # Netto, Aldi, Dino: sklep podaje oferty wprost (warunki Dino doczytuje conditions.read_all)
             for p in lf.pages:
                 results[(lf.id, p.number)] = {"offers": p.offers or []}
             log(f"{lf.title}: {sum(len(p.offers or []) for p in lf.pages)} ofert wprost ze strony sklepu")
             continue
+        if args.github and (old := read_before(prev, lf, today)):
+            meta, kept = old  # na serwerze limit modelu jest mały: dzień w dzień czytamy tylko nowe gazetki
+            note(status, lf, valid_from=meta["valid_from"], valid_to=meta["valid_to"], read=True)
+            reused += kept
+            log(f"{lf.title}: odczytana wcześniej, {len(kept)} ofert z poprzedniego pliku")
+            continue
         try:
             keep = select_pages(lf, matcher, llm, net, max_pages)
         except Exception as e:  # noqa: BLE001
             log(f"{lf.title}: nie udało się wybrać stron: {e}")
+            note(status, lf, read=False)
             continue
         log(f"{lf.title}: do odczytu {len(keep)} z {len(lf.pages)} stron")
+        selected.append((lf, keep))
         tasks += [(lf, p) for p in keep]
 
     def work(item):
@@ -159,7 +194,7 @@ def main(argv=None):
         return llm.extract_page(jpeg, STORE_NAMES[lf.store], p.text if lf.has_text else None)
 
     done, skipped = 0, collections.Counter()  # skipped: strony sklepu, których bez modelu nie da się odczytać
-    with cf.ThreadPoolExecutor(max_workers=cfg["llm"].get("concurrency", 3)) as ex:
+    with cf.ThreadPoolExecutor(max_workers=llm_cfg.get("concurrency", 3)) as ex:
         futs = {ex.submit(work, t): t for t in tasks}
         for fut in cf.as_completed(futs):
             lf, p = futs[fut]
@@ -178,11 +213,11 @@ def main(argv=None):
                 log(f"  odczytano {done}/{len(tasks)} stron (wywołań modelu: {llm.calls})")
     if skipped:
         log(f"  pominięto {skipped.total()} stron bez zapisanego odczytu (--cache-only)")
+    for lf, keep in selected:  # read: false = przy następnej okazji gazetkę trzeba doczytać (tools/github_update.py)
+        note(status, lf, read=all((lf.id, p.number) in results for p in keep))
 
     # Warunki cen ("przy zakupie 3 szt.") z obrazów stron sklepów, których dane ich nie mają (Dino). Po zwykłym
     # odczycie gazetek: ten ma pierwszeństwo w dziennym limicie modelu.
-    prev_path = DATA / "offers.json"
-    prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.exists() else {}
     known = {o["id"]: o for o in prev.get("offers", [])}
 
     def build(raw, lf, p):
@@ -195,7 +230,7 @@ def main(argv=None):
 
     cond = conditions.read_all(leaflets, cfg["stores"], matcher, llm, lambda p: load_jpeg(p, net), STORE_NAMES,
                                load_original=lambda p: load_original(p, net), is_known=all_known,
-                               workers=cfg["llm"].get("concurrency", 3), log=log)
+                               workers=llm_cfg.get("concurrency", 3), ocr_first=args.github, log=log)
     for store, st in cond.items():
         log(f"{STORE_NAMES[store]}: warunki z obrazów - {st['read'] + st['ocr']} z {st['pages']} stron z produktami do przepisów,"
             f" uzupełnione oferty: {st['changed']}" + (f", przez OCR: {st['ocr']} stron" if st["ocr"] else "")
@@ -207,6 +242,10 @@ def main(argv=None):
 
     # ------------------------------------------------------------ 3. daty z okładek i oferty
     offers, seen, waiting = [], set(), set()
+    for o in reused:
+        if o["id"] not in seen:
+            seen.add(o["id"])
+            offers.append(o)
     for lf in leaflets:
         if not lf.dates_confirmed:
             for p in lf.pages[:3]:
@@ -279,6 +318,11 @@ def main(argv=None):
     for store, st in status.items():
         n = sum(1 for o in offers if o["store"] == store)
         log(f"  {st['name']}: {n} ofert" + (f"  BŁĄD: {st['error']}" if st.get("error") else "") + (f"  ({st['note']})" if st.get("note") else ""))
+    if llm.refused():
+        log("Model odrzuca zapytania (" + ", ".join(f"HTTP {c}: {n}" for c, n in sorted(llm.http.items()))
+            + ") - sprawdź klucz i nazwy modeli w config.json")
+        if args.github:
+            return 4  # tools/github_update.py zapisze resztę, ale zgłosi błąd (e-mail do właściciela)
     return 0
 
 

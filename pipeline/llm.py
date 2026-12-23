@@ -5,6 +5,8 @@ Modele z listy config.json llm.models są próbowane po kolei: darmowe limity (n
 potrafią się skończyć w trakcie odczytu, więc model, który kilka razy z rzędu zawiedzie, odpoczywa,
 a zapytania idą do następnego. Odpoczynek rośnie: 1, 2, 4, 8 minut... do MODEL_COOLDOWN_S - chwilowy limit
 na minutę mija szybko, wyczerpany limit dzienny nie.
+Na serwerze GitHuba (config.json llm_github) zapytań na jedno uruchomienie jest najwyżej max_calls, a między kolejnymi
+mija co najmniej min_interval_s sekund: darmowy plan Gemini ma limity na minutę i na dobę.
 """
 from __future__ import annotations
 
@@ -104,6 +106,11 @@ class VisionLLM:
         self.used = collections.Counter()   # udane wywołania na model
         self.failed = collections.Counter()  # nieudane wywołania na model
         self.offline = False  # True = tylko wyniki z pamięci (--cache-only), bez wywołań modelu
+        self.max_calls = cfg.get("max_calls")  # najwięcej zapytań na jedno uruchomienie (None = bez limitu)
+        self.min_interval = float(cfg.get("min_interval_s") or 0)  # odstęp między zapytaniami, wspólny dla wątków
+        self.asked = 0      # wszystkie zapytania, także nieudane
+        self.http = collections.Counter()  # odpowiedzi serwera inne niż 200, według kodu
+        self._next = 0.0    # najwcześniejszy czas następnego zapytania (time.monotonic)
         self._streak = collections.Counter()  # porażki z rzędu
         self._rests = collections.Counter()   # ile razy model już odpoczywał
         self._resting = {}  # model -> czas, do którego odpoczywa
@@ -130,6 +137,18 @@ class VisionLLM:
                 self._resting[model] = time.monotonic() + rest
                 self._streak[model] = 0
 
+    def _turn(self) -> None:
+        """Pozwolenie na kolejne zapytanie: pilnuje limitu na uruchomienie i odstępu między zapytaniami."""
+        with self._lock:
+            if self.max_calls is not None and self.asked >= self.max_calls:
+                raise LLMError(f"wykorzystany limit {self.max_calls} zapytań na jedno uruchomienie")
+            self.asked += 1
+            now = time.monotonic()
+            start = max(now, self._next)
+            self._next = start + self.min_interval
+        if start > now:
+            time.sleep(start - now)
+
     def _chat(self, content: list, max_tokens: int = 16000) -> str:
         if self.offline:
             raise LLMError("tryb tylko z pamięci: strona jeszcze nieodczytana")
@@ -139,6 +158,7 @@ class VisionLLM:
             if not models:
                 break  # wszystkie modele odpoczywają: lepiej szybko oddać błąd niż wisieć godzinami
             for model in models:
+                self._turn()  # wyczerpany limit to nie wina modelu: błąd wychodzi od razu, bez odpoczynku modelu
                 body = {"model": model, "messages": [{"role": "user", "content": content}],
                         "max_tokens": max_tokens, "temperature": 0}
                 if self.reasoning:
@@ -146,6 +166,8 @@ class VisionLLM:
                 try:
                     r = requests.post(self.url, json=body, headers=self.headers, timeout=self.timeout)
                     if r.status_code != 200:
+                        with self._lock:
+                            self.http[r.status_code] += 1
                         raise LLMError(f"{model}: HTTP {r.status_code}: {r.text[:200]}")
                     j = r.json()
                     if "choices" not in j:
@@ -167,7 +189,14 @@ class VisionLLM:
         for m in self.models:
             if self.used[m] or self.failed[m]:
                 parts.append(f"{m} {self.used[m]}" + (f" ({self.failed[m]} błędów)" if self.failed[m] else ""))
+        if self.max_calls is not None and self.asked >= self.max_calls:
+            parts.append(f"wykorzystany limit {self.max_calls} zapytań")
         return ", ".join(parts) or "brak wywołań"
+
+    def refused(self) -> bool:
+        """Żaden model nie odpowiedział, a serwer odrzucał zapytania jak przy złym kluczu albo nazwie modelu (400-404),
+        a nie jak przy wyczerpanym limicie (429) czy awarii (5xx), które mijają same."""
+        return not self.calls and any(code in (400, 401, 403, 404) for code in self.http)
 
     @staticmethod
     def _img_part(jpeg: bytes) -> dict:

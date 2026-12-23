@@ -99,20 +99,20 @@ def without_model(offer: dict, known: dict, source: str | None = None) -> dict |
 
 
 def read_all(leaflets, stores_cfg: dict, matcher, llm, load_jpeg, store_names: dict, *, workers: int = 3,
-             load_original=None, is_known=lambda leaflet, page: False, log=print) -> dict:
+             load_original=None, is_known=lambda leaflet, page: False, ocr_first: bool = False, log=print) -> dict:
     """Czyta warunki stron sklepów z "conditions_max_calls" > 0 w config.json (Dino) i dopisuje je do ofert stron.
 
     Najpierw strony z największą liczbą produktów do przepisów. Strony odczytane wcześniej biorą odpowiedź
     z pamięci; nowych wywołań modelu jest najwyżej conditions_max_calls na uruchomienie, a resztę stron
-    odczyta następna aktualizacja. Bez modelu (llm.offline) zastępuje go OCR, o ile jest zainstalowane (GitHub), i tylko
-    na stronach z produktami, których nie było w poprzednim pliku (is_known). Czyta oryginał obrazu (load_original), bo
+    odczyta następna aktualizacja. Bez modelu (llm.offline), a na serwerze GitHuba także z modelem (ocr_first), zastępuje
+    go OCR, o ile jest zainstalowane, i tylko na stronach z produktami, których nie było w poprzednim pliku (is_known). Czyta oryginał obrazu (load_original), bo
     po zmniejszeniu i kompresji dla modelu gubi drobny druk (20.12.2026: 7 ze 113 produktów bez odpowiedzi zamiast 2).
     Oferty z odczytanych stron dostają w danych "conditions_from": "model", "ocr" albo "unsure" (OCR nie było pewne);
     wszystkie poza "model" przechodzą potem przez without_model.
     Zwraca {sklep: {"pages", "read", "ocr", "known", "changed", "errors", "left"}}.
     """
     stats = {}
-    use_ocr = llm.offline and ocr.available()
+    use_ocr = (llm.offline or ocr_first) and ocr.available()
     for store in sorted({lf.store for lf in leaflets if lf.direct}):
         budget = int((stores_cfg.get(store) or {}).get("conditions_max_calls") or 0)
         if budget <= 0:

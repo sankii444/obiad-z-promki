@@ -239,6 +239,12 @@ def test_offers_not_sent_before_are_sent_even_without_new_ones(github, offline, 
 NOW = dt.datetime.now().isoformat(timespec="minutes")
 
 
+@pytest.fixture(autouse=True)
+def no_key(monkeypatch):
+    """Bez sekretu GEMINI_API_KEY, jak na laptopie; testy z kluczem ustawiają go same."""
+    monkeypatch.delenv(gu.KEY, raising=False)
+
+
 def store(name, checked=None, **kw):
     return {"name": name, "leaflets": [], "error": None, "checked": checked, **kw}
 
@@ -258,9 +264,9 @@ def server(github, monkeypatch):
         git(clone, "push", "-q", "origin", "main")
         git(laptop, "pull", "-q", "--ff-only", "origin", "main")
 
-        def read(stores):
+        def read(stores, trial=False):
             calls["read"].append(stores)
-            if rc == 0:
+            if rc in (0, 4):
                 save(f, after)
             meanwhile()
             return rc, "przebieg odczytu"
@@ -286,8 +292,67 @@ def remote_main(laptop):
     ("2026-12-22T02:12", None, True),
 ])
 def test_when_github_stands_in_for_the_laptop(now, checked, due):
-    data = offers("A", **{s: store(s, checked) for s in gu.STORES})
-    assert gu.to_refresh(data, dt.datetime.fromisoformat(now)) == (list(gu.STORES) if due else [])
+    data = offers("A", **{s: store(s, checked) for s in gu.DIRECT})
+    assert gu.to_refresh(data, dt.datetime.fromisoformat(now)) == (list(gu.DIRECT) if due else [])
+
+
+ALL = list(gu.DIRECT + gu.WITH_MODEL)
+
+
+@pytest.mark.parametrize("key, due", [("", list(gu.DIRECT)), (" ", list(gu.DIRECT)), ("klucz", ALL)])
+def test_with_a_key_github_also_reads_leaflets_with_the_model(monkeypatch, key, due):
+    monkeypatch.setenv(gu.KEY, key)
+    data = offers("A", **{s: store(s, "2026-12-20T09:38") for s in ALL})
+    assert gu.to_refresh(data, dt.datetime.fromisoformat("2026-12-21T12:00")) == due
+
+
+@pytest.mark.parametrize("now, valid_to, due", [
+    ("2026-12-21T12:00", "2026-12-24", True),
+    ("2026-12-21T10:00", "2026-12-24", False),  # do 11:00 doczyta ją laptop
+    ("2026-12-21T12:00", "2026-12-20", False),  # gazetka już nieważna
+])
+def test_leaflet_read_in_part_is_finished_the_same_day(monkeypatch, now, valid_to, due):
+    monkeypatch.setenv(gu.KEY, "klucz")
+    data = offers("A", **{s: store(s, "2026-12-21T09:38") for s in ALL})
+    data["stores"]["lidl"]["leaflets"] = [
+        {"id": "a", "title": "A", "valid_from": "2026-12-17", "valid_to": valid_to, "read": False},
+        {"id": "b", "title": "B", "valid_from": "2026-12-17", "valid_to": "2026-12-24", "read": True}]
+    assert gu.to_refresh(data, dt.datetime.fromisoformat(now)) == (["lidl"] if due else [])
+
+
+@pytest.mark.parametrize("key, trial, extra", [
+    ("", False, ["--cache-only"]), ("", True, ["--cache-only"]), ("klucz", False, []),
+    ("klucz", True, ["--max-pages", "6"])])
+def test_command_for_reading(monkeypatch, key, trial, extra):
+    monkeypatch.setenv(gu.KEY, key)
+    seen = []
+    monkeypatch.setattr(gu.subprocess, "run", lambda cmd, **kw: seen.append(cmd) or subprocess.CompletedProcess(cmd, 0, "log"))
+    assert gu.read(["lidl", "dino"], trial=trial) == (0, "log")
+    assert seen[0][3:] == ["-m", "pipeline.run", "--only", "lidl,dino", "--github", *extra]
+
+
+def test_trial_with_a_key_reads_the_newest_leaflets_again(server, monkeypatch):
+    serve, laptop, _ = server
+    monkeypatch.setenv(gu.KEY, "klucz")
+    every = {s: store(s, NOW) for s in ALL}
+    every["lidl"]["leaflets"] = [
+        {"id": "s", "title": "Stara", "valid_from": "2026-12-14", "valid_to": "2026-12-30", "read": True},
+        {"id": "n", "title": "Nowa", "valid_from": "2026-12-17", "valid_to": "2026-12-30", "read": True}]
+    before = offers("A", **every)
+    before["offers"] += [{"store": "lidl", "name": "Ze starej", "leaflet": "Stara"},
+                         {"store": "lidl", "name": "Z nowej", "leaflet": "Nowa"}]
+    serve(before, offers("B", **every))
+    read, seen = gu.read, {}
+
+    def spy(stores, trial=False):
+        data = gu.load()
+        seen.update(stores=stores, trial=trial, names=[o["name"] for o in data["offers"]],
+                    read={m["id"]: m["read"] for m in data["stores"]["lidl"]["leaflets"]})
+        return read(stores, trial)
+    monkeypatch.setattr(gu, "read", spy)
+    assert gu.main(["--proba", "testy/promocje-9"]) == 0
+    assert seen == {"stores": ALL, "trial": True, "names": ["A", "Ze starej"], "read": {"s": True, "n": False}}
+    assert remote_main(laptop)[1].endswith("stan przed")
 
 
 def test_github_stays_idle_after_the_laptop(server):
@@ -312,7 +377,7 @@ def test_github_reads_only_stores_nobody_checked_today(server):
 
 def test_failed_publication_of_the_site_is_repeated(server, monkeypatch):
     serve, laptop, _ = server
-    data = offers("A", **{s: store(s, NOW) for s in gu.STORES})  # laptop zrobił dziś swoje
+    data = offers("A", **{s: store(s, NOW) for s in gu.DIRECT})  # laptop zrobił dziś swoje
     calls = serve(data, offers("B"))
     for shown, published in ((data["generated_at"], 0), ("", 0), ("2026-12-10T07:15", 1)):  # aktualna, nie odpowiada, stara
         monkeypatch.setattr(gu, "site_time", lambda: shown)
@@ -323,7 +388,7 @@ def test_failed_publication_of_the_site_is_repeated(server, monkeypatch):
 def test_reading_without_new_offers_is_still_saved_once_a_day(server, monkeypatch):
     """Zadanie rusza wiele razy na dobę: bez zapisanej daty czytałoby sklepy za każdym razem od nowa."""
     serve, laptop, _ = server
-    calls = serve(offers("A", netto=store("Netto")), offers("A", when=NOW, **{s: store(s, NOW) for s in gu.STORES}))
+    calls = serve(offers("A", netto=store("Netto")), offers("A", when=NOW, **{s: store(s, NOW) for s in gu.DIRECT}))
     monkeypatch.setattr(gu, "site_time", lambda: NOW)
     assert gu.main([]) == 0 and gu.main([]) == 0
     assert calls == {"read": [["netto", "aldi", "dino"]], "site": 1}
@@ -348,7 +413,7 @@ def test_check_tells_the_workflow_what_is_left(server, monkeypatch, tmp_path):
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     calls = serve(offers("A", netto=store("Netto", NOW), aldi=store("Aldi", "2026-12-09T09:38"), dino=store("Dino")), offers("B"))
     assert gu.main(["--sprawdz"]) == 0 and out.read_text() == "sklepy=aldi,dino\n"
-    serve(offers("A2", **{s: store(s, NOW) for s in gu.STORES}), offers("B"))
+    serve(offers("A2", **{s: store(s, NOW) for s in gu.DIRECT}), offers("B"))
     out.unlink()
     assert gu.main(["--sprawdz"]) == 0 and out.read_text() == "sklepy=\n"  # pusta lista: dalsze kroki się nie uruchomią
     assert calls == {"read": [], "site": 0}
@@ -394,10 +459,26 @@ def test_other_change_during_reading_is_kept(server):
 def test_no_answer_from_stores_gives_an_email_only_on_the_third_day(server, days, code):
     serve, laptop, _ = server
     last = (dt.datetime.now() - dt.timedelta(days=days)).isoformat(timespec="minutes")
-    failed = {s: store(s, last, error="HTTPError: 403", stale=True) for s in gu.STORES}
-    calls = serve(offers("A", **{s: store(s, last) for s in gu.STORES}), offers("A", **failed), rc=3)
+    failed = {s: store(s, last, error="HTTPError: 403", stale=True) for s in gu.DIRECT}
+    calls = serve(offers("A", **{s: store(s, last) for s in gu.DIRECT}), offers("A", **failed), rc=3)
     assert gu.main([]) == code
     assert calls["site"] == 0 and remote_main(laptop)[1].endswith("stan przed")
+
+
+def test_model_refusing_requests_is_reported_after_saving_the_rest(server):
+    serve, laptop, _ = server
+    calls = serve(offers("A", netto=store("Netto")), offers("B", **{s: store(s, NOW) for s in gu.DIRECT}), rc=4)
+    assert gu.main([]) == 1
+    assert calls["site"] == 1 and remote_main(laptop)[1].endswith("(GitHub: netto, aldi, dino)")
+
+
+def test_model_refusing_requests_is_reported_once_a_day(server, monkeypatch):
+    serve, laptop, _ = server
+    monkeypatch.setenv(gu.KEY, "zły")
+    today = offers("A", **{s: store(s, NOW) for s in ALL})
+    calls = serve(today, today, rc=4)
+    assert gu.main(["--sklepy", "lidl"]) == 0  # sklep sprawdzony już dziś: tylko doczytanie gazetki, e-mail już był
+    assert calls["read"] == [["lidl"]]
 
 
 def test_crash_is_reported_at_once(server):
@@ -408,12 +489,13 @@ def test_crash_is_reported_at_once(server):
 
 def test_trial_goes_to_its_own_branch(server, monkeypatch):
     serve, laptop, _ = server
-    every = {s: store(s, NOW) for s in gu.STORES}
+    every = {s: store(s, NOW) for s in gu.DIRECT}
     before = offers("A", **every)
     before["offers"].append({"store": "dino", "name": "Z Dino", "price": 1.0})
     calls = serve(before, offers("B", **every))
     read, seen = gu.read, []
-    monkeypatch.setattr(gu, "read", lambda stores: seen.extend(o["name"] for o in gu.load()["offers"]) or read(stores))
+    monkeypatch.setattr(gu, "read", lambda stores, trial=False: seen.extend(o["name"] for o in gu.load()["offers"])
+                        or read(stores, trial))
     assert gu.main(["--proba", "testy/oferty-7"]) == 0
     assert calls["read"] == [["netto", "aldi", "dino"]]
     assert seen == ["A"]  # produkty Dino udają nowe: próba ma sprawdzić też OCR

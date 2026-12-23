@@ -1149,12 +1149,41 @@ Prośba: codzienna aktualizacja na GitHubie na dni, gdy laptop jest wyłączony 
   laptopie; dwie ostatnie dały identyczne oferty). Prawdziwe odświeżenie na `main`, uruchomione ręcznie: od startu do
   nowej strony minęło 1,5 minuty. Zaraz po nim laptop dołączył commit GitHuba, odczytał wszystkie sklepy i wysłał swoją
   wersję. Gdy nie ma czego czytać, zadanie kończy bez zmian. Testy telefonów: Android 26 z 26, iPhone 24 z 24.
-  Niesprawdzone: start z samego zegara (jeszcze nie nadszedł).
+  Start z samego zegara: pierwszy 20.12 o 21:48, czyli 3 godziny po ostatniej zmianie zadania, potem 6–7 na dobę.
+
+## 2026-12-23 — Biedronka, Lidl i Żabka także na GitHubie (klucz Gemini)
+
+Prośba: zapasowa aktualizacja ma czytać też gazetki-obrazy, z kluczem do modelu właściciela.
+
+- **Ostatnie dni**: laptop spał od 20.12 22:02 do 23.12 17:31, więc zadanie z 9:30 nie ruszyło trzy razy (nie budzi
+  komputera). GitHub ruszał w tym czasie 20 razy i co dzień odświeżał Netto, Aldi i Dino. Biedronce i Lidlowi wygasały
+  promocje: Lidl spadł z 344 do 181 ofert, Biedronka z 241 do 170. Dino 23.12 miało 61 ofert, bo w nowej gazetce
+  nowe nazwy czekały na ocenę modelu. Kwadrans po wybudzeniu zadanie Windows nadal nie ruszyło samo (StartWhenAvailable),
+  więc uruchomione ręcznie; po trzech dniach do odczytu było 172 strony.
+- **Model na GitHubie** (`pipeline/run.py --github`, `config.json` `llm_github`): Gemini API przez adres zgodny z OpenAI
+  (`generativelanguage.googleapis.com/v1beta/openai`), klucz z sekretu `GEMINI_API_KEY`. Modele z darmowego planu
+  według cennika z 23.12: `gemini-3.1-flash-lite` (ten sam, którego laptop używa przez OmniRoute), `gemini-3.5-flash-lite`,
+  `gemini-3.6-flash`; każdy ma własny dzienny limit, widoczny tylko w AI Studio. Najwyżej 120 zapytań na uruchomienie
+  (`max_calls`) i 4 s odstępu (`min_interval_s`), dwa wątki. Wyczerpany limit nie obciąża modelu (`VisionLLM._turn`).
+- **Tylko nowe gazetki**: każda gazetka w `offers.json` ma `read`: czy odczytano wszystkie jej wybrane strony.
+  Z `--github` gazetka odczytana (laptop albo GitHub) nie idzie do modelu, a jej wciąż ważne oferty przechodzą
+  z poprzedniego pliku; w plikach sprzed tego pola wystarczą oferty z tej gazetki. Po trzech dniach snu laptopa to
+  oszczędza ponad sto zapytań. Gazetka z `read: false` (limit, błąd strony) jest po 11:00 doczytywana jeszcze tego
+  samego dnia (`github_update.unread`), także gdy zaczął ją laptop.
+- **Pamięć odpowiedzi**: `cache/llm` w pamięci podręcznej GitHub Actions (osobne kroki restore i save, zapis także po
+  błędzie; odpowiedzi starsze niż 60 dni są kasowane), więc przerwany odczyt nie zaczyna od nowa.
+- **Dino** czyta warunki dalej przez OCR (`ocr_first`), bo tak już działa, a model zużyłby limit. Nowe nazwy z kluczem
+  ocenia model na GitHubie, więc nie czekają na laptop.
+- **Zły klucz**: model, który odrzuca każde zapytanie kodem 400–404 (Gemini bez klucza odpowiada 400), daje kod 4
+  z `pipeline.run`; zadanie zapisuje wtedy pozostałe sklepy i kończy błędem, czyli e-mailem, ale tylko przy pierwszym
+  odczycie dnia (później sklepy wracają już tylko po niedoczytane gazetki). 429 i 5xx mijają same.
+- **Próba**: `workflow_dispatch` ma pole `proba`. Z kluczem próba czyta modelem pierwsze 6 stron najnowszej gazetki
+  każdej z trzech sieci (`forget_read`, `--max-pages`).
+- **Niesprawdzone**: prawdziwe zapytanie do Gemini, bo klucza jeszcze nie ma (bez klucza adres odpowiada 400
+  „Missing or invalid Authorization header”).
 
 ## Do zrobienia / pomysły
 
-- Biedronka, Lidl i Żabka w dni bez laptopa: model na GitHubie wymaga własnego klucza (np. Gemini) w sekretach repozytorium,
-  adresu i listy modeli innych niż w `config.json` oraz pamięci `cache/llm` między przebiegami.
 - Gdyby zegar GitHuba zawodził całymi dniami: start z zewnątrz (np. automatyzacja w Skrótach na iPhonie), który woła
   `workflow_dispatch` zadania „Promocje (zapas)”. Wymaga klucza do repozytorium, który tworzy właściciel.
 - Przed wysyłką do sklepów: publiczny e-mail kontaktowy w `app/pomoc.html` i `app/prywatnosc.html` (dziś GitHub Issues).

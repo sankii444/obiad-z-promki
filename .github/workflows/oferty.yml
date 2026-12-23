@@ -1,5 +1,6 @@
 # Zapasowa, codzienna aktualizacja promocji (tools/github_update.py) na dni, gdy laptop jest wyłączony.
 # Główną robi laptop o 9:30. To zadanie zagląda do danych częściej, ale kończy od razu, gdy dzisiejszy odczyt już jest.
+# Gazetki Biedronki, Lidla i Żabki czyta model Gemini, tylko gdy jest sekret GEMINI_API_KEY (README: „Dni bez laptopa”).
 name: Promocje (zapas)
 
 on:
@@ -7,9 +8,15 @@ on:
     - cron: "23 * * * *"
     - cron: "53 * * * *"
   workflow_dispatch:
+    inputs:
+      proba:
+        description: "Próba: wynik na gałęzi testy/promocje-<numer>, strona bez zmian"
+        type: boolean
+        default: false
   push: # zmiana zadania: próba na gałęzi testy/promocje-<numer>, strona zostaje bez zmian
     branches: [main]
-    paths: [".github/workflows/oferty.yml", "tools/github_update.py", "pipeline/ocr.py"]
+    paths: [".github/workflows/oferty.yml", "tools/github_update.py", "pipeline/ocr.py", "pipeline/run.py",
+            "pipeline/llm.py", "pipeline/conditions.py"]
 
 permissions:
   contents: write # commit z ofertami
@@ -24,28 +31,52 @@ env:
 jobs:
   oferty:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
+    env:
+      PROBA: ${{ github.event_name == 'push' || inputs.proba == true }}
+      MA_KLUCZ: ${{ secrets.GEMINI_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v5
       - name: Czy jest co robić
         id: stan
         run: python3 -X utf8 tools/github_update.py --sprawdz
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/setup-python@v6
-        if: steps.stan.outputs.sklepy || github.event_name == 'push'
+        if: steps.stan.outputs.sklepy || env.PROBA == 'true'
         with:
           python-version: "3.12"
           cache: pip
       - name: Biblioteki
-        if: steps.stan.outputs.sklepy || github.event_name == 'push'
+        if: steps.stan.outputs.sklepy || env.PROBA == 'true'
         run: pip install -q -r requirements.txt rapidocr-onnxruntime==1.4.4
+      - name: Pamięć odpowiedzi modelu # gazetka czytana przez kilka uruchomień (dzienny limit) nie zaczyna od nowa
+        id: pamiec
+        if: env.MA_KLUCZ == 'true' && (steps.stan.outputs.sklepy || env.PROBA == 'true')
+        uses: actions/cache/restore@v5
+        with:
+          path: cache/llm
+          key: model-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: model-
       - name: Aktualizacja # gdy nie ma czego czytać, sprawdza tylko, czy strona pokazuje najnowsze oferty
-        if: github.event_name != 'push'
+        if: env.PROBA != 'true'
         run: python3 -X utf8 tools/github_update.py --sklepy "$SKLEPY"
         env:
           GH_TOKEN: ${{ github.token }}
           SKLEPY: ${{ steps.stan.outputs.sklepy }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Próba
-        if: github.event_name == 'push'
+        if: env.PROBA == 'true'
         run: python -X utf8 tools/github_update.py --proba "testy/promocje-$GITHUB_RUN_NUMBER"
         env:
           GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Porządek w pamięci modelu # odpowiedzi sprzed dwóch miesięcy dotyczą dawno nieważnych gazetek
+        if: always() && steps.pamiec.outcome == 'success'
+        run: mkdir -p cache/llm && find cache/llm -type f -mtime +60 -delete
+      - name: Zapis pamięci modelu
+        if: always() && steps.pamiec.outcome == 'success'
+        uses: actions/cache/save@v5
+        with:
+          path: cache/llm
+          key: model-${{ github.run_id }}-${{ github.run_attempt }}

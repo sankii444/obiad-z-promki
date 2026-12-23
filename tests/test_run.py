@@ -7,6 +7,8 @@ import shutil
 import pytest
 
 from pipeline import conditions, run
+from pipeline import llm as llm_module
+from pipeline.llm import LLMError
 from pipeline.net import Leaflet, Page
 from pipeline.sources import dino
 
@@ -114,6 +116,108 @@ def test_checked_tells_which_stores_were_really_read(server):
     assert checked["netto"] == OLD and after["stores"]["netto"]["error"]  # nie odpowiedział
     assert checked["aldi"] == OLD                                        # nikt go teraz nie czytał
     assert len(names(after)) == 2 and len(names(after, "netto")) == 1 and len(names(after, "aldi")) == 1
+
+
+def no_model(*args, **kw):
+    raise LLMError("bez modelu")
+
+
+TEXT = "Brokuł róża, kasza jęczmienna"  # tekst strony wspomina składniki, więc strona idzie do odczytu modelem
+
+
+@pytest.fixture
+def model(server, monkeypatch):
+    """Gazetki-obrazy (Biedronka) i udawany model. model.leaflet(id, *produkty): strona i ma produkt nr i (None = model
+    jej nie odczytał); model(*gazetki, github=True): aktualizacja Biedronki, zwraca plik ofert."""
+    pages, asked, models = {}, [], []
+
+    def extract_page(self, jpeg, store, hint=None):
+        url = jpeg.decode()
+        asked.append(url)
+        models.append(tuple(self.models))
+        if pages[url] is None:
+            raise LLMError("model nie odpowiedział")
+        name, price = pages[url]
+        return {"offers": [{"name": name, "price": price, "is_food": True}]}
+    monkeypatch.setattr(run.VisionLLM, "extract_page", extract_page)
+    monkeypatch.setattr(run.VisionLLM, "not_food", no_model)
+    monkeypatch.setattr(run, "load_jpeg", lambda page, net: page.image_url.encode())
+
+    def leaflet(lid, *products):
+        urls = [f"https://example.com/{lid}/{i}.jpg" for i in range(1, len(products) + 1)]
+        pages.update(zip(urls, products))
+        return Leaflet(store="biedronka", id=lid, title=f"Biedronka: {lid}", url="https://example.com", valid_from=TODAY,
+                       valid_to=TODAY + dt.timedelta(days=5), has_text=True,
+                       pages=[Page(i, image_url=u, text=TEXT) for i, u in enumerate(urls, 1)])
+
+    def update(*found, github=True):
+        monkeypatch.setitem(run.AUTO, "biedronka", lambda net, cfg, today: list(found))
+        asked.clear()
+        assert run.main(["--only", "biedronka"] + (["--github"] if github else [])) == 0
+        return json.loads(server.file.read_text(encoding="utf-8"))
+    update.leaflet, update.pages, update.asked, update.models, update.file = leaflet, pages, asked, models, server.file
+    return update
+
+
+def marks(data):
+    return {m["id"]: m.get("read") for m in data["stores"]["biedronka"]["leaflets"]}
+
+
+def test_github_reads_with_the_model_only_leaflets_nobody_read(model):
+    old = model.leaflet("stara", BROKUL, USZKA)
+    assert marks(model(old, github=False)) == {"stara": True}  # laptop
+    after = model(old, model.leaflet("nowa", ("Brokuł mrożony 450g", 3.99)))
+    assert model.asked == ["https://example.com/nowa/1.jpg"]
+    assert set(names(after, "biedronka")) == {BROKUL[0], USZKA[0], "Brokuł mrożony 450g"}
+    assert marks(after) == {"stara": True, "nowa": True}
+    cfg = json.loads((run.ROOT / "config.json").read_text(encoding="utf-8"))
+    assert model.models[-1] == tuple(cfg["llm_github"]["models"])
+
+
+def test_leaflet_read_in_part_is_read_again(model):
+    lf = model.leaflet("nowa", BROKUL, None)  # drugiej strony model nie odczytał (np. skończył się dzienny limit)
+    first = model(lf)
+    assert marks(first) == {"nowa": False} and set(names(first, "biedronka")) == {BROKUL[0]}
+    model.pages["https://example.com/nowa/2.jpg"] = USZKA
+    again = model(lf)
+    assert sorted(model.asked) == ["https://example.com/nowa/1.jpg", "https://example.com/nowa/2.jpg"]
+    assert marks(again) == {"nowa": True} and set(names(again, "biedronka")) == {BROKUL[0], USZKA[0]}
+
+
+def test_file_from_before_the_reading_marks(model):
+    old = model.leaflet("stara", BROKUL)
+    data = model(old, github=False)
+    for m in data["stores"]["biedronka"]["leaflets"]:
+        del m["read"]
+    model.file.write_text(json.dumps(data), encoding="utf-8")
+    assert set(names(model(old), "biedronka")) == {BROKUL[0]}
+    assert model.asked == []  # są w pliku oferty z tej gazetki, więc uchodzi za odczytaną
+
+
+def test_model_refusing_every_request_is_reported_on_github(server, monkeypatch):
+    class Refused:
+        status_code, text = 403, "API key not valid"
+    monkeypatch.setattr(llm_module.requests, "post", lambda *a, **k: Refused())
+    monkeypatch.setattr(llm_module.time, "sleep", lambda s: None)
+    monkeypatch.setattr(run, "load_jpeg", lambda page, net: page.image_url.encode())
+    lf = Leaflet(store="biedronka", id="b", title="Biedronka: b", url="https://example.com", valid_from=TODAY,
+                 valid_to=TODAY + dt.timedelta(days=5), has_text=True,
+                 pages=[Page(1, image_url="https://example.com/b/1.jpg", text=TEXT)])
+    monkeypatch.setitem(run.AUTO, "biedronka", lambda net, cfg, today: [lf])
+    monkeypatch.setitem(run.AUTO, "dino", lambda net, cfg, today: [leaflet("dino", BROKUL)])
+    assert run.main(["--only", "biedronka,dino", "--github"]) == 4
+    data = json.loads(server.file.read_text(encoding="utf-8"))
+    assert list(names(data)) == ["Brokuł róża Mroźny Ogród"] and marks(data) == {"b": False}  # Dino zapisane mimo to
+    assert run.main(["--only", "biedronka"]) == 0  # laptop: jak dotąd, błąd widać w logu
+
+
+def test_on_github_dino_conditions_come_from_ocr_even_with_a_model(server, monkeypatch):
+    monkeypatch.setattr(run.VisionLLM, "read_conditions", lambda *a, **k: pytest.fail("warunki cen Dino czyta OCR"))
+    monkeypatch.setattr(run.VisionLLM, "not_food", no_model)
+    monkeypatch.setitem(run.AUTO, "dino", lambda net, cfg, today: [leaflet("dino", BROKUL, USZKA)])
+    assert run.main(["--only", "dino", "--github"]) == 0
+    d = names(json.loads(server.file.read_text(encoding="utf-8")))
+    assert d["Brokuł róża Mroźny Ogród"]["min_qty"] == 2 and "Kasza jęczmienna" not in d
 
 
 def test_file_has_the_same_format_on_every_system(server):

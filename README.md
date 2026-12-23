@@ -217,16 +217,36 @@ nie da się ustawić: zegar GitHuba rusza w małych repozytoriach o przypadkowyc
 omija dzień. Po aktualizacji laptopa zadanie kończy od razu; sprawdza tylko, czy strona pokazuje najnowsze oferty,
 a jeśli publikacja się nie udała, uruchamia ją jeszcze raz. Różnice wobec laptopa:
 
-- Biedronka, Lidl i Żabka wymagają modelu czytającego obrazy, więc zostają z ostatniego odczytu na laptopie, dopóki
-  ich promocje trwają. Aplikacja pisze wtedy w zakładce Info, kiedy ostatnio sprawdzono sklep.
+- Biedronka, Lidl i Żabka wymagają modelu czytającego obrazy. Bez klucza do modelu (niżej) zostają z ostatniego
+  odczytu na laptopie, dopóki ich promocje trwają, a aplikacja pisze w zakładce Info, kiedy ostatnio sprawdzono sklep.
+  Z kluczem GitHub czyta modelem Gemini tylko gazetki, których nikt jeszcze w całości nie odczytał (pole `read`
+  gazetki w `offers.json`), a oferty z pozostałych bierze z poprzedniego pliku.
 - Warunki cen nowych produktów Dino czyta zwykłe OCR (`pipeline/ocr.py`, biblioteka `rapidocr-onnxruntime` tylko na
-  serwerze). Produkt, którego nie jest pewne, czeka na laptop. Warunki odczytane wcześniej przez model zostają.
-- Nowa nazwa bez składnika (może to być fajerwerk albo kwiat) czeka na ocenę modelu.
+  serwerze), także z kluczem. Produkt, którego nie jest pewne, czeka na laptop. Warunki odczytane wcześniej przez model
+  zostają.
+- Nowa nazwa bez składnika (może to być fajerwerk albo kwiat) czeka na ocenę modelu: na laptopie albo, z kluczem,
+  na GitHubie.
+
+**Klucz do modelu na GitHubie** (dla Biedronki, Lidla i Żabki; darmowy):
+
+1. W Google AI Studio (https://aistudio.google.com/apikey) utwórz klucz API. Najlepiej w projekcie bez płatności: wtedy
+   działa darmowy plan i nic nie kosztuje, ale Google może używać przesłanych stron gazetek do ulepszania usług.
+2. Na GitHubie w repozytorium: Settings → Secrets and variables → Actions → New repository secret. Nazwa
+   `GEMINI_API_KEY`, wartość: klucz.
+
+Od następnego uruchomienia zadanie czyta też te trzy sieci. Modele i limity są w `config.json` (`llm_github`): darmowe
+modele Gemini po kolei, najwyżej 120 zapytań na uruchomienie, co najmniej 4 s odstępu. Dzienne limity darmowego planu
+widać tylko w AI Studio (liczą się na projekt). Odpowiedzi modelu zostają w pamięci podręcznej GitHub Actions, więc
+gazetka przerwana przez limit nie zaczyna się od nowa, a jej resztę zadanie doczytuje tego samego dnia. Zły klucz albo
+wycofany model daje raz dziennie e-mail o nieudanym przebiegu, choć oferty pozostałych sklepów i tak trafiają na stronę.
+Usunięcie sekretu przywraca odświeżanie samych Netto, Aldi i Dino.
 
 Laptop przed odczytem dołącza zmiany z GitHuba, a gdy obie strony zapisały oferty, zostaje jego pełniejsza wersja.
 Ręczny start: na GitHubie Actions → „Promocje (zapas)” → Run workflow; wyłączenie: tamże menu „…” → Disable workflow.
-Zmiana `oferty.yml`, `tools/github_update.py` albo `pipeline/ocr.py` uruchamia próbę, która strony nie rusza: oferty
-i przebieg odczytu (w opisie commita) są na gałęzi `testy/promocje-<numer>`.
+Zmiana `oferty.yml`, `tools/github_update.py`, `pipeline/run.py`, `pipeline/llm.py`, `pipeline/conditions.py` albo
+`pipeline/ocr.py` uruchamia próbę, która strony nie rusza: oferty i przebieg odczytu (w opisie commita) są na gałęzi
+`testy/promocje-<numer>`. Próbę da się też uruchomić ręcznie (Run workflow → „Próba”). Z kluczem model czyta w niej
+pierwsze strony najnowszej gazetki Biedronki, Lidla i Żabki.
 
 Podgląd aplikacji na komputerze:
 
@@ -340,5 +360,6 @@ node tests/kontrast.mjs                # czy każdy tekst i ikona są czytelne w
   z produktami do przepisów; reszta produktów ma w Promocjach samą cenę. Gdy odczyt się nie uda (np. skończy się
   darmowy limit), nowy produkt do przepisów pojawia się dopiero po następnej aktualizacji. Strony bez oznaczonych
   produktów (ok. 10%) pomijamy.
-- Dni bez laptopa: GitHub odświeża tylko Netto, Aldi i Dino (wyżej: „Dni bez laptopa”).
+- Dni bez laptopa: GitHub odświeża Netto, Aldi i Dino, a z kluczem do modelu także Biedronkę, Lidla i Żabkę (wyżej:
+  „Dni bez laptopa”).
 - Gazetki mogą różnić się regionalnie. Aplikacja nie jest powiązana z żadną siecią handlową.

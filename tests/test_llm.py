@@ -115,6 +115,59 @@ def test_single_model_setting_still_works(tmp_path):
 PRODUCTS = ["Kasza jęczmienna 2,5 kg — 3,89 zł", "Fasola piękny Jaś 500 g — 4,99 zł", "Bułka tarta 500 g — 2,95 zł"]
 
 
+def test_limit_of_requests_per_run_stops_without_blaming_the_model(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(L.requests, "post", lambda url, json, headers, timeout: calls.append(1) or ok("odp"))
+    v = L.VisionLLM({"base_url": "http://x/v1", "models": ["a"], "max_calls": 2}, tmp_path)
+    assert v._chat(MSG) == v._chat(MSG) == "odp"
+    with pytest.raises(L.LLMError, match="limit 2"):
+        v._chat(MSG)
+    assert len(calls) == 2 and not v.failed and v._available() == ["a"]
+    assert v.usage() == "a 2, wykorzystany limit 2 zapytań"
+
+
+def test_requests_keep_a_gap(tmp_path, monkeypatch):
+    clock, waits = [100.0], []
+    monkeypatch.setattr(L.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(L.time, "sleep", lambda s: waits.append(s) or clock.__setitem__(0, clock[0] + s))
+    monkeypatch.setattr(L.requests, "post", lambda url, json, headers, timeout: ok("odp"))
+    v = L.VisionLLM({"base_url": "http://x/v1", "models": ["a"], "min_interval_s": 4}, tmp_path)
+    v._chat(MSG)
+    v._chat(MSG)  # zaraz po pierwszym: czeka 4 s
+    clock[0] += 10
+    v._chat(MSG)  # po przerwie: bez czekania
+    assert waits == [4.0]
+
+
+@pytest.mark.parametrize("answers, refused", [
+    ([Resp(403, text="API key not valid")], True),
+    ([Resp(404, text="model not found")], True),
+    ([Resp(429, text="quota")], False),          # dzienny limit mija sam
+    ([Resp(403), ok("odp")], False),             # drugi model odpowiada
+])
+def test_model_refusing_every_request(tmp_path, monkeypatch, answers, refused):
+    replies = iter(answers * 10)
+    monkeypatch.setattr(L.requests, "post", lambda url, json, headers, timeout: next(replies))
+    v = make(tmp_path, ["a", "b"])
+    try:
+        v._chat(MSG)
+    except L.LLMError:
+        pass
+    assert v.refused() is refused
+
+
+def test_key_and_address_for_gemini(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setenv("KLUCZ_TESTOWY", "abc")
+    monkeypatch.setattr(L.requests, "post", lambda url, json, headers, timeout: seen.append((url, headers, json["model"]))
+                        or ok("odp"))
+    cfg = {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "api_key_env": "KLUCZ_TESTOWY",
+           "models": ["gemini-3.1-flash-lite"]}
+    L.VisionLLM(cfg, tmp_path)._chat(MSG)
+    assert seen == [("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                     {"Authorization": "Bearer abc"}, "gemini-3.1-flash-lite")]
+
+
 def test_read_conditions_maps_answers_by_number_and_remembers_them(tmp_path, monkeypatch):
     calls = []
     reply = '```json\n{"products": [{"n": 3, "found": true, "min_qty": 3}, {"n": "1", "found": true, "min_qty": 3, ' \
