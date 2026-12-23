@@ -425,6 +425,20 @@ test("dwa dania z soczewicy nie trafiają na ten sam dzień, gdy jest wybór", (
   assert.ok(!(kinds[0] === "straczki" && kinds[1] === "straczki"), plan.slots.map((s) => s.recipe.id).join(","));
 });
 
+test("mocna promocja nie daje dwóch dań z tym samym białkiem jednego dnia, gdy jest inne danie", () => {
+  // krewetki za 1/4 ceny przebijały karę sameDay: w grudniu krewetki „1+1 gratis” obiad i kolację w 13 z 80 planów
+  const promo = offer({ store: "biedronka", ingredient: "krewetki", name: "Krewetki koktajlowe", price: 4.99, price_per: "opak",
+    package: "250 g", pack_qty: 250, regular_price: 19.99, unit_price: 4.99 / 250 });
+  const k1 = rec("k1", [["krewetki", 250], ["makaron", 200]], { name: "Makaron z krewetkami", diet: "morze" });
+  const k2 = rec("k2", [["krewetki", 250], ["ryz", 150]], { name: "Ryż z krewetkami curry", diet: "morze" });
+  const ziem = rec("ziem", [["ziemniaki", 600], ["jajka", 4]], { name: "Ziemniaki z jajkiem sadzonym" });
+  const day = (rs) => planMeals(rs, ingList, [promo], { ...base, days: 1, meals: ["obiad", "kolacja"] }).slots.map((s) => s.recipe?.id);
+  const ids = day([k1, k2, ziem]);
+  assert.ok(ids.includes("ziem") && ids.some((id) => id === "k1" || id === "k2"), `krewetki raz, a do tego inne danie: ${ids}`);
+  // bez innego dania plan dalej wypełnia oba posiłki
+  assert.deepEqual(day([k1, k2]).sort(), ["k1", "k2"]);
+});
+
 test("promocja „przy zakupie 3 szt.”: plan kupuje tyle sztuk, ile zjedzą posiłki", () => {
   const ings = [{ id: "j", name: "Jogurt", cat: "nabial", unit: "g", pack: { qty: 400, price: 4 } }];
   const tri = offer({ ingredient: "j", name: "Jogurt Krasula", price: 0.8, price_per: "szt", package: "200 g", pack_qty: 200,

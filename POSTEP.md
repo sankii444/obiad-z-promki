@@ -1181,9 +1181,32 @@ Prośba: zapasowa aktualizacja ma czytać też gazetki-obrazy, z kluczem do mode
   każdej z trzech sieci (`forget_read`, `--max-pages`).
 - **Próba bez klucza** (przebieg 34, 23.12 18:10, po pełnym odczycie laptopa): jak dotąd tylko Netto, Aldi i Dino,
   warunki Dino przez OCR (30 z 30 stron), kroki pamięci modelu pominięte, Biedronka, Lidl i Żabka z pliku, strona
-  bez zmian. Testy: Python 93 + 46, node 48 z 49 (planer na danych z 23.12, niżej: „Znane drobiazgi”).
+  bez zmian. Testy: Python 93 + 46, node 48 z 49 (planer na danych z 23.12, poprawiony w następnej części).
 - **Niesprawdzone**: prawdziwe zapytanie do Gemini, bo klucza jeszcze nie ma (bez klucza adres odpowiada 400
   „Missing or invalid Authorization header”).
+
+## 2026-12-23 (wieczór) — planer: inne białko w ciągu dnia także przy mocnej promocji
+
+Prośba: plan nie może dawać krewetek dwa razy jednego dnia.
+
+- **Przyczyna**: ta sama baza (poza pieczywem) albo to samo białko tego samego dnia było tylko karą
+  (`PLAN.sameDay` = 6). Krewetki w Biedronce po 9,99 zł „1+1 gratis” dawały daniu więcej punktów za oszczędność,
+  więc obiad i kolacja z krewetkami wygrywały mimo kary.
+- **Zmiana** (`pick` w `app/planner.js`): danie, które powtarza bazę albo białko innego dania z tego dnia (także
+  zapisanego na późniejszy posiłek), wchodzi do wyboru tylko wtedy, gdy nie ma innego kandydata. Wtedy kara wybiera
+  danie z najmniejszą liczbą powtórek, więc przy „Owoce morza” obiad i kolacja dalej mogą mieć to samo białko.
+  Warunek jest w jednym miejscu (`sameDayClash`) dla filtra i dla kary.
+- **Pomiar** (80 planów: tydzień z 3 posiłkami i całym sprzętem, 3 dni obiad + kolacja na kuchence, 5 dni wege,
+  7 dni mięsnych z kuchenką i airfryerem, po 20 ziaren): od 23.12 powtórka jednego dnia 13 → 0 planów (12 razy
+  krewetki, raz jajka), od 15.12 29 → 0. Zmieniły się tylko plany z powtórką. Przy kasie razem +0,5% od 23.12
+  i −2,6% od 15.12; pojedyncze plany od −30,22 do +35,85 zł (najwięcej plan mięsny na 7 dni, w którym zmieniło się
+  14 z 21 dań: krewetki z promocji rozeszły się na trzy dni). Czas planu bez zmian (60–90 ms).
+- **Zapisane plany**: dania zapisane w planie zostają (mogły już być kupione), więc plan ułożony przed poprawką może
+  nadal mieć dwa dania z krewetkami jednego dnia; „Inny przepis” albo „Nowy plan” układa je według nowej zasady.
+- **Testy**: node 50 z 50; nowy test „mocna promocja nie daje dwóch dań z tym samym białkiem jednego dnia, gdy jest
+  inne danie” nie przechodzi na starym planerze. W podglądzie 25 nowych planów po 3 dni: owoce morza w 51 z 75 dni,
+  ani razu dwa dania z tym samym białkiem albo bazą jednego dnia, konsola czysta. API 14 i wersja service workera
+  bez zmian: service worker pyta najpierw sieć, więc nowy `planner.js` trafia do telefonów przy następnym otwarciu.
 
 ## Do zrobienia / pomysły
 
@@ -1205,9 +1228,6 @@ Prośba: zapasowa aktualizacja ma czytać też gazetki-obrazy, z kluczem do mode
 
 ## Znane drobiazgi
 
-- Mocna promocja może przeważyć zasadę „inne białko w ciągu dnia” (PLAN.sameDay = 6 to kara, nie zakaz). 23.12
-  krewetki w Biedronce po 9,99 zł „1+1 gratis” dały dwa dania z krewetkami jednego dnia w 15 z 80 planów od 23.12,
-  a test „plan na prawdziwych danych” (tydzień od 15.12) nie przechodził na tych danych. Promocja kończyła się 23.12.
 - Surowy boczek od 17.12 nie liczy się jako „boczek” (wędzony). Surowy bez żadnego znaku w nazwie (sam „Boczek”
   na wagę) nadal może się dopasować — zdradza go tylko cena za kilogram.
 - Model czasem podaje cenę bez opakowania → brak ceny jednostkowej → oferta widoczna w Promocjach, ale nie

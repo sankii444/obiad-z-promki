@@ -20,7 +20,8 @@ export const EQUIPMENT_NAMES = { kuchenka: "kuchenka", piekarnik: "piekarnik", m
  *   cash: kara za każdą złotówkę wydaną przy kasie ponad danie (2 paczki mrożonek do jednej owsianki);
  * - similar: podobne nazwy dań blisko siebie; base / protein: ta sama baza (makaron, ryż, pieczywo…) albo to samo
  *   białko w kolejnych dniach — kary sumują się, więc piąty makaron w tygodniu przegrywa nawet z droższym daniem;
- *   sameDay: ta sama baza (poza pieczywem) albo białko tego samego dnia — prawie zakaz (dal i krem z soczewicy);
+ *   sameDay: ta sama baza (poza pieczywem) albo białko tego samego dnia (dal i krem z soczewicy) — takie danie plan
+ *   bierze tylko wtedy, gdy nie ma innego (pick), a kara wybiera wtedy danie z najmniejszą liczbą powtórek;
  * - quickBreakfast: śniadanie w dzień roboczy, kara za minutę ponad 15;
  * - sklep, w którym plan oszczędza mniej niż max(minStoreSaving, minStoreShare × koszt planu), wypada;
  * - spare: sztuki z promocji „przy zakupie N szt.”, których plan nie zje, są warte tyle × (1 − WASTE) ich ceny
@@ -381,6 +382,9 @@ export function dishKind(r) {
 const NEAR = [0, 0.7, 0.5]; // dzień obok, dwa dni; dalej 0.3 (piąty makaron w tygodniu też boli)
 const SIM_NEAR = [1, 0.8, 0.5, 0.5]; // podobna nazwa; dalej 0.3
 
+/** Czy dwa dania jednego dnia to powtórka: ta sama baza (poza pieczywem) albo to samo białko. */
+const sameDayClash = (k, kc) => (!!k.protein && k.protein === kc.protein) || (!!k.base && k.base !== "pieczywo" && k.base === kc.base);
+
 /** Kara za podobieństwo do dań już w planie: nazwa (największa), baza i białko (sumowane, tego samego dnia sameDay). */
 function varietyPenalty(r, date, chosen) {
   const k = dishKind(r);
@@ -393,7 +397,7 @@ function varietyPenalty(r, date, chosen) {
     const sameBase = !!k.base && k.base === kc.base;
     const sameProtein = !!k.protein && k.protein === kc.protein;
     if (dd === 0) {
-      if ((sameBase && k.base !== "pieczywo") || sameProtein) sum += PLAN.sameDay;
+      if (sameDayClash(k, kc)) sum += PLAN.sameDay;
       else if (sameBase) sum += PLAN.base * 0.3; // kanapki rano i zupa z pieczywem wieczorem to norma
       // ten sam smak dwa razy jednego dnia (owsianka z jabłkiem rano, kasza z jabłkiem wieczorem)
       if (sc >= 0.35) sum += PLAN.sameDay * 0.5;
@@ -419,6 +423,14 @@ function pick(s, pool, chosen, pantry, ctx, o, spare) {
   if (!cands.length) cands = pool.filter((r) => !used.has(r.id)); // „Inny” obszedł wszystkie: od początku
   if (!cands.length) cands = pool.filter((r) => !near(r));
   if (!cands.length) cands = pool;
+  // ta sama baza albo to samo białko co inne danie tego dnia tylko wtedy, gdy nie ma innego wyjścia: sama kara sameDay
+  // przegrywała z mocną promocją (krewetki „1+1 gratis” po 9,99 zł dwa razy dziennie w 13 z 80 planów od 23.12);
+  // przy „Owoce morza” obiad i kolacja mają zwykle to samo białko i wtedy wybiera kara
+  const day = [...chosen].filter(([k]) => k.slice(0, 10) === s.date).map(([, c]) => dishKind(c));
+  if (day.length) {
+    const calm = cands.filter((r) => !day.some((kc) => sameDayClash(dishKind(r), kc)));
+    if (calm.length) cands = calm;
+  }
   const S = E.SCORE;
   let best = null, bestScore = -Infinity;
   for (const r of cands) {
