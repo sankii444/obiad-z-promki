@@ -1,0 +1,146 @@
+[
+ {
+  "name": "pierwszy start",
+  "ok": true,
+  "info": "plan po 7268 ms, 59 składników dziś taniej · do 60 min",
+  "ms": 803
+ },
+ {
+  "name": "część natywna",
+  "ok": true,
+  "info": "ios, OS 18_7, 15:00",
+  "ms": 12
+ },
+ {
+  "name": "świeże dane ze strony w pamięci telefonu",
+  "ok": true,
+  "info": "287 przepisów, 1317 ofert z 2026-12-23T18:07; pobieranie (start + czas, ms): 6427+485, 6433+361, 6433+577",
+  "ms": 33
+ },
+ {
+  "name": "marginesy ekranu",
+  "ok": true,
+  "info": "ekran 440×956 @3, góra 62px, dół 34px",
+  "ms": 10
+ },
+ {
+  "name": "lista zakupów i zapis w ustawieniach aplikacji",
+  "ok": true,
+  "info": "23 rzeczy, 1 z 23 w koszyku, kopia 820 B",
+  "ms": 256
+ },
+ {
+  "name": "kopiowanie listy",
+  "ok": true,
+  "info": "Skopiowano listę zakupów, 51 wierszy w schowku",
+  "ms": 1455
+ },
+ {
+  "name": "„Wstecz” zamyka listę",
+  "ok": true,
+  "info": "",
+  "ms": 103
+ },
+ {
+  "name": "przepisy i ulubione",
+  "ok": true,
+  "info": "287 przepisów · 257 z promocjami; ulubione: [\"tortille-z-krewetkami-salata-i-sosem-czosnkowym\"]",
+  "ms": 525
+ },
+ {
+  "name": "promocje",
+  "ok": true,
+  "info": "Mięso i wędliny | 88 | Parówki z indyka, XXL Pikok Pure",
+  "ms": 390
+ },
+ {
+  "name": "„Wstecz” wraca do planu",
+  "ok": true,
+  "info": "tylko Android",
+  "ms": 1
+ },
+ {
+  "name": "informacje",
+  "ok": true,
+  "info": "Wersja 1.0.0 (29)",
+  "ms": 320
+ },
+ {
+  "name": "polityka prywatności w oknie nad aplikacją",
+  "ok": false,
+  "info": "brak odpowiedzi przez 300 s",
+  "ms": 343957
+ },
+ {
+  "name": "zgoda na powiadomienia",
+  "ok": true,
+  "info": "aplikacja nie pyta przed włączeniem przypomnień",
+  "ms": 1441
+ },
+ {
+  "name": "tryb ciemny",
+  "ok": true,
+  "info": "",
+  "ms": 3811
+ },
+ {
+  "name": "większa czcionka telefonu",
+  "ok": true,
+  "info": "100% → 135% → 100%, wszystko mieści się w ekranie",
+  "ms": 7499
+ },
+ {
+  "name": "zimny start bez internetu",
+  "ok": true,
+  "info": "plan po 862 ms, 59 składników dziś taniej · do 60 min",
+  "ms": 340
+ },
+ {
+  "name": "zmiana tuż przed zamknięciem aplikacji",
+  "ok": true,
+  "info": "odhaczone 2 rzeczy",
+  "ms": 0
+ },
+ {
+  "name": "internet wraca przy otwartej aplikacji: dane same",
+  "ok": true,
+  "info": "po 2 s; navigator.onLine bez sieci: true; 287 przepisów, 1317 ofert z 2026-12-23T18:07; pobieranie (start + czas, ms): 5701+111, 5701+111, 5701+158",
+  "ms": 2243
+ },
+ {
+  "name": "ustawienia wracają po wyczyszczeniu pamięci strony",
+  "ok": true,
+  "info": "ulubione tortille-z-krewetkami-salata-i-sosem-czosnkowym, odhaczone zostało",
+  "ms": 425
+ },
+ {
+  "name": "zimny start skrótem z ikony",
+  "ok": true,
+  "info": "lista po 1234 ms",
+  "ms": 1007
+ },
+ {
+  "name": "przypomnienia po zgodzie",
+  "ok": true,
+  "info": "101 2026-12-25T15:00:00Z Dziś zakupy: Dino: 1 rzecz, ok. 3,98 zł. Lista czeka w aplikacji. || 201 2026-12-24T08:00:00Z Dziś w planie: Śniadanie: Pasta z makreli w pomidorach na kanapki z ogórkiem / Obiad: Gnocchi z krewetkami i szpinakiem w sosie czosnkowo-maślanym / Kolacja: Pizza margherita na gotowym cieście || 202 2026-12-25T08:00:00Z Dziś w planie: Śniadanie: Jogurt z płatkami owsianymi, bananem i miodem / Obiad: Schab duszony z jabłkami i cebulą z ryżem / Kolacja: Sałatka caprese z pieczywem || 203 2026-12-26T08:00:00Z Dziś w planie: Śniadanie: Kanapki z serkiem wiejskim, ogórkiem i pomidorem / Obiad: Spaghetti aglio e olio z czosnkiem i chili / Kolacja: Hummus domowy z pieczywem i warzywami || 204 2026-12-27T08:00:00Z Dziś w planie: Śniadanie: Parówki z musztardą, pieczywem i ogórkiem kiszonym / Obiad: Zupa ogórkowa z ziemniakami / Kolacja: Sałatka z buraków, fety i jabłka || 300 2026-12-27T17:00:00Z Plan się dziś kończy: Zobacz nowe promocje i ułóż kolejny.",
+  "ms": 1299
+ },
+ {
+  "name": "zrzuty do sklepów",
+  "ok": true,
+  "info": "15 posiłków, TWÓJ PLAN · 23.12–27.12 Zmień 5 dni · śniadanie, obiad, kolacja 2 porcje do 60 min kuchenka, piekarnik, mikrofalówka 146,16 zł przy kasie −40,52 zł dzięki promo",
+  "ms": 24647
+ },
+ {
+  "name": "powiadomienie przychodzi",
+  "ok": true,
+  "info": "po 10155 ms od zaplanowania na za 10 s; w Centrum powiadomień: tak",
+  "ms": 10161
+ },
+ {
+  "name": "systemowe okno „Udostępnij”",
+  "ok": true,
+  "info": "do obejrzenia na zrzucie",
+  "ms": 14540
+ }
+]
