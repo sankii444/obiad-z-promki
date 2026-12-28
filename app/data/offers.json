@@ -1,52 +1,26 @@
 {
-"generated_at": "2026-12-27T09:32",
-"today": "2026-12-27",
+"generated_at": "2026-12-28T12:51",
+"today": "2026-12-28",
 "stores": {
-"biedronka": {
-"name": "Biedronka",
-"mode": "auto",
-"leaflets": [
-{
-"id": "biedronka-j4awr9lpx",
-"title": "Biedronka: Codziennie niskie ceny P - oferta od 22.12",
-"url": "https://www.biedronka.pl/pl/press,id,j4awr9lpx,title,codziennie-niskie-ceny-p-oferta-od-22-12",
-"valid_from": "2026-12-22",
-"valid_to": "2026-12-23",
-"pages": 92,
-"read": true
-}
-],
-"error": null,
-"checked": "2026-12-27T09:32"
-},
-"lidl": {
-"name": "Lidl",
-"mode": "auto",
-"leaflets": [
-{
-"id": "lidl-01a2a35a-9e0d-7fcd-8512-9f1654d8d26d",
-"title": "Gazetka Lidl od 28.12",
-"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-28-12-pon-kw53/view/flyer/page/1",
-"valid_from": "2026-12-28",
-"valid_to": "2026-12-28",
-"pages": 78,
-"read": true
-}
-],
-"error": null,
-"checked": "2026-12-27T09:32"
-},
 "aldi": {
 "name": "Aldi",
 "mode": "auto",
 "leaflets": [
+{
+"id": "aldi-20261228-20270102-nowosci-28-12-2-01",
+"title": "Aldi: Nowości 28.12-2.01",
+"url": "https://www.aldi.pl/oferty.html",
+"valid_from": "2026-12-28",
+"valid_to": "2027-01-02",
+"pages": 6
+},
 {
 "id": "aldi-20261228-20270102-poniedzialek-sobota-28-12-2-01",
 "title": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/oferty.html",
 "valid_from": "2026-12-28",
 "valid_to": "2027-01-02",
-"pages": 46
+"pages": 77
 },
 {
 "id": "aldi-20261230-20261230-tylko-w-srode-30-12",
@@ -78,11 +52,11 @@
 "url": "https://www.aldi.pl/oferty.html",
 "valid_from": "2027-01-02",
 "valid_to": "2027-01-03",
-"pages": 51
+"pages": 45
 }
 ],
 "error": null,
-"checked": "2026-12-27T09:32"
+"checked": "2026-12-28T12:51"
 },
 "netto": {
 "name": "Netto",
@@ -98,7 +72,7 @@
 }
 ],
 "error": null,
-"checked": "2026-12-27T09:32"
+"checked": "2026-12-28T12:51"
 },
 "dino": {
 "name": "Dino",
@@ -119,6 +93,40 @@
 "valid_from": "2026-12-15",
 "valid_to": "2026-12-31",
 "pages": 6
+}
+],
+"error": null,
+"checked": "2026-12-28T12:51"
+},
+"biedronka": {
+"name": "Biedronka",
+"mode": "auto",
+"leaflets": [
+{
+"id": "biedronka-j4awr9lpx",
+"title": "Biedronka: Codziennie niskie ceny P - oferta od 22.12",
+"url": "https://www.biedronka.pl/pl/press,id,j4awr9lpx,title,codziennie-niskie-ceny-p-oferta-od-22-12",
+"valid_from": "2026-12-22",
+"valid_to": "2026-12-23",
+"pages": 92,
+"read": true
+}
+],
+"error": null,
+"checked": "2026-12-27T09:32"
+},
+"lidl": {
+"name": "Lidl",
+"mode": "auto",
+"leaflets": [
+{
+"id": "lidl-01a2a35a-9e0d-7fcd-8512-9f1654d8d26d",
+"title": "Gazetka Lidl od 28.12",
+"url": "https://www.lidl.pl/l/pl/gazetki/gazetka-28-12-pon-kw53/view/flyer/page/1",
+"valid_from": "2026-12-28",
+"valid_to": "2026-12-28",
+"pages": 78,
+"read": true
 }
 ],
 "error": null,
@@ -201,7 +209,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/ciabatta-z-oliwkami-kalamata-80074500000.html",
-"page": 11
+"page": 14
 },
 {
 "id": "aldi-8c3c886d4e",
@@ -255,7 +263,7 @@
 "discount": 33,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/bataty-61070000.html",
-"page": 4
+"page": 5
 },
 {
 "id": "aldi-0532b071bf",
@@ -282,7 +290,7 @@
 "discount": 24,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/ciasto-francuskie-72240000.html",
-"page": 18
+"page": 21
 },
 {
 "id": "aldi-b12c540438",
@@ -336,7 +344,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/jaja-sciolkowe-m-80068730000.html",
-"page": 24
+"page": 27
 },
 {
 "id": "aldi-444c1b72e2",
@@ -417,7 +425,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/maslo-ekstra-4970000.html",
-"page": 6
+"page": 8
 },
 {
 "id": "aldi-8ca3c14320",
@@ -444,7 +452,7 @@
 "discount": 45,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/mieso-mielone-z-lopatki-wieprzowej-21470000.html",
-"page": 9
+"page": 11
 },
 {
 "id": "aldi-a03450141f",
@@ -498,7 +506,7 @@
 "discount": 13,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/mozzarella-tarta-xxl-80120160000.html",
-"page": 25
+"page": 28
 },
 {
 "id": "aldi-1fb9c7e0ca",
@@ -525,7 +533,7 @@
 "discount": 12,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/papryka-czerwona-61780000.html",
-"page": 3
+"page": 4
 },
 {
 "id": "aldi-d888e41393",
@@ -579,7 +587,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/parowki-100percent-miesa-z-szynki-wieprzowej-58250002.html",
-"page": 14
+"page": 17
 },
 {
 "id": "aldi-91ffd6e007",
@@ -589,10 +597,10 @@
 "package": null,
 "price": 11.99,
 "price_per": "kg",
-"regular_price": null,
+"regular_price": 16.99,
 "estimated": false,
-"mechanic": "-29%",
-"factor": 0.71,
+"mechanic": null,
+"factor": null,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-28",
@@ -603,10 +611,10 @@
 "ingredient": "pomidory",
 "unit_price": 0.01199,
 "pack_qty": null,
-"discount": null,
+"discount": 29,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/pomidory-miesiste-61690000.html",
-"page": 1
+"page": 2
 },
 {
 "id": "aldi-59c0a0763b",
@@ -633,7 +641,7 @@
 "discount": 28,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/ser-gouda-66270001.html",
-"page": 22
+"page": 25
 },
 {
 "id": "aldi-6a7e15b295",
@@ -660,7 +668,7 @@
 "discount": 17,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/serek-wiejski-65490000.html",
-"page": 23
+"page": 26
 },
 {
 "id": "aldi-0d1115ac6f",
@@ -687,7 +695,7 @@
 "discount": 21,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/szynkaschab-ze-swiniobicia-47390002.html",
-"page": 15
+"page": 18
 },
 {
 "id": "aldi-eb14fa046f",
@@ -714,7 +722,7 @@
 "discount": 21,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/tortilla-pszenna-74480002.html",
-"page": 30
+"page": 33
 },
 {
 "id": "aldi-8a852a425e",
@@ -741,20 +749,20 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/filety-z-tunczyka-w-sosie-wlasnym-80087570000.html",
-"page": 8
+"page": 10
 },
 {
-"id": "aldi-3a667c3df7",
+"id": "aldi-c9bea8316f",
 "store": "aldi",
-"name": "Borówki amerykańskie",
+"name": "Awokado Hass",
 "brand": null,
-"package": "300 g",
-"price": 18.99,
+"package": "1 szt.",
+"price": 3.49,
 "price_per": "szt",
-"regular_price": null,
+"regular_price": 6.99,
 "estimated": false,
-"mechanic": "-17%",
-"factor": 0.83,
+"mechanic": null,
+"factor": null,
 "min_qty": 1,
 "requires": null,
 "valid_from": "2026-12-28",
@@ -765,10 +773,37 @@
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": null,
+"discount": 50,
+"leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
+"url": "https://www.aldi.pl/produkt-szczegoly/awokado-hass-12150000.html",
+"page": 1
+},
+{
+"id": "aldi-3a667c3df7",
+"store": "aldi",
+"name": "Borówki amerykańskie",
+"brand": null,
+"package": "300 g",
+"price": 18.99,
+"price_per": "szt",
+"regular_price": 22.99,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-28",
+"valid_to": "2027-01-02",
+"days": null,
+"promo": true,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": 17,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/borowki-amerykanskie-82740002.html",
-"page": 2
+"page": 3
 },
 {
 "id": "aldi-48235a5947",
@@ -795,7 +830,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/chipsy-crunchips-7680002.html",
-"page": 5
+"page": 7
 },
 {
 "id": "aldi-a8d597869f",
@@ -822,7 +857,7 @@
 "discount": 19,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/chipsy-karbowane-80072980000.html",
-"page": 32
+"page": 35
 },
 {
 "id": "aldi-2c62afc0a3",
@@ -849,7 +884,7 @@
 "discount": 19,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/chipsy-karbowane-solone-80222620000.html",
-"page": 33
+"page": 36
 },
 {
 "id": "aldi-d0c093bc1f",
@@ -876,7 +911,7 @@
 "discount": 14,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/chipsy-w-tubie-86590001.html",
-"page": 46
+"page": 49
 },
 {
 "id": "aldi-4951d41abb",
@@ -906,14 +941,14 @@
 "page": 2
 },
 {
-"id": "aldi-327a9646a5",
+"id": "aldi-29533db5d0",
 "store": "aldi",
 "name": "Ciasteczka z wróżbą",
 "brand": null,
 "package": "72 g",
-"price": 4.99,
+"price": 6.99,
 "price_per": "szt",
-"regular_price": 6.99,
+"regular_price": null,
 "estimated": false,
 "mechanic": null,
 "factor": null,
@@ -922,15 +957,42 @@
 "valid_from": "2026-12-28",
 "valid_to": "2027-01-02",
 "days": null,
-"promo": true,
+"promo": false,
 "day_text": null,
 "ingredient": null,
 "unit_price": null,
 "pack_qty": null,
-"discount": 29,
+"discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/ciasteczka-z-wrozba-80024470000.html",
-"page": 45
+"page": 48
+},
+{
+"id": "aldi-1d4dc94133",
+"store": "aldi",
+"name": "Coca-Cola",
+"brand": null,
+"package": "2 l",
+"price": 6.99,
+"price_per": "szt",
+"regular_price": null,
+"estimated": false,
+"mechanic": null,
+"factor": null,
+"min_qty": 1,
+"requires": null,
+"valid_from": "2026-12-28",
+"valid_to": "2027-01-02",
+"days": null,
+"promo": false,
+"day_text": null,
+"ingredient": null,
+"unit_price": null,
+"pack_qty": null,
+"discount": null,
+"leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
+"url": "https://www.aldi.pl/produkt-szczegoly/coca-cola-80207230000.html",
+"page": 6
 },
 {
 "id": "aldi-2155ae4b2d",
@@ -957,7 +1019,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/heinz-ketchup-47010002.html",
-"page": 28
+"page": 31
 },
 {
 "id": "aldi-d17dd02070",
@@ -984,7 +1046,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/herbata-herbaciany-ogrod-51450001.html",
-"page": 29
+"page": 32
 },
 {
 "id": "aldi-b638a14dcf",
@@ -1011,7 +1073,7 @@
 "discount": 35,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/kabanosy-exclusive-97080000.html",
-"page": 13
+"page": 16
 },
 {
 "id": "aldi-222ce00fb7",
@@ -1038,7 +1100,7 @@
 "discount": 31,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/kawa-rozpuszczalna-cronat-gold-72150001.html",
-"page": 7
+"page": 9
 },
 {
 "id": "aldi-cf0eaae128",
@@ -1119,7 +1181,7 @@
 "discount": 26,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/kielbasa-krakowska-sucha-z-szynki-80076220000.html",
-"page": 16
+"page": 19
 },
 {
 "id": "aldi-d0f3e5019a",
@@ -1146,7 +1208,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/korniszony-63720000.html",
-"page": 27
+"page": 30
 },
 {
 "id": "aldi-746cb5592a",
@@ -1173,7 +1235,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/krakersy-solone-36250000.html",
-"page": 35
+"page": 38
 },
 {
 "id": "aldi-4006c7317e",
@@ -1200,7 +1262,7 @@
 "discount": 13,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/krecone-paluchy-80155790000.html",
-"page": 34
+"page": 37
 },
 {
 "id": "aldi-5d866e74a1",
@@ -1254,7 +1316,7 @@
 "discount": 30,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/lasagne-94500001.html",
-"page": 20
+"page": 23
 },
 {
 "id": "aldi-ec8dbe9638",
@@ -1308,7 +1370,7 @@
 "discount": 20,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/napoj-musujacy-piccolo-80049660000.html",
-"page": 39
+"page": 42
 },
 {
 "id": "aldi-970b95bf74",
@@ -1335,7 +1397,7 @@
 "discount": 29,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/nuggets-48380003.html",
-"page": 21
+"page": 24
 },
 {
 "id": "aldi-a24027e05a",
@@ -1362,7 +1424,7 @@
 "discount": 28,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/orzeszki-ziemne-36020000.html",
-"page": 36
+"page": 39
 },
 {
 "id": "aldi-94f1820d0d",
@@ -1389,7 +1451,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/perliczka-z-gruszka-i-zurawina-80263680000.html",
-"page": 10
+"page": 13
 },
 {
 "id": "aldi-7e8b96a53d",
@@ -1416,7 +1478,7 @@
 "discount": 24,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/pinsa-80097800000.html",
-"page": 31
+"page": 34
 },
 {
 "id": "aldi-84f8966ea6",
@@ -1443,7 +1505,7 @@
 "discount": 33,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/przekaski-serowe-80115540000.html",
-"page": 26
+"page": 29
 },
 {
 "id": "aldi-8d817598e2",
@@ -1470,7 +1532,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/rwaniec-z-buleczkami-79080002.html",
-"page": 12
+"page": 15
 },
 {
 "id": "aldi-742004c308",
@@ -1497,7 +1559,7 @@
 "discount": 17,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/sajgonki-z-wieprzowinaz-warzywami-67570004.html",
-"page": 19
+"page": 22
 },
 {
 "id": "aldi-f1df47a962",
@@ -1524,7 +1586,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/woda-zrodlana-mocny-gaz-80215240000.html",
-"page": 37
+"page": 40
 },
 {
 "id": "aldi-710332c13a",
@@ -1551,7 +1613,7 @@
 "discount": null,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/woda-zrodlana-niegazowana-80215150000.html",
-"page": 38
+"page": 41
 },
 {
 "id": "aldi-2de8bda9b2",
@@ -1605,7 +1667,7 @@
 "discount": 25,
 "leaflet": "Aldi: Poniedziałek-Sobota 28.12-2.01",
 "url": "https://www.aldi.pl/produkt-szczegoly/losos-atlantycki-wedzony-66580000.html",
-"page": 17
+"page": 20
 },
 {
 "id": "biedronka-de6cc82188",
@@ -3201,33 +3263,6 @@
 "page": 55
 },
 {
-"id": "dino-ff8b7a7927",
-"store": "dino",
-"name": "Karkówka wieprzowa bez kości, schłodzona",
-"brand": null,
-"package": null,
-"price": 17.99,
-"price_per": "kg",
-"regular_price": 21.99,
-"estimated": false,
-"mechanic": null,
-"factor": null,
-"min_qty": 1,
-"requires": null,
-"valid_from": "2026-12-23",
-"valid_to": "2026-12-29",
-"days": null,
-"promo": true,
-"day_text": null,
-"ingredient": "wieprzowina",
-"unit_price": 0.01799,
-"pack_qty": null,
-"discount": 18,
-"leaflet": "Dino: Gazetka 52 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_388_95_0306a46e_UO32irm.webp",
-"page": 95
-},
-{
 "id": "dino-9238a14ebb",
 "store": "dino",
 "name": "Actimel mix",
@@ -3955,33 +3990,6 @@
 "leaflet": "Dino: Gazetka 52 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_388_1_253aef4d_ioRSXTY.webp",
 "page": 1
-},
-{
-"id": "dino-97907ee557",
-"store": "dino",
-"name": "Czekolada Oreo Milka",
-"brand": null,
-"package": "300 g",
-"price": 9.99,
-"price_per": "szt",
-"regular_price": 19.99,
-"estimated": false,
-"mechanic": "przy zakupie 4 szt.",
-"factor": null,
-"min_qty": 4,
-"requires": null,
-"valid_from": "2026-12-23",
-"valid_to": "2026-12-29",
-"days": null,
-"promo": true,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": 50,
-"leaflet": "Dino: Gazetka 52 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_388_95_0306a46e_UO32irm.webp",
-"page": 95
 },
 {
 "id": "dino-36cf4befed",
@@ -4873,33 +4881,6 @@
 "leaflet": "Dino: Gazetka 52 / 2026",
 "url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_388_19_f7de5de8_cF5qI2g.webp",
 "page": 19
-},
-{
-"id": "dino-8fd619172a",
-"store": "dino",
-"name": "Kawa mielona Jacobs Kronung",
-"brand": null,
-"package": "550 g",
-"price": 28.79,
-"price_per": "szt",
-"regular_price": 41.59,
-"estimated": false,
-"mechanic": "przy zakupie 2 szt.",
-"factor": null,
-"min_qty": 2,
-"requires": null,
-"valid_from": "2026-12-23",
-"valid_to": "2026-12-29",
-"days": null,
-"promo": true,
-"day_text": null,
-"ingredient": null,
-"unit_price": null,
-"pack_qty": null,
-"discount": 31,
-"leaflet": "Dino: Gazetka 52 / 2026",
-"url": "https://api.marketdino.pl/media/pdf/promo_news_pages/page_388_95_0306a46e_UO32irm.webp",
-"page": 95
 },
 {
 "id": "dino-bc01d321e5",
